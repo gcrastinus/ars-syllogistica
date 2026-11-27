@@ -1843,6 +1843,15 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
 @media (max-width:800px){
   .recite-top .recite-desc{order:3; flex:1 1 100%; margin:0}
 }
+/* Recitation notes in the study decks, and "Start this section over" on a resumed deck (27 Nov 2026) */
+.deck-recite-note{margin:18px 0 0; padding:12px 18px; border-left:3px solid var(--gold); color:var(--ink-soft); line-height:1.5; text-align:left}
+.deck-recite-note-h{font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-right:4px}
+.deck-restart{display:flex; justify-content:center; margin:0 0 14px}
+.deck-restart .deck-restart-btn{font-size:15px; padding:6px 14px}
+/* "Saved" in the top row of the Recitation Tablet (27 Nov 2026) */
+.recite-saved{margin-left:auto; font-style:italic; font-size:17px; color:var(--ink-soft); opacity:0; transition:opacity .3s; white-space:nowrap; pointer-events:none}
+.recite-saved.is-on{opacity:1}
+.recite-top .recite-saved + #recite-close{margin-left:0}
 </style>
 <script src="studium-account.js?v=20261119tu"></script>
 </head>
@@ -4154,7 +4163,7 @@ if(typeof document!=='undefined'){
     c.id = 'study-card-'+d.id;
     c.innerHTML = STAR+`<span class="tile-main">${d.num ? `<div class="set-num">${d.num}</div>` : ''}<h3>${d.title}</h3>${d.desc ? `<p>${d.desc}</p>` : ''}<span class="begin">STUDY ⟶</span></span>`;
     c.tabIndex = 0; c.setAttribute('role', 'button');
-    const open = ()=>openStudy(d);
+    const open = ()=>openStudy(d, true);
     c.onclick = open;
     c.onkeydown = e=>{
       if(e.target!==c) return;           /* keys on the Review button are its own */
@@ -4176,7 +4185,7 @@ if(typeof document!=='undefined'){
      through its cards like any study deck. */
   const METHOD_DECK = { id:'method', num:'', title:'Method: Reading, Recitation, Exercises', desc:'Careful reading of each lesson; recitation of the lesson from memory; and practice with the sets of exercises.', deck:[
       { h:`<p>This course provides the best way for a student to master the arts of the trivium (grammar, logic, and rhetoric) in depth.</p><p>1. Study and read carefully.<br>2. Recite everything you can remember from the lessons.<br>3. Practice and refine your skills with the exercises.</p><p>First, read and study in detail the content sections of the course.</p><p>But what do we mean by "read"? Do you read these sections the way you read a textbook or a novel you are reading for a course?</p><p>No.</p><p>You read these texts the way you would a text that you want to understand slowly and deeply, with great care: this is fundamental reading.</p><p>There is nothing casual about fundamental reading. It is reading with a purpose.</p><p>Even if you are reading a great book for a course, you might still read it without being so intent on everything and every detail.</p><p>But the study materials in this course are meant for mastery.</p>` },
-      { h:`<p>Second, after you have read the study sections, the very best thing you can do to master the material is also one of the oldest study methods on record: after you have read and studied the content of the lesson, you recite the lesson from memory, as much as you can recall.</p><p>To do this here in the course, you click on the tablet in the top left of the main course page, the Recitation Tablet; you select the lesson you have just studied and then you write everything you can remember about it into the text box. The Recitation Tablet is the square button, marked with the image of a writing tablet, in the top left corner of the main course page.</p><figure style="margin:1em 0;text-align:center"><img src="assets/recitation-tablet-where-light.png" width="1600" height="765" style="max-width:100%;height:auto;border-radius:4px" alt="The top left of a main course page in light mode, from Ars Grammatica. A gold arrow points to the square Recitation Tablet button in the top left corner, which shows a small writing tablet and stylus."></figure><p>And this is key: at first you will write down a few things and then you will stop--but that is the precise point where you must go on; you must force yourself to keep remembering; that is where the true learning takes place, right then, as you try and struggle to remember.</p><p>Write down everything you can. And then when you are done you view the course's own version of the complete recitation; you compare what you wrote with an outline of the contents of the lessons; in the interactive course, you can mark off the things that you did remember and include in your recitation and you can also see the things that you did not remember.</p><p>After that, at a later point, you should review the lessons again and ideally return later to perform a second recitation. For later recitations, you can choose to aim for a complete recitation, which is a complete account in summary form of everything point made throughout the lesson.</p><p style="text-align:center;margin-top:1.4em"><button type="button" data-open-tablet aria-label="Click here to open the Recitation Tablet" style="display:inline-flex;flex-direction:column;align-items:center;gap:.5em;padding:.6em 1em;background:none;border:1px solid currentColor;border-radius:6px;color:inherit;font:inherit;cursor:pointer;min-height:44px"><span class="recite-open" style="position:static;z-index:auto"><svg class="recite-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="tab-wood" x="3" y="2.5" width="44" height="59" rx="2.5"/><rect class="tab-rule" x="7.2" y="6.6" width="35.6" height="50.8" rx="1"/><rect class="tab-wax" x="9.3" y="8.7" width="31.4" height="46.6"/><circle class="tab-hole" cx="6.15" cy="14.2" r="1.25"/><circle class="tab-hole" cx="6.15" cy="49.8" r="1.25"/><path class="tab-cord" d="M6.15 15.4C3.7 20.2 3.7 43.8 6.15 48.6"/><g class="tab-script"><path d="M14 21h9.2M25 21h6.6M33.2 21.35h4.4"/><path d="M14 28.6h6.8M22.5 28.6h10.6"/><path d="M14 36.2h11.8M27.6 36.2h6.2"/></g><path class="tab-corner" d="M35.4 8.8h6.6v6.6"/><line class="tab-stylus" x1="29" y1="53.2" x2="55.2" y2="39.6"/><path class="tab-stylus-end" d="M29.48 54.13 L23.6 58.43 Q22.61 56.52 21.62 54.61 L28.52 52.27 Z"/><path class="tab-stylus-end" d="M61.24 36.47 L55.59 40.35 L54.81 38.85 Z"/></svg></span><span>Click here to open the Recitation Tablet.</span></button></p>` },
+      { h:`<p>Second, after you have read the study sections, the very best thing you can do to master the material is also one of the oldest study methods on record: after you have read and studied the content of the lesson, you recite the lesson from memory, as much as you can recall.</p><p>To do this here in the course, you click on the tablet in the top left of the main course page, the Recitation Tablet; you select the lesson you have just studied and then you write everything you can remember about it into the text box. The Recitation Tablet is the square button, marked with the image of a writing tablet, in the top left corner of the main course page.</p><p>You may read the whole study section before reciting it or you may do it in parts. Each study section has a reminder when you are at a good point to begin or add to your recitation. When you see the reminder, leave the study section (your place is saved), and then go to the main page to click on the recitation tablet as you see in the image below. Then select your lesson and add as much as you can for that lesson, then close out the recitation tablet (what you have added will be saved), and return to the study section and continue studying.</p><figure style="margin:1em 0;text-align:center"><img src="assets/recitation-tablet-where-light.png" width="1600" height="765" style="max-width:100%;height:auto;border-radius:4px" alt="The top left of a main course page in light mode, from Ars Grammatica. A gold arrow points to the square Recitation Tablet button in the top left corner, which shows a small writing tablet and stylus."></figure><p>And this is key: at first you will write down a few things and then you will stop--but that is the precise point where you must go on; you must force yourself to keep remembering; that is where the true learning takes place, right then, as you try and struggle to remember.</p><p>Write down everything you can. And then when you are done you view the course's own version of the complete recitation; you compare what you wrote with an outline of the contents of the lessons; in the interactive course, you can mark off the things that you did remember and include in your recitation and you can also see the things that you did not remember.</p><p>After that, at a later point, you should review the lessons again and ideally return later to perform a second recitation. For later recitations, you can choose to aim for a complete recitation, which is a complete account in summary form of everything point made throughout the lesson.</p><p style="text-align:center;margin-top:1.4em"><button type="button" data-open-tablet aria-label="Click here to open the Recitation Tablet" style="display:inline-flex;flex-direction:column;align-items:center;gap:.5em;padding:.6em 1em;background:none;border:1px solid currentColor;border-radius:6px;color:inherit;font:inherit;cursor:pointer;min-height:44px"><span class="recite-open" style="position:static;z-index:auto"><svg class="recite-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="tab-wood" x="3" y="2.5" width="44" height="59" rx="2.5"/><rect class="tab-rule" x="7.2" y="6.6" width="35.6" height="50.8" rx="1"/><rect class="tab-wax" x="9.3" y="8.7" width="31.4" height="46.6"/><circle class="tab-hole" cx="6.15" cy="14.2" r="1.25"/><circle class="tab-hole" cx="6.15" cy="49.8" r="1.25"/><path class="tab-cord" d="M6.15 15.4C3.7 20.2 3.7 43.8 6.15 48.6"/><g class="tab-script"><path d="M14 21h9.2M25 21h6.6M33.2 21.35h4.4"/><path d="M14 28.6h6.8M22.5 28.6h10.6"/><path d="M14 36.2h11.8M27.6 36.2h6.2"/></g><path class="tab-corner" d="M35.4 8.8h6.6v6.6"/><line class="tab-stylus" x1="29" y1="53.2" x2="55.2" y2="39.6"/><path class="tab-stylus-end" d="M29.48 54.13 L23.6 58.43 Q22.61 56.52 21.62 54.61 L28.52 52.27 Z"/><path class="tab-stylus-end" d="M61.24 36.47 L55.59 40.35 L54.81 38.85 Z"/></svg></span><span>Click here to open the Recitation Tablet.</span></button></p>` },
       { h:`<p>Third, practice with the exercises. The arts of the trivium (grammar, logic, and rhetoric) are primarily arts, and an art must be practiced. These sets of exercises are diverse, wide-ranging, and intensive. Use them over and over to perfect your skills in the application of the doctrine of the arts of the trivium to example after example.</p><p>So, when you turn to study a lesson, it is important not just to skim it or read through the way one does when one is in a hurry or when one is looking for something.</p><p>The core practices of this course perfect the mind, the whole mind, by study, memory, understanding, and exercise.</p>` }
   ]};
   (function(){
@@ -4207,7 +4216,7 @@ if(typeof document!=='undefined'){
       t.onclick = ()=>{ if(!advLocked(d)) open(); };
       t.onkeydown = e=>{
         if(e.target!==t) return;
-        if((e.key==='Enter' || e.key===' ') && !advLocked(d)){ e.preventDefault(); openStudy(d); }
+        if((e.key==='Enter' || e.key===' ') && !advLocked(d)){ e.preventDefault(); openStudy(d, true); }
       };
       const rb = t.querySelector('.ex-link');
       if(rb){ const ro = rb.onclick; rb.onclick = e=>{ e.stopPropagation(); if(!advLocked(d)) ro(e); }; }
@@ -4305,14 +4314,48 @@ if(typeof document!=='undefined'){
     orientOrder = null; orientOrderFor = -1;
     orientShown = null; orientShownKey = ''; orientEpoch++;
   }
-  function orientOpen(deck, title, badge, lead){
+  function orientOpen(deck, title, badge, lead, at){
     orientDeck = deck; orientTitle = title; orientLead = lead || null; rev = null;
-    orientIdx = 0; orientTry = 0; orientResetOrder();
+    orientIdx = at || 0; orientTry = 0; orientResetOrder();
     $('orient-title').textContent = orientTitle;
     $('orient-badge').textContent = badge;
     show('scr-orient'); renderOrient();
   }
-  function openStudy(d){ orientStudyId = d.id; orientOpen(d.deck, d.title, 'Study', null); }
+  /* The place kept in each study deck (Timothy, 27 Nov 2026). A student who leaves a deck by the Return button at the
+     top left (to recite on the Tablet, for example) comes back to the same card when he opens it again from its tile,
+     and a small
+     "Start this section over" button stands at the top of that card until he moves on. The cards before it count as
+     passed. localStorage arsSyllogistica.deckPlace = { <deck id>: { card, at } } (synced by the Studium sign-in);
+     card 1 keeps no place, and finishing the deck clears it. */
+  const DECK_PLACE_KEY = 'arsSyllogistica.deckPlace';
+  let orientResumeAt = -1;
+  function deckPlaces(){ try{ const o = JSON.parse(localStorage.getItem(DECK_PLACE_KEY) || '{}'); return (o && typeof o==='object') ? o : {}; }catch(e){ return {}; } }
+  function deckPlaceSet(id, card){
+    const o = deckPlaces();
+    if(card > 0) o[id] = {card:card, at:Date.now()};
+    else if(o[id]) delete o[id];
+    else return;
+    try{ localStorage.setItem(DECK_PLACE_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function openStudy(d, resume){
+    orientStudyId = d.id;
+    const pl = resume ? deckPlaces()[d.id] : null;
+    const at = (pl && pl.card > 0 && pl.card < d.deck.length) ? pl.card : 0;
+    orientResumeAt = at > 0 ? at : -1;
+    if(at > 0) navSetReached('s:'+d.id, at);
+    orientOpen(d.deck, d.title, 'Study', null, at);
+  }
+  /* Recitation notes (recite-notes.js): in a study deck with a recitation outline, about every fourth card and on the last. */
+  function orientNoteHTML(){
+    if(!orientStudyId || orientStudyId==='method' || rev || !window.ReciteNotes) return '';
+    const d = navStudyDeck(orientStudyId);
+    if(!d || !Array.isArray(d.recitation) || !d.recitation.length) return '';
+    const n = orientDeck.length;
+    if(orientIdx === n-1) return ReciteNotes.noteHTML('end');
+    if(ReciteNotes.breaks(n, i=>!!orientDeck[i].q).indexOf(orientIdx) < 0) return '';
+    if(typeof window.__reciteEarly==='function') window.__reciteEarly(orientStudyId);
+    return ReciteNotes.noteHTML('mid');
+  }
   function openLeadIn(s){ orientStudyId = null; orientOpen(LEADINS[s.id], 'Before the Exercise · '+s.title, 'Introduction', s); }
   function leadStart(){
     const s = orientLead;
@@ -4418,6 +4461,9 @@ if(typeof document!=='undefined'){
     if(typeof window.__arsStopSpeak==='function') window.__arsStopSpeak();
     const f = orientDeck[orientIdx], body = $('orient-body');
     let h = '';
+    if(orientResumeAt >= 0 && (orientIdx !== orientResumeAt || !orientStudyId || rev)) orientResumeAt = -1;
+    if(orientResumeAt >= 0)
+      h += `<div class="deck-restart"><button class="back-btn deck-restart-btn" type="button" id="orient-restart">Start this section over</button></div>`;
     if(leadSkipFirst())
       h += `<div class="lead-skip-top"><button class="submit-btn" type="button" id="lead-skip-top">Skip to the Exercise ⟶</button></div>`;
     h += `<div class="orient-prog">Step ${orientIdx+1} of ${orientDeck.length}</div>`;
@@ -4432,8 +4478,15 @@ if(typeof document!=='undefined'){
       qhtml += orientQuestionHTML(q);
       h += studyCheckHTML(qhtml, orientCheckOpen || orientTry>0);
     }
+    h += orientNoteHTML();
     orientCheckOpen = false;
     body.innerHTML = h;
+    if($('orient-restart')) $('orient-restart').onclick = ()=>{
+      orientResumeAt = -1; orientIdx = 0; orientTry = 0; orientResetOrder();
+      if(orientStudyId) deckPlaceSet(orientStudyId, 0);
+      if(NAV && orientStudyId) NAV.go({r:'study', id:orientStudyId, card:0}, '#study/'+orientStudyId, 'replace');
+      renderOrient(); window.scrollTo(0, 0);
+    };
     if($('lead-skip-top')) $('lead-skip-top').onclick = leadStart;
     if(q && !orientCardOpen()){
       setOrientNav(orientContBtn(false)+orientHint(true));
@@ -4480,6 +4533,7 @@ if(typeof document!=='undefined'){
       if(orientLead) leadStart();
       else {
         const finished = orientStudyId;
+        if(finished) deckPlaceSet(finished, 0);
         orientStudyId = null;
         if(finished && finished!=='method' && typeof reciteDeckFinished==='function') reciteDeckFinished(finished);
         show('scr-home');
@@ -4491,7 +4545,10 @@ if(typeof document!=='undefined'){
     navRecord('scr-orient');
     const top = $('scr-orient'); if(top && top.scrollIntoView) top.scrollIntoView({behavior:'smooth', block:'start'});
   }
-  $('orient-back').onclick = ()=>{ orientLead = null; rev = null; show('scr-home'); };
+  $('orient-back').onclick = ()=>{
+    if(orientStudyId && !rev && orientDeck) deckPlaceSet(orientStudyId, orientIdx);
+    orientLead = null; rev = null; show('scr-home');
+  };
 
   /* ---- Review: a short scored check on one study deck ----
      A few questions drawn from the deck's cards: four to six, two fewer
@@ -7076,7 +7133,7 @@ if(typeof document!=='undefined'){
       $('prog-erase').onclick = ()=>{
         if(confirm('Erase all stored progress? This cannot be undone.')){
           if(typeof window.__arsReciteReset==='function') window.__arsReciteReset();
-          gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); renderProgress(); refreshCards();
+          gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); gpRemove('arsSyllogistica.deckPlace'); renderProgress(); refreshCards();
         }
       };
     }
@@ -7502,9 +7559,10 @@ if(typeof document!=='undefined'){
 })();
 }
 </script>
+<script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261119tu"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=20261119tu"></script>
+<script src="recitation.js?v=20261127ds"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>

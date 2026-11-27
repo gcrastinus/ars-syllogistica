@@ -157,6 +157,18 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   }
 
   function isUnlocked(id){ return !!bag().unlocked[id]; }
+  /* A deck studied as far as its first recitation note (recite-notes.js) can be recited before it is finished, a part
+     at a time: the writing stays in the box, kept with the course record, until the student comes back to add more.
+     The whole-section recitation still waits until every deck in the section is finished. (Timothy, 27 Nov 2026) */
+  function canRecite(id){ const e = bag().early; return isUnlocked(id) || !!(e && e[id]); }
+  root.__reciteEarly = function (id){
+    const b = bag();
+    if (!id || b.unlocked[id]) return;
+    if (!b.early || typeof b.early !== 'object') b.early = {};
+    if (b.early[id]) return;
+    b.early[id] = true;
+    save();
+  };
 
   function latchUnlocked(){
     const b = bag();
@@ -190,7 +202,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     if (!key) return false;
     if (key.indexOf('section:') === 0) return sectionReady((ARS.structure || []).find(s => s.id === key.slice(8)) || { items:[] });
     const id = baseId(key);
-    if (!isUnlocked(id)) return false;
+    if (!canRecite(id)) return false;
     if (isQuickKey(key)) return hasQuick(id);
     return hasOutline(id) && quickDone(id);
   }
@@ -369,7 +381,26 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function queueSave(){
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(save, 250);
+    markSaved(false);
+    saveTimer = setTimeout(() => { saveTimer = null; save(); markSaved(true); }, 250);
+  }
+  /* "Saved": a quiet word in the top row of the tablet, beside Close, shown once the writing has been written to this
+     browser's storage. It goes out while the student types and comes back a moment after he stops. It takes no row
+     of its own, so the writing box does not move. (Timothy, 27 Nov 2026) */
+  const savedEl = (function(){
+    const close = document.getElementById('recite-close');
+    if (!close || !close.parentNode) return null;
+    const s = document.createElement('span');
+    s.className = 'recite-saved'; s.id = 'recite-saved'; s.textContent = 'Saved';
+    s.setAttribute('role', 'status'); s.setAttribute('aria-live', 'polite');
+    close.parentNode.insertBefore(s, close);
+    return s;
+  })();
+  function markSaved(on){ if (savedEl) savedEl.classList.toggle('is-on', !!on); }
+  function showSavedState(){
+    if (saveTimer) return;
+    const it = currentItem();
+    markSaved(!!(it && typeof it.text === 'string' && it.text.trim()));
   }
 
   function closeMenu(){
@@ -447,6 +478,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     menuList.querySelectorAll('.recite-opt').forEach(el => {
       el.classList.toggle('is-on', el.dataset.key === onKey);
     });
+    showSavedState();
   }
 
   function renderKind(){
@@ -517,7 +549,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       list.forEach(it => {
         let noteText = '';
         let on = false;
-        if (!isUnlocked(it.id)) noteText = 'Complete this deck first.';
+        if (!canRecite(it.id)) noteText = 'Complete this deck first.';
         else if (!loaded) noteText = '';
         else if (!ARS.decks || !ARS.decks[it.id]) noteText = 'Could not load this deck.';
         else if (!hasOutline(it.id)) noteText = 'Outline not yet written.';
@@ -560,7 +592,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     closeMenu();
     renderMenu(false);
     paint();
-    const ids = studies().filter(({ it }) => isUnlocked(it.id)).map(({ it }) => it.id);
+    const ids = studies().filter(({ it }) => canRecite(it.id)).map(({ it }) => it.id);
     const pending = ids.filter(id => !(ARS.decks && ARS.decks[id])).map(id => loadDeck(id).catch(() => null));
     Promise.all(pending).then(() => {
       if (gen !== openGen || overlay.hidden) return;
