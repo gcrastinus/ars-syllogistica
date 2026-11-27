@@ -348,6 +348,19 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   let openGen = 0;
   let saveTimer = 0;
 
+  /* Hide: the model can be put away after it has been shown, so the student can keep
+     editing the same recitation. locked stays true (Print, New, Done, and the record remain).
+     The model and an editable box are never open together. (Timothy, 27 Nov 2026) */
+  const modelHiddenKeys = new Set();
+  const SEE_HTML = 'Show <span aria-hidden="true">›</span>';
+  function modelVisible(item){
+    return !!(item && item.locked && item.groups && item.groups.length && selectedKey && !modelHiddenKeys.has(selectedKey));
+  }
+  function writingOpen(item){
+    return !!(item && !modelVisible(item));
+  }
+
+
   function currentItem(){
     if (!selectedKey) return null;
     if (isQuickKey(selectedKey)){
@@ -376,7 +389,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function commitText(){
     const item = currentItem();
-    if (item && !item.locked) item.text = text.value;
+    if (writingOpen(item)) item.text = text.value;
   }
 
   function queueSave(){
@@ -410,18 +423,31 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function updateGate(){
     const item = currentItem();
-    const live = item && !item.locked ? liveGroups(selectedKey) : null;
+    const live = writingOpen(item) ? liveGroups(selectedKey) : null;
     const enough = !!(live && reciteWordCount(text.value) >= minimumFor(selectedKey, live));
     const quick = isQuickKey(selectedKey);
-    seeBtn.setAttribute('aria-label', quick ? SEE_INITIAL : SEE_MASTERY);
+    const shown = modelVisible(item);
+    seeBtn.hidden = !item;
+    if (item){
+      if (shown){
+        seeBtn.textContent = 'Hide';
+        seeBtn.setAttribute('aria-label', 'Hide the ' + kindLabel(selectedKey));
+        seeBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        seeBtn.innerHTML = SEE_HTML;
+        seeBtn.setAttribute('aria-label', quick ? SEE_INITIAL : SEE_MASTERY);
+        seeBtn.setAttribute('aria-pressed', 'false');
+      }
+    } else {
+      seeBtn.removeAttribute('aria-pressed');
+    }
     note.textContent = NOTE_INITIAL_FIRST;
     if (doneBtn) doneBtn.hidden = !(quick && item && item.locked && !quickDone(baseId(selectedKey)));
     if (doneMsg) doneMsg.hidden = !(quick && item && item.locked && justOpened === selectedKey);
-    seeBtn.hidden = !item || item.locked;
     seeBtn.disabled = false;
-    seeBtn.classList.toggle('is-ready', enough);
+    seeBtn.classList.toggle('is-ready', !!(enough || (item && item.locked)));
     if (showMsg && (enough || seeBtn.hidden)) showMsg.hidden = true;
-    if (kindBar) kindBar.hidden = seeBtn.hidden && (!kindBox || kindBox.hidden);
+    if (kindBar) kindBar.hidden = !item && (!kindBox || kindBox.hidden);
     if (printBtn) printBtn.hidden = !(item && item.locked && item.groups && item.groups.length);
     newBtn.hidden = !(item && item.locked);
     note.hidden = true;
@@ -429,7 +455,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function renderOutline(item){
     full.replaceChildren();
-    if (!item || !item.locked || !item.groups || !item.groups.length){
+    if (!modelVisible(item)){
       full.hidden = true;
       columns.classList.remove('is-split');
       return;
@@ -468,7 +494,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     const item = currentItem();
     menuLabel.innerHTML = selectedKey ? labelHTML(selectedKey) : 'Choose a deck';
     text.value = item ? item.text : '';
-    text.readOnly = !!(item && item.locked);
+    text.readOnly = modelVisible(item);
     text.disabled = !item;
     if (showMsg) showMsg.hidden = true;
     renderKind();
@@ -479,6 +505,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       el.classList.toggle('is-on', el.dataset.key === onKey);
     });
     showSavedState();
+    if (!overlay.hidden) layoutTabletTools();
   }
 
   function renderKind(){
@@ -571,6 +598,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     fullAsked = false;
     commitText();
     selectedKey = exact ? key : resolveMenuKey(key);
+    modelHiddenKeys.delete(selectedKey);
     bag().lastKey = selectedKey;
     ensureItem(selectedKey);
     save();
@@ -624,6 +652,8 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     clearTimeout(saveTimer);
     save();
     closeMenu();
+    if (typeof closeOptions === 'function') closeOptions();
+    modelHiddenKeys.clear();
     overlay.hidden = true;
     document.body.classList.remove('recite-lock');
     openGen += 1;
@@ -653,9 +683,11 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   });
   document.addEventListener('click', e => {
     if (!menuList.hidden && picker && !picker.contains(e.target)) closeMenu();
+    if (optionsList && !optionsList.hidden && optionsWrap && !optionsWrap.contains(e.target)) closeOptions();
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || overlay.hidden) return;
+    if (optionsList && !optionsList.hidden){ closeOptions(); return; }
     if (!menuList.hidden){ closeMenu(); return; }
     closeOverlay();
   });
@@ -668,7 +700,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   });
   text.addEventListener('input', () => {
     const item = currentItem();
-    if (!item || item.locked) return;
+    if (!writingOpen(item)) return;
     item.text = text.value;
     updateGate();
     queueSave();
@@ -763,6 +795,24 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   seeBtn.addEventListener('click', () => {
     const item = currentItem();
+    if (item && item.locked && modelVisible(item)){
+      commitText();
+      modelHiddenKeys.add(selectedKey);
+      save();
+      paint();
+      text.focus();
+      return;
+    }
+    if (item && item.locked){
+      item.text = text.value;
+      if (item.record) item.record = { text: item.text, revealedAt: item.revealedAt, groups: item.groups };
+      modelHiddenKeys.delete(selectedKey);
+      clearTimeout(saveTimer);
+      save();
+      markSaved(true);
+      paint();
+      return;
+    }
     const live = liveGroups(selectedKey);
     if (!item || item.locked || !live) return;
     const need = minimumFor(selectedKey, live);
@@ -827,12 +877,28 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   if (kindInitial) kindInitial.addEventListener('click', () => {
     const id = selectedKey ? baseId(selectedKey) : '';
-    if (!id || isQuickKey(selectedKey)) return;
+    if (!id) return;
+    if (isQuickKey(selectedKey)){
+      const item = currentItem();
+      if (item && item.locked && modelHiddenKeys.has(selectedKey)){
+        modelHiddenKeys.delete(selectedKey);
+        paint();
+      }
+      return;
+    }
     choose('quick:' + id, true);
   });
   if (kindMastery) kindMastery.addEventListener('click', () => {
     const id = selectedKey ? baseId(selectedKey) : '';
-    if (!id || !quickDone(id) || (!isQuickKey(selectedKey) && selectedKey === id)) return;
+    if (!id || !quickDone(id)) return;
+    if (!isQuickKey(selectedKey) && selectedKey === id){
+      const item = currentItem();
+      if (item && item.locked && modelHiddenKeys.has(selectedKey)){
+        modelHiddenKeys.delete(selectedKey);
+        paint();
+      }
+      return;
+    }
     choose(id, true);
   });
 
@@ -897,6 +963,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       if (!ok) return;
       item.text = '';
       item.locked = false;
+      modelHiddenKeys.delete(selectedKey);
       item.revealedAt = null;
       item.groups = null;
       save();
@@ -917,6 +984,205 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     if (item.locked) item.record = { text: item.text, revealedAt: item.revealedAt, groups: item.groups };
     save();
   });
+
+
+  /* Lesson list: as wide as the longest title, with a cap and ellipsis, so it no longer
+     stretches to the Initial Study button. Print and Start a new recitation sit on that
+     freed line; when the line is crowded they fold into Options. The Show / Hide button
+     and the kind buttons stay on the line. (Timothy, 27 Nov 2026) */
+  const toolsRow = document.getElementById('recite-tools-row') || document.querySelector('.recite-tools-row') || document.querySelector('.recite-tools');
+  const optionsWrap = document.getElementById('recite-options');
+  const optionsBtn = document.getElementById('recite-options-btn');
+  const optionsList = document.getElementById('recite-options-list');
+
+  function closeOptions(){
+    if (!optionsList || !optionsBtn) return;
+    optionsList.hidden = true;
+    optionsBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function secondaryButtons(){
+    /* Print, New, and Done fold into Options when the line is crowded.
+       Initial Study / Study for Mastery / Hide stay on the line. */
+    return [printBtn, newBtn, doneBtn].filter(Boolean);
+  }
+
+  function syncOptionsMenu(){
+    if (!optionsList) return;
+    optionsList.replaceChildren();
+    secondaryButtons().forEach(btn => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'recite-options-item';
+      item.setAttribute('role', 'menuitem');
+      item.textContent = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+      const available = !btn.hidden && !btn.disabled;
+      item.disabled = !available;
+      item.setAttribute('aria-disabled', available ? 'false' : 'true');
+      item.addEventListener('click', () => {
+        if (item.disabled) return;
+        closeOptions();
+        btn.click();
+      });
+      optionsList.appendChild(item);
+    });
+  }
+
+  function measureLongestTitle(){
+    const names = [];
+    if (menuLabel) names.push((menuLabel.textContent || '').trim());
+    if (menuList) menuList.querySelectorAll('.recite-opt-name').forEach(n => names.push((n.textContent || '').trim()));
+    if (!names.length) names.push('Choose a deck');
+    const probe = document.createElement('span');
+    const cs = menuBtn ? getComputedStyle(menuBtn) : null;
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;';
+    if (cs){
+      probe.style.fontFamily = cs.fontFamily;
+      probe.style.fontSize = cs.fontSize;
+      probe.style.fontWeight = cs.fontWeight;
+      probe.style.letterSpacing = cs.letterSpacing;
+      probe.style.fontStyle = cs.fontStyle;
+    }
+    document.body.appendChild(probe);
+    let longest = 0;
+    names.forEach(t => { probe.textContent = t; longest = Math.max(longest, probe.offsetWidth); });
+    probe.remove();
+    const btnCs = menuBtn ? getComputedStyle(menuBtn) : null;
+    let chrome = 28;
+    if (btnCs){
+      chrome = (parseFloat(btnCs.paddingLeft) || 0) + (parseFloat(btnCs.paddingRight) || 0)
+        + (parseFloat(btnCs.borderLeftWidth) || 0) + (parseFloat(btnCs.borderRightWidth) || 0);
+    }
+    const caret = (menuBtn && menuBtn.querySelector('.recite-caret')) ? menuBtn.querySelector('.recite-caret').offsetWidth : 18;
+    const gap = 12;
+    return longest + chrome + caret + gap + 2;
+  }
+
+  function rowLimitRight(row){
+    const panel = row.closest('.recite-panel');
+    if (panel){
+      const cs = getComputedStyle(panel);
+      return panel.getBoundingClientRect().right - (parseFloat(cs.paddingRight) || 0);
+    }
+    return row.getBoundingClientRect().right;
+  }
+  function rowOverflows(row){
+    if (!row) return false;
+    const box = row.getBoundingClientRect();
+    if (box.width < 8) return false;
+    const kids = [...row.children].filter(el => el.offsetParent && !el.hidden);
+    if (!kids.length) return false;
+    const right = Math.max(...kids.map(el => el.getBoundingClientRect().right));
+    return right > rowLimitRight(row) + 1;
+  }
+
+  function naturalWidth(el){
+    if (!el || el.hidden) return 0;
+    const prevMin = el.style.minWidth, prevFlex = el.style.flex;
+    el.style.minWidth = 'max-content';
+    el.style.flex = '0 0 auto';
+    const w = el.getBoundingClientRect().width;
+    el.style.minWidth = prevMin;
+    el.style.flex = prevFlex;
+    return w;
+  }
+
+  function reserveWidth(row, extra){
+    if (!row) return 0;
+    if (extra === 'stacked') return 0;
+    let w = 0, n = 0;
+    [...row.children].forEach(el => {
+      if (el === picker || el.hidden) return;
+      if (el.classList && el.classList.contains('recite-in-options')) return;
+      if (el.id === 'recite-options' && extra === 'expanded') return;
+      const cw = naturalWidth(el);
+      if (cw){ w += cw; n += 1; }
+    });
+    const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 10;
+    return w + gap * (n + 1);
+  }
+
+  function anySecondaryVisible(){
+    return secondaryButtons().some(btn => !btn.hidden);
+  }
+
+  function applyPickerSize(row, needed, minW, maxPref, extra){
+    const rowW = Math.max(0, rowLimitRight(row) - row.getBoundingClientRect().left);
+    const reserve = reserveWidth(row, extra);
+    const cap = Math.max(minW, Math.min(maxPref, rowW ? Math.max(minW, rowW - reserve) : maxPref));
+    const w = Math.min(cap, Math.max(minW, needed));
+    picker.style.width = Math.round(w) + 'px';
+    picker.style.maxWidth = Math.round(cap) + 'px';
+    return { w, cap, reserve, rowW };
+  }
+
+  let layoutBusy = false;
+  function layoutTabletTools(){
+    if (layoutBusy || !picker || !overlay || overlay.hidden) return;
+    const row = toolsRow;
+    if (!row) return;
+    layoutBusy = true;
+    try {
+      const wasOptionsOpen = optionsList && !optionsList.hidden;
+      row.classList.remove('is-compact');
+      row.classList.remove('is-stacked');
+      if (optionsWrap) optionsWrap.hidden = true;
+      secondaryButtons().forEach(btn => btn.classList.remove('recite-in-options'));
+
+      const fontSize = (menuBtn && parseFloat(getComputedStyle(menuBtn).fontSize)) || 16;
+      const minW = 3 * fontSize;
+      const readableMin = 10 * fontSize;
+      const maxPref = 22 * fontSize;
+      const needed = measureLongestTitle();
+
+      /* Shrink the picker first so the kind buttons can be measured at their natural width,
+         then give the picker whatever remains, up to the longest title. */
+      picker.style.width = Math.round(minW) + 'px';
+      picker.style.maxWidth = Math.round(minW) + 'px';
+      applyPickerSize(row, needed, minW, maxPref, 'expanded');
+
+      if (anySecondaryVisible() && rowOverflows(row)){
+        row.classList.add('is-compact');
+        if (optionsWrap) optionsWrap.hidden = false;
+        secondaryButtons().forEach(btn => btn.classList.add('recite-in-options'));
+        syncOptionsMenu();
+        applyPickerSize(row, needed, minW, maxPref, 'compact');
+        if (wasOptionsOpen && optionsBtn){
+          optionsList.hidden = false;
+          optionsBtn.setAttribute('aria-expanded', 'true');
+        }
+      } else if (!row.classList.contains('is-compact')) {
+        closeOptions();
+      }
+      const pickerW = picker.getBoundingClientRect().width;
+      if (rowOverflows(row) || pickerW + 1 < Math.min(needed, readableMin)){
+        /* Too little room for a readable lesson title on the same line:
+           the picker takes its own row, and the kind / Hide / Options controls sit beneath. */
+        row.classList.add('is-stacked');
+        applyPickerSize(row, needed, readableMin, maxPref, 'stacked');
+      } else if (rowOverflows(row)) {
+        applyPickerSize(row, needed, minW, maxPref, row.classList.contains('is-compact') ? 'compact' : 'expanded');
+      }
+    } finally {
+      layoutBusy = false;
+    }
+  }
+
+  if (optionsBtn && optionsList){
+    optionsBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = optionsList.hidden;
+      if (open) closeMenu();
+      optionsList.hidden = !open;
+      optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) syncOptionsMenu();
+    });
+  }
+  if (typeof ResizeObserver === 'function' && toolsRow){
+    const ro = new ResizeObserver(() => { if (!overlay.hidden) layoutTabletTools(); });
+    ro.observe(toolsRow);
+  }
+  window.addEventListener('resize', () => { if (!overlay.hidden) layoutTabletTools(); });
 
   renderReciteReminder();
 })();

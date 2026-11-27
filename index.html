@@ -740,6 +740,67 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
 .recite-desc p:last-child{margin-bottom:0}
 .recite-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 
+/* Lesson picker sizes to its titles; Print / New sit on the same line; Options when crowded. */
+.recite-tools{display:flex; flex-direction:column; flex-wrap:nowrap; gap:8px; align-items:stretch}
+.recite-tools-row{
+  display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px 10px;
+  width:100%; min-width:0; position:relative;
+  container-type:inline-size; container-name:recite-pick;
+}
+.recite-picker{
+  position:relative; flex:0 1 auto;
+  width:auto; max-width:min(22em, 100%); min-width:3em;
+}
+.recite-menu-btn{width:100%; max-width:100%; box-sizing:border-box}
+#recite-menu-label{
+  flex:1; min-width:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  display:block; line-height:1.3;
+}
+.recite-menu-list{
+  position:absolute; left:0; right:auto; top:calc(100% + 6px); z-index:5;
+  width:100%; max-width:min(28em, 90vw); box-sizing:border-box;
+}
+.recite-kind-bar{flex:0 0 auto}
+.recite-kind-bar, .recite-show-btn, .recite-actions, .recite-options{flex-shrink:0}
+.recite-kind, .recite-kind-btn{flex-shrink:0}
+
+
+.recite-actions{display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px; flex:0 0 auto}
+.recite-actions[hidden]{display:none}
+.recite-in-options{display:none !important}
+.recite-options{position:relative; flex:0 0 auto}
+.recite-options[hidden]{display:none}
+.recite-options-btn{white-space:nowrap; min-height:44px}
+.recite-tools-row .recite-options-btn{padding:8px 12px}
+.recite-options-short{display:none}
+.recite-tools-row.is-compact .recite-actions{display:none}
+@container recite-pick (max-width: 26em){
+  .recite-options-full{display:none}
+  .recite-options-short{display:inline}
+  .recite-tools-row .recite-options-btn{padding:6px 6px}
+  .recite-tools-row .recite-options-btn > span[aria-hidden="true"]:last-child{display:none}
+}
+
+.recite-options-list{
+  position:absolute; right:0; left:auto; top:calc(100% + 6px); z-index:6;
+  min-width:min(18em, 90vw); max-width:min(28em, 90vw);
+  background:var(--card, var(--bg, #fff));
+  border:1px solid var(--line, var(--frame, currentColor));
+  border-radius:12px; box-shadow:var(--shadow, 0 8px 24px rgba(0,0,0,.2));
+  padding:6px;
+}
+.recite-options-list[hidden]{display:none}
+.recite-options-item{
+  display:block; width:100%; text-align:left;
+  font:inherit; color:inherit; background:transparent; border:none; border-radius:8px;
+  padding:10px 14px; cursor:pointer; min-height:44px; box-sizing:border-box;
+}
+.recite-options-item:hover:not(:disabled){background:var(--panel, rgba(0,0,0,.06))}
+.recite-options-item:disabled, .recite-options-item[aria-disabled="true"]{opacity:.48; cursor:default}
+.recite-kind-note, .recite-show-msg, #recite-done-msg{flex:0 0 auto; width:100%; margin:0}
+
+
 /* Initial Study / Study for Mastery: on a wide tablet the two buttons sit to the right of the topic selector;
    the selector shrinks and a long title wraps to two lines. Whole-section rows have no chooser and keep a full-width selector. */
 .recite-pick-row{
@@ -748,8 +809,24 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
   position:relative;
   container-type:inline-size; container-name:recite-pick;
 }
-.recite-picker{position:static; flex:1 1 12em; min-width:min(100%, 10em)}
-.recite-kind-bar{display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px; flex:0 1 auto; min-width:0}
+.recite-picker{position:relative; flex:0 1 auto; min-width:3em; max-width:min(22em, 100%)}
+
+/* When the line is too narrow for a readable lesson title plus the kind buttons,
+   the picker takes its own row and the buttons sit on the row beneath. */
+.recite-tools-row.is-stacked{flex-wrap:wrap}
+.recite-tools-row.is-stacked .recite-picker{
+  flex:1 0 100% !important; width:100% !important; max-width:100% !important; min-width:0 !important;
+}
+.recite-tools-row.is-stacked .recite-menu-list{max-width:100%; width:100%}
+.recite-tools-row.is-stacked .recite-options-full{display:inline}
+.recite-tools-row.is-stacked .recite-options-short{display:none}
+.recite-tools-row.is-stacked .recite-options-btn{padding:8px 12px}
+.recite-tools-row.is-stacked .recite-options-btn > span[aria-hidden="true"]:last-child{display:inline}
+.recite-tools-row.is-stacked .recite-kind-btn,
+.recite-tools-row.is-stacked .recite-show-btn,
+.recite-tools-row.is-stacked .recite-options-btn{min-height:44px}
+
+.recite-kind-bar{display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px; flex:0 0 auto}
 .recite-kind-bar[hidden]{display:none}
 .recite-kind{display:flex; flex-wrap:nowrap; align-items:stretch; gap:8px; flex:0 1 auto; min-width:0}
 .recite-kind[hidden]{display:none}
@@ -767,12 +844,12 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
 .recite-kind-btn:disabled{opacity:.48; cursor:default}
 .recite-kind-short{display:none}
 .recite-kind-note{
-  flex:1 1 100%; margin:0;
+  flex:0 0 auto; width:100%; margin:0;
   font-style:italic; font-size:13.5px; line-height:1.35; color:var(--ink-soft);
 }
 .recite-kind-note[hidden]{display:none}
 .recite-show-msg{
-  flex:1 1 100%; margin:0;
+  flex:0 0 auto; width:100%; margin:0;
   font-style:italic; font-size:13.5px; line-height:1.35; color:var(--wine);
 }
 .recite-show-msg[hidden]{display:none}
@@ -786,9 +863,8 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
 .recite-menu-btn:hover{border-color:var(--gold-soft)}
 #recite-menu-label{
   flex:1; min-width:0;
-  white-space:normal; overflow:hidden;
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-  line-height:1.3; overflow-wrap:break-word;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  display:block; line-height:1.3;
 }
 .recite-caret{color:var(--gold); flex:none}
 /* Narrow tablet or zoomed text: short labels, tighter buttons. They stay on the selector's row when they fit, else a compact row beneath. */
@@ -804,14 +880,12 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
 /* Phones and very narrow tablets: keep the selector full width so a long title can use two lines,
    and put the compact Initial / Mastery control on a short row beneath. */
 @container recite-pick (max-width: 26em){
-  .recite-picker{flex-basis:100%; min-width:100%}
-  .recite-kind-bar{flex:1 1 100%}
-  .recite-kind{flex:1 1 auto}
-  .recite-kind-btn{flex:1 1 0}
+  .recite-kind{flex:0 0 auto}
+  .recite-kind-btn{flex:0 0 auto}
   .recite-show-btn{flex:0 0 auto}
 }
 .recite-menu-list{
-  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:5;
+  position:absolute; left:0; right:auto; width:100%; top:calc(100% + 6px); z-index:5;
   max-height:min(52vh, 440px); overflow:auto;
   background:var(--card); border:1px solid var(--line); border-radius:12px;
   box-shadow:var(--shadow); padding:6px;
@@ -887,7 +961,7 @@ body.dark .recite-confirm{background:rgba(0, 0, 0, .5)}
 .recite-confirm-btns{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px}
 .recite-confirm .btn{text-transform:none}
 .recite-confirm .btn:focus-visible{outline:2px solid var(--wine); outline-offset:2px}
-.recite-open:focus-visible, .recite-menu-btn:focus-visible, .recite-opt:focus-visible, .recite-kind-btn:focus-visible, .recite-show-btn:focus-visible, .recite-desc summary:focus-visible{
+.recite-open:focus-visible, .recite-menu-btn:focus-visible, .recite-opt:focus-visible, .recite-kind-btn:focus-visible, .recite-show-btn:focus-visible, .recite-options-btn:focus-visible, .recite-options-item:focus-visible, .recite-desc summary:focus-visible{
   outline:2px solid var(--gold); outline-offset:2px;
 }
 @media (max-width:800px){
@@ -2378,7 +2452,7 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
       <button type="button" class="btn" id="recite-close">Close</button>
     </div>
     <div class="recite-tools">
-      <div class="recite-pick-row" id="recite-pick-row">
+      <div class="recite-tools-row" id="recite-tools-row">
         <div class="recite-picker" id="recite-picker">
           <button type="button" class="recite-menu-btn" id="recite-menu-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="recite-menu-list">
             <span id="recite-menu-label">Choose a deck</span>
@@ -2399,13 +2473,20 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
           </div>
           <button type="button" class="btn recite-show-btn" id="recite-see" aria-label="Show the Initial Study">Show <span aria-hidden="true">›</span></button>
         </div>
-        <p class="recite-kind-note" id="recite-kind-note" hidden>Opens after you finish the Initial Study</p>
-        <p class="recite-show-msg" id="recite-show-msg" role="status" hidden></p>
+      <div class="recite-actions" id="recite-actions">
+        <button type="button" class="btn" id="recite-print" hidden>Print</button>
+        <button type="button" class="btn" id="recite-new" hidden>Start a new recitation</button>
+                <button type="button" class="btn recite-done" id="recite-done" hidden>Done</button>
       </div>
-      <button type="button" class="btn" id="recite-print" hidden>Print</button>
-      <button type="button" class="btn" id="recite-new" hidden>Start a new recitation</button>
-      <button type="button" class="btn recite-done" id="recite-done" hidden>Done</button>
+      <div class="recite-options" id="recite-options" hidden>
+        <button type="button" class="btn recite-options-btn" id="recite-options-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="recite-options-list" aria-label="Options"><span class="recite-options-full">Options</span><span class="recite-options-short" aria-hidden="true">More</span> <span aria-hidden="true">▾</span></button>
+        <div class="recite-options-list" id="recite-options-list" role="menu" hidden></div>
+      </div>
+      </div>
+      <p class="recite-kind-note" id="recite-kind-note" hidden>Opens after you finish the Initial Study</p>
+      <p class="recite-show-msg" id="recite-show-msg" role="status" hidden></p>
       <p class="recite-note" id="recite-done-msg" role="status" hidden>Study for Mastery is now available.</p>
+
     </div>
     <p class="recite-note" id="recite-note" data-directions hidden>Write the Initial Study first and later do the Study for Mastery.</p>
     <div class="recite-columns" id="recite-columns">
@@ -7562,7 +7643,7 @@ if(typeof document!=='undefined'){
 <script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261119tu"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=20261127ds"></script>
+<script src="recitation.js?v=20261127hide"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
