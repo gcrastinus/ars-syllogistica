@@ -632,6 +632,1254 @@
      "source": "https://classics.mit.edu/Aristotle/sophist_refut.html"
     }
    ]
+  },
+  "ars-rhetorica": {
+   "repo": "gcrastinus/Ars-Rhetorica",
+   "file": "course-quotes.js",
+   "count": 91,
+   "quotes": [
+    {
+     "text": "The sum of the whole matter is this: write quickly and you will never write well, write well and you will soon write quickly.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.3.10",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10B*.html"
+    },
+    {
+     "text": "Rhetoric is the counterpart of Dialectic.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "The art of rhetoric being available for the enforcing either of truth or falsehood, who will dare to say that truth in the person of its defenders is to take its stand unarmed against falsehood?",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.2.3",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "In good speaking should not the mind of the speaker know the truth of the matter about which he is going to speak?",
+     "author": "Plato",
+     "work": "Phaedrus 259e",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1636"
+    },
+    {
+     "text": "He, then, is an Orator indeed! who can speak upon trivial subjects with simplicity and art, upon weighty ones with energy and pathos, and upon those of middling import with calmness and moderation.",
+     "author": "Cicero",
+     "work": "Orator 100",
+     "translator": "E. Jones",
+     "source": "https://www.gutenberg.org/ebooks/9776"
+    },
+    {
+     "text": "Art is then perfect when it seems to be nature, and nature, again, is most effective when pervaded by the unseen presence of art.",
+     "author": "Longinus",
+     "work": "On the Sublime XXII",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "Cicero’s wonderful eloquence wells up and overflows out of a store of erudition, a multitude of accomplishments, and a knowledge that was universal.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 30",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "One and the same exhortation does not suit all, inasmuch as neither are all bound together by similarity of character.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule III, Prologue",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36013.htm"
+    },
+    {
+     "text": "The power to speak well is taken as the surest index of a sound understanding, and discourse which is true and lawful and just is the outward image of a good and faithful soul.",
+     "author": "Isocrates",
+     "work": "Nicocles 7",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=3:section=7"
+    },
+    {
+     "text": "The orator, therefore, should so adapt himself to his audience as to throw out something which every one of them, in turn, may receive and approve as agreeable to his own particular views.",
+     "author": "Pliny the Younger",
+     "work": "Letters I.20",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "The orator then, whom I am concerned to form, shall be the orator as defined by Marcus Cato, “a good man, skilled in speaking.”",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XII.1.1",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/12A*.html"
+    },
+    {
+     "text": "It is not true, as some writers assume in their treatises on rhetoric, that the personal goodness revealed by the speaker contributes nothing to his power of persuasion; on the contrary, his character may almost be called the most effective means of persuasion he possesses.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.2",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "A great orator has truly said that an eloquent man must speak so as to teach, to delight, and to persuade.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.12.27",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Oratory is the art of enchanting the soul, and therefore he who would be an orator has to learn the differences of human souls.",
+     "author": "Plato",
+     "work": "Phaedrus 271c",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1636"
+    },
+    {
+     "text": "The eloquent Speaker we are enquiring after, cannot be formed without the assistance of Philosophy.",
+     "author": "Cicero",
+     "work": "Orator 14",
+     "translator": "E. Jones",
+     "source": "https://www.gutenberg.org/ebooks/9776"
+    },
+    {
+     "text": "There is yet another path besides those mentioned which leads to sublime heights. What path do I mean? The emulous imitation of the great poets and prose-writers of the past.",
+     "author": "Longinus",
+     "work": "On the Sublime XIII",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "I maintain that the only orator is, and ever has been, one who, like a soldier equipped at all points going to the battle-field, enters the forum armed with every learned accomplishment.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 32",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "The ruler should be discreet in keeping silence, profitable in speech; lest he either utter what ought to be suppressed or suppress what he ought to utter.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule II.4",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36012.htm"
+    },
+    {
+     "text": "Generally speaking, there is no institution devised by man which the power of speech has not helped us to establish.",
+     "author": "Isocrates",
+     "work": "Nicocles 6",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=3:section=6"
+    },
+    {
+     "text": "To delight and to persuade requires time and great command of language.",
+     "author": "Pliny the Younger",
+     "work": "Letters I.20",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "My aim, then, is the education of the perfect orator. The first essential for such an one is that he should be a good man, and consequently we demand of him not merely the possession of exceptional gifts of speech, but of all the excellences of character as well.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I, Preface 9",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1A*.html"
+    },
+    {
+     "text": "Things that are true and things that are just have a natural tendency to prevail over their opposites.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "Wisdom without eloquence is of little service to states, yet eloquence without wisdom is frequently a positive injury, and is of service never.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.5.7",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Every discourse ought to be a living creature, having a body of its own and a head and feet; there should be a middle, beginning, and end, adapted to one another and to the whole.",
+     "author": "Plato",
+     "work": "Phaedrus 264c",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1636"
+    },
+    {
+     "text": "He, then, is truly eloquent, (for after him we must search, by the direction of Antonius) who in the Forum, and in public debates, can so speak, as to prove, delight, and force the passions.",
+     "author": "Cicero",
+     "work": "Orator 69",
+     "translator": "E. Jones",
+     "source": "https://www.gutenberg.org/ebooks/9776"
+    },
+    {
+     "text": "We may say with strict truth that beautiful words are the very light of thought.",
+     "author": "Longinus",
+     "work": "On the Sublime XXX",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "Who does not know that eloquence and all other arts have declined from their ancient glory, not from dearth of men, but from the indolence of the young, the carelessness of parents, the ignorance of teachers, and neglect of the old discipline?",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 28",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "As incautious speaking leads into error, so indiscreet silence leaves in error those who might have been instructed.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule II.4",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36012.htm"
+    },
+    {
+     "text": "The same arguments which we use in persuading others when we speak in public, we employ also when we deliberate in our own thoughts.",
+     "author": "Isocrates",
+     "work": "Nicocles 8",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=3:section=8"
+    },
+    {
+     "text": "It is with eloquence as with some other arts; she is never more pleasing than when she risks most.",
+     "author": "Pliny the Younger",
+     "work": "Letters IX.26",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "It is a universal rule of life that we should wish to copy what we approve in others.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.2.2",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10B*.html"
+    },
+    {
+     "text": "It is absurd to hold that a man ought to be ashamed of being unable to defend himself with his limbs, but not of being unable to defend himself with speech and reason, when the use of rational speech is more distinctive of a human being than the use of his limbs.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "It is one of the distinctive features of good intellects not to love words, but the truth in words. For of what service is a golden key, if it cannot open what we want it to open? Or what objection is there to a wooden one if it can, seeing that to open what is shut is all we want?",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.11.26",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Rhetoric is the artificer of persuasion, having this and no other business.",
+     "author": "Plato",
+     "work": "Gorgias 453a",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1672"
+    },
+    {
+     "text": "Discretion, therefore, is the basis of Eloquence, as well as of every other accomplishment. For, as in the conduct of life, so in the practice of Speaking, nothing is more difficult than to maintain a propriety of character.",
+     "author": "Cicero",
+     "work": "Orator 70",
+     "translator": "E. Jones",
+     "source": "https://www.gutenberg.org/ebooks/9776"
+    },
+    {
+     "text": "A just judgment of style is the final fruit of long experience.",
+     "author": "Longinus",
+     "work": "On the Sublime VI",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "No one can acquire such profound and varied knowledge without adding practice to theory, fluency to practice, and eloquence itself to fluency.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 33",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "The times for changes should be discreetly weighed, lest either, when the tongue ought to be restrained, it run loose to no profit in words, or, when it might speak with profit, it slothfully restrain itself.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule III.14",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36013.htm"
+    },
+    {
+     "text": "In all our actions as well as in all our thoughts speech is our guide, and is most employed by those who have the most wisdom.",
+     "author": "Isocrates",
+     "work": "Nicocles 9",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=3:section=9"
+    },
+    {
+     "text": "It is the pen which brings at once the most labour and the most profit.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.3.1",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10B*.html"
+    },
+    {
+     "text": "Style to be good must be clear, as is proved by the fact that speech which fails to convey a plain meaning will fail to do just what speech has to do.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.2",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "Men of quick intellect and glowing temperament find it easier to become eloquent by reading and listening to eloquent speakers than by following rules for eloquence.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.3.4",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Rhetoric, according to my view, is the ghost or counterfeit of a part of politics.",
+     "author": "Plato",
+     "work": "Gorgias 463d",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1672"
+    },
+    {
+     "text": "In history, nothing is more pleasing than a correct and elegant brevity of expression.",
+     "author": "Cicero",
+     "work": "Brutus 262",
+     "translator": "E. Jones",
+     "source": "https://www.gutenberg.org/ebooks/9776"
+    },
+    {
+     "text": "It is natural to us to feel our souls lifted up by the true Sublime, and conceiving a sort of generous exultation to be filled with joy and pride, as though we had ourselves originated the ideas which we read.",
+     "author": "Longinus",
+     "work": "On the Sublime VII",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "The character and type of oratory must change with the circumstances of the age and an altered taste in the popular ear.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 19",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "He who is required by the necessity of his position to speak the highest things is compelled by the same necessity to exhibit the highest things.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule II.3",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36012.htm"
+    },
+    {
+     "text": "Ability, whether in speech or in any other activity, is found in those who are well endowed by nature and have been schooled by practical experience.",
+     "author": "Isocrates",
+     "work": "Against the Sophists 14",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=13:section=14"
+    },
+    {
+     "text": "It is not without good reason that memory has been called the treasure-house of eloquence.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XI.2.1",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11B*.html"
+    },
+    {
+     "text": "A writer must disguise his art and give the impression of speaking naturally and not artificially. Naturalness is persuasive, artificiality is the contrary.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.2",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "As infants cannot learn to speak except by learning words and phrases from those who do speak, why should not men become eloquent without being taught any art of speech, simply by reading and learning the speeches of eloquent men, and by imitating them as far as they can?",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.3.5",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Will not his aim be to implant justice in the souls of his citizens and take away injustice, to implant temperance and take away intemperance, to implant every virtue and take away every vice?",
+     "author": "Plato",
+     "work": "Gorgias 504d",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1672"
+    },
+    {
+     "text": "How would Homer, had he been here, or how would Demosthenes, have listened to what I have written, or how would they have been affected by it?",
+     "author": "Longinus",
+     "work": "On the Sublime XIV",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "Could a community be found in which no one did wrong, an orator would be as superfluous among its innocent people as a physician among the healthy.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 41",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "The simple are to be praised for studying never to say what is false, but to be admonished to know how sometimes to be silent about what is true.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule III.11",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36013.htm"
+    },
+    {
+     "text": "Formal training makes such men more skilfull and more resourceful in discovering the possibilities of a subject.",
+     "author": "Isocrates",
+     "work": "Against the Sophists 15",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=13:section=15"
+    },
+    {
+     "text": "The bad man and the perfect orator can never be identical.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XII.1.9",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/12A*.html"
+    },
+    {
+     "text": "It is not enough to know what we ought to say; we must also say it as we ought.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "For teaching, of course, true eloquence consists, not in making people like what they disliked, nor in making them do what they shrank from, but in making clear what was obscure.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.11.26",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Rhetoric and any other art should be used by him, and all his actions should be done always, with a view to justice.",
+     "author": "Plato",
+     "work": "Gorgias 527c",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1672"
+    },
+    {
+     "text": "Sublimity is, so to say, the image of greatness of soul.",
+     "author": "Longinus",
+     "work": "On the Sublime IX",
+     "translator": "H. L. Havell",
+     "source": "https://www.gutenberg.org/ebooks/17957"
+    },
+    {
+     "text": "Cicero too tells us, I think, in these very words, that whatever he had achieved in eloquence he had gained, not from rhetoricians, but in the walks of the Academy.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 32",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "The word of doctrine penetrates not the mind of one that is in need, if the hand of compassion commends it not to his heart.",
+     "author": "St. Gregory the Great",
+     "work": "Pastoral Rule II.7",
+     "translator": "James Barmby",
+     "source": "https://www.newadvent.org/fathers/36012.htm"
+    },
+    {
+     "text": "Because there has been implanted in us the power to persuade each other and to make clear to each other whatever we desire, not only have we escaped the life of wild beasts, but we have come together and founded cities and made laws and invented arts.",
+     "author": "Isocrates",
+     "work": "Nicocles 6",
+     "translator": "George Norlin",
+     "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0144:speech=3:section=6"
+    },
+    {
+     "text": "The perfect orator is not contrary to the laws of nature, and it is cowardly to despair of anything that is within the bounds of possibility.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.10.8",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1C*.html"
+    },
+    {
+     "text": "The Emotions are all those feelings that so change men as to affect their judgements, and that are also attended by pain or pleasure.",
+     "author": "Aristotle",
+     "work": "Rhetoric II.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "It was not, however, when I heard their applause, but when I saw their tears, that I thought I had produced an effect.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.24.53",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Eloquence has more than one face, and even in those whom you call ancients several varieties are to be discovered.",
+     "author": "Tacitus",
+     "work": "Dialogue on Oratory 18",
+     "translator": "A. J. Church and W. J. Brodribb",
+     "source": "https://en.wikisource.org/wiki/Dialogue_on_Orators"
+    },
+    {
+     "text": "The professor of rhetoric lays down rules, while the orator gives a practical demonstration.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.1.15",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10A*.html"
+    },
+    {
+     "text": "Your language will be appropriate if it expresses emotion and character, and if it corresponds to its subject.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.7",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "Men show the effect made on them by the powerful eloquence of a wise man, not by clamorous applause so much as by groans, sometimes even by tears, finally by change of life.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.24.53",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Clearness results above all from propriety in the use of words.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria VIII.2.1",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/8A*.html"
+    },
+    {
+     "text": "Persuasion is clearly a sort of demonstration, since we are most fully persuaded when we consider a thing to have been demonstrated.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.1",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "To teach is a necessity, to delight is a beauty, to persuade is a triumph.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.12.27",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "For my own part, I regard clearness as the first essential of a good style: there must be propriety in our words, their order must be straightforward, the conclusion of the period must not be long postponed, there must be nothing lacking and nothing superfluous.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria VIII.2.22",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/8A*.html"
+    },
+    {
+     "text": "Of the modes of persuasion furnished by the spoken word there are three kinds. The first kind depends on the personal character of the speaker; the second on putting the audience into a certain frame of mind; the third on the proof, or apparent proof, provided by the words of the speech itself.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.2",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "We know numbers who, without acquaintance with rhetorical rules, are more eloquent than many who have learned these; but we know no one who is eloquent without having read and listened to the speeches and debates of eloquent men.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.3.5",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Our aim must be not to put him in a position to understand our argument, but to force him to understand it.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria VIII.2.24",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/8A*.html"
+    },
+    {
+     "text": "We all naturally find it agreeable to get hold of new ideas easily: words express ideas, and therefore those words are the most agreeable that enable us to get hold of new ideas.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.10",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "Our Christian orator, while he says what is just, and holy, and good (and he ought never to say anything else), does all he can to be heard with intelligence, with pleasure, and with obedience.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.15.32",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "For posterity the name of Cicero has come to be regarded not as the name of a man, but as the name of eloquence itself.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.1.112",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10A*.html"
+    },
+    {
+     "text": "Strange words simply puzzle us; ordinary words convey only what we know already; it is from metaphor that we can best get hold of something fresh.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.10",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "We cannot hope to attain perfection unless nature is assisted by study.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XI.3.11",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/11C*.html"
+    },
+    {
+     "text": "A speech has two parts. You must state your case, and you must prove it.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.13",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "The definition which best suits its real character is that which makes rhetoric the science of speaking well. For this definition includes all the virtues of oratory and the character of the orator as well, since no man can speak well who is not good himself.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria II.15.34",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/2C*.html"
+    },
+    {
+     "text": "Each kind of rhetoric has its own appropriate style. The style of written prose is not that of spoken oratory, nor are those of political and forensic speaking the same.",
+     "author": "Aristotle",
+     "work": "Rhetoric III.12",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "The art is that which we should acquire by study, and is the art of speaking well. The artist is he who has acquired the art, that is to say, he is the orator whose task it is to speak well. The work is the achievement of the artist, namely good speaking.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria II.14.5",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/2C*.html"
+    },
+    {
+     "text": "We believe good men more fully and more readily than others: this is true generally whatever the question is, and absolutely true where exact certainty is impossible and opinions are divided.",
+     "author": "Aristotle",
+     "work": "Rhetoric I.2",
+     "translator": "W. Rhys Roberts",
+     "source": "https://classics.mit.edu/Aristotle/rhetoric.html"
+    },
+    {
+     "text": "Reason by itself would help us but little and would be far less evident in us, had we not the power to express our thoughts in speech.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria II.16.15",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/2C*.html"
+    },
+    {
+     "text": "If honour dictate the words, we shall find eloquence there as well.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XII.1.30",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/12A*.html"
+    },
+    {
+     "text": "Let all of us, whatever our age, since it is never too late to resolve to follow what is right, strive with all our hearts and devote all our efforts to the pursuit of virtue and eloquence.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria XII.1.31",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/12A*.html"
+    }
+   ]
+  },
+  "ars-grammatica": {
+   "repo": "gcrastinus/ars-grammatica-mockup",
+   "file": "course-quotes.js",
+   "count": 91,
+   "quotes": [
+    {
+     "text": "This profession may be most briefly considered under two heads, the art of speaking correctly and the interpretation of the poets; but there is more beneath the surface than meets the eye.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.4.2",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "All instruction is either about things or about signs; but things are learned by means of signs.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine I.2.2",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12021.htm"
+    },
+    {
+     "text": "Spoken words are the symbols of mental experience and written words are the symbols of spoken words.",
+     "author": "Aristotle",
+     "work": "On Interpretation 1",
+     "translator": "E. M. Edghill",
+     "source": "https://classics.mit.edu/Aristotle/interpretation.html"
+    },
+    {
+     "text": "In the first place, then, I look upon it as a very advantageous practice (and it is what many recommend) to translate either from Greek into Latin or from Latin into Greek.",
+     "author": "Pliny the Younger",
+     "work": "Letters VII.9",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "Some books are to be tasted, others to be swallowed, and some few to be chewed and digested; that is, some books are to be read only in parts; others to be read, but not curiously; and some few to be read wholly, and with diligence and attention.",
+     "author": "Francis Bacon",
+     "work": "Essays, Of Studies",
+     "source": "https://www.gutenberg.org/ebooks/575"
+    },
+    {
+     "text": "For all books are divisible into two classes, the books of the hour, and the books of all time.",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "Language is only the instrument of science, and words are but the signs of ideas: I wish, however, that the instrument might be less apt to decay, and that signs might be permanent, like the things which they denote.",
+     "author": "Samuel Johnson",
+     "work": "Preface to A Dictionary of the English Language",
+     "source": "https://www.gutenberg.org/ebooks/5430"
+    },
+    {
+     "text": "To read well, that is, to read true books in a true spirit, is a noble exercise, and one that will task the reader more than any exercise which the customs of the day esteem.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "For books are not absolutely dead things, but do contain a potency of life in them to be as active as that soul was whose progeny they are.",
+     "author": "John Milton",
+     "work": "Areopagitica",
+     "source": "https://www.gutenberg.org/ebooks/608"
+    },
+    {
+     "text": "The true University of these days is a Collection of Books.",
+     "author": "Thomas Carlyle",
+     "work": "On Heroes, Hero-Worship, and the Heroic in History, Lecture V",
+     "source": "https://www.gutenberg.org/ebooks/1091"
+    },
+    {
+     "text": "Culture being a pursuit of our total perfection by means of getting to know, on all the matters which most concern us, the best which has been thought and said in the world.",
+     "author": "Matthew Arnold",
+     "work": "Culture and Anarchy, Preface",
+     "source": "https://www.gutenberg.org/ebooks/4212"
+    },
+    {
+     "text": "The student is to read history actively and not passively; to esteem his own life the text, and books the commentary.",
+     "author": "Ralph Waldo Emerson",
+     "work": "Essays, First Series, History",
+     "source": "https://www.gutenberg.org/ebooks/2944"
+    },
+    {
+     "text": "Style is the physiognomy of the mind, and a safer index to character than the face.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Style",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "Poetry is the record of the best and happiest moments of the happiest and best minds.",
+     "author": "Percy Bysshe Shelley",
+     "work": "A Defence of Poetry",
+     "source": "https://www.gutenberg.org/ebooks/5428"
+    },
+    {
+     "text": "The infallible test of a blameless style; namely: its untranslatableness in words of the same language without injury to the meaning.",
+     "author": "Samuel Taylor Coleridge",
+     "work": "Biographia Literaria, Chapter XXII",
+     "source": "https://www.gutenberg.org/ebooks/6081"
+    },
+    {
+     "text": "Then a name is an instrument of teaching and of distinguishing natures, as the shuttle is of distinguishing the threads of the web.",
+     "author": "Plato",
+     "work": "Cratylus 388b",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1616"
+    },
+    {
+     "text": "In this conversing with men, I mean also, and principally, those who only live in the records of history; he shall, by reading those books, converse with the great and heroic souls of the best ages.",
+     "author": "Michel de Montaigne",
+     "work": "Essays I.25, Of the Education of Children",
+     "translator": "Charles Cotton, edited by W. C. Hazlitt",
+     "source": "https://www.gutenberg.org/ebooks/3600"
+    },
+    {
+     "text": "For just as light is a good thing for those who can see, so is discourse for those who can hear, if they be willing to receive it.",
+     "author": "Plutarch",
+     "work": "On Listening to Lectures",
+     "translator": "F. C. Babbitt",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/De_auditu*.html"
+    },
+    {
+     "text": "For the art of writing is combined with that of speaking, and correct reading precedes interpretation, while in each of these cases criticism has its work to perform.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.4.3",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "For a sign is a thing which, over and above the impression it makes on the senses, causes something else to come into the mind as a consequence of itself.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.1.1",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "By a noun we mean a sound significant by convention, which has no reference to time, and of which no part is significant apart from the rest.",
+     "author": "Aristotle",
+     "work": "On Interpretation 2",
+     "translator": "E. M. Edghill",
+     "source": "https://classics.mit.edu/Aristotle/interpretation.html"
+    },
+    {
+     "text": "Those things which you may possibly have overlooked in an ordinary reading over cannot escape you in translating: and this method will also enlarge your knowledge, and improve your judgment.",
+     "author": "Pliny the Younger",
+     "work": "Letters VII.9",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "Studies serve for delight, for ornament, and for ability.",
+     "author": "Francis Bacon",
+     "work": "Essays, Of Studies",
+     "source": "https://www.gutenberg.org/ebooks/575"
+    },
+    {
+     "text": "Very ready we are to say of a book, “How good this is—that’s exactly what I think!” But the right feeling is, “How strange that is! I never thought of that before, and yet I see it is true; or if I do not now, I hope I shall, some day.”",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "Tongues, like governments, have a natural tendency to degeneration; we have long preserved our constitution, let us make some struggles for our language.",
+     "author": "Samuel Johnson",
+     "work": "Preface to A Dictionary of the English Language",
+     "source": "https://www.gutenberg.org/ebooks/5430"
+    },
+    {
+     "text": "Books must be read as deliberately and reservedly as they were written.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "Many a man lives a burden to the earth; but a good book is the precious life-blood of a master spirit, embalmed and treasured up on purpose to a life beyond life.",
+     "author": "John Milton",
+     "work": "Areopagitica",
+     "source": "https://www.gutenberg.org/ebooks/608"
+    },
+    {
+     "text": "All that Mankind has done, thought, gained or been: it is lying as in magic preservation in the pages of Books.",
+     "author": "Thomas Carlyle",
+     "work": "On Heroes, Hero-Worship, and the Heroic in History, Lecture V",
+     "source": "https://www.gutenberg.org/ebooks/1091"
+    },
+    {
+     "text": "We, as we read, must become Greeks, Romans, Turks, priest and king, martyr and executioner; must fasten these images to some reality in our secret experience, or we shall learn nothing rightly.",
+     "author": "Ralph Waldo Emerson",
+     "work": "Essays, First Series, History",
+     "source": "https://www.gutenberg.org/ebooks/2944"
+    },
+    {
+     "text": "Style is nothing but the mere silhouette of thought; and an obscure or bad style means a dull or confused brain.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Style",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "For language is arbitrarily produced by the imagination and has relation to thoughts alone.",
+     "author": "Percy Bysshe Shelley",
+     "work": "A Defence of Poetry",
+     "source": "https://www.gutenberg.org/ebooks/5428"
+    },
+    {
+     "text": "There is an ancient saying, that “hard is the knowledge of the good.” And the knowledge of names is a great part of knowledge.",
+     "author": "Plato",
+     "work": "Cratylus 384b",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1616"
+    },
+    {
+     "text": "Plutarch had rather we should applaud his judgment than commend his knowledge, and had rather leave us with an appetite to read more, than glutted with that we have already read.",
+     "author": "Michel de Montaigne",
+     "work": "Essays I.25, Of the Education of Children",
+     "translator": "Charles Cotton, edited by W. C. Hazlitt",
+     "source": "https://www.gutenberg.org/ebooks/3600"
+    },
+    {
+     "text": "They think that there must be study and practice in discourse, but as for hearing, benefit will come however it be used.",
+     "author": "Plutarch",
+     "work": "On Listening to Lectures",
+     "translator": "F. C. Babbitt",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/De_auditu*.html"
+    },
+    {
+     "text": "Nor is it sufficient to have read the poets only; every kind of writer must be carefully studied, not merely for the subject matter, but for the vocabulary; for words often acquire authority from their use by a particular author.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.4.4",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "But because words pass away as soon as they strike upon the air, and last no longer than their sound, men have by means of letters formed signs of words.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.4.5",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "But the greatest thing by far is to have a command of metaphor. This alone cannot be imparted by another; it is the mark of genius, for to make good metaphors implies an eye for resemblances.",
+     "author": "Aristotle",
+     "work": "Poetics XXII",
+     "translator": "S. H. Butcher",
+     "source": "https://www.gutenberg.org/ebooks/1974"
+    },
+    {
+     "text": "Remember to be careful in your choice of authors of every kind: for, as it has been well observed, “though we should read much, we should not read many books.”",
+     "author": "Pliny the Younger",
+     "work": "Letters VII.9",
+     "translator": "William Melmoth, revised by F. C. T. Bosanquet",
+     "source": "https://www.gutenberg.org/ebooks/2811"
+    },
+    {
+     "text": "Crafty men contemn studies, simple men admire them, and wise men use them.",
+     "author": "Francis Bacon",
+     "work": "Essays, Of Studies",
+     "source": "https://www.gutenberg.org/ebooks/575"
+    },
+    {
+     "text": "If you read ten pages of a good book, letter by letter,—that is to say, with real accuracy,—you are for evermore in some measure an educated person.",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "Sounds are too volatile and subtile for legal restraints; to enchain syllables, and to lash the wind, are equally the undertakings of pride, unwilling to measure its desires by its strength.",
+     "author": "Samuel Johnson",
+     "work": "Preface to A Dictionary of the English Language",
+     "source": "https://www.gutenberg.org/ebooks/5430"
+    },
+    {
+     "text": "It is not enough even to be able to speak the language of that nation by which they are written, for there is a memorable interval between the spoken and the written language, the language heard and the language read.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "Who kills a man kills a reasonable creature, God’s image; but he who destroys a good book, kills reason itself, kills the image of God, as it were in the eye.",
+     "author": "John Milton",
+     "work": "Areopagitica",
+     "source": "https://www.gutenberg.org/ebooks/608"
+    },
+    {
+     "text": "In Books lies the soul of the whole Past Time; the articulate audible voice of the Past, when the body and material substance of it has altogether vanished like a dream.",
+     "author": "Thomas Carlyle",
+     "work": "On Heroes, Hero-Worship, and the Heroic in History, Lecture V",
+     "source": "https://www.gutenberg.org/ebooks/1091"
+    },
+    {
+     "text": "The etymologist finds the deadest word to have been once a brilliant picture. Language is fossil poetry.",
+     "author": "Ralph Waldo Emerson",
+     "work": "Essays, Second Series, The Poet",
+     "source": "https://www.gutenberg.org/ebooks/2945"
+    },
+    {
+     "text": "The first rule, then, for a good style is that the author should have something to say; nay, this is in itself almost all that is necessary.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Style",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "Poets are the unacknowledged legislators of the world.",
+     "author": "Percy Bysshe Shelley",
+     "work": "A Defence of Poetry",
+     "source": "https://www.gutenberg.org/ebooks/5428"
+    },
+    {
+     "text": "I cannot help feeling, Phaedrus, that writing is unfortunately like painting; for the creations of the painter have the attitude of life, and yet if you ask them a question they preserve a solemn silence.",
+     "author": "Plato",
+     "work": "Phaedrus 275d",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1636"
+    },
+    {
+     "text": "I generally choose books that use sciences, not such as only lead to them.",
+     "author": "Michel de Montaigne",
+     "work": "Essays II.10, Of Books",
+     "translator": "Charles Cotton, edited by W. C. Hazlitt",
+     "source": "https://www.gutenberg.org/ebooks/3600"
+    },
+    {
+     "text": "Unless the foundations of oratory are well and truly laid by the teaching of literature, the superstructure will collapse.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.4.5",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "The great remedy for ignorance of proper signs is knowledge of languages.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.11.16",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "The perfection of style is to be clear without being mean.",
+     "author": "Aristotle",
+     "work": "Poetics XXII",
+     "translator": "S. H. Butcher",
+     "source": "https://www.gutenberg.org/ebooks/1974"
+    },
+    {
+     "text": "The entire difference between education and non-education (as regards the merely intellectual part of it), consists in this accuracy.",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "Every language has its anomalies, which, though inconvenient, and in themselves once unnecessary, must be tolerated among the imperfections of human things.",
+     "author": "Samuel Johnson",
+     "work": "Preface to A Dictionary of the English Language",
+     "source": "https://www.gutenberg.org/ebooks/5430"
+    },
+    {
+     "text": "Books are the treasured wealth of the world and the fit inheritance of generations and nations.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "Give me the liberty to know, to utter, and to argue freely according to conscience, above all liberties.",
+     "author": "John Milton",
+     "work": "Areopagitica",
+     "source": "https://www.gutenberg.org/ebooks/608"
+    },
+    {
+     "text": "The poets made all the words, and therefore language is the archives of history, and, if we must say it, a sort of tomb of the muses.",
+     "author": "Ralph Waldo Emerson",
+     "work": "Essays, Second Series, The Poet",
+     "source": "https://www.gutenberg.org/ebooks/2945"
+    },
+    {
+     "text": "It would generally serve writers in good stead if they would see that, whilst a man should, if possible, think like a great genius, he should talk the same language as everyone else.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Style",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "The specific which you have discovered is an aid not to memory, but to reminiscence, and you give your disciples not truth, but only the semblance of truth.",
+     "author": "Plato",
+     "work": "Phaedrus 275a",
+     "translator": "Benjamin Jowett",
+     "source": "https://www.gutenberg.org/ebooks/1636"
+    },
+    {
+     "text": "The study of literature is a necessity for boys and the delight of old age, the sweet companion of our privacy and the sole branch of study which has more solid substance than display.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.4.5",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "For even the art of grammar, which teaches correctness of speech, need not be learned by boys, if they have the advantage of growing up and living among men who speak correctly.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine IV.3.5",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12024.htm"
+    },
+    {
+     "text": "Poetry, therefore, is a more philosophical and a higher thing than history: for poetry tends to express the universal, history the particular.",
+     "author": "Aristotle",
+     "work": "Poetics IX",
+     "translator": "S. H. Butcher",
+     "source": "https://www.gutenberg.org/ebooks/1974"
+    },
+    {
+     "text": "But whatever language he knows, he knows precisely; whatever word he pronounces, he pronounces rightly.",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "The chief art of learning, as Locke has observed, is to attempt but little at a time.",
+     "author": "Samuel Johnson",
+     "work": "The Rambler, No. 137",
+     "source": "https://www.gutenberg.org/ebooks/11397"
+    },
+    {
+     "text": "How many a man has dated a new era in his life from the reading of a book.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "Every word was once a poem. Every new relation is a new word.",
+     "author": "Ralph Waldo Emerson",
+     "work": "Essays, Second Series, The Poet",
+     "source": "https://www.gutenberg.org/ebooks/2945"
+    },
+    {
+     "text": "When a right thought springs up in the mind, it strives after expression and is not long in reaching it; for clear thought easily finds words to fit it.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Style",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "Language is based on reason, antiquity, authority and usage.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.6.1",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "Natural signs are those which, apart from any intention or desire of using them as signs, do yet lead to the knowledge of something else, as, for example, smoke when it indicates fire.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.1.2",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "Every sentence has meaning, not as being the natural means by which a physical faculty is realized, but, as we have said, by convention.",
+     "author": "Aristotle",
+     "work": "On Interpretation 4",
+     "translator": "E. M. Edghill",
+     "source": "https://classics.mit.edu/Aristotle/interpretation.html"
+    },
+    {
+     "text": "If the person who wrote the book is not wiser than you, you need not read it; if he be, he will think differently from you in many respects.",
+     "author": "John Ruskin",
+     "work": "Sesame and Lilies, Of Kings’ Treasuries",
+     "source": "https://www.gutenberg.org/ebooks/1293"
+    },
+    {
+     "text": "“Books,” says Bacon, “can never teach the use of books.” The student must learn by commerce with mankind to reduce his speculations to practice, and accommodate his knowledge to the purposes of life.",
+     "author": "Samuel Johnson",
+     "work": "The Rambler, No. 137",
+     "source": "https://www.gutenberg.org/ebooks/11397"
+    },
+    {
+     "text": "A written word is the choicest of relics. It is something at once more intimate with us and more universal than any other work of art.",
+     "author": "Henry David Thoreau",
+     "work": "Walden, Reading",
+     "source": "https://www.gutenberg.org/ebooks/205"
+    },
+    {
+     "text": "The reader should study, if he can, the real authors, the men who have founded and discovered things; or, at any rate, those who are recognized as the great masters in every branch of knowledge.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Authorship",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "Usage however is the surest pilot in speaking, and we should treat language as currency minted with the public stamp.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.6.3",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "Conventional signs, on the other hand, are those which living beings mutually exchange for the purpose of showing, as well as they can, the feelings of their minds, or their perceptions, or their thoughts.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.2.3",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "Nothing has more retarded the advancement of learning than the disposition of vulgar minds to ridicule and vilify what they cannot comprehend.",
+     "author": "Samuel Johnson",
+     "work": "The Rambler, No. 117",
+     "source": "https://www.gutenberg.org/ebooks/11397"
+    },
+    {
+     "text": "Reading is thinking with some one else's head instead of one's own.",
+     "author": "Arthur Schopenhauer",
+     "work": "The Art of Literature, On Thinking for Oneself",
+     "translator": "T. Bailey Saunders",
+     "source": "https://www.gutenberg.org/ebooks/10714"
+    },
+    {
+     "text": "I will therefore define usage in speech as the agreed practice of educated men, just as where our way of life is concerned I should define it as the agreed practice of all good men.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.6.45",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "For among men words have obtained far and away the chief place as a means of indicating the thoughts of the mind.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.3.4",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "As language was at its beginning merely oral, all words of necessary or common use were spoken before they were written.",
+     "author": "Samuel Johnson",
+     "work": "Preface to A Dictionary of the English Language",
+     "source": "https://www.gutenberg.org/ebooks/5430"
+    },
+    {
+     "text": "Current words are safest to use: there is a spice of danger in coining new.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.5.71",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "For in some languages there are words that cannot be translated into the idiom of another language.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.11.16",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "It seems to me that the remark, that it is one thing to speak Latin and another to speak grammar, was far from unhappy.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.6.27",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1B*.html"
+    },
+    {
+     "text": "But hasty and careless readers are led astray by many and manifold obscurities and ambiguities, substituting one meaning for another; and in some places they cannot hit upon even a fair interpretation.",
+     "author": "St. Augustine",
+     "work": "On Christian Doctrine II.6.7",
+     "translator": "J. F. Shaw",
+     "source": "https://www.newadvent.org/fathers/12022.htm"
+    },
+    {
+     "text": "Writing is of the utmost importance in the study which we have under consideration and by its means alone can true and deeply rooted proficiency be obtained.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.1.28",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1A*.html"
+    },
+    {
+     "text": "It is the nurse that the child first hears, and her words that he will first attempt to imitate.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.1.5",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1A*.html"
+    },
+    {
+     "text": "Reading, however, is free, and does not hurry past us with the speed of oral delivery; we can re-read a passage again and again if we are in doubt about it or wish to fix it in the memory.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.1.19",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10A*.html"
+    },
+    {
+     "text": "For a long time also we should read none save the best authors and such as are least likely to betray our trust in them, while our reading must be almost as thorough as if we were actually transcribing what we read.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.1.20",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10A*.html"
+    },
+    {
+     "text": "It is therefore an admirable practice which now prevails, to begin by reading Homer and Vergil, although the intelligence needs to be further developed for the full appreciation of their merits: but there is plenty of time for that since the boy will read them more than once.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria I.8.5",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/1C*.html"
+    },
+    {
+     "text": "For eloquence will never attain to its full development or robust health, unless it acquires strength by frequent practice in writing, while such practice without the models supplied by reading will be like a ship drifting aimlessly without a steersman.",
+     "author": "Quintilian",
+     "work": "Institutio Oratoria X.1.2",
+     "translator": "H. E. Butler",
+     "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/10A*.html"
+    }
+   ]
   }
  }
 }
