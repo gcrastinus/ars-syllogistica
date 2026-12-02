@@ -510,7 +510,7 @@ function renderReport(A){
   if(!A.graded){
     el.innerHTML = `<div class="card"><div class="student-name">No graded activity</div>
       <div class="student-sub">This file contains no recorded answers, so there is nothing to report or grade.
-      A student must enable tracking on the Guided Path and answer some questions first.</div></div>`;
+      A student must start the directed course of study (which turns tracking on) and answer some questions first.</div></div>`;
     el.classList.remove('hidden'); return;
   }
   const spanDays = Math.round((pd(A.lastDate)-pd(A.firstDate))/86400000)+1;
@@ -617,7 +617,7 @@ document.getElementById('grade-btn').addEventListener('click', ()=>{
       </table>
       <div class="note">
         <strong>How this grade is formed.</strong> This is a <strong>harsh, mastery-driven</strong> grade:
-        it rewards learning that is real and complete, not effort for its own sake. The guided path has two
+        it rewards learning that is real and complete, not effort for its own sake. The directed course of study has two
         milestones: a set is <strong>passed</strong> when the student answers 9 of their last 10 at
         <strong>Level III or above</strong> across two days (the acts of the mind open in turn as their
         exercises are passed), and <strong>mastered ★</strong> only at <strong>Level V</strong>

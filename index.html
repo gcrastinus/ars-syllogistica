@@ -1976,6 +1976,101 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
   text-underline-offset:.18em;
   text-decoration-thickness:1px;
 }
+/* ------- directed course of study: home on this path, and the course page (Dec 2026) ------- */
+body.course-home #scr-home > :not(header):not(.teacher-note):not(.designer-credit):not(.si-home):not(.lic-note){display:none !important}
+body.course-home #scr-home .teacher-note{margin-top:40px}
+.course-start{margin:26px auto 6px; text-align:center}
+.course-start-btn{font-family:var(--display); font-size:26px; letter-spacing:.04em; padding:16px 34px; min-height:60px;
+  border:2px solid var(--gold); border-radius:10px; background:var(--gold); color:var(--sel-text); cursor:pointer}
+.course-start-btn:hover,.course-start-btn:focus-visible{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.course-layout{display:grid; grid-template-columns:210px minmax(0,1fr); gap:28px; margin-top:18px; align-items:start}
+.course-main{min-width:0; display:flex; flex-direction:column; text-align:left}
+body:has(#scr-progress.active) .wrap{max-width:1040px}
+.course-rail{text-align:left}
+.course-contents{text-align:left}
+.course-rail{position:sticky; top:16px}
+.cr-list{list-style:none; position:relative; padding:4px 0}
+.cr-list::before{content:""; position:absolute; left:13px; top:16px; bottom:16px; width:3px; background:var(--line)}
+.cr-node{position:relative; display:flex; align-items:center; gap:14px; padding:9px 0; font-size:18px; line-height:1.25; color:var(--ink-soft)}
+.cr-dot{flex:none; width:29px; height:29px; border-radius:50%; border:3px solid var(--line); background:var(--paper); position:relative; z-index:1}
+.cr-done .cr-dot{background:var(--sage); border-color:var(--sage)}
+.cr-done .cr-dot::after{content:""; position:absolute; left:8px; top:3px; width:7px; height:13px; border:solid var(--paper); border-width:0 3px 3px 0; transform:rotate(45deg)}
+.cr-done{color:var(--ink)}
+.cr-now .cr-dot{border-color:var(--gold); background:var(--gold); box-shadow:0 0 0 4px var(--paper), 0 0 0 6px var(--gold)}
+.cr-now{color:var(--ink); font-weight:700}
+.course-track{margin:0 0 6px}
+.ctrack-line{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; font-size:17px; color:var(--ink-soft)}
+.ctrack-line .prog-mini-btn{font-size:16px; min-height:38px; padding:4px 14px}
+.course-h{font-family:var(--display); font-size:28px; font-weight:400; color:var(--ink); margin:10px 0 8px; letter-spacing:.02em}
+#prog-body, #prog-body p, #prog-body .prog-due{text-align:left}
+#prog-body .venn-submit-row{justify-content:flex-start; margin:6px 0 12px}
+#prog-body .prog-due p{font-size:21px; margin:4px 0 10px}
+.cd-wait{font-size:19px; color:var(--ink-soft)}
+.prog-coming{margin-top:6px}
+.prog-coming summary{cursor:pointer; font-size:18px; color:var(--gold)}
+.course-summary{margin:26px 0 8px}
+.cs-btn{display:block; width:100%; text-align:left; position:relative; padding:18px 54px 18px 22px; cursor:pointer;
+  border:1px solid var(--frame); border-radius:8px; background:var(--card); color:var(--ink); font:inherit}
+.cs-btn:hover,.cs-btn:focus-visible{background:var(--hover)}
+.cs-title{display:block; font-family:var(--display); font-size:27px; letter-spacing:.02em; color:var(--ink)}
+.cs-short{display:block; font-size:18px; line-height:1.45; color:var(--ink-soft); margin-top:6px}
+.cs-caret{position:absolute; right:22px; top:22px; font-size:22px; color:var(--gold); transition:transform .15s}
+.cs-btn[aria-expanded="true"] .cs-caret{transform:rotate(180deg)}
+.cs-more{border:1px solid var(--frame); border-top:none; border-radius:0 0 8px 8px; background:var(--panel2); padding:14px 22px 6px; margin-top:-4px}
+.cs-more p{font-size:20px; line-height:1.6; margin:0 0 12px}
+.course-quote{margin:40px auto 34px; max-width:640px; text-align:center}
+.cq-text{font-family:var(--text); font-style:italic; font-size:25px; line-height:1.5; color:var(--ink); quotes:"\201C" "\201D"}
+.cq-text::before{content:open-quote} .cq-text::after{content:close-quote}
+.cq-by{margin-top:14px; font-size:19px; color:var(--ink-soft); font-variant:small-caps; letter-spacing:.04em}
+.cq-work{font-variant:normal; font-style:italic; letter-spacing:0}
+.course-continue{align-self:flex-end; text-align:right; max-width:100%; margin:6px 0 30px}
+.cc-label{font-family:var(--display); font-size:17px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px}
+.cc-btn{font-family:var(--display); font-size:24px; line-height:1.3; padding:16px 26px; min-height:60px; max-width:100%; text-align:left;
+  border:2px solid var(--gold); border-radius:10px; background:var(--gold); color:var(--sel-text); cursor:pointer}
+.cc-btn:hover,.cc-btn:focus-visible{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.cc-sub{font-size:18px; color:var(--ink-soft); margin-top:10px; max-width:560px; margin-left:auto}
+.course-contents{margin:10px 0 18px; border-top:1px solid var(--line); padding-top:18px}
+.cc-toggle{font-family:var(--display); font-size:22px; padding:10px 18px; min-height:50px; border:1px solid var(--frame); border-radius:8px;
+  background:var(--card); color:var(--ink); cursor:pointer}
+.cc-toggle:hover,.cc-toggle:focus-visible{background:var(--hover)}
+.cc-list{margin-top:16px}
+.ct-group{margin:0 0 18px}
+.ct-head{font-family:var(--display); font-size:19px; letter-spacing:.06em; color:var(--gold); margin:0 0 6px}
+.ct-items{list-style:none}
+.ct-item{display:grid; grid-template-columns:8.5em minmax(0,1fr) auto; gap:4px 14px; align-items:baseline; width:100%; text-align:left;
+  padding:10px 12px; font:inherit; font-size:19px; border:1px solid transparent; border-radius:6px; background:none; color:var(--ink)}
+button.ct-item{cursor:pointer; border-color:var(--line); background:var(--card); margin:4px 0}
+button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
+.ct-next{border-color:var(--gold) !important; border-width:2px !important}
+.ct-later{color:var(--ink-soft); opacity:.55}
+.ct-kind{font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft)}
+.ct-chip{font-size:16px; color:var(--sage); white-space:nowrap}
+.ct-next .ct-chip{color:var(--gold); font-weight:700}
+.ct-later .ct-chip{color:var(--ink-soft)}
+.course-help,.course-backup{margin:12px 0; max-width:none; text-align:left}
+.course-backup .venn-submit-row{justify-content:flex-start}
+@media (max-width:760px){
+  .course-layout{grid-template-columns:1fr; gap:10px}
+  .course-rail{position:static; overflow-x:auto}
+  .cr-list{display:flex; gap:0; padding:6px 0 4px}
+  .cr-list::before{left:14px; right:14px; top:20px; bottom:auto; width:auto; height:3px}
+  .cr-node{flex:1 0 auto; flex-direction:column; gap:6px; padding:0 4px; min-width:30px}
+  .cr-dot{width:25px; height:25px}
+  .cr-done .cr-dot::after{left:7px; top:2px; width:6px; height:11px}
+  .cr-lbl{display:none}
+  .cr-now .cr-lbl{display:block; position:absolute; top:38px; white-space:nowrap; font-size:16px}
+  .cr-list{padding-bottom:30px}
+  .cs-title{font-size:24px}
+  .cq-text{font-size:22px}
+  .course-continue{align-self:stretch; text-align:left}
+  .cc-btn{width:100%; font-size:22px}
+  .cc-sub{margin-left:0}
+  .ct-item{grid-template-columns:1fr auto}
+  .ct-kind{grid-column:1 / -1}
+  .course-start-btn{font-size:23px; width:100%}
+}
+
 </style>
 <script src="studium-account.js?v=20261119tu"></script>
 </head>
@@ -2080,10 +2175,10 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
       </div>
       <div class="mode-row path-row" id="path-row" role="group" aria-label="Choose your path" hidden>
         <button class="mode-btn sel" type="button" id="path-free" aria-pressed="true" tabindex="-1">Free Practice</button>
-        <button class="mode-btn" type="button" id="path-guided" aria-pressed="false" tabindex="-1">Guided Path</button>
+        <button class="mode-btn" type="button" id="path-guided" aria-pressed="false" tabindex="-1">Directed course of study</button>
       </div>
-      <div class="guided-nav" id="guided-nav" style="display:none">
-        <button class="back-btn" type="button" id="btn-progress">Progress &amp; Review ⟶</button>
+      <div class="guided-nav course-start" id="guided-nav" style="display:none">
+        <button class="course-start-btn" type="button" id="btn-progress">Start the course <span aria-hidden="true">⟶</span></button>
       </div>
       <div class="mode-note" id="storage-notice" data-directions style="display:none"></div>
     </header>
@@ -2114,11 +2209,11 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
     </div>
 
     <details class="help" id="guided-help" data-directions style="max-width:700px; display:none; text-align:left">
-      <summary style="text-align:left">Using the Guided Path</summary>
-      <p><strong>First, enable tracking.</strong> Open <strong>Progress &amp; Review</strong> and turn tracking on. No exercise record is kept until tracking is on. Your record never leaves this browser; use <em>Export</em> there to keep a copy.</p>
-      <p><strong>Opening the acts.</strong> The path unfolds by the <strong>acts of the mind</strong>. All four exercises of the <strong>First Act</strong> (the Predicables, the Categories, Division, and Definition) are open from the start; work them in any order. Only <strong>Division and Definition</strong> must be passed to open the <strong>Second Act</strong>; when those two are passed, the Second Act appears. (The Predicables and the Categories are not required to open the path, so they can be studied at leisure and deepened along the way.) When all of the Second Act is passed, the <strong>Third Act</strong> (the syllogism) appears; and when all of its exercises are passed, the final sections, <em>Ad Demonstrationem</em>, <em>Dialectica</em>, <em>Rhetorica</em>, and <em>Sophistica</em>, open together. In <strong>Logic as a Science</strong>, the studies of each act open when that act’s exercises are passed: the First Act’s with all four of its exercises, the Second Act’s with all three, and the Third Act’s with its reasoning (VIII–XVII); the Demonstration exercise and study open with <em>Ad Demonstrationem</em>, and the study of the fallacies with <em>Sophistica</em>. To <em>pass</em> an exercise is to show competence: <strong>9 of your last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. The <strong>Progress &amp; Review</strong> page names the next exercise to learn and any reviews due, with a button that opens them.</p>
+      <summary style="text-align:left">Using the directed course of study</summary>
+      <p><strong>First, start the course.</strong> <strong>Start the course</strong> turns tracking on and opens the course page. No exercise record is kept until tracking is on. Use <em>Export</em> on the course page to keep a copy of the record.</p>
+      <p><strong>Opening the acts.</strong> The path unfolds by the <strong>acts of the mind</strong>. All four exercises of the <strong>First Act</strong> (the Predicables, the Categories, Division, and Definition) are open from the start; work them in any order. Only <strong>Division and Definition</strong> must be passed to open the <strong>Second Act</strong>; when those two are passed, the Second Act appears. (The Predicables and the Categories are not required to open the path, so they can be studied at leisure and deepened along the way.) When all of the Second Act is passed, the <strong>Third Act</strong> (the syllogism) appears; and when all of its exercises are passed, the final sections, <em>Ad Demonstrationem</em>, <em>Dialectica</em>, <em>Rhetorica</em>, and <em>Sophistica</em>, open together. In <strong>Logic as a Science</strong>, the studies of each act open when that act’s exercises are passed: the First Act’s with all four of its exercises, the Second Act’s with all three, and the Third Act’s with its reasoning (VIII–XVII); the Demonstration exercise and study open with <em>Ad Demonstrationem</em>, and the study of the fallacies with <em>Sophistica</em>. To <em>pass</em> an exercise is to show competence: <strong>9 of your last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. The course page names the next study or exercise and any reviews due, with a button that opens them.</p>
       <p><strong>Mastery.</strong> Passing an exercise opens the next part of the path; mastery is the highest standing, and it is earned only at <strong>Level V</strong>. An exercise is <strong>mastered ★</strong> once at least <strong>8 of your last 10 Level V answers</strong> are correct across two different days. Work at the lower levels can bring an exercise to a pass, but mastery is earned only at Level V. Mastering an exercise earns the ★ and enrolls it in spaced review.</p>
-      <p><strong>Review.</strong> A mastered exercise returns on a widening schedule, after <strong>1, 3, 7, 16, then 35 days</strong> across five boxes. A due review asks <strong>three questions</strong>: answer all correctly to move to the longer interval; miss one and the exercise lapses back to daily review. The reviews are <strong>staged</strong>: a freshly mastered exercise is reviewed gently (Level III), rising to Level IV and then back to the full Master level (Level V) only as it proves durable over the weeks. The Progress page gathers everything due into <em>Today’s Review</em>, interleaved.</p>
+      <p><strong>Review.</strong> A mastered exercise returns on a widening schedule, after <strong>1, 3, 7, 16, then 35 days</strong> across five boxes. A due review asks <strong>three questions</strong>: answer all correctly to move to the longer interval; miss one and the exercise lapses back to daily review. The reviews are <strong>staged</strong>: a freshly mastered exercise is reviewed gently (Level III), rising to Level IV and then back to the full Master level (Level V) only as it proves durable over the weeks. The course page gathers everything due into <em>Today’s Review</em>, interleaved.</p>
     </details>
 
     <p class="part">part one</p>
@@ -2236,7 +2331,7 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
     </div>
   </div>
 
-  <!-- ============ LEVEL PICKER (Guided Path) ============ -->
+  <!-- ============ LEVEL PICKER (directed course of study) ============ -->
   <div class="screen" id="scr-levelpick">
     <div class="quiz-top">
       <button class="back-btn" id="lp-back">⟵ Return</button>
@@ -2460,22 +2555,45 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
     </div>
   </div>
 
-  <!-- ============ PROGRESS · GUIDED PATH ============ -->
+  <!-- ============ THE COURSE PAGE · DIRECTED COURSE OF STUDY ============ -->
   <div class="screen" id="scr-progress">
     <div class="quiz-top">
       <button class="back-btn" id="prog-back">⟵ Return</button>
-      <div class="quiz-title">The Guided Path</div>
-      <div class="badge">Progress &amp; Review</div>
+      <div class="quiz-title">Directed course of study</div>
+      <div class="badge">Course of study</div>
     </div>
-    <div class="mode-note" id="prog-note" data-directions style="display:none"></div>
-    <div class="instructions" id="prog-optin-box" style="margin-top:14px"></div>
-    <div id="prog-body"></div>
-    <div class="section-label">Backup</div>
-    <div class="mode-note" data-directions>Export downloads your progress as a .json file; this is the only way to carry it to another device or keep a copy. Import restores one.</div>
-    <div class="venn-submit-row" style="gap:12px; flex-wrap:wrap">
-      <button class="submit-btn" id="prog-export">Export Progress</button>
-      <button class="submit-btn" id="prog-import">Import Progress</button>
-      <input type="file" id="prog-import-file" accept=".json,application/json" style="display:none">
+    <div class="course-layout" id="course-page">
+      <nav class="course-rail" id="course-rail" aria-label="The sections of the course"></nav>
+      <div class="course-main">
+        <div class="course-track" id="prog-optin-box"></div>
+        <div class="mode-note" id="prog-note" data-directions style="display:none"></div>
+        <div id="prog-body"></div>
+        <div class="course-summary" id="course-summary"></div>
+        <figure class="course-quote" id="course-quote" hidden></figure>
+        <div class="course-continue" id="course-continue"></div>
+        <div class="course-contents">
+          <button type="button" class="cc-toggle" id="cc-toggle" aria-expanded="false" aria-controls="cc-list">Course contents <span aria-hidden="true">▾</span></button>
+          <div class="cc-list" id="cc-list" hidden></div>
+        </div>
+        <details class="help course-help" data-directions>
+          <summary>Using the directed course of study</summary>
+          <p><strong>Tracking.</strong> Starting the course turns tracking on. The record is kept only in this browser (and in your Studium account, if you are signed in). <strong>Pause</strong>, at the top of this page, stops it; the record is kept and resumes when tracking is turned on again.</p>
+          <p><strong>Order.</strong> The course follows the order of the main page: the method of study and what logic is, then the three acts of the mind, Ad Demonstrationem, Dialectica, Rhetorica, Sophistica, and Logic as a Science. <strong>Continue the course</strong> opens the next study or exercise. A study reopens at the card where it was left; an exercise always begins again. When an exercise needs answers on a second day to pass, the course goes on to the next study or exercise, and the exercise returns the next day.</p>
+          <p><strong>Passing and mastery.</strong> To pass an exercise is to have <strong>9 of the last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. An exercise is <strong>mastered ★</strong> when at least <strong>8 of the last 10 Level V answers</strong> are correct across two different days. Passing opens the next part of the course; mastery enrolls the exercise in spaced review.</p>
+          <p><strong>Review.</strong> A mastered exercise returns after <strong>1, 3, 7, 16, then 35 days</strong>. A due review asks three questions: all correct moves it to the longer interval, and one miss sends it back to daily review. Reviews due appear under <strong>Due today</strong>.</p>
+          <p><strong>Course contents.</strong> The list shows the whole course. What has not yet been reached is gray. What has been finished can be opened again at any time, as free practice that does not change the record.</p>
+        </details>
+        <details class="help course-backup">
+          <summary>Backup and settings</summary>
+          <p class="mode-note" data-directions>Export downloads your progress as a .json file, to carry it to another device or keep a copy. Import restores one.</p>
+          <div class="venn-submit-row" style="gap:12px; flex-wrap:wrap">
+            <button class="submit-btn" id="prog-export">Export Progress</button>
+            <button class="submit-btn" id="prog-import">Import Progress</button>
+            <button class="submit-btn" id="prog-erase">Erase all progress</button>
+            <input type="file" id="prog-import-file" accept=".json,application/json" style="display:none">
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
@@ -2545,6 +2663,8 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
 <script src="nav.js?v=20261119tu"></script>
 <script src="ars-engine.js?v=20261119tu"></script>
 <script src="ars-advanced.js?v=20261119tu"></script>
+<script src="course-text.js?v=20261202cs"></script>
+<script src="course-quotes.js?v=20261202cs"></script>
 <script>
 /* ================================================================
    USER INTERFACE
@@ -2709,6 +2829,8 @@ if(typeof document!=='undefined'){
   const NAV_SS = 'arsLogica.nav.';
   let navDrawing = 0, navStarting = false, navRun = 0, navDoneRun = 0;
   function show(id){
+    /* On the directed course of study, Return from a study or an exercise comes back to the course page. */
+    if(id==='scr-home' && courseActive && gpPath==='guided' && !navDrawing){ id = 'scr-progress'; try{ renderProgress(); }catch(e){} }
     if(typeof window.__arsStopSpeak==='function') window.__arsStopSpeak();
     /* Back and Forward (nav.js): home reached by a tap goes back to the home entry already in this tab's history */
     const rewound = id==='scr-home' && navHomeTap();
@@ -4660,6 +4782,7 @@ if(typeof document!=='undefined'){
       else {
         const finished = orientStudyId;
         if(finished) deckPlaceSet(finished, 0);
+        if(finished && gpPath==='guided') courseDeckFinished(finished);
         orientStudyId = null;
         if(finished && finished!=='method' && typeof reciteDeckFinished==='function') reciteDeckFinished(finished);
         show('scr-home');
@@ -6735,7 +6858,7 @@ if(typeof document!=='undefined'){
   function gpNotice(){
     const n = $('storage-notice'); if(!n) return;
     if(!gpStorageOK && gpPath==='guided'){
-      n.textContent = 'A gentle notice: this browser is not permitting storage, so progress will last only for this visit. Use Export on the Progress page to keep a copy.';
+      n.textContent = 'A gentle notice: this browser is not permitting storage, so progress will last only for this visit. Use Export on the course page to keep a copy.';
       n.style.display = 'block';
     } else n.style.display = 'none';
   }
@@ -6938,6 +7061,8 @@ if(typeof document!=='undefined'){
     $('diff-section').style.display = p==='guided' ? 'none' : '';
     if(p!=='guided') syncDiffRow();
     if(window.renderStartChoices) window.renderStartChoices();
+    if(p!=='guided') courseActive = false;
+    courseHomeButton();
     gpNotice();
     refreshCards();
   }
@@ -7048,8 +7173,10 @@ if(typeof document!=='undefined'){
   /* ---------------- per-answer hook (called from applyScore) ---------------- */
   function gpRecord(correct){
     if(gpPath!=='guided' || !gpTracking()) return;
+    if(courseRedo) return;                                    /* opened again from the course contents: free practice */
     if(!state.set || typeof state.set.id!=='number') return;  /* study labs untracked */
     const id = state.set.id, r = gpRec(id);
+    const wasPassed = !!(r.passedOn || r.masteredOn), wasMastered = !!r.masteredOn;
     r.seen++; if(correct) r.correct++;
     r.history.push({date:gpToday(), correct:!!correct, diff:state.diff});
     if(r.history.length>GP.HISTORY_CAP) r.history.splice(0, r.history.length-GP.HISTORY_CAP);
@@ -7057,6 +7184,8 @@ if(typeof document!=='undefined'){
     else { gpCheckPass(id); gpCheckMastery(id); }
     if(r.masteredOn) r.masterLevel = Math.max(r.masterLevel||5, gpMasteryLevel(r));
     r.state = gpStateOf(id);
+    if(!wasPassed && r.passedOn) courseLog('pass', id);
+    if(!wasMastered && r.masteredOn) courseLog('master', id);
     gpSave();
   }
 
@@ -7238,122 +7367,56 @@ if(typeof document!=='undefined'){
     });
   }
 
-  /* ---------------- the Progress screen ---------------- */
+  /* ---------------- the course page (scr-progress) ---------------- */
   function renderProgress(){
     gpNotice();
+    courseRedo = false;
     $('prog-note').style.display = 'none';
     const optBox = $('prog-optin-box');
     if(!gpTracking()){
       const had = !!gpProg;
-      optBox.innerHTML =
-        `<p><strong>Track my progress.</strong> The Guided Path keeps a private record of your answers (stored only in this browser, never sent anywhere) to unlock exercises in order, judge mastery, and schedule reviews. ${had ? 'Tracking is paused; your earlier record is kept and will resume.' : 'No exercise record is stored until tracking is enabled.'}</p>
-         <div class="venn-submit-row"><button class="submit-btn" id="prog-optin-btn">${had?'Resume Tracking':'Enable Tracking'}</button></div>`;
-      $('prog-optin-btn').onclick = ()=>{
-        if(!gpProg){
-          gpProg = {schemaVersion:GP.SCHEMA, settings:{trackingEnabled:true}, sets:{}};
-          if(!window.__arsReciteBag){
-            try{
-              const existing = JSON.parse(gpGet(GP.STORAGE_KEY) || 'null');
-              if(existing && existing.recite && typeof existing.recite==='object') gpProg.recite = existing.recite;
-            }catch(e){}
-          }
-        } else gpProg.settings.trackingEnabled = true;
-        gpSave(); renderProgress(); refreshCards();
-      };
+      optBox.innerHTML = `<p class="ctrack-line"><span>${had ? 'Tracking is paused. Your record is kept.' : 'Tracking is off. No record is kept.'}</span>
+         <button type="button" class="prog-mini-btn" id="prog-optin-btn">${had ? 'Resume tracking' : 'Turn on tracking'}</button></p>`;
+      $('prog-optin-btn').onclick = ()=>{ courseStart(); refreshCards(); };
     } else {
-      optBox.innerHTML =
-        `<p><strong>Tracking is on.</strong> Answers given on the Guided Path are recorded in this browser only.
-         <button class="prog-mini-btn" id="prog-pause">Pause tracking</button>
-         <button class="prog-mini-btn" id="prog-erase">Erase all progress</button></p>`;
+      optBox.innerHTML = `<p class="ctrack-line"><span>Tracking is on, in this browser only.</span>
+         <button type="button" class="prog-mini-btn" id="prog-pause">Pause</button></p>`;
       $('prog-pause').onclick = ()=>{ gpProg.settings.trackingEnabled=false; gpSave(); renderProgress(); refreshCards(); };
-      $('prog-erase').onclick = ()=>{
-        if(confirm('Erase all stored progress? This cannot be undone.')){
-          if(typeof window.__arsReciteReset==='function') window.__arsReciteReset();
-          gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); gpRemove('arsSyllogistica.deckPlace'); renderProgress(); refreshCards();
-        }
-      };
     }
+    const er = $('prog-erase');
+    if(er) er.onclick = ()=>{
+      if(confirm('Erase all stored progress? This cannot be undone.')){
+        if(typeof window.__arsReciteReset==='function') window.__arsReciteReset();
+        gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); gpRemove('arsSyllogistica.deckPlace'); renderProgress(); refreshCards(); courseHomeButton();
+      }
+    };
 
     const t = gpToday();
     const due = gpTracking() ? gpDueSets() : [];
-    const learn = gpNextLearning();
-    let html = '<div class="section-label">Due Today</div>';
-    if(!gpTracking()){
-      html += '<div class="mode-note" data-directions>Enable tracking above, then the four exercises of the First Act open the path.</div>';
-    } else if(due.length || learn){
-      const lr = learn && gpProg && gpProg.sets[learn.id];
-      const learnStarted = !!(lr && ((lr.history||[]).length>0 || lr.seen>0));
-      const learnPhaseL5 = !!(learn && gpEverPassed(learn.id));   /* already passed → mastery phase */
-      const learnVerb = learnStarted ? 'Continue' : 'Begin';
-      html += '<div class="prog-due">';
-      if(due.length) html += `<p>${due.length} review${due.length>1?'s':''} due: `
+    let html = '<h2 class="course-h">Due today</h2><div class="prog-due">';
+    if(due.length){
+      html += `<p>${due.length===1 ? 'One review is' : due.length+' reviews are'} due: `
         + due.map(s=>`${ROMAN[s.id]} · ${s.title}`).join('; ')
-        + `, ${GP.REVIEW_ITEMS} question${GP.REVIEW_ITEMS>1?'s':''} each, interleaved.</p>`;
-      if(learn) html += `<p>${learnPhaseL5 ? 'Next to master (Level V)' : 'Next to learn'}: Exercise ${ROMAN[learn.id]} · ${learn.title}.</p>`;
-      html += '<div class="venn-submit-row"><button class="submit-btn" id="prog-start">'
-        + (due.length ? 'Start Today\u2019s Review \u27f6' : learnVerb+' '+ROMAN[learn.id]+' \u00b7 '+learn.title+' \u27f6')
-        + '</button></div></div>';
-    } else {
-      html += '<div class="mode-note" data-directions>Nothing is due; the whole ladder is mastered. Well done.</div>';
-    }
-
+        + (due.length===1 ? `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions.</p>` : `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions each, interleaved.</p>`)
+        + '<div class="venn-submit-row"><button class="submit-btn" id="prog-start">Start Today\u2019s Review \u27f6</button></div>';
+    } else html += '<p>Nothing is due today.</p>';
+    html += '<div id="course-waits"></div>';
     if(gpProg){
       const upcoming = SETS
         .map(s=>({s, r:gpProg.sets[s.id]}))
         .filter(o=>o.r && o.r.masteredOn && o.r.nextDue && o.r.nextDue>t)
         .sort((a,b)=> a.r.nextDue<b.r.nextDue ? -1 : 1);
       if(upcoming.length){
-        html += '<div class="section-label">Coming Reviews</div><div class="prog-agenda">'
+        html += '<details class="prog-coming"><summary>Coming reviews</summary><div class="prog-agenda">'
           + upcoming.map(o=>`<div class="prog-agenda-row"><span>${gpNiceDate(o.r.nextDue)}</span><span>${ROMAN[o.s.id]} · ${o.s.title} (box ${o.r.box})</span></div>`).join('')
-          + '</div>';
+          + '</div></details>';
       }
     }
-
-    const groups = GP.ACTS.map(a=>({label:a.label, ids:a.ids, key:a.key}));
-    let artMarked = false, advMarked = false;
-    html += groups.map(g=>{
-      const adv = g.key.charAt(0)==='v';
-      let mark = '';
-      if(!adv && !artMarked){
-        artMarked = true;
-        mark = `<p class="part">part one</p><h2 class="part-heading part-head">Logic as an Art</h2>`;
-      }
-      if(adv && !advMarked){
-        advMarked = true;
-        const src = document.querySelector('#actblk-adv .part-divider');
-        mark = src ? src.outerHTML : '';
-      }
-      const rows = g.ids.map(id=>{
-        const s = SETS.find(x=>x.id===id), st = gpStateOf(id);
-        const chip = {locked:'Locked', learning:'Learning', passed:'Passed', mastered:'Mastered', lapsed:'Lapsed'}[st];
-        let detail = '';
-        if(st==='locked'){
-          detail = 'opens once you pass '+gpGateLabel(id);
-        } else if(st==='mastered' || st==='lapsed'){
-          const r = gpProg.sets[id];
-          detail = '★ · '+(gpIsDue(id) ? 'review due today' : 'box '+r.box+' · next '+gpNiceDate(r.nextDue));
-        } else if(st==='passed'){
-          let d = 'passed Level III; reach Level V for mastery';
-          if(gpProg && gpProg.sets[id]){
-            const q = gpProg.sets[id].history.filter(h=>h.diff>=GP.MIN_DIFF).slice(-GP.MASTERY_WINDOW);
-            if(q.length) d += ' ('+q.filter(h=>h.correct).length+'/'+q.length+' at V)';
-          }
-          detail = d;
-        } else if(gpTracking() && gpProg && gpProg.sets[id]){
-          const q = gpProg.sets[id].history.filter(h=>h.diff>=GP.UNLOCK_DIFF).slice(-GP.MASTERY_WINDOW);
-          if(q.length) detail = q.filter(h=>h.correct).length+' of last '+q.length+' at Level III+';
-        }
-        return `<div class="prog-row ${st}"><span class="prog-num">${ROMAN[id]}</span>`
-          + `<span class="prog-title">${s.title}</span>`
-          + `<span class="prog-state st-${st}">${chip}</span>`
-          + `<span class="prog-detail">${detail}</span></div>`;
-      }).join('');
-      return mark + `<div class="section-label">${g.label}</div><div class="prog-ladder">${rows}</div>`;
-    }).join('');
-
+    html += '</div>';
     $('prog-body').innerHTML = html;
     const st = $('prog-start');
-    if(st) st.onclick = startTodaySession;
+    if(st) st.onclick = ()=>{ courseActive = true; startTodaySession(); };
+    renderCourse();
   }
 
   /* ---------------- export / import ---------------- */
@@ -7390,11 +7453,278 @@ if(typeof document!=='undefined'){
     rd.readAsText(f);
   };
 
+  /* ================================================================
+     DIRECTED COURSE OF STUDY: the course page (Dec 2026).
+     The home page, on this path, shows only its top part, the course settings, and Start / Resume the course.
+     The course page shows, from the top: a small tracking line, Due today, What you have studied so far,
+     a quotation, and Continue the course (named for the next step); beside them a rail with one node per
+     section, and below them the Course contents (gray until reached; what is finished can be opened again
+     as free practice, which records nothing).
+     The order is the order of the home page. A study deck is finished when its last card is finished (the
+     Recitation Tablet's record), and it reopens at the card left; an exercise is finished when it is passed
+     at Level III, and an exercise never keeps a position. Next skips an exercise that needs answers on
+     another day to pass (or to be mastered), and it returns the next day.
+     Record: gpProg.course = { v:1, startedAt, decks:{id:date}, log:[{d, k, id}], cohort:null, milestones:[] }
+     (in the same synced record as the rest of the course). The log, the cohort, and the milestones are for later use.
+     Text: course-text.js (What you have studied so far); quotations: course-quotes.js.
+     ================================================================ */
+  var courseActive = false;   /* on the course: Return from a step comes back to the course page */
+  var courseRedo = false;     /* a step opened again from the contents: free practice, nothing recorded */
+  const COURSE_ACT_DECK = {a1:'act1', a2:'act2', a3:'act3'};
+  const COURSE_SHORT = {intro:'Introduction', a1:'First Act', a2:'Second Act', a3:'Third Act', a4:'Ad Demonstrationem',
+    a6:'Dialectica', a5:'Rhetorica', a7:'Sophistica', v1:'Science: First Act', v2:'Science: Second Act', v3:'Science: Third Act'};
+  function courseChunks(){
+    const chunks = [{key:'intro', label:'Introduction · The Art of Reasoning',
+      items:[{k:'d', d:METHOD_DECK}, {k:'d', d:STUDY_DECKS.find(d=>d.id==='logic')}]}];
+    GP.ACTS.forEach(a=>{
+      const items = [];
+      if(COURSE_ACT_DECK[a.key]) items.push({k:'d', d:STUDY_DECKS.find(d=>d.id===COURSE_ACT_DECK[a.key])});
+      ADVANCED_DECKS.filter(d=>d.group===a.key).forEach(d=>items.push({k:'d', d:d}));
+      a.ids.forEach(id=>{ const s = SETS.find(x=>x.id===id); if(s) items.push({k:'s', s:s}); });
+      chunks.push({key:a.key, label:a.label, items:items});
+    });
+    chunks.forEach(c=>{ c.short = COURSE_SHORT[c.key] || c.label; c.items.forEach(it=>{ it.chunk = c; }); });
+    return chunks;
+  }
+  function courseRec(){ return gpProg && gpProg.course ? gpProg.course : null; }
+  function courseStarted(){ return !!(gpProg && ((gpProg.course && gpProg.course.startedAt) || Object.keys(gpProg.sets||{}).length)); }
+  function courseLog(k, id){
+    const c = courseRec(); if(!c || !gpTracking()) return;
+    c.log = c.log || [];
+    c.log.push({d:gpToday(), k:k, id:id});
+    if(c.log.length>500) c.log.splice(0, c.log.length-500);
+  }
+  function courseDeckFinished(id){
+    const c = courseRec();
+    if(c && gpTracking() && !courseRedo){
+      c.decks = c.decks || {};
+      if(!c.decks[id]){ c.decks[id] = gpToday(); courseLog('deck', id); gpSave(); }
+    }
+  }
+  function cDeckDone(d){ const c = courseRec(); return !!((c && c.decks && c.decks[d.id]) || (d.id!=='method' && studyDeckFinished(d.id))); }
+  function cDeckDate(d){
+    const c = courseRec();
+    if(c && c.decks && c.decks[d.id]) return c.decks[d.id];
+    try{ const st = courseStore().decks[d.id]; if(st && st.doneAt) return gpDateStr(new Date(st.doneAt)); }catch(e){}
+    return '';
+  }
+  function cDeckOpen(d, chunk){
+    if(d.gate) return !advLocked(d);
+    if(chunk.key==='intro') return true;
+    const a = GP.ACTS.find(x=>x.key===chunk.key);
+    return !a || actOpen(a);
+  }
+  /* answers on one day only: the record would meet the test with one more day */
+  function cWaits(id){
+    const r = gpProg && gpProg.sets && gpProg.sets[id];
+    if(!r || !r.history) return false;
+    const passed = gpEverPassed(id);
+    if(passed && r.masteredOn) return false;
+    const q = r.history.filter(h=>h.diff >= (passed ? GP.MIN_DIFF : GP.UNLOCK_DIFF)).slice(-GP.MASTERY_WINDOW);
+    if(q.length < GP.MASTERY_WINDOW) return false;
+    const ok = q.filter(h=>h.correct).length, days = new Set(q.map(h=>h.date)).size;
+    return ok >= (passed ? GP.MASTERY_CORRECT : GP.UNLOCK_CORRECT) && days < GP.MASTERY_DAYS && q.every(h=>h.date===gpToday());
+  }
+  function cItemState(it){
+    if(it.k==='d') return cDeckDone(it.d) ? 'done' : (cDeckOpen(it.d, it.chunk) ? 'open' : 'locked');
+    const st = gpStateOf(it.s.id);
+    if(st==='mastered' || st==='lapsed') return 'mastered';
+    if(st==='passed') return 'passed';
+    return st==='locked' ? 'locked' : 'open';
+  }
+  function cTitle(it){ return it.k==='d' ? 'Study: '+it.d.title : 'Exercise: '+it.s.title; }
+  function cNext(chunks){
+    const all = [].concat(...chunks.map(c=>c.items));
+    const first = all.find(it=>cItemState(it)==='open' && !(it.k==='s' && cWaits(it.s.id)));
+    if(first) return {it:first};
+    const mast = all.find(it=>it.k==='s' && cItemState(it)==='passed' && !cWaits(it.s.id));
+    if(mast) return {it:mast, mastery:true};
+    const wait = all.find(it=>it.k==='s' && cWaits(it.s.id));
+    return wait ? {wait:wait} : null;
+  }
+  function cLaunch(it, redo){
+    courseRedo = !!redo;
+    courseActive = true;
+    if(it.k==='d') openStudy(it.d, !redo);
+    else beginSet(it.s);
+  }
+  function cEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function cPlain(s){ return String(s==null?'':s).replace(/<[^>]*>/g,''); }
+  function cList(a){ return a.length<=1 ? (a[0]||'') : a.length===2 ? a[0]+' and '+a[1] : a.slice(0,-1).join(', ')+', and '+a[a.length-1]; }
+  const C_NUM = ['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+  function cCount(n, one, many){ return (n<C_NUM.length ? C_NUM[n] : String(n)) + ' ' + (n===1 ? one : many); }
+
+  /* ---- What you have studied so far ---- */
+  function cSummary(chunks, next){
+    const T = window.ARS_COURSE_TEXT || {decks:{}, sets:{}};
+    const all = [].concat(...chunks.map(c=>c.items));
+    const done = [];
+    all.forEach((it, order)=>{
+      const st = cItemState(it);
+      if(it.k==='d' && st==='done') done.push({it, order, date:cDeckDate(it.d), t:T.decks[it.d.id]});
+      if(it.k==='s' && (st==='passed' || st==='mastered')){
+        const r = gpProg.sets[it.s.id];
+        done.push({it, order, date:(st==='mastered' ? r.masteredOn : r.passedOn) || '', t:T.sets[it.s.id], mastered:st==='mastered'});
+      }
+    });
+    const decks = done.filter(x=>x.it.k==='d' && x.it.d.id!=='method');
+    const sets = done.filter(x=>x.it.k==='s');
+    const nMast = sets.filter(x=>x.mastered).length;
+    const nDecks = all.filter(it=>it.k==='d' && it.d.id!=='method').length, nSets = all.filter(it=>it.k==='s').length;
+    if(!decks.length && !sets.length){
+      return {short:'Nothing has been recorded yet. The course begins with the method of study and with what logic is.',
+        long:'<p>Nothing has been recorded yet. The course begins with the method of study (reading, recitation, and exercises), then the study of what logic is, and then the first act of the mind, simple apprehension, with its four exercises.</p>'};
+    }
+    const recent = done.slice().sort((a,b)=> (a.date<b.date?1:a.date>b.date?-1:b.order-a.order));
+    /* the small print names the latest four of each, in the order of the course */
+    const sh = arr => arr.slice(0,4).sort((a,b)=>a.order-b.order).map(x=>x.t ? x.t.short : cPlain(x.it.k==='d'?x.it.d.title:x.it.s.title));
+    let short = '';
+    const rd = recent.filter(x=>x.it.k==='d' && x.it.d.id!=='method'), rs = recent.filter(x=>x.it.k==='s');
+    if(rd.length) short += 'You have studied ' + cList(sh(rd).concat(rd.length>4 ? [cCount(rd.length-4,'other section','other sections')] : [])) + '.';
+    if(rs.length){
+      const passed = sh(rs).concat(rs.length>4 ? [cCount(rs.length-4,'other exercise','other exercises')] : []);
+      short += (short ? ' ' : '') + 'You have passed the exercises on ' + cList(passed) + (nMast ? ', with ' + cCount(nMast,'exercise','exercises') + ' mastered at Level V' : '') + '.';
+    }
+    short = short.charAt(0).toUpperCase() + short.slice(1);
+    let long = '<p>' + 'So far ' + cCount(decks.length, 'study section of '+nDecks+' has', 'study sections of '+nDecks+' have') + ' been finished, and '
+      + cCount(sets.length, 'exercise of '+nSets+' has', 'exercises of '+nSets+' have') + ' been passed at Level III'
+      + (nMast ? ', ' + cCount(nMast, 'of them', 'of them') + ' mastered at Level V' : '') + '.';
+    const chunkNow = next && (next.it || next.wait) ? (next.it || next.wait).chunk : null;
+    const chunksDone = chunks.filter(c=>c.items.length && c.items.every(it=>['done','passed','mastered'].includes(cItemState(it))));
+    if(chunksDone.length) long += ' ' + cList(chunksDone.map(c=>c.short)) + (chunksDone.length===1 ? ' is' : ' are') + ' complete.';
+    long += '</p><p>';
+    long += recent.slice(0,4).map(x=>{
+      if(!x.t) return '';
+      if(x.it.k==='d') return x.t.review;
+      return x.t.review + ' (' + cPlain(x.it.s.title) + (x.mastered ? ', mastered at Level V' : ', passed at Level III') + '.)';
+    }).filter(Boolean).join(' ');
+    long += '</p>';
+    if(chunkNow) long += '<p>The course is now in ' + cEsc(chunkNow.label) + '.</p>';
+    return {short, long};
+  }
+
+  /* ---- the quotation of the day ---- */
+  function cQuote(){
+    const Q = window.ARS_QUOTES || [];
+    if(!Q.length) return null;
+    const p = gpToday().split('-').map(Number);
+    const day = Math.floor(Date.UTC(p[0], p[1]-1, p[2]) / 86400000);
+    return Q[((day % Q.length) + Q.length) % Q.length];
+  }
+
+  /* ---- the course page ---- */
+  function renderCourse(){
+    const host = $('course-page'); if(!host) return;
+    const chunks = courseChunks();
+    const next = gpTracking() ? cNext(chunks) : cNext(chunks);
+    const curChunk = next ? (next.it || next.wait).chunk : null;
+    /* rail */
+    const rail = $('course-rail');
+    rail.innerHTML = '<ol class="cr-list">' + chunks.map(c=>{
+      const fin = c.items.length && c.items.every(it=>['done','passed','mastered'].includes(cItemState(it)));
+      const cls = fin ? 'cr-done' : (c===curChunk ? 'cr-now' : 'cr-later');
+      const said = fin ? 'finished' : (c===curChunk ? 'current section' : 'not yet reached');
+      return `<li class="cr-node ${cls}"><span class="cr-dot" aria-hidden="true"></span><span class="cr-lbl">${cEsc(c.short)}</span><span class="sr-only">, ${said}</span></li>`;
+    }).join('') + '</ol>';
+    /* What you have studied so far */
+    const sum = cSummary(chunks, next);
+    $('course-summary').innerHTML =
+      `<button type="button" class="cs-btn" id="cs-btn" aria-expanded="false" aria-controls="cs-more">
+         <span class="cs-title">What you have studied so far</span>
+         <span class="cs-short">${cEsc(sum.short)}</span>
+         <span class="cs-caret" aria-hidden="true">▾</span>
+       </button>
+       <div class="cs-more" id="cs-more" hidden>${sum.long}</div>`;
+    $('cs-btn').onclick = ()=>{
+      const m = $('cs-more'), open = m.hidden;
+      m.hidden = !open; $('cs-btn').setAttribute('aria-expanded', String(open));
+    };
+    /* quotation */
+    const q = cQuote(), qb = $('course-quote');
+    if(q){
+      qb.innerHTML = `<blockquote class="cq-text">${cEsc(q.text)}</blockquote>
+        <figcaption class="cq-by">${cEsc(q.author)}<span class="cq-work">, ${cEsc(q.work)}</span></figcaption>`;
+      qb.hidden = false;
+    } else qb.hidden = true;
+    /* Continue the course */
+    const cont = $('course-continue');
+    let ch = '<div class="cc-label">Continue the course</div>';
+    if(next && next.it){
+      const it = next.it;
+      let sub = '';
+      if(it.k==='d'){
+        const pl = deckPlaces()[it.d.id];
+        if(pl && pl.card>0 && pl.card<it.d.deck.length) sub = 'This study resumes at card ' + (pl.card+1) + ' of ' + it.d.deck.length + '.';
+      } else if(next.mastery) sub = 'Every open exercise is passed. This one is next to master at Level V.';
+      ch += `<button type="button" class="cc-btn" id="cc-btn">${cEsc(cPlain(cTitle(it)))} <span aria-hidden="true">⟶</span></button>`
+        + (sub ? `<p class="cc-sub">${cEsc(sub)}</p>` : '');
+    } else if(next && next.wait){
+      ch += `<p class="cc-sub">${cEsc(cPlain(next.wait.s.title))} needs answers on another day to ${gpEverPassed(next.wait.s.id)?'be mastered':'pass'}, so it returns tomorrow. Nothing else is open today.</p>`;
+    } else {
+      ch += '<p class="cc-sub">Every exercise of the course is mastered. Its reviews return in Due today.</p>';
+    }
+    if(next && next.wait && next.it){ /* nothing: the waiting set is named in Due today */ }
+    cont.innerHTML = ch;
+    if($('cc-btn')) $('cc-btn').onclick = ()=>cLaunch(next.it, false);
+    /* exercises waiting for another day, named under Due today */
+    const waits = SETS.filter(s=>cWaits(s.id));
+    const wn = $('course-waits');
+    if(wn){
+      wn.innerHTML = waits.length ? '<p class="cd-wait">' + cEsc(cList(waits.map(s=>s.title))) + (waits.length>1?' need':' needs') + ' answers on another day before '
+        + (waits.length>1?'they count':'it counts') + ', so ' + (waits.length>1?'they return':'it returns') + ' tomorrow.</p>' : '';
+    }
+    /* Course contents */
+    const list = $('cc-list');
+    list.innerHTML = chunks.map(c=>`<div class="ct-group"><div class="ct-head">${cEsc(c.label)}</div><ul class="ct-items">`
+      + c.items.map((it, i)=>{
+        const st = cItemState(it), isNext = next && next.it===it;
+        const chip = {done:'Studied', passed:'Passed', mastered:'Mastered ★', open:'', locked:''}[st] || '';
+        const kind = it.k==='d' ? 'Study' : 'Exercise ' + ROMAN[it.s.id];
+        const title = cEsc(cPlain(it.k==='d' ? it.d.title : it.s.title));
+        const key = c.key + ':' + i;
+        if(st==='done' || st==='passed' || st==='mastered' || isNext)
+          return `<li><button type="button" class="ct-item ct-${isNext?'next':'done'}" data-ct="${key}"><span class="ct-kind">${kind}</span><span class="ct-title">${title}</span><span class="ct-chip">${isNext?'Next':chip}</span></button></li>`;
+        return `<li><span class="ct-item ct-later" aria-disabled="true"><span class="ct-kind">${kind}</span><span class="ct-title">${title}</span><span class="ct-chip">${st==='open' && it.k==='s' && cWaits(it.s.id) ? 'Tomorrow' : 'Not yet reached'}</span></span></li>`;
+      }).join('') + '</ul></div>').join('');
+    list.querySelectorAll('[data-ct]').forEach(b=>{
+      b.onclick = ()=>{
+        const [ck, i] = b.dataset.ct.split(':'), c = chunks.find(x=>x.key===ck), it = c.items[+i];
+        cLaunch(it, !(next && next.it===it));
+      };
+    });
+  }
+  function courseStart(){
+    if(!gpProg){
+      gpProg = {schemaVersion:GP.SCHEMA, settings:{trackingEnabled:true}, sets:{}};
+      try{
+        const existing = JSON.parse(gpGet(GP.STORAGE_KEY) || 'null');
+        if(existing && existing.recite && typeof existing.recite==='object') gpProg.recite = existing.recite;
+      }catch(e){}
+    } else gpProg.settings.trackingEnabled = true;
+    gpProg.course = gpProg.course || {v:1, decks:{}, log:[], cohort:null, milestones:[]};
+    if(!gpProg.course.startedAt) gpProg.course.startedAt = gpToday();
+    gpSave();
+    courseActive = true;
+    renderProgress(); show('scr-progress');
+  }
+  function courseHomeButton(){
+    const b = $('btn-progress'); if(!b) return;
+    b.innerHTML = (courseStarted() ? 'Resume the course' : 'Start the course') + ' <span aria-hidden="true">⟶</span>';
+    document.body.classList.toggle('course-home', gpPath==='guided');
+  }
+
   /* ---------------- wiring & first paint ---------------- */
   $('path-free').onclick = ()=>setPath('practice');
   $('path-guided').onclick = ()=>setPath('guided');
-  $('btn-progress').onclick = ()=>{ renderProgress(); show('scr-progress'); };
-  $('prog-back').onclick = ()=>show('scr-home');
+  $('btn-progress').onclick = ()=>{
+    if(!courseStarted() || !gpProg) courseStart();
+    else { courseActive = true; renderProgress(); show('scr-progress'); }
+  };
+  $('prog-back').onclick = ()=>{ courseActive = false; show('scr-home'); };
+  $('cc-toggle').onclick = ()=>{
+    const l = $('cc-list'), open = l.hidden;
+    l.hidden = !open; $('cc-toggle').setAttribute('aria-expanded', String(open));
+  };
   window.__arsStudyDecks = STUDY_DECKS;
   window.__arsAdvancedDecks = ADVANCED_DECKS;
 
@@ -7416,9 +7746,9 @@ if(typeof document!=='undefined'){
     }
     const PATH_EXPL = {
       practice: 'Free Practice opens any exercise at will, at the level chosen above, and keeps no record of those exercises.',
-      guided: 'The Guided Path opens the exercises act by act, judges when each is passed and mastered, and brings them back for spaced review. Its record is kept only in this browser.'
+      guided: 'The directed course of study leads through the studies and exercises in order, act by act, judges when each exercise is passed and mastered, and brings them back for spaced review. Its record is kept only in this browser.'
     };
-    const GUIDED_LEVEL = 'The Guided Path sets the level for each exercise, and reviews run at Level V, so the level applies to Free Practice only.';
+    const GUIDED_LEVEL = 'The directed course of study sets the level for each exercise, and reviews run at Level V, so the level applies to Free Practice only.';
     const menus = {};
     let open = null;
     function close(focusBtn){
@@ -7510,9 +7840,9 @@ if(typeof document!=='undefined'){
       pick: v=>{ state.diff = v; syncDiffRow(); }
     });
     make('path', {
-      options: ()=>[{value:'practice', label:'Free Practice'},{value:'guided', label:'Guided Path'}],
+      options: ()=>[{value:'practice', label:'Free Practice'},{value:'guided', label:'Directed course of study'}],
       isOn: v=>v===gpPath,
-      text: ()=> gpPath==='guided' ? 'Guided Path' : 'Free Practice',
+      text: ()=> gpPath==='guided' ? 'Course of study' : 'Free Practice',
       pick: v=>{ if(v!==gpPath) setPath(v); }
     });
     function renderStartChoices(){

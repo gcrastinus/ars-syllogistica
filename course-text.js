@@ -1,0 +1,77 @@
+/* Directed course of study: the text of "What you have studied so far" (course page).
+   Each study deck and each exercise has two fragments:
+     short   a phrase for the small print under the title ("what logic is and what its parts are")
+     review  one or two sentences that restate the doctrine, for the expanded paragraph
+   The page puts them together from the record: the decks finished, and the exercises passed (Level III)
+   or mastered (Level V). The level clause is added by the page, so the fragments do not name a level.
+   The wording follows the descriptions on the home page. Plain statements; no praise words. */
+window.ARS_COURSE_TEXT = {
+  decks: {
+    method: { short:'the method of the course',
+      review:'The course is studied in three steps: careful reading of each lesson, recitation of the lesson from memory, and practice with the exercises.' },
+    logic: { short:'what logic is and what its parts are',
+      review:'Logic is the art that directs the act of reason itself, so that we proceed in order, with ease, and without error. It is both an art and a science, its instrument is Aristotle’s Organon, and its parts are demonstration, dialectic, rhetoric, poetics, and the study of fallacies.' },
+    act1: { short:'simple apprehension (the first act of the mind)',
+      review:'In the first act the mind grasps what a thing is. Words signify concepts and concepts represent things; the concept is expressed by the term, and a term has a comprehension (what it includes) and an extension (what it applies to).' },
+    act2: { short:'judgment (the second act of the mind)',
+      review:'In the second act the mind affirms or denies one thing of another, and what it forms is the proposition. A proposition has quality and quantity, so there are four forms, A, E, I, and O, which stand to one another on the square of opposition.' },
+    act3: { short:'reasoning (the third act of the mind)',
+      review:'In the third act the mind moves from what it knows to what it does not yet know. The syllogism has three terms and two premises, and the middle term joins the other two; an argument may be valid, sound, or demonstrative, and induction reasons from particulars.' },
+    'adv-pred': { short:'the predicables in depth',
+      review:'The predicables are second intentions, that is, relations the mind finds among its concepts. The tree of Porphyry runs from the highest genus through the subaltern genera to the lowest species.' },
+    'adv-cat': { short:'the categories in depth',
+      review:'Names are univocal, equivocal, derivative, or analogous. Being is not a genus, and so the categories are the highest kinds, not species of one kind; the four kinds of opposition and the senses of prior and simultaneous complete the account.' },
+    'adv-defdiv': { short:'how definitions are found',
+      review:'A definition is found by Aristotle’s four questions and by division in order, as Plato divides to find the angler. Some things cannot strictly be defined, and definition through the causes is where definition and demonstration meet.' },
+    'adv-supp': { short:'supposition (what a term stands for)',
+      review:'Supposition is what a term stands for in a proposition: material or formal, simple or personal, and among the personal kinds singular, determinate, distributive, merely confused, and collective. A change of supposition is one way an argument breaks.' },
+    'adv-opp': { short:'opposition and conversion in depth',
+      review:'Contradiction is the strongest opposition. Necessary and contingent matter, singular propositions, and future contingents each add to the square, and conversion rests on the supposition of the terms.' },
+    'adv-modp': { short:'the modal proposition in depth',
+      review:'A modal proposition has a mode and a dictum, and each has its own quantity and quality. A modal may be read of what is said (the composite sense) or of the thing (the divided sense), a distinction St. Thomas uses often.' },
+    'adv-comp': { short:'compound and exponible propositions',
+      review:'Some propositions are made of propositions: the copulative, disjunctive, conjunctive, and conditional, and the causal and adversative. Others look simple but hide a compound, such as the exclusive, the exceptive, and the reduplicative.' },
+    'adv-fig': { short:'the figures and moods',
+      review:'The figure of a syllogism is set by the place of the middle term, and the mood by the forms of its propositions. Each figure has its own rules and use, and the first figure is the figure of science.' },
+    'adv-red': { short:'reduction of the imperfect moods',
+      review:'The letters in the names of the moods tell how an imperfect mood is reduced to the first figure: by simple conversion, by conversion by limitation, by transposition, or by reduction to the impossible.' },
+    'adv-mods': { short:'the modal syllogism in depth',
+      review:'In the first figure a necessary major premise with a plain minor gives a necessary conclusion, but the reverse mixture fails. The necessity of the consequence is distinguished from the necessity of the consequent.' },
+    'adv-carg': { short:'compound arguments',
+      review:'The epicheirema, the polysyllogism, and the sorites join several syllogisms in one argument. The dilemma has three rules, and there are three ways of answering it.' },
+    'adv-ind': { short:'induction and example',
+      review:'Induction has no middle term, and it concludes about a nature, not a collection. It is complete or incomplete, and reasoning by resemblance and by analogy stand beside it.' },
+    'adv-dem': { short:'demonstration',
+      review:'Demonstrative premises are true, first, immediate, better known, prior, and causes of the conclusion. A demonstration of the fact goes through an effect or a remote cause, and a demonstration of the reasoned fact goes through the proper cause.' },
+    'adv-fal': { short:'the fallacies in depth',
+      review:'After De fallaciis, the six fallacies in the words come from three kinds of multiplicity, and there are seven outside the words. Every fallacy is, in the end, an ignorance of what a refutation is.' }
+  },
+  sets: {
+    1:  { short:'the predicables', review:'The five predicables are the ways a general term is said of a subject: genus, species, difference, property, and accident.' },
+    2:  { short:'the categories', review:'The ten categories are the highest kinds: substance, and the nine accidents of quantity, quality, relation, action, passion, when, where, posture, and having.' },
+    3:  { short:'division', review:'A good division covers the whole, does not overlap, puts in only what belongs to the whole, and sorts on a single basis.' },
+    4:  { short:'definition', review:'A good definition fits its object exactly, is clear, is not circular, says what a thing is rather than what it is not, and is brief.' },
+    5:  { short:'diagramming propositions', review:'On a Venn diagram a universal proposition shades what it declares empty, and a particular proposition places an × where something is.' },
+    6:  { short:'opposition, equipollence, and conversion', review:'The square of opposition carries truth and falsity from one proposition to another, and each proposition has its contradictory, equipollent, converse, obverse, and contrapositive.' },
+    7:  { short:'the modal propositions', review:'There are four modes, the necessary, the impossible, the possible, and the contingent, and the modal propositions have their own square and their own equipollences.' },
+    8:  { short:'diagramming syllogisms', review:'A valid syllogism can be drawn on three circles, so that we see that the conclusion is already contained in the premises.' },
+    9:  { short:'syllogistic form in the abstract', review:'The validity of a syllogism depends on its form alone, and schematic letters let us judge that form by itself.' },
+    10: { short:'syllogistic form in the concrete', review:'In ordinary terms the same rule holds: a syllogism is valid or invalid by its form, whether its premises are true or false.' },
+    11: { short:'drawing the conclusion', review:'From two premises in standard form we can say what conclusion follows, or that nothing follows.' },
+    12: { short:'the conjunctive and disjunctive syllogism', review:'The conjunctive syllogism concludes only by denying through affirming; the disjunctive concludes by affirming through denying, and by denying through affirming only when it is strict.' },
+    13: { short:'the hypothetical syllogism', review:'The conditional has two lawful moods, affirming the antecedent and denying the consequent, and two fallacies, affirming the consequent and denying the antecedent.' },
+    14: { short:'the mixed consequence', review:'When conditional, conjunctive, and disjunctive premises are mixed, the same moods decide what follows about the subject.' },
+    15: { short:'arguments in ordinary speech', review:'An argument in ordinary speech has a syllogism in it, and we find that syllogism before we judge its validity.' },
+    16: { short:'the modal syllogism', review:'In a modal syllogism the conclusion follows the weaker premise in quality and quantity, and in mode the course follows Aristotle’s rule for the first figure.' },
+    17: { short:'the chain of syllogisms', review:'In a chain of syllogisms each conclusion becomes a premise of the next, so one invalid link makes the whole chain invalid.' },
+    18: { short:'the matter and the form', review:'An argument proves its conclusion only when its form is valid and its premises are in fact true.' },
+    19: { short:'the enthymeme', review:'An enthymeme leaves a premise unsaid, and the unsaid premise is often where the argument is weakest.' },
+    20: { short:'dialectic', review:'Dialectic reasons from what is probable, that is, what seems so to everyone, or to most, or to the wise, and it finds its arguments in the topics.' },
+    21: { short:'the fallacies', review:'Every fallacy has two causes, what makes it look sound and what makes it fail; six fallacies come from the words and seven from outside them.' },
+    22: { short:'supposition', review:'A term in a proposition may stand for the word itself, for the nature as known, or for individuals, and an argument fails when a term changes what it stands for.' },
+    23: { short:'compound and exponible propositions', review:'Each compound proposition has its own conditions of truth and its own contradictory, and an exponible is resolved into the propositions it contains.' },
+    24: { short:'figures, moods, and reduction', review:'Each syllogism has a figure and a mood, and the name of an imperfect mood tells how it is reduced to the first figure.' },
+    25: { short:'compound arguments', review:'A dilemma holds only when it keeps its rules, and a sorites must keep the rules of the syllogisms it contains.' },
+    26: { short:'demonstration', review:'A demonstration of the reasoned fact goes through the proper cause; a demonstration of the fact goes through an effect or a remote cause; and an argument that is only probable is not a demonstration.' }
+  }
+};
