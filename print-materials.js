@@ -69,7 +69,8 @@
 #pm-controls .pm-empty{font-style:italic; color:var(--ink-soft, #5a4a38); padding:8px 2px}
 #pm-paper{display:none; max-width:800px; margin:0 auto 60px; background:#fff; color:#111; padding:40px 48px;
   font-family:Georgia, 'Times New Roman', serif; font-size:14.5px; line-height:1.5; box-shadow:0 4px 24px rgba(0,0,0,.15)}
-#pm-paper.show{display:block}
+/* the pages are prepared off screen: they are seen only in the print dialog, and cleared after it closes */
+@media screen{ #pm-paper.show{display:block; position:absolute; left:-10000px; top:0; width:800px; visibility:hidden} }
 #pm-paper *{color:inherit}
 #pm-paper .pm-title{font-family:var(--display, Georgia, serif); font-weight:400; font-size:26px; margin:0 0 2px; line-height:1.2}
 #pm-paper .pm-meta{font-size:12.5px; color:#555; margin:0 0 14px}
@@ -129,7 +130,7 @@
   body.pm-printing > *:not(#pm-root){display:none !important}
   body.pm-printing #pm-root{position:static !important; overflow:visible !important; background:#fff !important}
   body.pm-printing #pm-controls{display:none !important}
-  body.pm-printing #pm-paper{display:block !important; box-shadow:none; margin:0; padding:0; max-width:none}
+  body.pm-printing #pm-paper{display:block !important; position:static !important; visibility:visible !important; width:auto !important; box-shadow:none; margin:0; padding:0; max-width:none}
   body.pm-printing #pm-paper .pm-foot{display:block; position:fixed; left:0; right:0; bottom:-0.5in; text-align:center;
     font-family:var(--text, Georgia, serif); font-weight:300; font-size:9.5pt; color:#999; letter-spacing:.02em}
 }`;
@@ -281,6 +282,8 @@
   }
   function endPrint() {
     if (document.body.classList.contains('pm-printing') && cfg.afterPrint) try { cfg.afterPrint(); } catch (e) { console.warn(e); }
+    const box = root && root.querySelector('#pm-paper');
+    if (box) { box.classList.remove('show'); box.innerHTML = ''; }
     document.body.classList.remove('pm-printing');
     if (wasDark) { document.body.classList.add('dark'); wasDark = false; }
     const st = document.getElementById('pm-page');
