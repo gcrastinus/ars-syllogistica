@@ -16,7 +16,8 @@
 
    Optional wording and hooks, for a course whose materials are not study decks (Elementa):
      title, buttonText, subtitle, deckHeading (the list), deckSheet (the printed sheet), questionsLabel
-     (null: no study-question choice), studyQHeading, countLabel (null: no count field), levelLabel,
+     (null: no study-question choice), studyQHeading, countLabel (null: no count field), levelLabel, multiLevels (true: the levels are
+     checkboxes, several may be chosen, and draw receives an array of the chosen values in list order),
      exNote, delegate (a selector: any button matching it opens the screen, for pages drawn again and
      again), beforePrint and afterPrint (called around printing, e.g. to set the light theme).
 
@@ -197,6 +198,9 @@
           <label${W.countLabel ? '' : ' hidden'}>${esc(W.countLabel || '')}<input type="number" id="pm-n" min="1" max="40" value="10"></label>
           <label id="pm-level-wrap">${esc(W.levelLabel)}<select id="pm-level"></select></label>
         </div>
+        <div id="pm-levels-multi" hidden><div class="pm-grp">${esc(W.levelLabel)}</div>
+          <div class="pm-mini"><button type="button" data-all="lvl">Select all</button><button type="button" data-none="lvl">Clear</button></div>
+          <div id="pm-levels-list"></div></div>
       </section>
       <div class="pm-go">
         <button type="button" class="pm-print" id="pm-print">Print</button>
@@ -225,7 +229,13 @@
     root.querySelector('#pm-ex').innerHTML = rowsHtml(cat.exercises, 'ex');
     root.querySelector('#pm-decks-sec').hidden = cfg.noDecks === true;
     const lw = root.querySelector('#pm-level-wrap'), ls = root.querySelector('#pm-level');
-    if (cat.levels && cat.levels.length) {
+    const lm = root.querySelector('#pm-levels-multi');
+    lm.hidden = true;
+    if (cfg.multiLevels && cat.levels && cat.levels.length) {
+      lw.hidden = true;
+      lm.hidden = false;
+      root.querySelector('#pm-levels-list').innerHTML = cat.levels.map(l => `<label class="pm-row"><input type="checkbox" data-kind="lvl" data-level="${esc(l.v)}"${String(l.v) === String(cat.level) ? ' checked' : ''}><span>${esc(l.label)}</span></label>`).join('');
+    } else if (cat.levels && cat.levels.length) {
       lw.hidden = false;
       ls.innerHTML = cat.levels.map(l => `<option value="${esc(l.v)}"${String(l.v) === String(cat.level) ? ' selected' : ''}>${esc(l.label)}</option>`).join('');
     } else lw.hidden = true;
@@ -336,7 +346,9 @@
     if (!decks.length && !exs.length) { status('Choose at least one item to print.', true); return; }
     const withQ = !!W.questionsLabel && root.querySelector('#pm-withq').checked;
     const n = W.countLabel ? Math.max(1, Math.min(40, +root.querySelector('#pm-n').value || 10)) : 1;
-    const level = root.querySelector('#pm-level').value;
+    const multi = !!(cfg.multiLevels && cat.levels && cat.levels.length);
+    const level = multi ? [...root.querySelectorAll('#pm-levels-list input:checked')].map(i => i.dataset.level) : root.querySelector('#pm-level').value;
+    if (multi && exs.length && !level.length) { status('Choose at least one kind of exercise.', true); return; }
     const btn = root.querySelector('#pm-print');
     btn.disabled = true;
     status('Preparing the pages…');
@@ -380,7 +392,7 @@
         exq += '</ol>';
         keyEx += '</ol>';
       }
-      const levelLabel = cat.levels && cat.levels.length ? ((cat.levels.find(l => String(l.v) === String(level)) || {}).label || '') : '';
+      const levelLabel = multi ? '' : cat.levels && cat.levels.length ? ((cat.levels.find(l => String(l.v) === String(level)) || {}).label || '') : '';
       let paper = '';
       if (study) paper += `<div class="pm-sheet"><div class="pm-title">${esc(cfg.app)} · ${esc(W.deckSheet)}</div><div class="pm-meta">${date}</div>${study}</div>`;
       if (exq) paper += `<div class="pm-sheet${study ? ' pm-break' : ''}"><div class="pm-title">${esc(cfg.app)} · Exercises</div><div class="pm-meta">${[date, levelLabel].filter(Boolean).join(' · ')}</div>
