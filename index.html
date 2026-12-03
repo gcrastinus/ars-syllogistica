@@ -8019,6 +8019,10 @@ if(typeof document!=='undefined'){
     if(document.readyState==='loading') window.addEventListener('DOMContentLoaded', go); else setTimeout(go, 0);
   }
 
+  /* Print study decks and exercises (print-materials.js, print-logica.js): what the print screen needs from this script. */
+  window.__arsPrint = {SETS, LEADINS, METHOD_DECK, STUDY_DECKS, ADVANCED_DECKS, DIFF, ROMAN,
+    guided: ()=>gpPath==='guided', setOpen: id=>!guidedLocked(id), deckOpen: d=>!advLocked(d),
+    level: ()=>state.diff, mode: ()=>state.mode};
   setPath(gpPath, false);   /* reflect stored choice; write nothing for new visitors */
   window.renderStartChoices && window.renderStartChoices();
 
@@ -8030,6 +8034,8 @@ if(typeof document!=='undefined'){
 <script src="recitation-adapter.js?v=20261119tu"></script>
 <script src="recitation.js?v=20261127hide"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
+<script src="print-materials.js?v=20261203pm2"></script>
+<script src="print-logica.js?v=20261203pm"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
 <script>
