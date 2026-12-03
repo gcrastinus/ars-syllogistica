@@ -1053,8 +1053,8 @@ body.dark .recite-confirm{background:rgba(0, 0, 0, .5)}
   .recite-print-point div{flex:1; min-width:0; font-size:12pt; line-height:1.45}
 }
 
-/* The Recitation Tablet button shows only on the homepage; below 1100px the page starts below it. */
-@media (max-width:1100px){ body:not(.off-home) .wrap{padding-top:118px} }
+/* The Recitation Tablet button shows only on the homepage; below 900px the page starts below it. */
+@media (max-width:900px){ body:not(.off-home) .wrap{padding-top:118px} }
 @media (max-width:640px){ body.recite-nudge .wrap{padding-top:300px} }
 
 /* Oct 2026 mockup. Later rules of equal weight replace the older chrome. */
@@ -1400,7 +1400,7 @@ html[data-font="copperplate"] :is(#recite-overlay, #recite-sheet){color:var(--in
 .recite-done{font-weight:600; border-color:var(--ink)}
 .syllogism .therefore, .chain-wrap .chain-line.concl .therefore{color:var(--ink)}
 a{color:var(--accent)}
-@media (max-width:1100px){
+@media (max-width:900px){
   .wrap{padding-top:118px}
   body.off-home .wrap{padding-top:76px}
 }
