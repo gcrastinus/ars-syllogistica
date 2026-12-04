@@ -801,7 +801,7 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
 .recite-kind-note, .recite-show-msg, #recite-done-msg{flex:0 0 auto; width:100%; margin:0}
 
 
-/* Initial Study / Study for Mastery: on a wide tablet the two buttons sit to the right of the topic selector;
+/* Brief Outline / Full Study / Mastery: on a wide tablet the three buttons sit to the right of the topic selector;
    the selector shrinks and a long title wraps to two lines. Whole-section rows have no chooser and keep a full-width selector. */
 .recite-pick-row{
   display:flex; flex-wrap:wrap; align-items:stretch; gap:6px 10px;
@@ -842,6 +842,8 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
   border-color:var(--gold-soft);
 }
 .recite-kind-btn:disabled{opacity:.48; cursor:default}
+/* Brief Outline with no lines yet: kept in the row, dashed, and named "not yet written" in the note beneath. */
+.recite-kind-btn.is-unwritten{border-style:dashed}
 .recite-kind-short{display:none}
 .recite-kind-note{
   flex:0 0 auto; width:100%; margin:0;
@@ -874,8 +876,8 @@ body.dark .recite-overlay{background:rgba(0, 0, 0, .62)}
   .recite-kind{gap:0}
   .recite-kind-btn, .recite-show-btn{min-height:36px; padding:6px 10px; font-size:14px}
   .recite-kind-btn + .recite-kind-btn{margin-left:-1px}
-  #recite-kind-initial{border-top-right-radius:0; border-bottom-right-radius:0}
-  #recite-kind-mastery{border-top-left-radius:0; border-bottom-left-radius:0}
+  .recite-kind-btn:not(:last-child){border-top-right-radius:0; border-bottom-right-radius:0}
+  .recite-kind-btn:not(:first-child){border-top-left-radius:0; border-bottom-left-radius:0}
 }
 /* Phones and very narrow tablets: keep the selector full width so a long title can use two lines,
    and put the compact Initial / Mastery control on a short row beneath. */
@@ -2139,7 +2141,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
     <path class="tab-stylus-end" d="M61.24 36.47 L55.59 40.35 L54.81 38.85 Z"/>
   </svg>
 </button>
-<button type="button" id="recite-callout" class="recite-callout" hidden><span class="recite-callout-x" aria-hidden="true">×</span>You have finished <span id="recite-callout-name"></span>. The best way to continue toward mastery is to set out the whole subject yourself, then check your account against the Study for Mastery.</button>
+<button type="button" id="recite-callout" class="recite-callout" hidden><span class="recite-callout-x" aria-hidden="true">×</span>You have finished <span id="recite-callout-name"></span>. The best way to continue toward mastery is to set out the whole subject yourself, then check your account against the Full Study.</button>
 <div class="wrap">
 
   <!-- ============ HOME ============ -->
@@ -2625,16 +2627,20 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         </div>
         <div class="recite-kind-bar" id="recite-kind-bar">
           <div class="recite-kind" id="recite-kind" hidden role="group" aria-label="Kind of recitation">
-            <button type="button" class="btn recite-kind-btn" id="recite-kind-initial" aria-pressed="true" aria-label="Initial Study">
-              <span class="recite-kind-full">Initial Study</span>
-              <span class="recite-kind-short" aria-hidden="true">Initial</span>
+            <button type="button" class="btn recite-kind-btn" id="recite-kind-brief" aria-pressed="false" disabled aria-label="Brief Outline">
+              <span class="recite-kind-full">Brief Outline</span>
+              <span class="recite-kind-short" aria-hidden="true">Brief</span>
             </button>
-            <button type="button" class="btn recite-kind-btn" id="recite-kind-mastery" aria-pressed="false" disabled aria-label="Study for Mastery">
-              <span class="recite-kind-full">Study for Mastery</span>
+            <button type="button" class="btn recite-kind-btn" id="recite-kind-initial" aria-pressed="true" aria-label="Full Study">
+              <span class="recite-kind-full">Full Study</span>
+              <span class="recite-kind-short" aria-hidden="true">Full</span>
+            </button>
+            <button type="button" class="btn recite-kind-btn" id="recite-kind-mastery" aria-pressed="false" disabled aria-label="Mastery">
+              <span class="recite-kind-full">Mastery</span>
               <span class="recite-kind-short" aria-hidden="true">Mastery</span>
             </button>
           </div>
-          <button type="button" class="btn recite-show-btn" id="recite-see" aria-label="Show the Initial Study">Show <span aria-hidden="true">›</span></button>
+          <button type="button" class="btn recite-show-btn" id="recite-see" aria-label="Show the Full Study">Show <span aria-hidden="true">›</span></button>
         </div>
       <div class="recite-actions" id="recite-actions">
         <button type="button" class="btn" id="recite-print" hidden>Print</button>
@@ -2646,12 +2652,12 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         <div class="recite-options-list" id="recite-options-list" role="menu" hidden></div>
       </div>
       </div>
-      <p class="recite-kind-note" id="recite-kind-note" hidden>Opens after you finish the Initial Study</p>
+      <p class="recite-kind-note" id="recite-kind-note" hidden>Mastery opens after you finish the Full Study.</p>
       <p class="recite-show-msg" id="recite-show-msg" role="status" hidden></p>
-      <p class="recite-note" id="recite-done-msg" role="status" hidden>Study for Mastery is now available.</p>
+      <p class="recite-note" id="recite-done-msg" role="status" hidden>Mastery is now available.</p>
 
     </div>
-    <p class="recite-note" id="recite-note" data-directions hidden>Write the Initial Study first and later do the Study for Mastery.</p>
+    <p class="recite-note" id="recite-note" data-directions hidden>Write the Full Study first and later the Mastery recitation.</p>
     <div class="recite-columns" id="recite-columns">
       <textarea id="recite-text" class="recite-text" aria-label="Recitation" spellcheck="true" disabled></textarea>
       <div id="recite-full" class="recite-full" hidden></div>
@@ -4593,13 +4599,17 @@ if(typeof document!=='undefined'){
     if(at > 0) navSetReached('s:'+d.id, at);
     orientOpen(d.deck, d.title, 'Study', null, at);
   }
+  /* The note on a deck's last card, with the button that opens the recitation. */
+  const RECITE_END_NOTE = 'Recite this lesson now: write down, in order, everything you can remember of it, then press Show to compare your account with the Full Study. If you have already begun, add to what you wrote.';
   /* Recitation notes (recite-notes.js): in a study deck with a recitation outline, about every fourth card and on the last. */
   function orientNoteHTML(){
     if(!orientStudyId || orientStudyId==='method' || rev || !window.ReciteNotes) return '';
     const d = navStudyDeck(orientStudyId);
     if(!d || !Array.isArray(d.recitation) || !d.recitation.length) return '';
     const n = orientDeck.length;
-    if(orientIdx === n-1) return ReciteNotes.noteHTML('end');
+    /* The last card opens the deck's recitation on Full Study (Timothy, 4 Dec 2026). */
+    if(orientIdx === n-1) return ReciteNotes.noteHTML('end', RECITE_END_NOTE)
+      + (typeof window.__reciteOpen==='function' ? '<div class="orient-retry-row deck-recite-row"><button class="back-btn deck-recite-btn" type="button" id="orient-recite">Recite this lesson</button></div>' : '');
     if(ReciteNotes.breaks(n, i=>!!orientDeck[i].q).indexOf(orientIdx) < 0) return '';
     if(typeof window.__reciteEarly==='function') window.__reciteEarly(orientStudyId);
     return ReciteNotes.noteHTML('mid');
@@ -4736,6 +4746,11 @@ if(typeof document!=='undefined'){
       renderOrient(); window.scrollTo(0, 0);
     };
     if($('lead-skip-top')) $('lead-skip-top').onclick = leadStart;
+    if($('orient-recite')) $('orient-recite').onclick = ()=>{
+      const id = orientStudyId; if(!id) return;
+      if(!rev && orientDeck) deckPlaceSet(id, orientIdx);
+      window.__reciteOpen(id);
+    };
     if(q && !orientCardOpen()){
       setOrientNav(orientContBtn(false)+orientHint(true));
       orientBindOpts(answerOrient);
@@ -7483,6 +7498,10 @@ if(typeof document!=='undefined'){
       a.ids.forEach(id=>{ const s = SETS.find(x=>x.id===id); if(s) items.push({k:'s', s:s}); });
       chunks.push({key:a.key, label:a.label, items:items});
     });
+    /* After a deck with a Full Study comes its recitation, a step of its own (Timothy, 4 Dec 2026). */
+    chunks.forEach(c=>{
+      c.items = [].concat(...c.items.map(it=>(it.k==='d' && it.d && it.d.id!=='method' && ARS.reciteStepFor && ARS.reciteStepFor(it.d.id)) ? [it, {k:'r', d:it.d}] : [it]));
+    });
     chunks.forEach(c=>{ c.short = COURSE_SHORT[c.key] || c.label; c.items.forEach(it=>{ it.chunk = c; }); });
     return chunks;
   }
@@ -7526,13 +7545,21 @@ if(typeof document!=='undefined'){
     return ok >= (passed ? GP.MASTERY_CORRECT : GP.UNLOCK_CORRECT) && days < GP.MASTERY_DAYS && q.every(h=>h.date===gpToday());
   }
   function cItemState(it){
+    /* the recitation of a deck: open once the deck is finished, done once Full Study has been written and shown */
+    if(it.k==='r') return ARS.reciteTried && ARS.reciteTried(it.d.id) ? 'done' : (cDeckDone(it.d) ? 'open' : 'locked');
     if(it.k==='d') return cDeckDone(it.d) ? 'done' : (cDeckOpen(it.d, it.chunk) ? 'open' : 'locked');
     const st = gpStateOf(it.s.id);
     if(st==='mastered' || st==='lapsed') return 'mastered';
     if(st==='passed') return 'passed';
     return st==='locked' ? 'locked' : 'open';
   }
-  function cTitle(it){ return it.k==='d' ? 'Study: '+it.d.title : 'Exercise: '+it.s.title; }
+  function cTitle(it){ return it.k==='r' ? 'Recite: '+it.d.title : it.k==='d' ? 'Study: '+it.d.title : 'Exercise: '+it.s.title; }
+  const RECITE_STEP_SUB = 'The Recitation Tablet opens on the Full Study. Write down everything you remember of this study, at least 15 words, then press Show and compare. The course goes on once you have done this. Mastery is not required.';
+  /* the tablet closed: the course page shows the recitation step as done */
+  document.addEventListener('recite:closed', ()=>{
+    const scr = $('scr-progress');
+    if(courseActive && gpPath==='guided' && scr && scr.classList.contains('active')) renderCourse();
+  });
   function cNext(chunks){
     const all = [].concat(...chunks.map(c=>c.items));
     const first = all.find(it=>cItemState(it)==='open' && !(it.k==='s' && cWaits(it.s.id)));
@@ -7545,7 +7572,8 @@ if(typeof document!=='undefined'){
   function cLaunch(it, redo){
     courseRedo = !!redo;
     courseActive = true;
-    if(it.k==='d') openStudy(it.d, !redo);
+    if(it.k==='r'){ if(typeof window.__reciteOpen==='function') window.__reciteOpen(it.d.id); }
+    else if(it.k==='d') openStudy(it.d, !redo);
     else beginSet(it.s);
   }
   function cEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -7655,7 +7683,8 @@ if(typeof document!=='undefined'){
       if(it.k==='d'){
         const pl = deckPlaces()[it.d.id];
         if(pl && pl.card>0 && pl.card<it.d.deck.length) sub = 'This study resumes at card ' + (pl.card+1) + ' of ' + it.d.deck.length + '.';
-      } else if(next.mastery) sub = 'Every open exercise is passed. This one is next to master at Level V.';
+      } else if(it.k==='r') sub = RECITE_STEP_SUB;
+      else if(next.mastery) sub = 'Every open exercise is passed. This one is next to master at Level V.';
       ch += `<button type="button" class="cc-btn" id="cc-btn">${cEsc(cPlain(cTitle(it)))} <span aria-hidden="true">⟶</span></button>`
         + (sub ? `<p class="cc-sub">${cEsc(sub)}</p>` : '');
     } else if(next && next.wait){
@@ -7678,9 +7707,9 @@ if(typeof document!=='undefined'){
     list.innerHTML = chunks.map(c=>`<div class="ct-group"><div class="ct-head">${cEsc(c.label)}</div><ul class="ct-items">`
       + c.items.map((it, i)=>{
         const st = cItemState(it), isNext = next && next.it===it;
-        const chip = {done:'Studied', passed:'Passed', mastered:'Mastered ★', open:'', locked:''}[st] || '';
-        const kind = it.k==='d' ? 'Study' : 'Exercise ' + ROMAN[it.s.id];
-        const title = cEsc(cPlain(it.k==='d' ? it.d.title : it.s.title));
+        const chip = it.k==='r' ? (st==='done' ? 'Recited' : '') : ({done:'Studied', passed:'Passed', mastered:'Mastered ★', open:'', locked:''}[st] || '');
+        const kind = it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise ' + ROMAN[it.s.id];
+        const title = cEsc(cPlain(it.k!=='s' ? it.d.title : it.s.title));
         const key = c.key + ':' + i;
         if(st==='done' || st==='passed' || st==='mastered' || isNext)
           return `<li><button type="button" class="ct-item ct-${isNext?'next':'done'}" data-ct="${key}"><span class="ct-kind">${kind}</span><span class="ct-title">${title}</span><span class="ct-chip">${isNext?'Next':chip}</span></button></li>`;
@@ -8032,7 +8061,7 @@ if(typeof document!=='undefined'){
 <script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261119tu"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=20261127hide"></script>
+<script src="recitation.js?v=20261204rs"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261203pm4"></script>
 <script src="print-logica.js?v=20261203pm"></script>

@@ -37,9 +37,18 @@
   Saved progress from before Quick: once (recitations.quickMigrated), every deck item already present is a Full
   recitation, and it is marked Quick done too (quickDoneAt from revealedAt, or lastRecitedAt, or the time of migration).
   The whole-section recitations have no Quick: they are Full only, as before.
-  The topic list shows one row per deck (plain title). Initial Study and Study for Mastery are chosen inside the tablet.
-  "Done" on Initial Study unlocks Study for Mastery in the chooser only; the tablet stays on the revealed Initial Study.
+  The topic list shows one row per deck (plain title). Brief Outline, Full Study, and Mastery are chosen inside the tablet.
+  "Done" on Full Study unlocks Mastery in the chooser only; the tablet stays on the revealed Full Study.
   Quick needs the same minimum of writing as Full (15 words, every word counted).
+  Names shown to the student (Timothy, 4 Dec 2026): Quick is "Full Study", Full is "Mastery", and a third, optional kind,
+  "Brief Outline" (the core distinctions and their definitions only), sits first, to the left. The storage keys are
+  unchanged (quick, full), so saved progress is kept. Brief is keyed 'brief:<deck>' in the menu, and its attempt is kept
+  inside the deck's item as items[deck].brief, like Quick; it opens nothing and does not move the schedule. Its lines
+  come from deck.brief or window.__arsBriefRecitations[deck]; while a deck has none, the button stays in the row,
+  disabled and marked "not yet written". Mastery still opens only after "Done" on Full Study. Brief locks nothing.
+  The Course of Study (the course page) makes the recitation of a finished deck a step of its own: ARS.reciteStepFor(id) says
+  whether the deck has one, ARS.reciteTried(id) whether the student has written at least the minimum in Full Study and
+  pressed Show, and window.__reciteOpen(id) opens the tablet on that deck's Full Study.
 
   A later print view sets record.text beside record.groups. Each point's text is the outline line,
    and checked is the box as the student left it. The line is copied when the outline is opened,
@@ -121,6 +130,28 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   ARS.reciteMinimum = reciteMinimum;
   ARS.reciteIsDue = reciteIsDue;
 
+  /* The Course of Study's recitation step (the course page). A deck has the step when it has a Full Study
+     (its Quick lines), which is what the step opens on. Read before the deck file is loaded. */
+  function stepLines(id){
+    const d = ARS.decks && ARS.decks[id];
+    if (d && Array.isArray(d.quick) && d.quick.length) return d.quick;
+    const raw = (root.__arsQuickRecitations || {})[id];
+    return Array.isArray(raw) ? raw : [];
+  }
+  ARS.reciteStepFor = function (id){
+    if (!id || String(id).indexOf('section:') === 0) return false;
+    return stepLines(id).length > 0;
+  };
+  /* Tried: the student has written the minimum in Full Study and pressed Show at least once (or recited the deck
+     before Full Study existed, or recited its Mastery). The writing is not checked against the outline. */
+  ARS.reciteTried = function (id){
+    if (typeof courseStore !== 'function') return false;
+    const store = courseStore();
+    const it = store && store.recitations && store.recitations.items && store.recitations.items[id];
+    if (!it) return false;
+    return !!(it.lastRecitedAt || it.quickDoneAt || (it.quick && (it.quick.revealedAt || it.quick.record)));
+  };
+
   if (typeof document === 'undefined' || typeof courseStore !== 'function') return;
 
   function bag(){
@@ -186,7 +217,20 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   }
 
   function isQuickKey(key){ return typeof key === 'string' && key.indexOf('quick:') === 0; }
-  function baseId(key){ return isQuickKey(key) ? key.slice(6) : key; }
+  function isBriefKey(key){ return typeof key === 'string' && key.indexOf('brief:') === 0; }
+  /* A kind of a deck (Brief Outline or Full Study), not the deck's Mastery. */
+  function isSubKey(key){ return isQuickKey(key) || isBriefKey(key); }
+  function baseId(key){ return isSubKey(key) ? key.slice(6) : key; }
+  /* Brief Outline lines: deck.brief, or window.__arsBriefRecitations[id]. None are written yet (4 Dec 2026). */
+  function briefLines(id){
+    if (typeof id === 'string' && id.indexOf('section:') === 0) return [];
+    const d = ARS.decks && ARS.decks[id];
+    if (!d) return [];
+    if (Array.isArray(d.brief) && d.brief.length) return d.brief;
+    const raw = (root.__arsBriefRecitations || {})[id];
+    return Array.isArray(raw) ? raw.map(q => (typeof q === 'string' ? q : q && q.html)).filter(Boolean) : [];
+  }
+  function hasBrief(id){ return briefLines(id).length > 0; }
   function hasQuick(id){
     if (typeof id === 'string' && id.indexOf('section:') === 0) return false;   /* whole sections: Full only */
     const d = ARS.decks && ARS.decks[id];
@@ -204,6 +248,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     const id = baseId(key);
     if (!canRecite(id)) return false;
     if (isQuickKey(key)) return hasQuick(id);
+    if (isBriefKey(key)) return hasQuick(id) && hasBrief(id);
     return hasOutline(id) && quickDone(id);
   }
 
@@ -220,7 +265,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   }
 
   function labelHTML(key){
-    if (isQuickKey(key)) return labelHTML(baseId(key));
+    if (isSubKey(key)) return labelHTML(baseId(key));
     if (key.indexOf('section:') === 0){
       const sec = (ARS.structure || []).find(s => s.id === key.slice(8));
       return sec ? sectionWholeLabel(sec) : key;
@@ -252,11 +297,12 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   }
 
   function ensureItem(key){
-    if (isQuickKey(key)){
+    if (isSubKey(key)){
       const host = ensureItem(baseId(key));
-      if (!host.quick || typeof host.quick !== 'object') host.quick = { text:'', locked:false, revealedAt:null, groups:null, record:null };
-      if (typeof host.quick.text !== 'string') host.quick.text = '';
-      return host.quick;
+      const slot = isBriefKey(key) ? 'brief' : 'quick';
+      if (!host[slot] || typeof host[slot] !== 'object') host[slot] = { text:'', locked:false, revealedAt:null, groups:null, record:null };
+      if (typeof host[slot].text !== 'string') host[slot].text = '';
+      return host[slot];
     }
     const items = bag().items;
     if (!items[key]) items[key] = blankItem();
@@ -278,6 +324,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     if (!keyOpen(key)) return null;
     const d = ARS.decks[baseId(key)];
     if (isQuickKey(key)) return [{ deck: d.id, title: d.title, points: d.quick }];
+    if (isBriefKey(key)) return [{ deck: d.id, title: d.title, points: briefLines(d.id) }];
     return [{ deck: d.id, title: d.title, points: d.recitation }];
   }
 
@@ -330,16 +377,19 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   const full = document.getElementById('recite-full');
   const columns = document.getElementById('recite-columns');
   const doneBtn = document.getElementById('recite-done');
-  const SEE_INITIAL = 'Show the Initial Study';
-  const SEE_MASTERY = 'Show the Study for Mastery';
+  const SEE_INITIAL = 'Show the Full Study';
+  const SEE_MASTERY = 'Show the Mastery outline';
+  const SEE_BRIEF = 'Show the Brief Outline';
   const kindBar = document.getElementById('recite-kind-bar');
   const showMsg = document.getElementById('recite-show-msg');
-  const NOTE_INITIAL_FIRST = 'Write the Initial Study first and later do the Study for Mastery.';
-  const NOTE_MASTERY_LOCKED = 'Opens after you finish the Initial Study';
-  const DONE_OPEN_MSG = 'Study for Mastery is now available.';
+  const NOTE_INITIAL_FIRST = 'Write the Full Study first and later the Mastery recitation.';
+  const NOTE_MASTERY_LOCKED = 'Mastery opens after you finish the Full Study.';
+  const NOTE_BRIEF_MISSING = 'Brief Outline: not yet written.';
+  const DONE_OPEN_MSG = 'Mastery is now available.';
   const kindBox = document.getElementById('recite-kind');
   const kindInitial = document.getElementById('recite-kind-initial');
   const kindMastery = document.getElementById('recite-kind-mastery');
+  const kindBrief = document.getElementById('recite-kind-brief');
   const kindNote = document.getElementById('recite-kind-note');
   let fullAsked = false;   // kept so older notes stay hidden; the chooser carries the lock note
   let selectedKey = '';
@@ -363,23 +413,25 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function currentItem(){
     if (!selectedKey) return null;
-    if (isQuickKey(selectedKey)){
+    if (isSubKey(selectedKey)){
       const host = bag().items[baseId(selectedKey)];
-      return host && host.quick ? host.quick : null;
+      const slot = isBriefKey(selectedKey) ? 'brief' : 'quick';
+      return host && host[slot] ? host[slot] : null;
     }
     return bag().items[selectedKey] || null;
   }
-  function minimumFor(key, groups){ return isQuickKey(key) ? quickMinimum(groups) : reciteMinimum(groups); }
+  function minimumFor(key, groups){ return isSubKey(key) ? quickMinimum(groups) : reciteMinimum(groups); }
   /* The menu and the tablet name the two recitations of a deck that has a Quick one. */
   function menuName(key){
     return labelHTML(key);
   }
   function kindLabel(key){
-    return isQuickKey(key) ? 'Initial Study' : 'Study for Mastery';
+    if (isBriefKey(key)) return 'Brief Outline';
+    return isQuickKey(key) ? 'Full Study' : 'Mastery';
   }
-  /* A menu row is the deck or section id. Open the kind last chosen (or last recited), else Initial Study. */
+  /* A menu row is the deck or section id. Open the kind last chosen (or last recited), else Full Study. */
   function resolveMenuKey(key){
-    if (!key || isQuickKey(key) || key.indexOf('section:') === 0 || !hasQuick(key)) return key;
+    if (!key || isSubKey(key) || key.indexOf('section:') === 0 || !hasQuick(key)) return key;
     const last = bag().lastKey || '';
     if (baseId(last) === key && keyOpen(last)) return last;
     const host = bag().items[key];
@@ -435,7 +487,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
         seeBtn.setAttribute('aria-pressed', 'true');
       } else {
         seeBtn.innerHTML = SEE_HTML;
-        seeBtn.setAttribute('aria-label', quick ? SEE_INITIAL : SEE_MASTERY);
+        seeBtn.setAttribute('aria-label', isBriefKey(selectedKey) ? SEE_BRIEF : (quick ? SEE_INITIAL : SEE_MASTERY));
         seeBtn.setAttribute('aria-pressed', 'false');
       }
     } else {
@@ -523,9 +575,19 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     const id = baseId(selectedKey);
     const open = quickDone(id);
     const onInitial = isQuickKey(selectedKey);
+    const onBrief = isBriefKey(selectedKey);
+    const briefOn = hasBrief(id);
+    if (kindBrief){
+      kindBrief.setAttribute('aria-pressed', onBrief ? 'true' : 'false');
+      kindBrief.disabled = !briefOn;
+      kindBrief.classList.toggle('is-unwritten', !briefOn);
+      kindBrief.setAttribute('aria-label', briefOn ? 'Brief Outline' : 'Brief Outline, not yet written');
+      if (briefOn) kindBrief.removeAttribute('title');
+      else kindBrief.setAttribute('title', NOTE_BRIEF_MISSING);
+    }
     if (kindInitial) kindInitial.setAttribute('aria-pressed', onInitial ? 'true' : 'false');
     if (kindMastery){
-      kindMastery.setAttribute('aria-pressed', onInitial ? 'false' : 'true');
+      kindMastery.setAttribute('aria-pressed', (onInitial || onBrief) ? 'false' : 'true');
       kindMastery.disabled = !open;
       if (open){
         kindMastery.removeAttribute('title');
@@ -536,8 +598,11 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       }
     }
     if (kindNote){
-      kindNote.textContent = NOTE_MASTERY_LOCKED;
-      kindNote.hidden = open;
+      const parts = [];
+      if (kindBrief && !briefOn) parts.push(NOTE_BRIEF_MISSING);
+      if (!open) parts.push(NOTE_MASTERY_LOCKED);
+      kindNote.textContent = parts.join(' ');
+      kindNote.hidden = !parts.length;
     }
     if (doneMsg) doneMsg.textContent = DONE_OPEN_MSG;
   }
@@ -629,11 +694,12 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       renderMenu(true);
       let pick = want;
       /* A deck with a Quick recitation opens on the kind last recited, or on Quick if neither has been. */
-      if (pick && !isQuickKey(pick) && pick.indexOf('section:') !== 0 && hasQuick(pick)){
+      if (pick && !isSubKey(pick) && pick.indexOf('section:') !== 0 && hasQuick(pick)){
         const host = bag().items[pick];
         if (!host || !host.lastRecitedAt || host.lastKind === 'quick') pick = 'quick:' + pick;
       }
       /* Full not yet open: offer Quick instead. */
+      if (pick && isBriefKey(pick) && !keyOpen(pick)) pick = 'quick:' + baseId(pick);
       if (pick && !keyOpen(pick) && keyOpen('quick:' + pick)) pick = 'quick:' + pick;
       if (pick && keyOpen(pick)){
         selectedKey = pick;
@@ -661,9 +727,18 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     const opener = document.getElementById('recite-open');
     if (opener) opener.focus();
     if (was && window.Nav) Nav.layerClosed('recite');
+    /* The course page redraws its recitation step. */
+    if (was) document.dispatchEvent(new CustomEvent('recite:closed'));
   }
 
   document.getElementById('recite-open').addEventListener('click', () => openOverlay());
+  /* The course's recitation step and the button on a deck's last card open the deck on Full Study
+     (on Mastery only where the deck has no Full Study). The deck may be recited before it is finished. */
+  root.__reciteOpen = function (id){
+    if (!id) return;
+    if (!isUnlocked(id) && typeof root.__reciteEarly === 'function') root.__reciteEarly(id);
+    openOverlay(root.ARS.reciteStepFor(id) ? 'quick:' + id : id);
+  };
   document.getElementById('recite-close').addEventListener('click', closeOverlay);
   overlay.addEventListener('click', e => { if (e.target === overlay) closeOverlay(); });
 
@@ -834,6 +909,14 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     }));
     item.locked = true;
     item.revealedAt = Date.now();
+    if (isBriefKey(selectedKey)){
+      /* Brief Outline is optional: it keeps its own attempt and opens nothing. */
+      item.record = { text: item.text, revealedAt: item.revealedAt, groups: item.groups };
+      clearTimeout(saveTimer);
+      save();
+      paint();
+      return;
+    }
     if (isQuickKey(selectedKey)){
       /* Quick and Full share one schedule, on the deck's own item: the latest recitation of either kind sets it. */
       item.record = { text: item.text, revealedAt: item.revealedAt, groups: item.groups };
@@ -867,7 +950,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     if (!host.quickDoneAt) host.quickDoneAt = Date.now();
     clearTimeout(saveTimer);
     save();
-    /* Done unlocks Study for Mastery in the chooser; the tablet stays on the revealed Initial Study. */
+    /* Done unlocks Mastery in the chooser; the tablet stays on the revealed Full Study. */
     justOpened = selectedKey;
     renderMenu(true);
     paint();
@@ -888,10 +971,23 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     }
     choose('quick:' + id, true);
   });
+  if (kindBrief) kindBrief.addEventListener('click', () => {
+    const id = selectedKey ? baseId(selectedKey) : '';
+    if (!id || !hasBrief(id)) return;
+    if (isBriefKey(selectedKey)){
+      const item = currentItem();
+      if (item && item.locked && modelHiddenKeys.has(selectedKey)){
+        modelHiddenKeys.delete(selectedKey);
+        paint();
+      }
+      return;
+    }
+    choose('brief:' + id, true);
+  });
   if (kindMastery) kindMastery.addEventListener('click', () => {
     const id = selectedKey ? baseId(selectedKey) : '';
     if (!id || !quickDone(id)) return;
-    if (!isQuickKey(selectedKey) && selectedKey === id){
+    if (!isSubKey(selectedKey) && selectedKey === id){
       const item = currentItem();
       if (item && item.locked && modelHiddenKeys.has(selectedKey)){
         modelHiddenKeys.delete(selectedKey);
@@ -987,7 +1083,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
 
   /* Lesson list: as wide as the longest title, with a cap and ellipsis, so it no longer
-     stretches to the Initial Study button. Print and Start a new recitation sit on that
+     stretches to the kind buttons. Print and Start a new recitation sit on that
      freed line; when the line is crowded they fold into Options. The Show / Hide button
      and the kind buttons stay on the line. (Timothy, 27 Nov 2026) */
   const toolsRow = document.getElementById('recite-tools-row') || document.querySelector('.recite-tools-row') || document.querySelector('.recite-tools');
@@ -1003,7 +1099,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function secondaryButtons(){
     /* Print, New, and Done fold into Options when the line is crowded.
-       Initial Study / Study for Mastery / Hide stay on the line. */
+       Brief Outline / Full Study / Mastery / Hide stay on the line. */
     return [printBtn, newBtn, doneBtn].filter(Boolean);
   }
 
