@@ -173,6 +173,21 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     return r;
   }
 
+  /* The recitation step belongs to decks finished after it came in (Timothy, 4 Dec 2026). The first load of this
+     version records the time in recitations.stepSince; a deck finished before then (its doneAt is earlier, or it has
+     none) has no Recite step in the Course of Study and does not hold Continue. ARS.reciteStepNew(id) is true for a
+     deck finished since then. */
+  (function stepSinceOnce(){
+    const b = bag();
+    if (!b.stepSince){ b.stepSince = Date.now(); save(); }
+  })();
+  ARS.reciteStepNew = function (id){
+    const decks = courseStore().decks;
+    const st = decks && decks[id];
+    const since = bag().stepSince;
+    return !!(st && st.done && st.doneAt && since && st.doneAt >= since);
+  };
+
   function studies(){
     const out = [];
     (ARS.structure || []).forEach(sec => {
@@ -221,7 +236,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   /* A kind of a deck (Brief Outline or Full Study), not the deck's Mastery. */
   function isSubKey(key){ return isQuickKey(key) || isBriefKey(key); }
   function baseId(key){ return isSubKey(key) ? key.slice(6) : key; }
-  /* Brief Outline lines: deck.brief, or window.__arsBriefRecitations[id]. None are written yet (4 Dec 2026). */
+  /* Brief Outline lines: deck.brief, or window.__arsBriefRecitations[id] (recitation-brief.js, written 4 Dec 2026). */
   function briefLines(id){
     if (typeof id === 'string' && id.indexOf('section:') === 0) return [];
     const d = ARS.decks && ARS.decks[id];
@@ -433,7 +448,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   function resolveMenuKey(key){
     if (!key || isSubKey(key) || key.indexOf('section:') === 0 || !hasQuick(key)) return key;
     const last = bag().lastKey || '';
-    if (baseId(last) === key && keyOpen(last)) return last;
+    if (baseId(last) === key && keyOpen(last) && !isBriefKey(last)) return last;
     const host = bag().items[key];
     if (quickDone(key) && host && host.lastKind === 'full') return key;
     return 'quick:' + key;
@@ -698,8 +713,9 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
         const host = bag().items[pick];
         if (!host || !host.lastRecitedAt || host.lastKind === 'quick') pick = 'quick:' + pick;
       }
+      /* Full Study is the default view: the tablet never reopens on the Brief Outline by itself (Timothy, 4 Dec 2026). */
+      if (pick && isBriefKey(pick)) pick = 'quick:' + baseId(pick);
       /* Full not yet open: offer Quick instead. */
-      if (pick && isBriefKey(pick) && !keyOpen(pick)) pick = 'quick:' + baseId(pick);
       if (pick && !keyOpen(pick) && keyOpen('quick:' + pick)) pick = 'quick:' + pick;
       if (pick && keyOpen(pick)){
         selectedKey = pick;

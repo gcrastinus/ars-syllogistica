@@ -4796,11 +4796,18 @@ if(typeof document!=='undefined'){
       if(orientLead) leadStart();
       else {
         const finished = orientStudyId;
+        const firstTime = !!finished && !studyDeckFinished(finished);
+        const redo = courseRedo;
         if(finished) deckPlaceSet(finished, 0);
         if(finished && gpPath==='guided') courseDeckFinished(finished);
         orientStudyId = null;
         if(finished && finished!=='method' && typeof reciteDeckFinished==='function') reciteDeckFinished(finished);
         show('scr-home');
+        /* In the Course of Study, finishing a deck for the first time opens its recitation on the course page, on Full
+           Study (Timothy, 4 Dec 2026). If the student has already written a Full Study, Continue is already open. */
+        const fd = finished && navStudyDeck(finished);
+        if(firstTime && !redo && fd && gpPath==='guided' && courseActive && cReciteStep(fd) && typeof window.__reciteOpen==='function')
+          setTimeout(()=>window.__reciteOpen(finished), 0);
       }
       return;
     }
@@ -7500,7 +7507,7 @@ if(typeof document!=='undefined'){
     });
     /* After a deck with a Full Study comes its recitation, a step of its own (Timothy, 4 Dec 2026). */
     chunks.forEach(c=>{
-      c.items = [].concat(...c.items.map(it=>(it.k==='d' && it.d && it.d.id!=='method' && ARS.reciteStepFor && ARS.reciteStepFor(it.d.id)) ? [it, {k:'r', d:it.d}] : [it]));
+      c.items = [].concat(...c.items.map(it=>(it.k==='d' && it.d && it.d.id!=='method' && cReciteStep(it.d)) ? [it, {k:'r', d:it.d}] : [it]));
     });
     chunks.forEach(c=>{ c.short = COURSE_SHORT[c.key] || c.label; c.items.forEach(it=>{ it.chunk = c; }); });
     return chunks;
@@ -7519,6 +7526,12 @@ if(typeof document!=='undefined'){
       c.decks = c.decks || {};
       if(!c.decks[id]){ c.decks[id] = gpToday(); courseLog('deck', id); gpSave(); }
     }
+  }
+  /* A deck has its Recite step when it has a Full Study, unless it was finished before the step came in
+     (ARS.reciteStepNew, recitation.js): those decks keep no step and do not hold Continue (Timothy, 4 Dec 2026). */
+  function cReciteStep(d){
+    if(!(ARS.reciteStepFor && ARS.reciteStepFor(d.id))) return false;
+    return !cDeckDone(d) || !ARS.reciteStepNew || ARS.reciteStepNew(d.id);
   }
   function cDeckDone(d){ const c = courseRec(); return !!((c && c.decks && c.decks[d.id]) || (d.id!=='method' && studyDeckFinished(d.id))); }
   function cDeckDate(d){
@@ -8060,8 +8073,9 @@ if(typeof document!=='undefined'){
 </script>
 <script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261119tu"></script>
+<script src="recitation-brief.js?v=20261204bo"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=20261204rs"></script>
+<script src="recitation.js?v=20261204bo"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261203pm4"></script>
 <script src="print-logica.js?v=20261203pm"></script>

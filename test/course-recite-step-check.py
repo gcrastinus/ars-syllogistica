@@ -3,8 +3,10 @@
    python3 test/course-recite-step-check.py [SHOTS_DIR]   (Playwright for Python, Chromium; serves this folder)
    After a finished study deck comes "Recite" as its own line in the course contents; Continue opens the Recitation
    Tablet on Full Study and stays on the recitation until at least 15 words are written and Show is pressed. The
-   tablet's buttons read Brief Outline, Full Study, Mastery, left to right; Brief Outline has no lines yet, so it is
-   disabled and marked "not yet written"; Mastery opens after Full Study. The last card of a deck has a button that
+   tablet's buttons read Brief Outline, Full Study, Mastery, left to right; Brief Outline turns on for every deck with
+   lines, and the tablet still opens on Full Study; Mastery opens after Full Study. Finishing a deck opens the tablet on
+   Full Study; a Full Study written before the deck was finished leaves Continue open; a deck finished before the update
+   has no step. The last card of a deck has a button that
    opens the recitation. In Free Practice there is no recitation step, and the tablet is as before."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
@@ -77,7 +79,11 @@ with sync_playwright() as p:
     pg.click('#recite-close'); settle(pg)
     check('closing the tablet keeps the deck', screen(pg) == 'scr-orient', screen(pg))
     advance(pg); settle(pg, 400)
-    check('Continue is the recitation', screen(pg) == 'scr-progress' and 'Recite:' in cc(pg) and 'at least 15 words' in cc(pg), cc(pg))
+    tablet_ready(pg)
+    check('finishing the deck opens the tablet on Full Study', pg.is_visible('#recite-overlay')
+          and pg.get_attribute('#recite-kind-initial', 'aria-pressed') == 'true', pg.text_content('#recite-menu-label'))
+    pg.click('#recite-close'); settle(pg)
+    check('Continue is the recitation', screen(pg) == 'scr-progress' and 'Recite:' in cc(pg) and 'at least 15 words' in cc(pg), (screen(pg), cc(pg)))
     r = rows(pg); i = next((k for k, x in enumerate(r) if x.startswith('recite')), -1)
     check('contents: Recite is its own line, after its study', i > 0 and r[i - 1].startswith('study') and 'next' in r[i], r[:6])
     pg.locator('#course-continue').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(SHOTS, 'course-recite-step.png'))
@@ -87,10 +93,22 @@ with sync_playwright() as p:
       .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(b => b.querySelector('.recite-kind-full').textContent)""")
     check('button order: Brief Outline, Full Study, Mastery', order == ['Brief Outline', 'Full Study', 'Mastery'], order)
     check('opens on Full Study', pg.get_attribute('#recite-kind-initial', 'aria-pressed') == 'true' and pg.get_attribute('#recite-kind-brief', 'aria-pressed') == 'false')
-    check('Brief Outline marked not yet written', pg.is_disabled('#recite-kind-brief') and 'is-unwritten' in pg.get_attribute('#recite-kind-brief', 'class')
-          and 'Brief Outline: not yet written.' in pg.inner_text('#recite-kind-note'), pg.inner_text('#recite-kind-note'))
+    check('Brief Outline turned on', not pg.is_disabled('#recite-kind-brief') and 'is-unwritten' not in (pg.get_attribute('#recite-kind-brief', 'class') or '')
+          and 'not yet written' not in pg.inner_text('#recite-kind-note'), pg.inner_text('#recite-kind-note'))
     check('Mastery locked', pg.is_disabled('#recite-kind-mastery') and 'Mastery opens after you finish the Full Study.' in pg.inner_text('#recite-kind-note'))
     pg.screenshot(path=os.path.join(SHOTS, 'tablet-full-study.png'))
+    pg.click('#recite-kind-brief'); settle(pg)
+    check('Brief Outline chosen', pg.get_attribute('#recite-kind-brief', 'aria-pressed') == 'true')
+    pg.fill('#recite-text', ' '.join(WORDS[:15])); pg.click('#recite-see'); settle(pg)
+    nb = pg.locator('#recite-full .recite-point').count()
+    nf = pg.evaluate("window.__arsQuickRecitations['%s'].length" % FIRST)
+    check('Brief Outline shown, 4 to 6 lines, shorter than the Full Study', pg.is_visible('#recite-full')
+          and pg.text_content('.recite-full-h') == 'Brief Outline' and 4 <= nb <= 6 and nb < nf, (nb, nf))
+    pg.screenshot(path=os.path.join(SHOTS, 'tablet-brief-outline.png'))
+    pg.click('#recite-close'); settle(pg)
+    check('Brief Outline alone does not complete the step', 'Recite:' in cc(pg), cc(pg))
+    pg.click('#cc-btn'); tablet_ready(pg)
+    check('reopens on Full Study, not on the Brief Outline', pg.get_attribute('#recite-kind-initial', 'aria-pressed') == 'true')
     pg.fill('#recite-text', ' '.join(WORDS[:14])); pg.click('#recite-see'); settle(pg)
     check('14 words: Show stays closed', pg.is_hidden('#recite-full') and pg.is_visible('#recite-show-msg'))
     pg.click('#recite-close'); settle(pg)
@@ -103,6 +121,34 @@ with sync_playwright() as p:
     check('after Show: Continue goes on', 'Recite:' not in cc(pg), cc(pg))
     check('contents: recitation marked Recited', any(x.startswith('recite') and x.endswith('recited') for x in rows(pg)), rows(pg)[:6])
     check('Mastery not required: step done without Done on Full Study', pg.evaluate("ARS.reciteTried('%s') && !courseStore().recitations.items['%s'].quickDoneAt" % (FIRST, FIRST)))
+    # reciting early: a Full Study written before the deck is finished; finishing still opens the tablet, Continue is open
+    check('next step is a study', 'Study:' in cc(pg), cc(pg))
+    pg.click('#cc-btn'); settle(pg, 400)
+    check('second deck: reached the last card', to_last(pg), step(pg))
+    pg.click('#orient-recite'); tablet_ready(pg)
+    second = 'act1'
+    check('second deck: the tablet is on the first act', 'First Act' in pg.text_content('#recite-menu-label') or 'first act' in pg.text_content('#recite-menu-label').lower(), pg.text_content('#recite-menu-label'))
+    pg.fill('#recite-text', ' '.join(WORDS[:15])); pg.click('#recite-see'); settle(pg)
+    check('early Full Study shown', pg.is_visible('#recite-full') and pg.text_content('.recite-full-h') == 'Full Study')
+    pg.click('#recite-close'); settle(pg)
+    advance(pg); settle(pg, 400); tablet_ready(pg)
+    check('early recitation: finishing still opens the tablet on Full Study', pg.is_visible('#recite-overlay')
+          and pg.get_attribute('#recite-kind-initial', 'aria-pressed') == 'true' and len(pg.input_value('#recite-text').split()) >= 15)
+    pg.click('#recite-close'); settle(pg)
+    check('early recitation: Continue is open', 'Recite:' not in cc(pg), cc(pg))
+    # decks finished before this update: no Recite step and nothing held
+    def reload_course():
+        pg.goto(base + 'index.html'); settle(pg, 1200); pg.click('#btn-progress'); settle(pg, 500)
+    pg.evaluate("(id) => { delete courseStore().recitations.items[id]; save(); }", second)
+    reload_course()
+    check('a deck finished after the update and not recited: Continue on its recitation', 'Recite:' in cc(pg), cc(pg))
+    pg.evaluate("""(id) => { const st = courseStore(); delete st.recitations.stepSince;
+      st.decks[id].doneAt = Date.now() - 86400000; save(); }""", second)
+    reload_course()
+    check('update: first load records when the step came in', pg.evaluate("courseStore().recitations.stepSince > 0"))
+    r = rows(pg)
+    check('a deck finished before the update: no Recite step', r and not any(x.startswith('recite') for x in r[:4]), r[:6])
+    check('a deck finished before the update: Continue is not held', 'Recite:' not in cc(pg), cc(pg))
     # Free Practice
     pg.evaluate("() => localStorage.setItem('arsSyllogistica.path', 'practice')")
     pg.goto(base + 'index.html'); settle(pg, 1200)
