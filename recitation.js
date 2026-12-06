@@ -727,7 +727,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       for(const [key,entry] of [[id,item],['brief:'+id,item.brief],['quick:'+id,item.quick]]){
         if(!entry)continue;
         const record=entry.record||entry;
-        if(record.text?.trim() && (entry.record||entry.locked||entry.revealedAt))rows.push({key,record,date:record.revealedAt||entry.editedAt||0});
+        if(record.text?.trim() && (entry.record||entry.locked||entry.revealedAt))rows.push({key,record,date:record.revealedAt||entry.lastRecitedAt||entry.editedAt||0});
         for(const old of entry.previous||[])if(old.text?.trim() && (old.revealedAt!==record.revealedAt || old.text!==record.text))rows.push({key,record:old,date:old.revealedAt||0,older:true});
       }
     }
@@ -763,6 +763,10 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     }
   }
   function archiveRecord(entry){
+    // Earlier versions saved the revealed writing and checklist directly on the item.
+    if(!entry.record && entry.text?.trim() && (entry.locked||entry.revealedAt)){
+      entry.record={text:entry.text,revealedAt:entry.revealedAt||entry.lastRecitedAt||null,groups:entry.groups||[]};
+    }
     if(!entry.record?.text)return;
     const versions=entry.previous||=[];
     if(!versions.some(old=>old.revealedAt===entry.record.revealedAt && old.text===entry.record.text)) versions.push(JSON.parse(JSON.stringify(entry.record)));
@@ -1165,8 +1169,8 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     if (!item || !item.locked) return;
     askConfirm('Start a new recitation?', 'The writing will be cleared.', 'Start a new recitation', ok => {
       if (!ok) return;
-      item.text = '';
       archiveRecord(item);
+      item.text = '';
       item.locked = false;
       modelHiddenKeys.delete(selectedKey);
       item.revealedAt = null;
