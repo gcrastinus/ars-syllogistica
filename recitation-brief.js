@@ -14,6 +14,7 @@ window.__arsBriefRecitations = {
   "act1": [
     "The first act of the mind is <em>simple apprehension</em>, the grasp of what a thing is without affirming or denying anything about it, so nothing in it is yet true or false.",
     "A sign represents to a cognitive power something other than itself, and signs are <strong>natural</strong> (smoke is a sign of fire) or <strong>conventional</strong> (the sounds of our words).",
+    "St. Augustine’s definition of a sign leaves out concepts, which make no impression on the senses, and Ferdinand de Saussure’s account describes only the signs of language, not natural signs such as a footprint or smoke.",
     "The concept represents without a medium, so it is a <strong>formal sign</strong>, and words signify concepts immediately and things only by means of the concepts.",
     "<strong>Abstraction</strong> draws out from our experience what a thing is, and its result is a universal concept, one that can be said of many.",
     "The <strong>comprehension</strong> of a concept is the set of notes that make it up, its <strong>extension</strong> is the range of things of which it can be said, and the two vary inversely."

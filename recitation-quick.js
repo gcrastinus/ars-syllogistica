@@ -105,6 +105,16 @@ window.__arsQuickRecitations = /*DATA*/{
       "from": "kept verbatim (line 4, with its gloss)"
     },
     {
+      "html": "St. Augustine defined a sign as a thing that, besides the impression it makes on the senses, brings something else to mind; that account fits a footprint or smoke, but it leaves out concepts, which are signs that make no impression on the senses, and this is why John of St. Thomas gives a broader definition.",
+      "card": "2: Signs",
+      "from": "added from the Signs card"
+    },
+    {
+      "html": "Ferdinand de Saussure, in the early twentieth century, described the sign as the union of a concept and a sound-image, which he also called the signified and the signifier; his account describes only the signs of language, and so it leaves out natural signs such as a footprint or smoke.",
+      "card": "2: Signs",
+      "from": "added from the Signs card"
+    },
+    {
       "html": "Some signs are <strong>natural</strong> (smoke is a sign of fire), and other signs are <strong>conventional</strong> (the sounds of our words); both are <strong>instrumental</strong> signs, because the sign itself must be perceived first.",
       "card": "2: Signs",
       "from": "condensed from lines 5 and 6"

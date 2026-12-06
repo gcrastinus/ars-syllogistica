@@ -1,4 +1,4 @@
-/* Recitation outline for act1 (The First Act: Simple Apprehension): 22 points. DRAFT for Timothy's review, written 21 Oct 2026 from the deck's final cards (FIRST_ACT in index.html).
+/* Recitation outline for act1 (The First Act: Simple Apprehension): 24 points. DRAFT for Timothy's review, written 21 Oct 2026 from the deck's final cards (FIRST_ACT in index.html).
    The same points are that deck's recitation field in index.html. This file is not loaded by the page.
    Each string is one checkable point, shown with a check box; HTML as on the cards (<em>, <strong>). */
   recitation: [
@@ -6,6 +6,8 @@
     `St. Thomas assigns the study of this act to Aristotle’s <em>Categories</em>, because by it the mind conceives what a thing is.`,
     `The tradition takes the word “thing” (Latin <em>res</em>) very broadly: informally, a thing is anything we can speak about, anything that could answer the question “What are you talking about?”`,
     `Words are signs of things, and John of St. Thomas defines a sign as “What represents to a cognoscitive faculty something other than itself.”`,
+    `St. Augustine defined a sign as a thing that, besides the impression it makes on the senses, brings something else to mind; that account fits a footprint or smoke, but it leaves out concepts, which are signs that make no impression on the senses, and this is why John of St. Thomas gives a broader definition.`,
+    `Ferdinand de Saussure, in the early twentieth century, described the sign as the union of a concept and a sound-image, which he also called the signified and the signifier; his account describes only the signs of language, and so it leaves out natural signs such as a footprint or smoke.`,
     `Some signs are <strong>natural</strong>, because the sign is caused by what it signifies (smoke is a sign of fire), and other signs are <strong>conventional</strong>, having their meaning by the agreement of a community (the sounds of our words).`,
     `Both natural and conventional signs are <strong>instrumental</strong> signs, because the sign itself must be perceived first, and only then does it lead us to what it signifies.`,
     `There is a third kind of sign: the concept is a representation, but it does not represent by means of something else, as a spoken word uses sound or a photograph uses ink on paper; it represents through itself, without a medium, and so it is a <strong>formal sign</strong>.`,
