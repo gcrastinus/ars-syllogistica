@@ -89,7 +89,8 @@
 
   PrintMaterials.init({
     app: 'Ars Logica',
-    mounts: [$('guided-nav'), $('prog-optin-box')],
+    mount: $('guided-nav'),
+    delegate: '#course-print',
     catalog
   });
 })();

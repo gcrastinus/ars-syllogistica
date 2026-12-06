@@ -1989,6 +1989,7 @@ body.course-home #scr-home .teacher-note{margin-top:40px}
 .course-layout{display:grid; grid-template-columns:210px minmax(0,1fr); gap:28px; margin-top:18px; align-items:start}
 .course-main{min-width:0; display:flex; flex-direction:column; text-align:left}
 body:has(#scr-progress.active) .wrap{max-width:1040px}
+#course-print{font:inherit; font-size:1rem; color:var(--ink); background:transparent; border:0; padding:6px 4px; text-decoration:underline; text-underline-offset:.18em; cursor:pointer}
 .course-rail{text-align:left}
 .course-contents{text-align:left}
 .course-rail{position:sticky; top:16px}
@@ -2001,9 +2002,6 @@ body:has(#scr-progress.active) .wrap{max-width:1040px}
 .cr-done{color:var(--ink)}
 .cr-now .cr-dot{border-color:var(--gold); background:var(--gold); box-shadow:0 0 0 4px var(--paper), 0 0 0 6px var(--gold)}
 .cr-now{color:var(--ink); font-weight:700}
-.course-track{margin:0 0 6px}
-.ctrack-line{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; font-size:17px; color:var(--ink-soft)}
-.ctrack-line .prog-mini-btn{font-size:16px; min-height:38px; padding:4px 14px}
 .course-h{font-family:var(--display); font-size:28px; font-weight:400; color:var(--ink); margin:10px 0 8px; letter-spacing:.02em}
 #prog-body, #prog-body p, #prog-body .prog-due{text-align:left}
 #prog-body .venn-submit-row{justify-content:flex-start; margin:6px 0 12px}
@@ -2062,7 +2060,8 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
   .cr-done .cr-dot::after{left:7px; top:2px; width:6px; height:11px}
   .cr-lbl{display:none}
   .cr-now .cr-lbl{display:block; position:absolute; top:38px; white-space:nowrap; font-size:16px}
-  .cr-list{padding-bottom:30px}
+  .cr-list{padding:6px 6px 30px}
+  .cr-node:first-child .cr-lbl{left:0}
   .cs-title{font-size:24px}
   .cq-text{font-size:22px}
   .course-continue{align-self:stretch; text-align:left}
@@ -2227,7 +2226,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 
     <details class="help" id="guided-help" data-directions style="max-width:700px; display:none; text-align:left">
       <summary style="text-align:left">Using the directed course of study</summary>
-      <p><strong>First, start the course.</strong> <strong>Start the course</strong> turns tracking on and opens the course page. No exercise record is kept until tracking is on. Use <em>Export</em> on the course page to keep a copy of the record.</p>
+      <p><strong>First, start the course.</strong> <strong>Start the course</strong> opens the course page. The course saves answers as you work. Use <em>Export</em> on the course page to keep a copy of the record.</p>
       <p><strong>Opening the acts.</strong> The path unfolds by the <strong>acts of the mind</strong>. All four exercises of the <strong>First Act</strong> (the Predicables, the Categories, Division, and Definition) are open from the start; work them in any order. Only <strong>Division and Definition</strong> must be passed to open the <strong>Second Act</strong>; when those two are passed, the Second Act appears. (The Predicables and the Categories are not required to open the path, so they can be studied at leisure and deepened along the way.) When all of the Second Act is passed, the <strong>Third Act</strong> (the syllogism) appears; and when all of its exercises are passed, the final sections, <em>Ad Demonstrationem</em>, <em>Dialectica</em>, <em>Rhetorica</em>, and <em>Sophistica</em>, open together. In <strong>Logic as a Science</strong>, the studies of each act open when that act’s exercises are passed: the First Act’s with all four of its exercises, the Second Act’s with all three, and the Third Act’s with its reasoning (VIII–XVII); the Demonstration exercise and study open with <em>Ad Demonstrationem</em>, and the study of the fallacies with <em>Sophistica</em>. To <em>pass</em> an exercise is to show competence: <strong>9 of your last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. The course page names the next study or exercise and any reviews due, with a button that opens them.</p>
       <p><strong>Mastery.</strong> Passing an exercise opens the next part of the path; mastery is the highest standing, and it is earned only at <strong>Level V</strong>. An exercise is <strong>mastered ★</strong> once at least <strong>8 of your last 10 Level V answers</strong> are correct across two different days. Work at the lower levels can bring an exercise to a pass, but mastery is earned only at Level V. Mastering an exercise earns the ★ and enrolls it in spaced review.</p>
       <p><strong>Review.</strong> A mastered exercise returns on a widening schedule, after <strong>1, 3, 7, 16, then 35 days</strong> across five boxes. A due review asks <strong>three questions</strong>: answer all correctly to move to the longer interval; miss one and the exercise lapses back to daily review. The reviews are <strong>staged</strong>: a freshly mastered exercise is reviewed gently (Level III), rising to Level IV and then back to the full Master level (Level V) only as it proves durable over the weeks. The course page gathers everything due into <em>Today’s Review</em>, interleaved.</p>
@@ -2582,7 +2581,6 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
     <div class="course-layout" id="course-page">
       <nav class="course-rail" id="course-rail" aria-label="The sections of the course"></nav>
       <div class="course-main">
-        <div class="course-track" id="prog-optin-box"></div>
         <div class="mode-note" id="prog-note" data-directions style="display:none"></div>
         <div id="prog-body"></div>
         <div class="course-summary" id="course-summary"></div>
@@ -2594,7 +2592,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         </div>
         <details class="help course-help" data-directions>
           <summary>Using the directed course of study</summary>
-          <p><strong>Tracking.</strong> Starting the course turns tracking on. The record is kept only in this browser (and in your Studium account, if you are signed in). <strong>Pause</strong>, at the top of this page, stops it; the record is kept and resumes when tracking is turned on again.</p>
+          <p><strong>Keeping progress.</strong> The course saves answers in this browser. When signed in, the record also saves to the Studium account.</p>
           <p><strong>Order.</strong> The course follows the order of the main page: the method of study and what logic is, then the three acts of the mind, Ad Demonstrationem, Dialectica, Rhetorica, Sophistica, and Logic as a Science. <strong>Continue the course</strong> opens the next study or exercise. A study reopens at the card where it was left; an exercise always begins again. When an exercise needs answers on a second day to pass, the course goes on to the next study or exercise, and the exercise returns the next day.</p>
           <p><strong>Passing and mastery.</strong> To pass an exercise is to have <strong>9 of the last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. An exercise is <strong>mastered ★</strong> when at least <strong>8 of the last 10 Level V answers</strong> are correct across two different days. Passing opens the next part of the course; mastery enrolls the exercise in spaced review.</p>
           <p><strong>Review.</strong> A mastered exercise returns after <strong>1, 3, 7, 16, then 35 days</strong>. A due review asks three questions: all correct moves it to the longer interval, and one miss sends it back to daily review. Reviews due appear under <strong>Due today</strong>.</p>
@@ -2606,6 +2604,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
           <div class="venn-submit-row" style="gap:12px; flex-wrap:wrap">
             <button class="submit-btn" id="prog-export">Export Progress</button>
             <button class="submit-btn" id="prog-import">Import Progress</button>
+            <button type="button" id="course-print">Print study decks and exercises</button>
             <button class="submit-btn" id="prog-erase">Erase all progress</button>
             <input type="file" id="prog-import-file" accept=".json,application/json" style="display:none">
           </div>
@@ -6919,6 +6918,8 @@ if(typeof document!=='undefined'){
      once (highest first, to avoid collision) and mark the object so. */
   function gpMigrate(o){
     if(!o.sets) return o;
+    o.settings = o.settings || {};
+    o.settings.trackingEnabled = true;
     if(!o.renumbered1314){
       const modal = o.sets['13'], ordinary = o.sets['14'];   /* meanings under the old keys */
       if(ordinary!==undefined) o.sets['13'] = ordinary; else delete o.sets['13'];
@@ -6943,7 +6944,9 @@ if(typeof document!=='undefined'){
     }
     return o;
   }
+  let gpPath = (gpGet(GP.PATH_KEY)==='guided') ? 'guided' : 'practice';
   let gpProg = null;
+  let resumedRecord = null;  /* Persist its next review dates with the next student action. */
   /* Several tabs may be open at once. gpBase is the stored text this tab last read or wrote;
      before each write the latest stored record is re-read and merged, so one tab never
      overwrites what another has recorded since. */
@@ -7019,14 +7022,16 @@ if(typeof document!=='undefined'){
     try{
       const o = JSON.parse(raw);
       if(o && o.schemaVersion===GP.SCHEMA && o.sets && typeof o.sets==='object'){
-        const needsWrite = !o.renumbered1314 || !o.shiftedPredCat2 || !o.insertedChain17;
+        const needsWrite = !o.settings || o.settings.trackingEnabled !== true || !o.renumbered1314 || !o.shiftedPredCat2 || !o.insertedChain17;
+        const wasPaused = o.settings && o.settings.trackingEnabled === false;
         gpProg = gpMigrate(o);
+        if(wasPaused) resumedRecord = gpProg;
         gpBase = raw;
         if(needsWrite){ gpBase = JSON.stringify(gpProg); gpSet(GP.STORAGE_KEY, gpBase); }
       }
     }catch(e){ /* unreadable — leave in place, start fresh in memory only */ }
   })();
-  function gpTracking(){ return !!(gpProg && gpProg.settings && gpProg.settings.trackingEnabled); }
+  function gpTracking(){ return !!gpProg; }
   function gpRec(id){
     gpProg.sets[id] = gpProg.sets[id] ||
       {state:'learning', seen:0, correct:0, history:[], box:null, nextDue:null, masteredOn:null};
@@ -7034,6 +7039,7 @@ if(typeof document!=='undefined'){
   }
   function gpSave(replace){
     if(!gpProg) return;
+    resumedRecord = null;
     if(window.__arsReciteBag) gpProg.recite = window.__arsReciteBag;
     if(!replace) gpMergeStored(false);
     gpBase = JSON.stringify(gpProg);
@@ -7080,7 +7086,6 @@ if(typeof document!=='undefined'){
   };
 
   /* ---------------- path (separate key; nothing written until chosen) ---------------- */
-  let gpPath = (gpGet(GP.PATH_KEY)==='guided') ? 'guided' : 'practice';
   function setPath(p, persist){
     gpPath = p;
     if(persist!==false) gpSet(GP.PATH_KEY, p);
@@ -7129,7 +7134,7 @@ if(typeof document!=='undefined'){
     return gpUnlocked(id) ? 'learning' : 'locked';
   }
   function guidedLocked(id){ return gpPath==='guided' && typeof id==='number' && gpStateOf(id)==='locked'; }
-  function gpIsDue(id){ if(gpProg && gpTracking() && gpProg.spreadDay!==gpToday() && gpSpreadSets(gpProg, gpToday())) gpSave();
+  function gpIsDue(id){ if(gpProg && gpTracking() && gpProg.spreadDay!==gpToday() && gpSpreadSets(gpProg, gpToday()) && gpProg !== resumedRecord) gpSave();
     const r = gpProg && gpProg.sets && gpProg.sets[id];
     return !!(r && r.masteredOn && r.nextDue && r.nextDue<=gpToday()); }
 
@@ -7210,9 +7215,10 @@ if(typeof document!=='undefined'){
 
   /* ---------------- per-answer hook (called from applyScore) ---------------- */
   function gpRecord(correct){
-    if(gpPath!=='guided' || !gpTracking()) return;
+    if(gpPath!=='guided') return;
     if(courseRedo) return;                                    /* opened again from the course contents: free practice */
     if(!state.set || typeof state.set.id!=='number') return;  /* study labs untracked */
+    if(!gpProg) gpProg = gpNewProgress();
     const id = state.set.id, r = gpRec(id);
     const wasPassed = !!(r.passedOn || r.masteredOn), wasMastered = !!r.masteredOn;
     r.seen++; if(correct) r.correct++;
@@ -7239,19 +7245,20 @@ if(typeof document!=='undefined'){
     const order = id => SETS.findIndex(s=>String(s.id)===String(id));
     const ids = Object.keys(p.sets).filter(id=>p.sets[id] && p.sets[id].masteredOn && p.sets[id].nextDue)
       .sort((a,b)=>(p.sets[a].nextDue<p.sets[b].nextDue ? -1 : p.sets[a].nextDue>p.sets[b].nextDue ? 1 : order(a)-order(b)));
-    let carry = [], i = 0, d = day;
+    let carry = [], i = 0, d = day, rescheduled = false;
     while(i<ids.length || carry.length){
       const list = carry;
       while(i<ids.length && p.sets[ids[i]].nextDue<=d) list.push(ids[i++]);
       carry = list.slice(GP_DAILY_SETS);
+      if (carry.length) rescheduled = true;
       d = gpDayAfter(d);
       carry.forEach(id=>{ p.sets[id].nextDue = d; });
     }
     p.spreadDay = day;
-    return true;
+    return rescheduled;   /* Cache the day in memory. Save only when a due date moved. */
   }
   function gpDueSets(){
-    if(gpTracking() && gpSpreadSets(gpProg, gpToday())) gpSave();
+    if(gpTracking() && gpSpreadSets(gpProg, gpToday()) && gpProg !== resumedRecord) gpSave();
     return SETS.filter(s=>gpIsDue(s.id));
   }
   window.__arsDueSets = ()=>gpDueSets().map(s=>s.id);
@@ -7410,17 +7417,6 @@ if(typeof document!=='undefined'){
     gpNotice();
     courseRedo = false;
     $('prog-note').style.display = 'none';
-    const optBox = $('prog-optin-box');
-    if(!gpTracking()){
-      const had = !!gpProg;
-      optBox.innerHTML = `<p class="ctrack-line"><span>${had ? 'Tracking is paused. Your record is kept.' : 'Tracking is off. No record is kept.'}</span>
-         <button type="button" class="prog-mini-btn" id="prog-optin-btn">${had ? 'Resume tracking' : 'Turn on tracking'}</button></p>`;
-      $('prog-optin-btn').onclick = ()=>{ courseStart(); refreshCards(); };
-    } else {
-      optBox.innerHTML = `<p class="ctrack-line"><span>Tracking is on, in this browser only.</span>
-         <button type="button" class="prog-mini-btn" id="prog-pause">Pause</button></p>`;
-      $('prog-pause').onclick = ()=>{ gpProg.settings.trackingEnabled=false; gpSave(); renderProgress(); refreshCards(); };
-    }
     const er = $('prog-erase');
     if(er) er.onclick = ()=>{
       if(confirm('Erase all stored progress? This cannot be undone.')){
@@ -7431,13 +7427,13 @@ if(typeof document!=='undefined'){
 
     const t = gpToday();
     const due = gpTracking() ? gpDueSets() : [];
-    let html = '<h2 class="course-h">Due today</h2><div class="prog-due">';
+    let html = (due.length ? '<h2 class="course-h">Due today</h2>' : '') + '<div class="prog-due">';
     if(due.length){
       html += `<p>${due.length===1 ? 'One review is' : due.length+' reviews are'} due: `
         + due.map(s=>`${ROMAN[s.id]} · ${s.title}`).join('; ')
         + (due.length===1 ? `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions.</p>` : `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions each, interleaved.</p>`)
         + '<div class="venn-submit-row"><button class="submit-btn" id="prog-start">Start Today\u2019s Review \u27f6</button></div>';
-    } else html += '<p>Nothing is due today.</p>';
+    }
     html += '<div id="course-waits"></div>';
     if(gpProg){
       const upcoming = SETS
@@ -7459,7 +7455,7 @@ if(typeof document!=='undefined'){
 
   /* ---------------- export / import ---------------- */
   $('prog-export').onclick = ()=>{
-    const obj = gpProg || {schemaVersion:GP.SCHEMA, settings:{trackingEnabled:false}, sets:{}};
+    const obj = gpProg || {schemaVersion:GP.SCHEMA, settings:{trackingEnabled:true}, sets:{}};
     const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -7494,7 +7490,7 @@ if(typeof document!=='undefined'){
   /* ================================================================
      DIRECTED COURSE OF STUDY: the course page (Dec 2026).
      The home page, on this path, shows only its top part, the course settings, and Start / Resume the course.
-     The course page shows, from the top: a small tracking line, Due today, What you have studied so far,
+     The course page shows, from the top: Due today, What you have studied so far,
      a quotation, and Continue the course (named for the next step); beside them a rail with one node per
      section, and below them the Course contents (gray until reached; what is finished can be opened again
      as free practice, which records nothing).
@@ -7755,14 +7751,15 @@ if(typeof document!=='undefined'){
       };
     });
   }
+  function gpNewProgress(){
+    const stored = window.__arsReadProgress();
+    const record = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+    record.schemaVersion = GP.SCHEMA;
+    record.sets = record.sets || {};
+    return gpMigrate(record);
+  }
   function courseStart(){
-    if(!gpProg){
-      gpProg = {schemaVersion:GP.SCHEMA, settings:{trackingEnabled:true}, sets:{}};
-      try{
-        const existing = JSON.parse(gpGet(GP.STORAGE_KEY) || 'null');
-        if(existing && existing.recite && typeof existing.recite==='object') gpProg.recite = existing.recite;
-      }catch(e){}
-    } else gpProg.settings.trackingEnabled = true;
+    if(!gpProg) gpProg = gpNewProgress();
     gpProg.course = gpProg.course || {v:1, decks:{}, log:[], cohort:null, milestones:[]};
     if(!gpProg.course.startedAt) gpProg.course.startedAt = gpToday();
     gpSave();
@@ -8100,7 +8097,7 @@ if(typeof document!=='undefined'){
 <script src="recitation.js?v=recite-audit-2"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261203pm4"></script>
-<script src="print-logica.js?v=20261203pm"></script>
+<script src="print-logica.js?v=20261206-course-page"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
 <script>

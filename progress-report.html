@@ -510,7 +510,7 @@ function renderReport(A){
   if(!A.graded){
     el.innerHTML = `<div class="card"><div class="student-name">No graded activity</div>
       <div class="student-sub">This file contains no recorded answers, so there is nothing to report or grade.
-      A student must start the directed course of study (which turns tracking on) and answer some questions first.</div></div>`;
+      The report begins with the first answer in the directed course of study.</div></div>`;
     el.classList.remove('hidden'); return;
   }
   const spanDays = Math.round((pd(A.lastDate)-pd(A.firstDate))/86400000)+1;
