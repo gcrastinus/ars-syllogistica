@@ -6,7 +6,7 @@
   const at=(deck,card)=>parts(deck).find(p=>p.last===card);
   function note(part){
     if(!part)return '';
-    return '<div class="deck-recite-note" role="note"><p>Recite the main points of these cards in at least 15 words, then choose Show to continue. Your teacher will review your recitation later.</p>'+
+    return '<div class="deck-recite-note" role="note"><p>Recite these cards well enough to go on to the next part of the deck. Your teacher will review your recitation later.</p>'+
       '<button type="button" class="btn deck-recite-btn" data-recite-part="'+part.id+'">Recitation Tablet</button></div>';
   }
   function bind(container,returnToDeck){

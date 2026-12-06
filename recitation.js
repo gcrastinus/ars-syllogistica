@@ -1006,7 +1006,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     const have = reciteWordCount(text.value);
     if (have < need){
       if (showMsg){
-        showMsg.textContent = "Please type your own recitation before seeing the course's version.";
+        showMsg.textContent = "Your recitation is too short to continue.";
         showMsg.hidden = false;
       }
       text.focus();
