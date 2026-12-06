@@ -2075,6 +2075,13 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 
 </style>
 <script src="studium-account.js?v=20261119tu"></script>
+<style>
+.deck-recite-note p{margin:.25em 0 .5em}.deck-recite-btn svg{width:1.5em;height:1.25em;vertical-align:middle;margin-right:.45em;fill:currentColor}
+.recite-part-title{display:block;flex:1;min-width:10em}.recite-part-title[hidden],#recite-picker[hidden]{display:none!important}
+.recite-history{color:var(--ink);background:var(--paper,Canvas);border:1px solid currentColor;width:min(38rem,90vw);max-height:75vh;overflow:auto;padding:1.25rem;font:inherit}
+.recite-history::backdrop{background:rgba(0,0,0,.55)}.recite-history textarea{display:block;box-sizing:border-box;width:100%;min-height:12rem;font:inherit;color:inherit;background:transparent}
+.recite-history ul{list-style:none;padding:0}.recite-history .btn{margin:.3em .4em .3em 0}.recite-history li .btn{text-align:left}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2610,7 +2617,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         <summary>What is recitation?</summary>
         <div class="recite-desc-body">
           <p>One of the oldest and best-proven ways to study is to read a section of a book, or study a topic, in one sitting, then close your notes and write down everything you remember, in as much detail as you can. This is called "recitation," and this tablet lets you do it.</p>
-          <p>After you finish studying a part of the course, close it and open the Recitation Tablet. Choose the part you just finished from the menu, then write down, in order, everything you can remember about it. This is not easy. But the difficulty is what produces results, especially the moment when you feel you remember nothing more and then keep searching.</p>
+          <p>Open the Recitation Tablet when you reach the notice in a study. Write what you remember of the cards you have just read. This is not easy. But the difficulty is what produces results, especially the moment when you feel you remember nothing more and then keep searching.</p>
           <p>When you have finished, click the "Show ›" button. You will see an outline of the material with every point stated simply. The outline is a checklist: go through it carefully and mark exactly what you included correctly and what you missed. The course will remind you to recite the same material again after a few days, since each new recall fixes it more firmly.</p>
         </div>
       </details>
@@ -2666,7 +2673,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 </div>
 <div id="recite-sheet" class="recite-print" aria-hidden="true"></div>
 
-<script src="nav.js?v=20261119tu"></script>
+<script src="nav.js?v=recite-sections-1"></script>
 <script src="ars-engine.js?v=20261119tu"></script>
 <script src="ars-advanced.js?v=20261119tu"></script>
 <script src="course-text.js?v=20261202cs"></script>
@@ -4603,19 +4610,12 @@ if(typeof document!=='undefined'){
     orientOpen(d.deck, d.title, 'Study', null, at);
   }
   /* The note on a deck's last card, with the button that opens the recitation. */
-  const RECITE_END_NOTE = 'Recite this lesson now: write down, in order, everything you can remember of it, then press Show to compare your account with the Full Study. If you have already begun, add to what you wrote.';
   /* Recitation notes (recite-notes.js): in a study deck with a recitation outline, about every fourth card and on the last. */
+  function orientRecitationPart(){return !rev&&StudyRecitations.at(orientStudyId,orientIdx+1);}
   function orientNoteHTML(){
-    if(!orientStudyId || orientStudyId==='method' || rev || !window.ReciteNotes) return '';
-    const d = navStudyDeck(orientStudyId);
-    if(!d || !Array.isArray(d.recitation) || !d.recitation.length) return '';
-    const n = orientDeck.length;
-    /* The last card opens the deck's recitation on Full Study (Timothy, 4 Dec 2026). */
-    if(orientIdx === n-1) return ReciteNotes.noteHTML('end', RECITE_END_NOTE)
-      + (typeof window.__reciteOpen==='function' ? '<div class="orient-retry-row deck-recite-row"><button class="back-btn deck-recite-btn" type="button" id="orient-recite">Recite this lesson</button></div>' : '');
-    if(ReciteNotes.breaks(n, i=>!!orientDeck[i].q).indexOf(orientIdx) < 0) return '';
-    if(typeof window.__reciteEarly==='function') window.__reciteEarly(orientStudyId);
-    return ReciteNotes.noteHTML('mid');
+    const part=orientRecitationPart();
+    if(part)window.__reciteEarly(part.id);
+    return StudyRecitations.note(part);
   }
   function openLeadIn(s){ orientStudyId = null; orientOpen(LEADINS[s.id], 'Before the Exercise · '+s.title, 'Introduction', s); }
   function leadStart(){
@@ -4638,7 +4638,8 @@ if(typeof document!=='undefined'){
   function orientContBtn(enabled){
     const last = orientIdx===orientDeck.length-1;
     const label = last ? (orientLead ? 'Begin the Exercise ⟶' : 'Finish · Return home ⟶') : 'Continue ⟶';
-    const dis = enabled ? '' : ' disabled';
+    const part=orientRecitationPart();
+    const dis = enabled && (!part||ARS.reciteTried(part.id)) ? '' : ' disabled';
     const title = enabled ? '' : ' title="The next card stays closed until the Study Check is answered correctly."';
     return `<button class="submit-btn" id="orient-cont"${dis}${title}>${label}</button>`;
   }
@@ -4749,11 +4750,14 @@ if(typeof document!=='undefined'){
       renderOrient(); window.scrollTo(0, 0);
     };
     if($('lead-skip-top')) $('lead-skip-top').onclick = leadStart;
-    if($('orient-recite')) $('orient-recite').onclick = ()=>{
-      const id = orientStudyId; if(!id) return;
-      if(!rev && orientDeck) deckPlaceSet(id, orientIdx);
-      window.__reciteOpen(id);
-    };
+    const current=orientRecitationPart();
+    if(current){
+      StudyRecitations.bind(body,passed=>{
+        if(current!==orientRecitationPart())return;
+        const next=$('orient-cont');
+        if(passed&&(!q||next?.onclick===advanceOrient)){next.disabled=false;advanceOrient();}
+      });
+    }
     if(q && !orientCardOpen()){
       setOrientNav(orientContBtn(false)+orientHint(true));
       orientBindOpts(answerOrient);
@@ -4794,6 +4798,7 @@ if(typeof document!=='undefined'){
     const el = $('orient-body'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
   }
   function advanceOrient(){
+    const part=orientRecitationPart();if(part&&!ARS.reciteTried(part.id))return;
     orientTry = 0; orientResetOrder();
     if(orientIdx >= orientDeck.length-1){
       if(orientLead) leadStart();
@@ -4810,7 +4815,7 @@ if(typeof document!=='undefined'){
            Study (Timothy, 4 Dec 2026). If the student has already written a Full Study, Continue is already open. */
         const fd = finished && navStudyDeck(finished);
         if(firstTime && !redo && fd && gpPath==='guided' && courseActive && cReciteStep(fd) && typeof window.__reciteOpen==='function')
-          setTimeout(()=>window.__reciteOpen(finished), 0);
+          setTimeout(()=>StudyRecitations.openPending(finished), 0);
       }
       return;
     }
@@ -7510,7 +7515,7 @@ if(typeof document!=='undefined'){
     });
     /* After a deck with a Full Study comes its recitation, a step of its own (Timothy, 4 Dec 2026). */
     chunks.forEach(c=>{
-      c.items = [].concat(...c.items.map(it=>(it.k==='d' && it.d && it.d.id!=='method' && cReciteStep(it.d)) ? [it, {k:'r', d:it.d}] : [it]));
+      c.items = [].concat(...c.items.map(it=>(it.k==='d' && it.d && it.d.id!=='method' && cReciteStep(it.d)) ? [it,...StudyRecitations.parts(it.d.id).map(part=>({k:'r',d:it.d,part}))] : [it]));
     });
     chunks.forEach(c=>{ c.short = COURSE_SHORT[c.key] || c.label; c.items.forEach(it=>{ it.chunk = c; }); });
     return chunks;
@@ -7562,14 +7567,14 @@ if(typeof document!=='undefined'){
   }
   function cItemState(it){
     /* the recitation of a deck: open once the deck is finished, done once Full Study has been written and shown */
-    if(it.k==='r') return ARS.reciteTried && ARS.reciteTried(it.d.id) ? 'done' : (cDeckDone(it.d) ? 'open' : 'locked');
+    if(it.k==='r') return ARS.reciteTried && ARS.reciteTried(it.part.id) ? 'done' : ((courseStore().recitations?.early?.[it.part.id]||cDeckDone(it.d)) ? 'open' : 'locked');
     if(it.k==='d') return cDeckDone(it.d) ? 'done' : (cDeckOpen(it.d, it.chunk) ? 'open' : 'locked');
     const st = gpStateOf(it.s.id);
     if(st==='mastered' || st==='lapsed') return 'mastered';
     if(st==='passed') return 'passed';
     return st==='locked' ? 'locked' : 'open';
   }
-  function cTitle(it){ return it.k==='r' ? 'Recite: '+it.d.title : it.k==='d' ? 'Study: '+it.d.title : 'Exercise: '+it.s.title; }
+  function cTitle(it){ return it.k==='r' ? 'Recite: '+it.part.title : it.k==='d' ? 'Study: '+it.d.title : 'Exercise: '+it.s.title; }
   const RECITE_STEP_SUB = 'The Recitation Tablet opens on the Full Study. Write down everything you remember of this study, at least 15 words, then press Show and compare. The course goes on once you have done this. Mastery is not required.';
   /* the tablet closed: the course page shows the recitation step as done */
   document.addEventListener('recite:closed', ()=>{
@@ -7579,6 +7584,10 @@ if(typeof document!=='undefined'){
   function cNext(chunks){
     const all = [].concat(...chunks.map(c=>c.items));
     const first = all.find(it=>cItemState(it)==='open' && !(it.k==='s' && cWaits(it.s.id)));
+    if(first?.k==='d'){
+      const due=all.find(it=>it.k==='r'&&it.d===first.d&&cItemState(it)==='open');
+      if(due)return {it:due};
+    }
     if(first) return {it:first};
     const mast = all.find(it=>it.k==='s' && cItemState(it)==='passed' && !cWaits(it.s.id));
     if(mast) return {it:mast, mastery:true};
@@ -7588,7 +7597,7 @@ if(typeof document!=='undefined'){
   function cLaunch(it, redo){
     courseRedo = !!redo;
     courseActive = true;
-    if(it.k==='r'){ if(typeof window.__reciteOpen==='function') window.__reciteOpen(it.d.id); }
+    if(it.k==='r'){ if(typeof window.__reciteOpen==='function') window.openRecitationPart(it.part.id); }
     else if(it.k==='d') openStudy(it.d, !redo);
     else beginSet(it.s);
   }
@@ -7725,7 +7734,7 @@ if(typeof document!=='undefined'){
         const st = cItemState(it), isNext = next && next.it===it;
         const chip = it.k==='r' ? (st==='done' ? 'Recited' : '') : ({done:'Studied', passed:'Passed', mastered:'Mastered ★', open:'', locked:''}[st] || '');
         const kind = it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise ' + ROMAN[it.s.id];
-        const title = cEsc(cPlain(it.k!=='s' ? it.d.title : it.s.title));
+        const title = cEsc(cPlain(it.k==='r'?it.part.title:it.k==='d'?it.d.title:it.s.title));
         const key = c.key + ':' + i;
         if(st==='done' || st==='passed' || st==='mastered' || isNext)
           return `<li><button type="button" class="ct-item ct-${isNext?'next':'done'}" data-ct="${key}"><span class="ct-kind">${kind}</span><span class="ct-title">${title}</span><span class="ct-chip">${isNext?'Next':chip}</span></button></li>`;
@@ -8074,11 +8083,13 @@ if(typeof document!=='undefined'){
 })();
 }
 </script>
+<script src="recitation-sections.js"></script>
+<script src="recitation-parts.js"></script>
 <script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261206sg"></script>
 <script src="recitation-brief.js?v=20261206sg"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=20261204bo"></script>
+<script src="recitation.js?v=recite-sections-1"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261203pm4"></script>
 <script src="print-logica.js?v=20261203pm"></script>

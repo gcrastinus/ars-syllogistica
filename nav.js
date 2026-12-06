@@ -100,7 +100,8 @@
       if (closing) return;
       for (var i = layers.length - 1; i >= 0; i--) if (layers[i].name === name){ layers.splice(i, 1); break; }
       var c = cur();
-      if (c && c.layer === name){ expectLayerBack = true; H.back(); }
+      if (c && c.layer === name){ expectLayerBack = true; H.back(); return true; }
+      return false;
     },
     guard: function(g){ var c = cur(); guard = { key: key(shown || c), d: c ? c.d : 0, ask: g.ask }; },
     unguard: function(){ guard = null; },

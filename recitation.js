@@ -73,6 +73,13 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     return !!it && (it.kind === 'study' || it.kind === 'study-ex' || it.recite === true);
   }
 
+  const sections=root.StudyRecitations;
+  if(sections){
+    ARS.decks=ARS.decks||{};
+    for(const part of sections.byId.values()){
+      ARS.decks[part.id]={id:part.id,title:part.title,brief:part.brief,quick:part.full,recitation:part.mastery||part.full};
+    }
+  }
   function sectionRecitation(sectionId){
     const sec = (ARS.structure || []).find(s => s.id === sectionId);
     if (!sec) return [];
@@ -206,7 +213,10 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   /* A deck studied as far as its first recitation note (recite-notes.js) can be recited before it is finished, a part
      at a time: the writing stays in the box, kept with the course record, until the student comes back to add more.
      The whole-section recitation still waits until every deck in the section is finished. (Timothy, 27 Nov 2026) */
-  function canRecite(id){ const e = bag().early; return isUnlocked(id) || !!(e && e[id]); }
+  function canRecite(id){
+    const parent=sections?.byId.has(id)?id.split('~')[0]:null;
+    return isUnlocked(id)||!!bag().early?.[id]||!!(parent&&isUnlocked(parent));
+  }
   root.__reciteEarly = function (id){
     const b = bag();
     if (!id || b.unlocked[id]) return;
@@ -280,6 +290,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   }
 
   function labelHTML(key){
+    const part=sections?.byId.get(baseId(key));if(part)return part.title;
     if (isSubKey(key)) return labelHTML(baseId(key));
     if (key.indexOf('section:') === 0){
       const sec = (ARS.structure || []).find(s => s.id === key.slice(8));
@@ -329,6 +340,8 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function liveGroups(key){
     if (!key) return null;
+    const old=bag().items[baseId(key)],prior=isBriefKey(key)?old?.brief:isQuickKey(key)?old?.quick:old;
+    if(prior?.retryGroups?.length)return prior.retryGroups;
     if (key.indexOf('section:') === 0){
       const id = key.slice(8);
       const sec = (ARS.structure || []).find(s => s.id === id);
@@ -456,7 +469,9 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
 
   function commitText(){
     const item = currentItem();
-    if (writingOpen(item)) item.text = text.value;
+    if (writingOpen(item) && item.text!==text.value){
+      item.text=text.value;item.editedAt=Date.now();
+    }
   }
 
   function queueSave(){
@@ -653,23 +668,12 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       head.className = 'recite-menu-head';
       head.textContent = sec.roman ? sec.roman + ' · ' + sec.name : sec.name;
       menuList.appendChild(head);
-      list.forEach(it => {
-        let noteText = '';
-        let on = false;
-        if (!canRecite(it.id)) noteText = 'Complete this deck first.';
-        else if (!loaded) noteText = '';
-        else if (!ARS.decks || !ARS.decks[it.id]) noteText = 'Could not load this deck.';
-        else if (!hasOutline(it.id)) noteText = 'Outline not yet written.';
-        else on = true;
-        menuList.appendChild(optButton(it.id, it.title, noteText, on));
+      list.forEach(it=>{
+        for(const part of sections.parts(it.id)){
+          const open=canRecite(part.id)||isUnlocked(it.id);
+          menuList.appendChild(optButton(part.id,part.title,open?'':'Read these cards first.',open));
+        }
       });
-      let sNote = '';
-      let sOn = false;
-      if (!list.every(it => isUnlocked(it.id))) sNote = 'Complete every deck in this section first.';
-      else if (!loaded) sNote = '';
-      else if (sectionReady(sec)) sOn = true;
-      else sNote = 'Outline not yet written.';
-      menuList.appendChild(optButton('section:' + sec.id, sectionWholeLabel(sec), sNote, sOn));
     });
     menuList.dataset.ready = loaded ? '1' : '0';
   }
@@ -686,6 +690,87 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     paint();
     text.focus();
   }
+
+  // The regular tablet and the deck entry point edit the same saved item.
+  let deckReturn=null,openedPart=null,returnPart=null;
+  const partTitle=document.createElement('strong');
+  partTitle.className='recite-part-title';picker.before(partTitle);
+  function showPartLabel(){
+    picker.hidden=!!openedPart;
+    partTitle.hidden=!openedPart;
+    partTitle.textContent=openedPart?.title||'';
+  }
+  root.openRecitationPart=function(id,returnToDeck){
+    const part=StudyRecitations.byId.get(id);if(!part)return;
+    openedPart=part;returnPart=part;deckReturn=returnToDeck||null;showPartLabel();
+    root.__reciteEarly(id);openOverlay('quick:'+id);
+  };
+  function savedKeyLabel(key){
+    const id=baseId(key),part=StudyRecitations.byId.get(id);
+    if(part)return part.title;
+    const tmp=document.createElement('span');tmp.innerHTML=labelHTML(id);
+    return tmp.textContent+' (earlier)';
+  }
+  const past=document.createElement('button'),history=document.createElement('dialog');
+  past.type='button';past.className='btn recite-past';past.textContent='Past recitations';
+  document.getElementById('recite-close').before(past);
+  history.className='recite-history';history.setAttribute('aria-label','Past recitations');overlay.append(history);
+  const append=(tag,value,parent)=>{const node=document.createElement(tag);node.textContent=value;parent.append(node);return node;};
+  function picked(key){
+    if(returnPart){openedPart=sections.byId.get(baseId(key))||{title:savedKeyLabel(key)};showPartLabel();}
+    if(!key.startsWith('section:'))root.__reciteEarly(baseId(key));
+    choose(key,true);
+  }
+  function historyEntries(){
+    const rows=[];
+    for(const [id,item] of Object.entries(bag().items)){
+      for(const [key,entry] of [[id,item],['brief:'+id,item.brief],['quick:'+id,item.quick]]){
+        if(!entry)continue;
+        const record=entry.record||entry;
+        if(record.text?.trim() && (entry.record||entry.locked||entry.revealedAt))rows.push({key,record,date:record.revealedAt||entry.editedAt||0});
+        for(const old of entry.previous||[])if(old.text?.trim() && (old.revealedAt!==record.revealedAt || old.text!==record.text))rows.push({key,record:old,date:old.revealedAt||0,older:true});
+      }
+    }
+    return rows.sort((a,b)=>b.date-a.date);
+  }
+  function historyList(){
+    history.replaceChildren();append('h2','Past recitations',history);
+    const close=append('button','Close',history);close.type='button';close.className='btn';close.onclick=()=>history.close();
+    const list=append('ul','',history),rows=historyEntries();
+    if(!rows.length)append('p','Your saved recitations will appear here.',history);
+    for(const row of rows){
+      const li=append('li','',list),b=append('button',savedKeyLabel(row.key)+' · '+kindLabel(row.key)+' · '+(row.date?new Date(row.date).toLocaleDateString():'Date unavailable'),li);
+      b.type='button';b.className='btn';b.onclick=()=>{
+        history.replaceChildren();append('h2',savedKeyLabel(row.key),history);append('p',kindLabel(row.key),history);
+        const writing=append('textarea','',history);writing.setAttribute('aria-label','Saved recitation');writing.value=row.record.text;
+        const apply=append('button','Save additions',history);apply.className='btn';
+        apply.onclick=()=>{
+          const entry=ensureItem(row.key);
+          row.record.text=writing.value;
+          if(!row.older){if(entry.locked||row.record===entry)entry.text=writing.value;if(entry.record)entry.record.text=writing.value;}
+          save();historyList();paint();
+        };
+        const redo=append('button','Recite again',history);redo.className='btn';redo.onclick=async()=>{
+          const id=baseId(row.key);
+          if(!StudyRecitations.byId.has(id)&&!id.startsWith('section:'))await loadDeck(id).catch(()=>null);
+          history.close();picked(row.key);
+          const entry=ensureItem(row.key);archiveRecord(entry);
+          if(!sections.byId.has(id)&&row.record.groups?.length)entry.retryGroups=row.record.groups.map(g=>({...g,points:g.points.map(p=>p.text??p)}));entry.text='';entry.groups=null;entry.locked=false;entry.revealedAt=null;
+          save();paint();text.focus();
+        };
+        const back=append('button','Back to past recitations',history);back.className='btn';back.onclick=historyList;writing.focus();
+      };
+    }
+  }
+  function archiveRecord(entry){
+    if(!entry.record?.text)return;
+    const versions=entry.previous||=[];
+    if(!versions.some(old=>old.revealedAt===entry.record.revealedAt && old.text===entry.record.text)) versions.push(JSON.parse(JSON.stringify(entry.record)));
+  }
+  past.onclick=()=>{commitText();save();historyList();history.showModal();};
+  history.addEventListener('cancel',e=>e.stopPropagation());
+  history.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
+  showPartLabel();
 
   function openOverlay(prefer){
     if (typeof dismissReciteNudge === 'function') dismissReciteNudge();
@@ -742,9 +827,16 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     renderReciteReminder();
     const opener = document.getElementById('recite-open');
     if (opener) opener.focus();
-    if (was && window.Nav) Nav.layerClosed('recite');
+    const part=returnPart,after=deckReturn;
+    openedPart=null;returnPart=null;deckReturn=null;showPartLabel();
+    const returning=was&&window.Nav&&Nav.layerClosed('recite');
     /* The course page redraws its recitation step. */
     if (was) document.dispatchEvent(new CustomEvent('recite:closed'));
+    if(after&&part){
+      const resume=()=>after(ARS.reciteTried(part.id));
+      if(returning)window.addEventListener('popstate',resume,{once:true});
+      else queueMicrotask(resume);
+    }
   }
 
   document.getElementById('recite-open').addEventListener('click', () => openOverlay());
@@ -792,7 +884,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   text.addEventListener('input', () => {
     const item = currentItem();
     if (!writingOpen(item)) return;
-    item.text = text.value;
+    item.text = text.value;item.editedAt=Date.now();
     updateGate();
     queueSave();
   });
@@ -895,7 +987,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       return;
     }
     if (item && item.locked){
-      item.text = text.value;
+      item.text = text.value;item.editedAt=Date.now();
       if (item.record) item.record = { text: item.text, revealedAt: item.revealedAt, groups: item.groups };
       modelHiddenKeys.delete(selectedKey);
       clearTimeout(saveTimer);
@@ -917,7 +1009,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
       return;
     }
     if (showMsg) showMsg.hidden = true;
-    item.text = text.value;
+    item.text = text.value;item.editedAt=Date.now();
     item.groups = live.map(g => ({
       deck: g.deck,
       title: g.title,
@@ -1074,6 +1166,7 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     askConfirm('Start a new recitation?', 'The writing will be cleared.', 'Start a new recitation', ok => {
       if (!ok) return;
       item.text = '';
+      archiveRecord(item);
       item.locked = false;
       modelHiddenKeys.delete(selectedKey);
       item.revealedAt = null;
