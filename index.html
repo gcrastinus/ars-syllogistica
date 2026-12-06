@@ -2076,9 +2076,17 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 </style>
 <script src="studium-account.js?v=20261119tu"></script>
 <style>
-.deck-recite-note p{margin:.25em 0 .5em}.deck-recite-btn svg{width:1.5em;height:1.25em;vertical-align:middle;margin-right:.45em;fill:currentColor}
+.deck-recite-note p{margin:.25em 0 .5em}
+.deck-recite-note .deck-recite-btn,.recite-past,.recite-history .btn{
+  font:inherit;color:var(--ink);background:var(--paper,Canvas);border:1px solid var(--frame,currentColor);
+  border-radius:0;cursor:pointer;padding:.4em .7em;
+}
+.deck-recite-note .deck-recite-btn{display:inline-flex;align-items:center;gap:.45em;min-height:2.6em;line-height:1.2}
+.deck-recite-note .deck-recite-btn:hover,.recite-past:hover,.recite-history .btn:hover{background:var(--hover,var(--card,Canvas))}
+.deck-recite-btn .recite-icon{display:block;width:1.45em;height:1.45em;flex:none}
+.deck-recite-btn:focus-visible,.recite-history button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .recite-part-title{display:block;flex:1;min-width:10em}.recite-part-title[hidden],#recite-picker[hidden]{display:none!important}
-.recite-history{color:var(--ink);background:var(--paper,Canvas);border:1px solid currentColor;width:min(38rem,90vw);max-height:75vh;overflow:auto;padding:1.25rem;font:inherit}
+.recite-history{position:fixed;inset:0;margin:auto;box-sizing:border-box;color:var(--ink);background:var(--paper,Canvas);border:1px solid currentColor;width:min(38rem,90vw);max-height:75vh;overflow:auto;padding:1.25rem;font:inherit}
 .recite-history::backdrop{background:rgba(0,0,0,.55)}.recite-history textarea{display:block;box-sizing:border-box;width:100%;min-height:12rem;font:inherit;color:inherit;background:transparent}
 .recite-history ul{list-style:none;padding:0}.recite-history .btn{margin:.3em .4em .3em 0}.recite-history li .btn{text-align:left}
 </style>
