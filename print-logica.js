@@ -21,7 +21,7 @@
   }
   function deckItem(d, title, group, open) {
     return {
-      group, title, open,
+      id:d.id, group, title, open,
       load: async () => {
         const cards = d.deck || d;
         return {
@@ -33,7 +33,7 @@
   }
   function exItem(s, group, open) {
     return {
-      group, open,
+      id:String(s.id), group, open,
       title: `Exercise ${P.ROMAN[s.id]} · ${s.title}`,
       draw: async (n, level) => {
         if (typeof resetSessionOneShots === 'function') resetSessionOneShots();
@@ -87,6 +87,7 @@
     return { directed: guided, decks, exercises, levels, level: P.level() || 3 };
   }
 
+  window.studiumPaperCatalog=catalog;
   PrintMaterials.init({
     app: 'Ars Logica',
     mount: $('guided-nav'),

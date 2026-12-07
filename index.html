@@ -2089,6 +2089,18 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 .recite-history::backdrop{background:rgba(0,0,0,.55)}.recite-history textarea{display:block;box-sizing:border-box;width:100%;min-height:12rem;font:inherit;color:inherit;background:transparent}
 .recite-history ul{list-style:none;padding:0}.recite-history .btn{margin:.3em .4em .3em 0}.recite-history li .btn{text-align:left}
 </style>
+<style>.retired-settings,#diff-section,#diff-row,#diff-desc,.pm-launch,#course-print,#language-print,#maker-link,.teacher-note:has(a[href*="teacher-quiz"]){display:none!important}
+.dashboard-settings{text-align:center}
+</style>
+<script>
+(function(){
+  if(location.pathname.startsWith('/a/')||/^\/(practice|classwork|worksheets)\//.test(location.pathname)||location.hash||location.search)return;
+  var key='arsSyllogistica.path',guided=false;
+  try{guided=localStorage.getItem(key)==='guided';}catch{}
+  if(guided)location.hash='progress';
+  else location.replace((location.hostname.endsWith('.pages.dev')?'https://portal-preview.studiuminstitute.org':'https://studiuminstitute.org')+'/free-practice?course=logica');
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2171,7 +2183,8 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         This course follows the three acts of the mind: to grasp what a thing is, to judge that something is or is not true, and to reason from what we know to what we do not yet know.
       <div class="intro-preface"><a href="https://studiuminstitute.org/trivium/">Preface to the Trivium</a></div>
       </div>
-      <h2 class="course-settings-title">Course settings</h2>
+      <p class="dashboard-settings"><a href="https://studiuminstitute.org/dashboard#studies">My studies</a> · <a href="https://studiuminstitute.org/free-practice?course=logica">Set up free practice</a></p>
+    <div hidden inert class="retired-settings"><h2 class="course-settings-title">Course settings</h2>
       <hr class="choice-rule">
       <div class="choice-rows">
         <div class="choice-row">
@@ -2189,7 +2202,8 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
           <div class="choice-menu" id="path-menu"></div>
         </div>
       </div>
-      <div class="mode-row path-row" id="path-row" role="group" aria-label="Choose your path" hidden>
+      </div>
+    <div class="mode-row path-row" id="path-row" role="group" aria-label="Choose your path" hidden>
         <button class="mode-btn sel" type="button" id="path-free" aria-pressed="true" tabindex="-1">Free Practice</button>
         <button class="mode-btn" type="button" id="path-guided" aria-pressed="false" tabindex="-1">Directed course of study</button>
       </div>
@@ -2779,7 +2793,7 @@ if(typeof document!=='undefined'){
      desc:'Here arguments are judged as science. We tell a demonstration of the reasoned fact, through the proper cause, from a demonstration of the fact, through an effect or a remote cause, and from an argument that is only probable; we say in which way a predicate belongs to its subject; and we find why a proof falls short of demonstration.',
      instr:'Demonstration.'}
   ];
-  const state = {diff:1, mode:'letters', set:null, score:0,
+  const state = {diff:window.studiumPracticeOptions?.difficulty||1, mode:'letters', set:null, score:0,
                  answered:0, correct:0, streak:0, bestStreak:0, q:null, locked:false,
                  mistakes:[], speakRate:1};
 

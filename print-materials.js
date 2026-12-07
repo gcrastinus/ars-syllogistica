@@ -417,29 +417,6 @@
     }
   }
 
-  function init(c) {
-    cfg = c;
-    W = words();
-    ensureStyle();
-    if (cfg.delegate) document.addEventListener('click', ev => {
-      const b = ev.target.closest && ev.target.closest(cfg.delegate);
-      if (b) { cfg.button = b; open(); }
-    });
-    const mounts = (cfg.mounts || [cfg.mount]).filter(Boolean);
-    mounts.forEach((m, k) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'pm-launch';
-      wrap.style.cssText = 'text-align:center; margin:14px 0 4px';
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pm-open' + (cfg.buttonClass ? ' ' + cfg.buttonClass : '');
-      b.textContent = W.buttonText;
-      if (!cfg.buttonClass) b.style.cssText = 'font:inherit; font-size:16px; background:transparent; color:var(--ink,#2b2118); border:1px solid var(--frame,#d3c29c); padding:7px 16px; cursor:pointer; min-height:44px';
-      b.onclick = () => { cfg.button = b; open(); };
-      wrap.appendChild(b);
-      m.insertAdjacentElement(cfg.insert || 'afterend', wrap);
-    });
-  }
-
+  function init(c) { cfg=c; }
   window.PrintMaterials = { init, open, close };
 })();
