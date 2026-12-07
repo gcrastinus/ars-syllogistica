@@ -8184,5 +8184,12 @@ document.addEventListener('click', function (e) {
   if (open) open.click();
 });
 </script>
+<script type="module">
+if (new URLSearchParams(location.search).get('welcome') === '1') {
+  const portal = location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org';
+  const {showGuestCourse} = await import(portal + '/portal/guest-course.js');
+  await showGuestCourse('logica', portal);
+}
+</script>
 </body>
 </html>
