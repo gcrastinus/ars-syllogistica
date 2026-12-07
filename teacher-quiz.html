@@ -201,30 +201,12 @@ header h1{font:400 64px/1 var(--display); letter-spacing:0; font-weight:400; tex
 }
 
 </style>
-<style>
-.studium-dashboard {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 0 .65rem;
-  padding: .25rem 0;
-  color: inherit;
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1.4;
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-}
-.studium-dashboard:hover, .studium-dashboard:focus-visible { text-decoration-thickness: 2px; }
-@media print { .studium-dashboard { display: none !important; } }
-</style>
+<link rel="stylesheet" href="https://studiuminstitute.org/portal/course-menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
 <div id="maker">
-  <a class="studium-dashboard" href="https://studiuminstitute.org/dashboard" aria-label="Studium Institute dashboard">Studium Institute</a>
+  <details class="dashboard-menu"><summary aria-label="Studium menu">+</summary><div class="dashboard-menu-panel"><a href="https://studiuminstitute.org/dashboard">Studium Institute dashboard</a></div></details>
   <a class="backlink" href="index.html">⟵ Return to Ars Logica</a>
   <header>
     <div class="ornament mark"><svg class="orn mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#star"/></svg></div>

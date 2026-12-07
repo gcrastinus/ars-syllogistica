@@ -2101,25 +2101,6 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
   else location.replace(((/^(?:preview-|study-apps-preview\.)/.test(location.hostname))?'https://portal-preview.studiuminstitute.org':'https://studiuminstitute.org')+'/free-practice?course=logica');
 })();
 </script>
-<style>
-.studium-dashboard {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 0 .65rem;
-  padding: .25rem 0;
-  color: inherit;
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1.4;
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-}
-.studium-dashboard:hover, .studium-dashboard:focus-visible { text-decoration-thickness: 2px; }
-@media print { .studium-dashboard { display: none !important; } }
-</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2188,7 +2169,6 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 </button>
 <button type="button" id="recite-callout" class="recite-callout" hidden><span class="recite-callout-x" aria-hidden="true">×</span>You have finished <span id="recite-callout-name"></span>. The best way to continue toward mastery is to set out the whole subject yourself, then check your account against the Full Study.</button>
 <div class="wrap">
-  <a class="studium-dashboard" href="https://studiuminstitute.org/dashboard" aria-label="Studium Institute dashboard">Studium Institute</a>
 
   <!-- ============ HOME ============ -->
   <div class="screen active" id="scr-home">
@@ -6127,18 +6107,12 @@ if(typeof document!=='undefined'){
 
   /* ---- display settings menu: dark mode and font choice (arsFont) ---- */
   (function settingsMenu(){
-  /* Studium Institute row: the name links home; the arrow expands the list of the three apps. */
-  function siNav(idp){
-    const APPS = [['grammatica','Ars Grammatica'],['logica','Ars Logica'],['rhetorica','Ars Rhetorica']];
-    const here = (location.hostname.split('.')[0] || '').replace('syllogistica','logica');
-    const d = document.createElement('div'); d.className = 'si-nav';
-    d.innerHTML = '<div class="si-row"><a class="si-name" role="menuitem" href="https://studiuminstitute.org/dashboard">Studium Institute</a>'
-      + '<button type="button" class="si-tog" id="'+idp+'-tog" aria-expanded="false" aria-controls="'+idp+'-list" aria-label="Show the three apps"><span aria-hidden="true">▾</span></button></div>'
-      + '<div class="si-list" id="'+idp+'-list" role="group" aria-label="The three apps" hidden>'
-      + APPS.map(a=>'<a role="menuitem" href="https://'+a[0]+'.studiuminstitute.org"'+(a[0]===here?' aria-current="page"':'')+'>'+a[1]+'</a>').join('') + '</div>';
-    const tog = d.querySelector('.si-tog'), list = d.querySelector('.si-list');
-    tog.onclick = e=>{ e.stopPropagation(); const o = list.hidden; list.hidden = !o; tog.setAttribute('aria-expanded', String(o)); tog.setAttribute('aria-label', o ? 'Hide the three apps' : 'Show the three apps'); };
-    return d;
+  /* Studium Institute row: return to the active dashboard. */
+  function siNav(){
+    const row=document.createElement('div');row.className='si-nav';
+    const a=document.createElement('a');a.className='si-name';a.setAttribute('role','menuitem');
+    a.href='https://studiuminstitute.org/dashboard';a.textContent='Studium Institute dashboard';
+    row.append(a);return row;
   }
     const FONTS = [['standard','Classic Modern'],['plain','Plain Modern'],['garamond','Renaissance Printed'],['italic','Renaissance Italic'],['fraktur','Medieval Gothic'],['copperplate','Cursive']];
     const btn = $('set-btn'), menu = $('set-menu');
@@ -6200,8 +6174,8 @@ if(typeof document!=='undefined'){
     window.addEventListener('storage', e=>{
       if(e.key==='arsFont' && e.newValue){ if(e.newValue==='standard') document.documentElement.removeAttribute('data-font'); else { arsLoadFont(e.newValue); document.documentElement.setAttribute('data-font', e.newValue); } sync(); }
     });
-    menu.insertBefore(siNav('si'), menu.firstChild); /* Studium Institute first, then dark mode, then font */
-    const pmm = $('pm-menu'), pmn = $('pm-note'); if(pmm){ const x = siNav('pm-si'); pmm.insertBefore(x, pmm.firstChild); }
+    menu.insertBefore(siNav(), menu.firstChild); /* Studium Institute first, then dark mode, then font */
+    const pmm = $('pm-menu'), pmn = $('pm-note'); if(pmm){ const x = siNav(); pmm.insertBefore(x, pmm.firstChild); }
     const pb = $('pm-btn'); if(pb) pb.addEventListener('click', ()=>setTimeout(sync));
     sync();
   })();
