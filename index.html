@@ -2094,11 +2094,11 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
 </style>
 <script>
 (function(){
-  if(location.pathname.startsWith('/a/')||/^\/(practice|classwork|worksheets)\//.test(location.pathname)||location.hash||location.search)return;
+  if(/^\/(practice|classwork|worksheets)\//.test(location.pathname)||location.hash||location.search)return;
   var key='arsSyllogistica.path',guided=false;
   try{guided=localStorage.getItem(key)==='guided';}catch{}
   if(guided)location.hash='progress';
-  else location.replace((location.hostname.endsWith('.pages.dev')?'https://portal-preview.studiuminstitute.org':'https://studiuminstitute.org')+'/free-practice?course=logica');
+  else location.replace(((/^(?:preview-|study-apps-preview\.)/.test(location.hostname))?'https://portal-preview.studiuminstitute.org':'https://studiuminstitute.org')+'/free-practice?course=logica');
 })();
 </script>
 </head>
