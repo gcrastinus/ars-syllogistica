@@ -22,7 +22,7 @@
      again), beforePrint and afterPrint (called around printing, e.g. to set the light theme).
 
    Only items with open === true are listed. On the directed course an item is open when it has been
-   studied or is open now; in Free Practice every item is open.
+   studied or is open now; in the unlocked course every item is open.
 
    The printed pages: the chosen study decks (with their study questions, every form, if asked), then the
    exercises without answers, then on a new page the answers and explanations of both. Every page carries
@@ -224,7 +224,7 @@
     cat.exercises = (cat.exercises || []).filter(x => x && x.open);
     root.querySelector('#pm-sub').textContent = W.subtitle != null ? W.subtitle : cat.directed
       ? 'The directed course of study: what has been studied so far and what is open now'
-      : 'Free Practice: every study deck and every set of exercises';
+      : 'Unlocked course: every study deck and every set of exercises';
     root.querySelector('#pm-decks').innerHTML = rowsHtml(cat.decks, 'deck');
     root.querySelector('#pm-ex').innerHTML = rowsHtml(cat.exercises, 'ex');
     root.querySelector('#pm-decks-sec').hidden = cfg.noDecks === true;

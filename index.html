@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
+  ['welcome','explore'].some(key => new URLSearchParams(location.search).get(key) === '1');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ars Logica — Learning the Art of Logic</title>
@@ -2098,9 +2102,13 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
   var key='arsSyllogistica.path',guided=false;
   try{guided=localStorage.getItem(key)==='guided';}catch{}
   if(guided)location.hash='progress';
-  else location.replace(((/^(?:preview-|study-apps-preview\.)/.test(location.hostname))?'https://portal-preview.studiuminstitute.org':'https://studiuminstitute.org')+'/free-practice?course=logica');
 })();
 </script>
+<style>
+body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125rem); }
+#scr-home .intro-note .intro-use { font-size: 1.0625rem; }
+</style>
+<script defer src="course-controls.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2183,28 +2191,28 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
         This course follows the three acts of the mind: to grasp what a thing is, to judge that something is or is not true, and to reason from what we know to what we do not yet know.
       <div class="intro-preface"><a href="https://studiuminstitute.org/trivium/">Preface to the Trivium</a></div>
       </div>
-      <p class="dashboard-settings"><a href="https://studiuminstitute.org/dashboard#studies">My studies</a> · <a href="https://studiuminstitute.org/free-practice?course=logica">Set up free practice</a></p>
+      <p class="dashboard-settings"><a href="https://studiuminstitute.org/dashboard#studies">My studies</a> · <a href="https://studiuminstitute.org/explore?course=logica">Explore unlocked course</a></p>
     <div hidden inert class="retired-settings"><h2 class="course-settings-title">Course settings</h2>
       <hr class="choice-rule">
       <div class="choice-rows">
         <div class="choice-row">
           <div class="choice-text">
             <div class="choice-label" id="level-label">Level</div>
-            <p class="choice-expl" id="level-expl" data-directions aria-live="polite">The level is the difficulty of the exercises in Free Practice, from Level I to Level V.</p>
+            <p class="choice-expl" id="level-expl" data-directions aria-live="polite">The level is the difficulty of the exercises in the unlocked course, from Level I to Level V.</p>
           </div>
           <div class="choice-menu" id="level-menu"></div>
         </div>
         <div class="choice-row">
           <div class="choice-text">
             <div class="choice-label" id="path-label">Path</div>
-            <p class="choice-expl" id="path-expl" data-directions aria-live="polite">Free Practice opens any exercise at will and keeps no record of those exercises.</p>
+            <p class="choice-expl" id="path-expl" data-directions aria-live="polite">The unlocked course opens any exercise at will and keeps no record of those exercises.</p>
           </div>
           <div class="choice-menu" id="path-menu"></div>
         </div>
       </div>
       </div>
     <div class="mode-row path-row" id="path-row" role="group" aria-label="Choose your path" hidden>
-        <button class="mode-btn sel" type="button" id="path-free" aria-pressed="true" tabindex="-1">Free Practice</button>
+        <button class="mode-btn sel" type="button" id="path-free" aria-pressed="true" tabindex="-1">Explore unlocked course</button>
         <button class="mode-btn" type="button" id="path-guided" aria-pressed="false" tabindex="-1">Directed course of study</button>
       </div>
       <div class="guided-nav course-start" id="guided-nav" style="display:none">
@@ -2609,7 +2617,7 @@ button.ct-item:hover,button.ct-item:focus-visible{background:var(--hover)}
           <p><strong>Order.</strong> The course follows the order of the main page: the method of study and what logic is, then the three acts of the mind, Ad Demonstrationem, Dialectica, Rhetorica, Sophistica, and Logic as a Science. <strong>Continue the course</strong> opens the next study or exercise. A study reopens at the card where it was left; an exercise always begins again. When an exercise needs answers on a second day to pass, the course goes on to the next study or exercise, and the exercise returns the next day.</p>
           <p><strong>Passing and mastery.</strong> To pass an exercise is to have <strong>9 of the last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. An exercise is <strong>mastered ★</strong> when at least <strong>8 of the last 10 Level V answers</strong> are correct across two different days. Passing opens the next part of the course; mastery enrolls the exercise in spaced review.</p>
           <p><strong>Review.</strong> A mastered exercise returns after <strong>1, 3, 7, 16, then 35 days</strong>. A due review asks three questions: all correct moves it to the longer interval, and one miss sends it back to daily review. Reviews due appear under <strong>Due today</strong>.</p>
-          <p><strong>Course contents.</strong> The list shows the whole course. What has not yet been reached is gray. What has been finished can be opened again at any time, as free practice that does not change the record.</p>
+          <p><strong>Course contents.</strong> The list shows the whole course. What has not yet been reached is gray. What has been finished can be opened again at any time, for further practice that does not change the record.</p>
         </details>
         <details class="help course-backup">
           <summary>Backup and settings</summary>
@@ -4535,10 +4543,10 @@ if(typeof document!=='undefined'){
 
   /* Which lead-ins have been finished or skipped, and which reviews finished.
      In the Guided Path with tracking on, these are kept in the progress object
-     (and so travel with Export); Free Practice keeps the lead-ins in
+     (and so travel with Export); the unlocked course keeps the lead-ins in
      localStorage; otherwise they last for this visit only. */
   const studyMem = {lead:{}, rev:{}, revSeen:{}};
-  /* Free Practice also remembers which lead-ins were finished or skipped. */
+  /* the unlocked course also remembers which lead-ins were finished or skipped. */
   const FP_LEAD_KEY = 'arsFreeLeadins';
   try{ studyMem.lead = JSON.parse(localStorage.getItem(FP_LEAD_KEY)) || {}; }catch(e){}
   window.addEventListener('storage', e=>{
@@ -6111,7 +6119,7 @@ if(typeof document!=='undefined'){
   function siNav(){
     const row=document.createElement('div');row.className='si-nav';
     const a=document.createElement('a');a.className='si-name';a.setAttribute('role','menuitem');
-    a.href='https://studiuminstitute.org/dashboard';a.textContent='Studium Institute dashboard';
+    a.href='https://studiuminstitute.org/dashboard';a.textContent='Dashboard';
     row.append(a);return row;
   }
     const FONTS = [['standard','Classic Modern'],['plain','Plain Modern'],['garamond','Renaissance Printed'],['italic','Renaissance Italic'],['fraktur','Medieval Gothic'],['copperplate','Cursive']];
@@ -6811,7 +6819,7 @@ if(typeof document!=='undefined'){
 
   /* ================================================================
      GUIDED PATH — progress tracking, mastery, Leitner review.
-     Free Practice neither reads nor writes any of this.
+     the unlocked course neither reads nor writes any of this.
      ================================================================ */
 
   /* ---------------- CONFIG — every tunable lives here ---------------- */
@@ -6951,7 +6959,7 @@ if(typeof document!=='undefined'){
     }
     return o;
   }
-  let gpPath = (gpGet(GP.PATH_KEY)==='guided') ? 'guided' : 'practice';
+  let gpPath = (!window.studiumCatalogueVisit && gpGet(GP.PATH_KEY)==='guided') ? 'guided' : 'practice';
   let gpProg = null;
   let resumedRecord = null;  /* Persist its next review dates with the next student action. */
   /* Several tabs may be open at once. gpBase is the stored text this tab last read or wrote;
@@ -7102,12 +7110,12 @@ if(typeof document!=='undefined'){
     $('path-guided').setAttribute('aria-pressed', String(p==='guided'));
     $('guided-nav').style.display = p==='guided' ? 'block' : 'none';
     $('guided-help').style.display = p==='guided' ? 'block' : 'none';
-    /* The daily streak card and calendar reminder belong to the Guided Path only, not Free Practice. */
+    /* The daily streak card and calendar reminder belong to the Guided Path only, not the unlocked course. */
     $('daily-box').style.display = p==='guided' ? '' : 'none';
     if(p!=='guided'){ $('daily-panel').style.display = 'none';
       var rb = $('daily-remind-btn'); if(rb) rb.setAttribute('aria-expanded','false'); }
     /* In the Guided Path the level is chosen per-exercise (and reviews run at Level V),
-       so the global difficulty row is hidden there; it governs Free Practice only. */
+       so the global difficulty row is hidden there; it governs the unlocked course only. */
     $('diff-section').style.display = p==='guided' ? 'none' : '';
     if(p!=='guided') syncDiffRow();
     if(window.renderStartChoices) window.renderStartChoices();
@@ -7146,7 +7154,7 @@ if(typeof document!=='undefined'){
     return !!(r && r.masteredOn && r.nextDue && r.nextDue<=gpToday()); }
 
   /* ---- per-exercise level gate: in the Guided Path, Levels IV & V open only
-     once the exercise is passed at Level III. Free Practice is ungated. ---- */
+     once the exercise is passed at Level III. the unlocked course is ungated. ---- */
   let lpSet = null;
   function proceedToStart(s){ if(gpPath==='guided') pickLevel(s); else startSet(s); }
   function pickLevel(s){
@@ -7223,7 +7231,7 @@ if(typeof document!=='undefined'){
   /* ---------------- per-answer hook (called from applyScore) ---------------- */
   function gpRecord(correct){
     if(gpPath!=='guided') return;
-    if(courseRedo) return;                                    /* opened again from the course contents: free practice */
+    if(courseRedo) return;                                    /* opened again from the course contents: the unlocked course */
     if(!state.set || typeof state.set.id!=='number') return;  /* study labs untracked */
     if(!gpProg) gpProg = gpNewProgress();
     const id = state.set.id, r = gpRec(id);
@@ -7349,7 +7357,7 @@ if(typeof document!=='undefined'){
   /* an act is "open" when its whole preceding act has been passed (Level III);
      the First Act is always open. In the Guided Path, locked acts are hidden
      until they are earned, and a single note names the next one to come. In
-     Free Practice everything is shown. */
+     the unlocked course everything is shown. */
   function actOpen(act){ return act.ids.every(gpUnlocked); }
   function updateActVisibility(){
     const guided = gpPath==='guided';
@@ -7500,7 +7508,7 @@ if(typeof document!=='undefined'){
      The course page shows, from the top: Due today, What you have studied so far,
      a quotation, and Continue the course (named for the next step); beside them a rail with one node per
      section, and below them the Course contents (gray until reached; what is finished can be opened again
-     as free practice, which records nothing).
+     for further practice, which records nothing).
      The order is the order of the home page. A study deck is finished when its last card is finished (the
      Recitation Tablet's record), and it reopens at the card left; an exercise is finished when it is passed
      at Level III, and an exercise never keeps a position. Next skips an exercise that needs answers on
@@ -7510,7 +7518,7 @@ if(typeof document!=='undefined'){
      Text: course-text.js (What you have studied so far); quotations: course-quotes.js.
      ================================================================ */
   var courseActive = false;   /* on the course: Return from a step comes back to the course page */
-  var courseRedo = false;     /* a step opened again from the contents: free practice, nothing recorded */
+  var courseRedo = false;     /* a step opened again from the contents: the unlocked course, nothing recorded */
   const COURSE_ACT_DECK = {a1:'act1', a2:'act2', a3:'act3'};
   const COURSE_SHORT = {intro:'Introduction', a1:'First Act', a2:'Second Act', a3:'Third Act', a4:'Ad Demonstrationem',
     a6:'Dialectica', a5:'Rhetorica', a7:'Sophistica', v1:'Science: First Act', v2:'Science: Second Act', v3:'Science: Third Act'};
@@ -7811,10 +7819,10 @@ if(typeof document!=='undefined'){
       return 'Level ' + roman(d) + ', ' + levelName(d) + ': ' + LEVEL_WORDS[d] + ' A correct answer earns ' + DIFF[d].gain + ' points and an error takes away ' + DIFF[d].loss + '.';
     }
     const PATH_EXPL = {
-      practice: 'Free Practice opens any exercise at will, at the level chosen above, and keeps no record of those exercises.',
+      practice: 'The unlocked course opens any exercise at will, at the level chosen above, and keeps no record of those exercises.',
       guided: 'The directed course of study leads through the studies and exercises in order, act by act, judges when each exercise is passed and mastered, and brings them back for spaced review. Its record is kept only in this browser.'
     };
-    const GUIDED_LEVEL = 'The directed course of study sets the level for each exercise, and reviews run at Level V, so the level applies to Free Practice only.';
+    const GUIDED_LEVEL = 'The directed course of study sets the level for each exercise, and reviews run at Level V, so the level applies to the unlocked course only.';
     const menus = {};
     let open = null;
     function close(focusBtn){
@@ -7906,9 +7914,9 @@ if(typeof document!=='undefined'){
       pick: v=>{ state.diff = v; syncDiffRow(); }
     });
     make('path', {
-      options: ()=>[{value:'practice', label:'Free Practice'},{value:'guided', label:'Directed course of study'}],
+      options: ()=>[{value:'practice', label:'Explore unlocked course'},{value:'guided', label:'Directed course of study'}],
       isOn: v=>v===gpPath,
-      text: ()=> gpPath==='guided' ? 'Course of study' : 'Free Practice',
+      text: ()=> gpPath==='guided' ? 'Course of study' : 'Explore unlocked course',
       pick: v=>{ if(v!==gpPath) setPath(v); }
     });
     function renderStartChoices(){
@@ -8103,7 +8111,7 @@ if(typeof document!=='undefined'){
 <script src="recitation-adapter.js?v=20261119tu"></script>
 <script src="recitation.js?v=recite-audit-2"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
-<script src="print-materials.js?v=dashboard-settings-1"></script>
+<script src="print-materials.js?v=unlocked-navigation-1"></script>
 <script src="print-logica.js?v=dashboard-settings-1"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
@@ -8159,10 +8167,18 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <script type="module">
-if (new URLSearchParams(location.search).get('welcome') === '1') {
+if (window.studiumCatalogueVisit || new URLSearchParams(location.search).get('welcome') === '1') {
   const portal = location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org';
-  const {showGuestCourse} = await import(portal + '/portal/guest-course.js');
-  await showGuestCourse('logica', portal);
+  try{
+    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js');
+    await showGuestCourse('logica', portal);
+  }catch{
+    // A quick Back can cancel a module request. Offer a retry if the visitor is still here.
+    if(new URLSearchParams(location.search).get('welcome')==='1'){
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Reload course introduction';
+      retry.onclick=()=>location.reload();document.body.prepend(retry);
+    }
+  }
 }
 </script>
 </body>
