@@ -18,7 +18,7 @@ window.ARS_COURSE_TEXT = {
     act3: { short:'reasoning (the third act of the mind)',
       review:'In the third act the mind moves from what it knows to what it does not yet know. The syllogism has three terms and two premises, and the middle term joins the other two; an argument may be valid, sound, or demonstrative, and induction reasons from particulars.' },
     'adv-pred': { short:'the predicables in depth',
-      review:'The predicables are second intentions, that is, relations the mind finds among its concepts. The tree of Porphyry runs from the highest genus through the subaltern genera to the lowest species.' },
+      review:'The predicables are second intentions, that is, relations that things have only as they are known. The tree of Porphyry runs from the highest genus through the subaltern genera to the lowest species.' },
     'adv-cat': { short:'the categories in depth',
       review:'Names are univocal, equivocal, derivative, or analogous. Being is not a genus, and so the categories are the highest kinds, not species of one kind; the four kinds of opposition and the senses of prior and simultaneous complete the account.' },
     'adv-defdiv': { short:'how definitions are found',
