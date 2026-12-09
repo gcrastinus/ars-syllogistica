@@ -41,8 +41,8 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The word “second” refers to the order of knowing: the mind first knows the thing and then turns back to what it knows.`),
       Q(`Which of these exists outside the mind?`,
         [`This oak growing on the hill`,`The genus to which oaks belong`,`The species “oak” as said of many`,`The relation of predicate to subject`], 0,
-        `Outside the mind there are individual things; genus, species, and predicate are relations the mind forms by reflection.`,
-        `A genus, a species as said of many, and a predicate are second intentions, relations that a nature has only as it is known.`)
+        `Outside the mind there are individual things; genus, species, and predicate belong to a nature only as it is known.`,
+        `A genus, a species, and a predicate are second intentions, relations that a nature has only as it is known.`)
     ]},
     1:{ qs:[
       Q(`In a tree of figures built like Porphyry’s, what is “plane figure” joined to the difference “bounded by three straight lines”?`,
