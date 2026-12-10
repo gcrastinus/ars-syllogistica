@@ -376,9 +376,11 @@ h1{
   cursor:pointer; transition:border-color .15s, background .15s}
 .lp-lvl:hover:not(.locked){border-color:var(--gold); background:var(--panel)}
 .lp-lvl.locked{opacity:.5; cursor:not-allowed; background:var(--track)}
-.lp-lvl .lp-num{font-family:var(--display); font-size:16px; color:var(--gold); min-width:82px}
+.lp-lvl{min-height:44px; flex-wrap:wrap}
+.lp-lvl:focus-visible,#btn-level:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+.lp-lvl .lp-num{font-family:var(--display); font-size:18px; color:var(--gold); min-width:96px}
 .lp-lvl .lp-name{flex:1}
-.lp-lvl .lp-lock{font-size:13px; color:var(--ink-soft); font-style:italic; white-space:nowrap}
+.lp-lvl .lp-lock{font-size:18px; color:var(--ink-soft); font-style:italic}
 .colophon{display:flex; align-items:center; gap:16px; max-width:540px; margin:24px auto 6px; font-family:var(--display); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft)}
 .colophon::before,.colophon::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold-soft))}
 .colophon::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
@@ -2585,6 +2587,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       <div class="complete-btns">
         <button class="submit-btn" id="btn-english" style="display:none">Again, in English Terms</button>
         <button class="submit-btn" id="btn-again">Practice Again</button>
+        <button class="submit-btn" id="btn-level">Choose Another Level</button>
         <button class="back-btn" id="btn-home">Return Home</button>
       </div>
     </div>
@@ -5254,6 +5257,7 @@ if(typeof document!=='undefined'){
   $('btn-home').onclick = ()=>{ cancelReview(); show('scr-home'); };
   $('btn-again').onclick = ()=>startSet(state.set, state.mode);
   $('btn-english').onclick = ()=>startSet(state.set, 'english');
+  $('btn-level').onclick = ()=>pickLevel(state.set);
 
   function updateProgress(){
     if(gpReview.active){
@@ -6809,6 +6813,7 @@ if(typeof document!=='undefined'){
     const suggest = MODE_SETS.has(state.set.id) && state.mode==='letters';
     $('done-suggest').style.display = suggest ? 'block' : 'none';
     $('btn-english').style.display = suggest ? 'inline-block' : 'none';
+    $('btn-level').style.display = (!gpReview.active && typeof state.set.id==='number') ? 'inline-block' : 'none';
     if(suggest) $('done-suggest').textContent =
       'Well done. Now attempt the same exercise in English terms, which is harder, because the matter of the terms can sway the judgment.';
     renderMistakes();
@@ -7151,26 +7156,46 @@ if(typeof document!=='undefined'){
     const r = gpProg && gpProg.sets && gpProg.sets[id];
     return !!(r && r.masteredOn && r.nextDue && r.nextDue<=gpToday()); }
 
-  /* ---- per-exercise level gate: in the Guided Path, Levels IV & V open only
-     once the exercise is passed at Level III. the unlocked course is ungated. ---- */
+  /* ---- per-exercise level: every exercise opens on a level picker, in the unlocked
+     course and in the directed course of study alike. In the directed course, Levels IV
+     and V open only once the exercise is passed at Level III; the unlocked course is
+     ungated. The level last chosen for each exercise is remembered (a preference only,
+     kept apart from the course record, which the unlocked course never touches). ---- */
   let lpSet = null;
-  function proceedToStart(s){ if(gpPath==='guided') pickLevel(s); else startSet(s); }
+  const LEVEL_PREF_KEY = 'arsSyllogistica.levels.v1';
+  function levelPrefs(){
+    try{ const o = JSON.parse(gpGet(LEVEL_PREF_KEY)||'{}'); return (o && typeof o==='object' && !Array.isArray(o)) ? o : {}; }
+    catch(e){ return {}; }
+  }
+  function lastLevel(id){
+    const d = levelPrefs()[id];
+    return (Number.isInteger(d) && d>=1 && d<=5) ? d : 0;
+  }
+  function rememberLevel(id, d){ const o = levelPrefs(); o[id] = d; gpSet(LEVEL_PREF_KEY, JSON.stringify(o)); }
+  function proceedToStart(s){ pickLevel(s); }
   function pickLevel(s){
     lpSet = s;
-    const maxLvl = gpEverPassed(s.id) ? 5 : 3;
+    const guided = gpPath==='guided';
+    const maxLvl = (!guided || gpEverPassed(s.id)) ? 5 : 3;
+    const last = lastLevel(s.id);
     $('lp-title').textContent = `Exercise ${ROMAN[s.id]} · ${s.title}`;
-    $('lp-instr').innerHTML = maxLvl < 5
-      ? 'Choose a level to work at. <strong>Levels IV and V open once you pass this exercise at Level III</strong>, that is, when nine of your last ten answers are correct at Level III or above, across two different days.'
-      : 'Choose a level. You have passed this exercise, so the Master levels are open; reach Level V to master it.';
+    $('lp-instr').innerHTML = !guided
+      ? 'Choose the level at which to work this exercise. A higher level gives harder questions, and it earns fewer points for a correct answer and takes away more for an error. All five levels are open. The unlocked course keeps no record, and the level chosen is remembered for this exercise.'
+      : maxLvl < 5
+      ? 'Choose the level at which to work this exercise. <strong>Levels IV and V open once the exercise is passed at Level III</strong>, that is, when nine of the last ten answers are correct at Level III or above, across two different days.'
+      : 'Choose the level at which to work this exercise. The exercise has been passed, so the Master levels are open; the exercise is mastered by working it at Level V.';
     const box = $('lp-levels'); box.innerHTML = '';
     for(let d=1; d<=5; d++){
       const locked = d > maxLvl;
       const name = DIFF[d].label.split('—')[0].trim();
       const b = document.createElement('button');
+      b.type = 'button';
       b.className = 'lp-lvl' + (locked ? ' locked' : '');
       b.innerHTML = `<span class="lp-num">Level ${ROMAN[d]}</span><span class="lp-name">${name}</span>`
+        + (d===last && !locked ? '<span class="lp-lock">Last used</span>' : '')
         + (locked ? '<span class="lp-lock">Locked: opens after a Level III pass</span>' : '');
-      if(!locked) b.onclick = ()=>{ state.diff = d; startSet(s); };
+      if(locked){ b.setAttribute('aria-disabled','true'); }
+      else b.onclick = ()=>{ state.diff = d; rememberLevel(s.id, d); startSet(s); };
       box.appendChild(b);
     }
     show('scr-levelpick');
