@@ -66,7 +66,7 @@
   padding:10px 22px; cursor:pointer; min-height:48px}
 #pm-controls .pm-print:hover{background:var(--hover, #ede4cf)}
 #pm-controls .pm-status{font-size:15px; color:var(--ink-soft, #5a4a38)}
-#pm-controls .pm-status.err{color:var(--wine, #7b2d26)}
+#pm-controls .pm-status.err{color:var(--wine, #8f3f1e)}
 #pm-controls .pm-empty{font-style:italic; color:var(--ink-soft, #5a4a38); padding:8px 2px}
 #pm-paper{display:none; max-width:800px; margin:0 auto 60px; background:#fff; color:#111; padding:40px 48px;
   font-family:Georgia, 'Times New Roman', serif; font-size:14.5px; line-height:1.5; box-shadow:0 4px 24px rgba(0,0,0,.15)}
