@@ -25,44 +25,47 @@ window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
 </script>
 <style>
 :root{
-  --paper:#f6f0e1; --paper2:#efe6cf; --card:#fffdf4; --ink:#2b2118; --ink-soft:#5a4a38;
-  --line:#d9c9a3; --frame:#d3c29c; --wine:#8f3f1e; --sage:#48664c;
-  --accent:#6b4a2b; --orn:#6b4a2b; --hover:#ede4cf;
-  --panel:#f4ecd8; --panel2:#fbf6e8; --track:#e6dcc2;
+  --paper:#efeadf; --paper2:#e5e0d3; --card:#f9f7f1; --ink:#2e1a10; --ink-soft:#5e4130;
+  --line:#d3cab7; --frame:#bfb29a; --wine:#9b3f2e; --sage:#2f5a4c;
+  --accent:#7a4f22; --orn:#7a4f22; --hover:#e7e3d8;
+  --panel:#e3e8e8; --panel2:#f4f2ec; --track:#dad5c8;
   --gold:var(--accent); --gold-soft:var(--frame);
-  --good-text:#48664c; --bad-text:#8f3f1e; --sel-text:#f6f0e1;
-  --venn-line:#5a4a38; --venn-shade:#6b4a2b; --venn-mark:#8f3f1e;
-  --glow:#fbf7ea;
+  --good-text:#2f5a4c; --bad-text:#9b3f2e; --sel-text:#efeadf;
+  --venn-line:#5e4130; --venn-shade:#7a4f22; --venn-mark:#9b3f2e;
+  --glow:#f6f3ec;
   --shadow:none;
   --display:'Libre Caslon Display', Georgia, serif;
   --text:'Libre Caslon Text', Georgia, serif;
 }
 body.dark{
-  --paper:#2a2219; --paper2:#211b14; --card:#332a20; --ink:#e9dfc8; --ink-soft:#c8b897;
-  --line:#5a4b38; --frame:#6b5a43; --wine:#bb986f; --sage:#8fbf95;
-  --accent:#bb986f; --orn:#efe3c6; --hover:#3d3328;
-  --panel:#3a3026; --panel2:#352c22; --track:#40362a;
+  --paper:#2a170e; --paper2:#21120a; --card:#3a2216; --ink:#efe6d6; --ink-soft:#cdb9a0;
+  --line:#5e3d2a; --frame:#71503a; --wine:#d4a878; --sage:#93c2ad;
+  --accent:#d4a878; --orn:#e8d9bd; --hover:#4d3021;
+  --panel:#432819; --panel2:#341e13; --track:#4a2e1f;
   --gold:var(--accent); --gold-soft:var(--frame);
-  --good-text:#8fbf95; --bad-text:#dd8f63; --sel-text:#1a1611;
-  --venn-line:#c8b691; --venn-shade:#c8b691; --venn-mark:#dd8f63;
-  --glow:#2f271d;
+  --good-text:#93c2ad; --bad-text:#e58e70; --sel-text:#21120a;
+  --venn-line:#cdb9a0; --venn-shade:#d4a878; --venn-mark:#e58e70;
+  --glow:#311b10;
   --shadow:none;
 }
-/* Dark mode accent (11 Dec 2026): a medium brown drawn from the dark background (#2a2219). Wrong-answer marks keep the
-   burnt sienna of --bad-text, so they stay distinct from the accent and from the green of right answers. */
+/* Palette (11 Dec 2026) from the painting of the cloth doll: light mode from the cream and pale blue wall, dark mode from the
+   table browns; accent the hydrangea and ochre browns, right the bow green, wrong the rust of the hair. Wrong-answer marks use
+   --bad-text in dark mode, so they stay distinct from the accent and from the green of right answers. */
+/* Dark mode buttons on the light accent and green take dark labels, so they read (5:1 or better). */
+body.dark :is(.ans-btn,.next-btn,.mode-btn.sel,#speak-toggle.speaking){color:var(--sel-text)}
 body.dark :is(.feedback.bad,.st-lapsed,.orient-explain.bad,.fb-verdict.bad,.fb-points.lose,.orient-opt.chosen){--wine:var(--bad-text)}
 
 *{box-sizing:border-box; margin:0; padding:0}
 html{
   min-height:100%;
   /* Fills the root/overscroll area so viewers (e.g. Dropbox) never flash bright white */
-  background:#f6f0e1;
+  background:#efeadf;
   color-scheme:light;
   /* Firefox scrollbar */
   scrollbar-width:auto;
 }
 html:has(body.dark){
-  background:#2a2219;
+  background:#2a170e;
   color-scheme:dark;
 }
 /* WebKit/Chromium/Dropbox scrollbar — themed to match the parchment, not the default bright gray */
@@ -71,23 +74,23 @@ html:has(body.dark){
    styled bars below in every scroll area and left the system bar, merely tinted. Firefox, which has no ::-webkit-scrollbar,
    now gets scrollbar-color by itself; Chrome and Safari draw the bars below everywhere, the same in every scroll area. */
 @supports not selector(::-webkit-scrollbar){
-  html{scrollbar-color:#8a6d3b #e6dcc2}
-  html:has(body.dark), html.dark{scrollbar-color:#a88f66 #211b14}
+  html{scrollbar-color:#8a6440 #dad5c8}
+  html:has(body.dark), html.dark{scrollbar-color:#a07a5a #21120a}
 }
 ::-webkit-scrollbar{width:20px; height:20px}
-::-webkit-scrollbar-track{background:#e6dcc2; border-left:1px solid #b89f6d}
-::-webkit-scrollbar-thumb{background:#8a6d3b; border-radius:0; border:3px solid #e6dcc2}
+::-webkit-scrollbar-track{background:#dad5c8; border-left:1px solid #bfb29a}
+::-webkit-scrollbar-thumb{background:#8a6440; border-radius:0; border:3px solid #dad5c8}
 ::-webkit-scrollbar-thumb:hover{background:#6b4a2b}
-::-webkit-scrollbar-corner{background:#e6dcc2}
-html:has(body.dark)::-webkit-scrollbar-track, html:has(body.dark) ::-webkit-scrollbar-track{background:#211b14; border-left-color:#6b5a43}
-html:has(body.dark)::-webkit-scrollbar-thumb, html:has(body.dark) ::-webkit-scrollbar-thumb{background:#a88f66; border-color:#211b14}
-html:has(body.dark)::-webkit-scrollbar-thumb:hover, html:has(body.dark) ::-webkit-scrollbar-thumb:hover{background:#c9b48a}
+::-webkit-scrollbar-corner{background:#dad5c8}
+html:has(body.dark)::-webkit-scrollbar-track, html:has(body.dark) ::-webkit-scrollbar-track{background:#21120a; border-left-color:#71503a}
+html:has(body.dark)::-webkit-scrollbar-thumb, html:has(body.dark) ::-webkit-scrollbar-thumb{background:#a07a5a; border-color:#21120a}
+html:has(body.dark)::-webkit-scrollbar-thumb:hover, html:has(body.dark) ::-webkit-scrollbar-thumb:hover{background:#c9a682}
 /* Dark mode via html.dark (set by script): works without :has() and reaches inner scroll areas (menus, textareas, lists) in WebKit too. */
 html.dark{color-scheme:dark}
-html.dark::-webkit-scrollbar-track, html.dark ::-webkit-scrollbar-track{background:#211b14; border-left-color:#6b5a43}
-html.dark::-webkit-scrollbar-thumb, html.dark ::-webkit-scrollbar-thumb{background:#a88f66; border-color:#211b14}
-html.dark::-webkit-scrollbar-thumb:hover, html.dark ::-webkit-scrollbar-thumb:hover{background:#c9b48a}
-html.dark ::-webkit-scrollbar-corner, html.dark::-webkit-scrollbar-corner{background:#211b14}
+html.dark::-webkit-scrollbar-track, html.dark ::-webkit-scrollbar-track{background:#21120a; border-left-color:#71503a}
+html.dark::-webkit-scrollbar-thumb, html.dark ::-webkit-scrollbar-thumb{background:#a07a5a; border-color:#21120a}
+html.dark::-webkit-scrollbar-thumb:hover, html.dark ::-webkit-scrollbar-thumb:hover{background:#c9a682}
+html.dark ::-webkit-scrollbar-corner, html.dark::-webkit-scrollbar-corner{background:#21120a}
 body{
   font-family:var(--text);
   color:var(--ink); min-height:100vh; font-size:19px; line-height:1.5;
@@ -1154,10 +1157,10 @@ html[data-font="fraktur"] #actblk-adv > .section-gloss{text-align:left; font-sty
 /* Medieval Gothic only: the same initial opens Part Two and the first card of each study */
 html[data-font="fraktur"] :is(#actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{float:left; font-family:var(--display); font-weight:400; font-style:normal; font-size-adjust:none; text-transform:none; letter-spacing:0}
 html[data-font="fraktur"] :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{font-size:3.25em; line-height:1; margin:6px 14px 1px 0; padding:.04em .14em .02em;
-  color:#8f3f1e; border:1px solid #a8822f;
+  color:#9b3f2e; border:1px solid #a8822f;
   background:radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(176,48,28,.07)}
-html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{color:#bb986f; border-color:#c9a45a;
-  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(187,152,111,.10)}
+html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{color:#d4a878; border-color:#c9a45a;
+  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(212,168,120,.10)}
 #scr-home .sets{
   display:flex; flex-direction:column; align-items:center; gap:12px;
   margin-top:28px; width:100%;
