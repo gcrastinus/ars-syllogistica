@@ -39,8 +39,8 @@ window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
 }
 body.dark{
   --paper:#2a2219; --paper2:#211b14; --card:#332a20; --ink:#e9dfc8; --ink-soft:#c8b897;
-  --line:#5a4b38; --frame:#6b5a43; --wine:#dd8f63; --sage:#8fbf95;
-  --accent:#c8b691; --orn:#efe3c6; --hover:#3d3328;
+  --line:#5a4b38; --frame:#6b5a43; --wine:#bb986f; --sage:#8fbf95;
+  --accent:#bb986f; --orn:#efe3c6; --hover:#3d3328;
   --panel:#3a3026; --panel2:#352c22; --track:#40362a;
   --gold:var(--accent); --gold-soft:var(--frame);
   --good-text:#8fbf95; --bad-text:#dd8f63; --sel-text:#1a1611;
@@ -48,6 +48,10 @@ body.dark{
   --glow:#2f271d;
   --shadow:none;
 }
+/* Dark mode accent (11 Dec 2026): a medium brown drawn from the dark background (#2a2219). Wrong-answer marks keep the
+   burnt sienna of --bad-text, so they stay distinct from the accent and from the green of right answers. */
+body.dark :is(.feedback.bad,.st-lapsed,.orient-explain.bad,.fb-verdict.bad,.fb-points.lose,.orient-opt.chosen){--wine:var(--bad-text)}
+
 *{box-sizing:border-box; margin:0; padding:0}
 html{
   min-height:100%;
@@ -1152,8 +1156,8 @@ html[data-font="fraktur"] :is(#actblk-adv > .section-gloss, .orient-opening > p:
 html[data-font="fraktur"] :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{font-size:3.25em; line-height:1; margin:6px 14px 1px 0; padding:.04em .14em .02em;
   color:#8f3f1e; border:1px solid #a8822f;
   background:radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(176,48,28,.07)}
-html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{color:#dd8f63; border-color:#c9a45a;
-  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(232,131,107,.10)}
+html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{color:#bb986f; border-color:#c9a45a;
+  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(187,152,111,.10)}
 #scr-home .sets{
   display:flex; flex-direction:column; align-items:center; gap:12px;
   margin-top:28px; width:100%;
