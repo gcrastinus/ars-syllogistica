@@ -1734,6 +1734,29 @@ body.dark{--studium-backdrop:rgba(0,0,0,.62); --studium-err:#f0b4b4}
 .pm-menu .pm-account button.studium-link:focus-visible{background:var(--hover); outline:none}
 .pm-menu .pm-account .studium-who{display:block; max-width:300px; padding:10px 14px 0 50px; font-size:15px; color:var(--ink-soft); opacity:1; white-space:normal; overflow-wrap:anywhere}
 
+/* Dec 2026 + menu layout (shared by every Studium app except the main page and the dashboard):
+   "Studium Institute" (to the dashboard) with an arrow for Sign in or Sign out, then "Display" with dark mode and the fonts;
+   on phones also "Read aloud" (read aloud, speed) and "Labs" (the two workshops). */
+.si-nav .si-dash{flex:1; display:block; padding:10px 16px; white-space:nowrap; font-family:var(--std-text) !important; font-size:18px; line-height:1.3; color:var(--ink); text-decoration:none}
+.si-nav .si-dash:hover{background:var(--hover); text-decoration:underline}
+.si-nav .si-dash:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
+.si-nav .si-tog{border-left:1px solid var(--frame) !important}
+.si-nav .si-list[hidden], .set-sub[hidden]{display:none}
+:is(.set-menu, .pm-menu) .set-exp{justify-content:space-between}
+.set-arrow{display:inline-block; transition:transform .15s; font-family:var(--std-text), 'DejaVu Sans', sans-serif}
+.set-exp[aria-expanded="true"] .set-arrow{transform:rotate(180deg)}
+.set-group + .set-group{border-top:1px solid var(--frame)}
+.set-sub{padding:0 0 6px}
+.set-sub > button, .set-sub .set-fonts button{padding-left:28px}
+.set-sub .set-head{padding-left:28px}
+.pm-menu .set-sub .pm-rates{padding-left:64px}
+@media (max-width:300px){ .pm-menu .set-sub .pm-rates{padding-left:28px} }
+/* signed in, the account row shows only Sign out (and Delete), not the email address */
+:is(.set-menu, .pm-menu) .set-account :is(.studium-who, .studium-sep){display:none !important}
+:is(.set-menu, .pm-menu) .set-account :is(button, a).studium-link{padding-left:28px}
+:is(.set-menu, .pm-menu) .set-account a.studium-link{display:flex; align-items:center; min-height:44px; padding:10px 16px 10px 28px; color:var(--ink); text-decoration:none; font-family:var(--std-text) !important; font-size:18px}
+:is(.set-menu, .pm-menu) .set-account a.studium-link:hover{background:var(--hover)}
+
 /* each font option is shown in its own face, large for legibility */
 .set-menu .set-fonts button, .pm-font .set-fonts button{font-size:22px; line-height:1.25; font-size-adjust:none}
 :is(.set-menu,.pm-font) .set-fonts [data-font="standard"] span+span{font-family:'Libre Caslon Text', Georgia, serif}
@@ -2135,13 +2158,16 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </div>
 <button id="dark-toggle" title="Light / dark" aria-label="Toggle dark mode" hidden><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 <div class="set-wrap" id="set-wrap">
-<button type="button" id="set-btn" title="Dark mode and font" aria-label="Dark mode and font" aria-haspopup="true" aria-expanded="false" aria-controls="set-menu"><span aria-hidden="true">+</span></button>
-<div class="set-menu" id="set-menu" role="menu" aria-label="Display settings" hidden>
+<button type="button" id="set-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="set-menu"><span aria-hidden="true">+</span></button>
+<div class="set-menu" id="set-menu" aria-label="Menu" hidden>
+  <div class="si-nav"><div class="si-row"><a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a><button type="button" class="si-tog" id="si-acct-btn" aria-expanded="false" aria-controls="si-acct" aria-label="Sign in or sign out"><span aria-hidden="true">▾</span></button></div>
+  <div class="si-list" id="si-acct" hidden><div class="set-account" data-studium-account></div></div></div>
+  <div class="set-group"><button type="button" class="set-exp" id="set-display-btn" aria-expanded="false" aria-controls="set-display"><span>Display</span><span class="set-arrow" aria-hidden="true">▾</span></button>
+  <div class="set-sub" id="set-display" hidden>
   <button type="button" role="menuitemcheckbox" id="set-dark" aria-checked="false"><span class="set-check" aria-hidden="true"></span><span>Dark mode</span></button>
-  <div class="set-account" data-studium-account></div>
-  <div class="set-sep" role="separator"></div>
   <div class="set-head" id="set-font-head">Font</div>
   <div class="set-fonts" role="group" aria-labelledby="set-font-head"></div>
+  </div></div>
 </div>
 </div>
 </div>
@@ -2153,16 +2179,26 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
   <svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18"/><path d="M7 7L25 25M25 7L7 25"/></svg>
 </button>
 </div>
-<button type="button" id="pm-btn" class="pm-btn" title="Settings menu" aria-label="Settings menu" aria-haspopup="true" aria-expanded="false" aria-controls="pm-menu"><span aria-hidden="true">+</span></button>
-<div class="pm-menu" id="pm-menu" role="menu" aria-label="Display settings" hidden>
+<button type="button" id="pm-btn" class="pm-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="pm-menu"><span aria-hidden="true">+</span></button>
+<div class="pm-menu" id="pm-menu" aria-label="Menu" hidden>
+  <div class="si-nav"><div class="si-row"><a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a><button type="button" class="si-tog" id="pm-si-acct-btn" aria-expanded="false" aria-controls="pm-si-acct" aria-label="Sign in or sign out"><span aria-hidden="true">▾</span></button></div>
+  <div class="si-list" id="pm-si-acct" hidden><div class="set-account pm-account" data-studium-account></div></div></div>
+  <div class="set-group"><button type="button" class="pm-item set-exp" id="pm-display-btn" aria-expanded="false" aria-controls="pm-display"><span>Display</span><span class="set-arrow" aria-hidden="true">▾</span></button>
+  <div class="set-sub" id="pm-display" hidden>
   <button type="button" role="menuitem" class="pm-item" id="pm-dark"><span class="pm-glyph" aria-hidden="true"><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></span><span class="pm-label">Dark mode</span></button>
-  <div class="set-account pm-account" data-studium-account></div>
   <div class="pm-font" role="group" aria-labelledby="pm-font-head"><div class="set-head" id="pm-font-head">Font</div><div class="set-fonts"></div></div>
+  </div></div>
+  <div class="set-group"><button type="button" class="pm-item set-exp" id="pm-speak-btn" aria-expanded="false" aria-controls="pm-speak"><span>Read aloud</span><span class="set-arrow" aria-hidden="true">▾</span></button>
+  <div class="set-sub" id="pm-speak" hidden>
   <button type="button" role="menuitem" class="pm-item" id="pm-play"><span class="pm-glyph" aria-hidden="true"><svg class="ctl-ico ctl-play" viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="pm-label">Read aloud</span></button>
   <div class="pm-rates" role="group" aria-label="Reading speed"><span class="pm-rates-label">Speed</span><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1">1×</button><button type="button" data-rate="1.5">1.5×</button><button type="button" data-rate="2">2×</button></div>
+  </div></div>
+  <div class="set-group"><button type="button" class="pm-item set-exp" id="pm-labs-btn" aria-expanded="false" aria-controls="pm-labs"><span>Labs</span><span class="set-arrow" aria-hidden="true">▾</span></button>
+  <div class="set-sub" id="pm-labs" hidden>
   <button type="button" role="menuitem" class="pm-item pm-lab" data-lab="lab1"><svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg><span class="pm-label">The Venn Diagram Workshop</span></button>
   <button type="button" role="menuitem" class="pm-item pm-lab" data-lab="lab2"><svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18"/><path d="M7 7L25 25M25 7L7 25"/></svg><span class="pm-label">The Square of Opposition</span></button>
   <div class="pm-note" id="pm-note" data-directions role="status" aria-live="polite" hidden>Go to Main Page for Access</div>
+  </div></div>
 </div>
 <button type="button" id="recite-open" class="recite-open" title="Recitation Tablet" aria-label="Recitation Tablet">
   <svg class="recite-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -2906,7 +2942,8 @@ if(typeof document!=='undefined'){
     const b = $(l.id+'-open');
     if (b) b.onclick = ()=>(l.id==='lab1' ? openLab1() : openLab2());
   });
-  /* Phones: one + menu at top right for dark mode, font, reading aloud, and the two workshops. */
+  /* Phones: one + menu at top right (Dec 2026 layout): Studium Institute with an arrow for Sign in or Sign out,
+     then Display (dark mode, font), Read aloud (read aloud, speed) and Labs (the two workshops), each folded until opened. */
   (function phoneMenu(){
     const btn = $('pm-btn'), menu = $('pm-menu'), note = $('pm-note');
     if(!btn || !menu) return;
@@ -2927,9 +2964,23 @@ if(typeof document!=='undefined'){
         it.title = off ? 'Go to Main Page for Access' : '';
       });
     }
-    function close(){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); if(note) note.hidden = true; }
-    function open(){ syncItems(); menu.hidden = false; btn.setAttribute('aria-expanded','true'); }
-    btn.onclick = e=>{ e.stopPropagation(); if(menu.hidden) open(); else close(); };
+    /* Expandable rows: the arrow beside Studium Institute, Display, Read aloud and Labs. All start closed each time the menu opens. */
+    const togs = () => [...menu.querySelectorAll('.si-tog, .set-exp')];
+    function fold(b, open){ b.setAttribute('aria-expanded', String(open)); $(b.getAttribute('aria-controls')).hidden = !open; }
+    togs().forEach(b => b.onclick = e => { e.stopPropagation(); fold(b, b.getAttribute('aria-expanded') !== 'true'); });
+    const items = () => [...menu.querySelectorAll('button, a[href]')].filter(e=>!e.closest('[hidden]'));
+    function close(){ menu.hidden = true; togs().forEach(b => fold(b, false)); btn.setAttribute('aria-expanded','false'); if(note) note.hidden = true; }
+    function open(byKey){ syncItems(); menu.hidden = false; btn.setAttribute('aria-expanded','true'); if(byKey) items()[0].focus(); }
+    btn.onclick = e=>{ e.stopPropagation(); if(menu.hidden) open(e.detail === 0); else close(); };
+    menu.addEventListener('keydown', e=>{
+      const it = items(), i = it.indexOf(document.activeElement);
+      if(!it.length) return;
+      if(e.key==='ArrowDown'){ e.preventDefault(); it[(i+1)%it.length].focus(); }
+      else if(e.key==='ArrowUp'){ e.preventDefault(); it[(i-1+it.length)%it.length].focus(); }
+      else if(e.key==='Home'){ e.preventDefault(); it[0].focus(); }
+      else if(e.key==='End'){ e.preventDefault(); it[it.length-1].focus(); }
+      else if(e.key==='Tab'){ close(); }
+    });
     $('pm-dark').onclick = ()=>{ $('dark-toggle').click(); syncItems(); };
     /* Sign in, Sign out, Delete (studium-account.js): close the menu so the sign-in window has the keyboard to itself;
        when that window closes, the keyboard goes back to the + button */
@@ -6124,13 +6175,11 @@ if(typeof document!=='undefined'){
 
   /* ---- display settings menu: dark mode and font choice (arsFont) ---- */
   (function settingsMenu(){
-  /* Studium Institute row: return to the active dashboard. */
-  function siNav(){
-    const row=document.createElement('div');row.className='si-nav';
-    const a=document.createElement('a');a.className='si-name';a.setAttribute('role','menuitem');
-    a.href='https://studiuminstitute.org/dashboard';a.textContent='Dashboard';
-    row.append(a);return row;
-  }
+  /* The + menu (Dec 2026 layout, shared by every Studium app except the main page and the dashboard), written in the HTML:
+     1. "Studium Institute" goes to the dashboard; its arrow opens Sign in or Sign out.
+     2. "Display" opens dark mode and the font choices.
+     The name is a.si-dash, not a.si-name, so studium-sync.js leaves its address on the dashboard.
+     The phone menu (#pm-menu, phoneMenu above) has the same first two groups; the font buttons of both are made here. */
     const FONTS = [['standard','Classic Modern'],['plain','Plain Modern'],['garamond','Renaissance Printed'],['italic','Renaissance Italic'],['fraktur','Medieval Gothic'],['copperplate','Cursive']];
     const btn = $('set-btn'), menu = $('set-menu');
     function cur(){ return document.documentElement.getAttribute('data-font') || 'standard'; }
@@ -6160,8 +6209,12 @@ if(typeof document!=='undefined'){
       $('set-dark').setAttribute('aria-checked', String(document.body.classList.contains('dark')));
     }
     function items(){ return [...menu.querySelectorAll('button, a[href]')].filter(e=>!e.closest('[hidden]')); }
-    function close(focusBtn){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); if(focusBtn) btn.focus(); }
-    function open(){ sync(); menu.hidden = false; btn.setAttribute('aria-expanded','true'); (menu.querySelector('[aria-checked="true"][data-font]')||items()[0]).focus(); }
+    /* Expandable rows: the arrow beside Studium Institute, and Display. All start closed each time the menu opens. */
+    const togs = () => [...menu.querySelectorAll('.si-tog, .set-exp')];
+    function fold(b, open){ b.setAttribute('aria-expanded', String(open)); $(b.getAttribute('aria-controls')).hidden = !open; }
+    togs().forEach(b => b.onclick = e => { e.stopPropagation(); fold(b, b.getAttribute('aria-expanded') !== 'true'); });
+    function close(focusBtn){ menu.hidden = true; togs().forEach(b => fold(b, false)); btn.setAttribute('aria-expanded','false'); if(focusBtn) btn.focus(); }
+    function open(){ sync(); menu.hidden = false; btn.setAttribute('aria-expanded','true'); items()[0].focus(); }
     /* Opened with the mouse or a tap: the selected font shows only its checkmark, no focus ring; the ring returns on the first key press. */
     btn.onclick = e=>{ e.stopPropagation(); menu.classList.toggle('by-pointer', e.detail > 0); if(menu.hidden) open(); else close(); };
     /* Mirror dark mode onto <html> so the page and inner scrollbars and native controls follow it in every browser
@@ -6191,9 +6244,14 @@ if(typeof document!=='undefined'){
     window.addEventListener('storage', e=>{
       if(e.key==='arsFont' && e.newValue){ if(e.newValue==='standard') document.documentElement.removeAttribute('data-font'); else { arsLoadFont(e.newValue); document.documentElement.setAttribute('data-font', e.newValue); } sync(); }
     });
-    menu.insertBefore(siNav(), menu.firstChild); /* Studium Institute first, then dark mode, then font */
-    const pmm = $('pm-menu'), pmn = $('pm-note'); if(pmm){ const x = siNav(); pmm.insertBefore(x, pmm.firstChild); }
     const pb = $('pm-btn'); if(pb) pb.addEventListener('click', ()=>setTimeout(sync));
+    /* Where the shared sign-in script does not run (a local copy, a preview address), Sign in opens the dashboard. */
+    setTimeout(()=>{
+      document.querySelectorAll('#set-menu [data-studium-account], #pm-menu [data-studium-account]').forEach(slot=>{
+        if(!slot.classList.contains('studium-acct') && !slot.firstChild)
+          slot.innerHTML = '<a class="studium-link set-signin" href="https://studiuminstitute.org/dashboard">Sign in</a>';
+      });
+    }, 2500);
     sync();
   })();
   /* ---- text-to-speech (browser voice) ----
