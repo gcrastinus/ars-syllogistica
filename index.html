@@ -25,47 +25,47 @@ window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
 </script>
 <style>
 :root{
-  --paper:#efeadf; --paper2:#e5e0d3; --card:#f9f7f1; --ink:#2e1a10; --ink-soft:#5e4130;
-  --line:#d3cab7; --frame:#bfb29a; --wine:#9b3f2e; --sage:#2f5a4c;
-  --accent:#7a4f22; --orn:#7a4f22; --hover:#e7e3d8;
-  --panel:#e3e8e8; --panel2:#f4f2ec; --track:#dad5c8;
+  --paper:#f6f0e1; --paper2:#efe6cf; --card:#fbf9f2; --ink:#2b2118; --ink-soft:#5a4a38;
+  --line:#d9c9a3; --frame:#d3c29c; --wine:#8f3f1e; --sage:#2f5a4c;
+  --accent:#6b4a2b; --orn:#8c6a28; --hover:#ede4cf;
+  --panel:#e4e9e8; --panel2:#fbf6e8; --track:#e6dcc2;
   --gold:var(--accent); --gold-soft:var(--frame);
-  --good-text:#2f5a4c; --bad-text:#9b3f2e; --sel-text:#efeadf;
-  --venn-line:#5e4130; --venn-shade:#7a4f22; --venn-mark:#9b3f2e;
-  --glow:#f6f3ec;
+  --good-text:#2f5a4c; --bad-text:#8f3f1e; --sel-text:#f6f0e1;
+  --venn-line:#5a4a38; --venn-shade:#6b4a2b; --venn-mark:#8f3f1e;
+  --glow:#fbf7ea;
   --shadow:none;
   --display:'Libre Caslon Display', Georgia, serif;
   --text:'Libre Caslon Text', Georgia, serif;
 }
 body.dark{
-  --paper:#2a170e; --paper2:#21120a; --card:#3a2216; --ink:#efe6d6; --ink-soft:#cdb9a0;
-  --line:#5e3d2a; --frame:#71503a; --wine:#d4a878; --sage:#93c2ad;
-  --accent:#d4a878; --orn:#e8d9bd; --hover:#4d3021;
-  --panel:#432819; --panel2:#341e13; --track:#4a2e1f;
+  --paper:#2a2219; --paper2:#211b14; --card:#332a20; --ink:#e9dfc8; --ink-soft:#c8b897;
+  --line:#5a4b38; --frame:#6b5a43; --wine:#bb986f; --sage:#93c2ad;
+  --accent:#bb986f; --orn:#efe3c6; --hover:#3d3328;
+  --panel:#30353a; --panel2:#352c22; --track:#40362a;
   --gold:var(--accent); --gold-soft:var(--frame);
-  --good-text:#93c2ad; --bad-text:#e58e70; --sel-text:#21120a;
-  --venn-line:#cdb9a0; --venn-shade:#d4a878; --venn-mark:#e58e70;
-  --glow:#311b10;
+  --good-text:#93c2ad; --bad-text:#dd8f63; --sel-text:#1a1611;
+  --venn-line:#c8b691; --venn-shade:#c8b691; --venn-mark:#dd8f63;
+  --glow:#2f271d;
   --shadow:none;
 }
-/* Palette (11 Dec 2026) from the painting of the cloth doll: light mode from the cream and pale blue wall, dark mode from the
-   table browns; accent the hydrangea and ochre browns, right the bow green, wrong the rust of the hair. Wrong-answer marks use
-   --bad-text in dark mode, so they stay distinct from the accent and from the green of right answers. */
-/* Dark mode buttons on the light accent and green take dark labels, so they read (5:1 or better). */
-body.dark :is(.ans-btn,.next-btn,.mode-btn.sel,#speak-toggle.speaking){color:var(--sel-text)}
+/* Dark mode accent (11 Dec 2026): a medium brown drawn from the dark background (#2a2219). Wrong-answer marks keep the
+   burnt sienna of --bad-text, so they stay distinct from the accent and from the green of right answers. */
+/* Accents from the painting of the cloth doll (11 Dec 2026), on the older brown: the cream of the dress for cards, the pale
+   blue of the wall for panels (in dark mode the wall in shadow), the green of the bow for right answers, and the ochre of
+   the skirt for ornaments. */
 body.dark :is(.feedback.bad,.st-lapsed,.orient-explain.bad,.fb-verdict.bad,.fb-points.lose,.orient-opt.chosen){--wine:var(--bad-text)}
 
 *{box-sizing:border-box; margin:0; padding:0}
 html{
   min-height:100%;
   /* Fills the root/overscroll area so viewers (e.g. Dropbox) never flash bright white */
-  background:#efeadf;
+  background:#f6f0e1;
   color-scheme:light;
   /* Firefox scrollbar */
   scrollbar-width:auto;
 }
 html:has(body.dark){
-  background:#2a170e;
+  background:#2a2219;
   color-scheme:dark;
 }
 /* WebKit/Chromium/Dropbox scrollbar — themed to match the parchment, not the default bright gray */
@@ -74,23 +74,23 @@ html:has(body.dark){
    styled bars below in every scroll area and left the system bar, merely tinted. Firefox, which has no ::-webkit-scrollbar,
    now gets scrollbar-color by itself; Chrome and Safari draw the bars below everywhere, the same in every scroll area. */
 @supports not selector(::-webkit-scrollbar){
-  html{scrollbar-color:#8a6440 #dad5c8}
-  html:has(body.dark), html.dark{scrollbar-color:#a07a5a #21120a}
+  html{scrollbar-color:#8a6d3b #e6dcc2}
+  html:has(body.dark), html.dark{scrollbar-color:#a88f66 #211b14}
 }
 ::-webkit-scrollbar{width:20px; height:20px}
-::-webkit-scrollbar-track{background:#dad5c8; border-left:1px solid #bfb29a}
-::-webkit-scrollbar-thumb{background:#8a6440; border-radius:0; border:3px solid #dad5c8}
+::-webkit-scrollbar-track{background:#e6dcc2; border-left:1px solid #b89f6d}
+::-webkit-scrollbar-thumb{background:#8a6d3b; border-radius:0; border:3px solid #e6dcc2}
 ::-webkit-scrollbar-thumb:hover{background:#6b4a2b}
-::-webkit-scrollbar-corner{background:#dad5c8}
-html:has(body.dark)::-webkit-scrollbar-track, html:has(body.dark) ::-webkit-scrollbar-track{background:#21120a; border-left-color:#71503a}
-html:has(body.dark)::-webkit-scrollbar-thumb, html:has(body.dark) ::-webkit-scrollbar-thumb{background:#a07a5a; border-color:#21120a}
-html:has(body.dark)::-webkit-scrollbar-thumb:hover, html:has(body.dark) ::-webkit-scrollbar-thumb:hover{background:#c9a682}
+::-webkit-scrollbar-corner{background:#e6dcc2}
+html:has(body.dark)::-webkit-scrollbar-track, html:has(body.dark) ::-webkit-scrollbar-track{background:#211b14; border-left-color:#6b5a43}
+html:has(body.dark)::-webkit-scrollbar-thumb, html:has(body.dark) ::-webkit-scrollbar-thumb{background:#a88f66; border-color:#211b14}
+html:has(body.dark)::-webkit-scrollbar-thumb:hover, html:has(body.dark) ::-webkit-scrollbar-thumb:hover{background:#c9b48a}
 /* Dark mode via html.dark (set by script): works without :has() and reaches inner scroll areas (menus, textareas, lists) in WebKit too. */
 html.dark{color-scheme:dark}
-html.dark::-webkit-scrollbar-track, html.dark ::-webkit-scrollbar-track{background:#21120a; border-left-color:#71503a}
-html.dark::-webkit-scrollbar-thumb, html.dark ::-webkit-scrollbar-thumb{background:#a07a5a; border-color:#21120a}
-html.dark::-webkit-scrollbar-thumb:hover, html.dark ::-webkit-scrollbar-thumb:hover{background:#c9a682}
-html.dark ::-webkit-scrollbar-corner, html.dark::-webkit-scrollbar-corner{background:#21120a}
+html.dark::-webkit-scrollbar-track, html.dark ::-webkit-scrollbar-track{background:#211b14; border-left-color:#6b5a43}
+html.dark::-webkit-scrollbar-thumb, html.dark ::-webkit-scrollbar-thumb{background:#a88f66; border-color:#211b14}
+html.dark::-webkit-scrollbar-thumb:hover, html.dark ::-webkit-scrollbar-thumb:hover{background:#c9b48a}
+html.dark ::-webkit-scrollbar-corner, html.dark::-webkit-scrollbar-corner{background:#211b14}
 body{
   font-family:var(--text);
   color:var(--ink); min-height:100vh; font-size:19px; line-height:1.5;
@@ -218,6 +218,7 @@ h1{
 .part-head{text-align:center; margin:36px 0 4px}
 #part-art + #actblk-intro > .section-label{margin-top:16px}
 #actblk-adv > .section-gloss{margin:16px auto 8px}
+#actblk-adv > .section-gloss.science-gloss{margin:22px auto 8px}
 #actblk-adv > .act-block > .act-label{margin-top:40px}
 .act-label{
   font-family:var(--display); font-size:21px; font-weight:600; letter-spacing:.12em;
@@ -1138,29 +1139,29 @@ h1{
   text-align:center; font-style:italic; color:var(--ink-soft); font-size:16px;
   margin:8px auto 28px; max-width:30em; line-height:1.5;
 }
-#actblk-intro > .section-gloss{
+#actblk-intro > .section-gloss, #actblk-adv > .science-gloss{
   text-align:left; font-style:normal; color:var(--ink); font-size:17px; line-height:1.6;
   max-width:34em; margin:28px auto 8px; hyphens:auto;
 }
-#actblk-intro > .section-gloss::first-letter{
+#actblk-intro > .section-gloss::first-letter, #actblk-adv > .science-gloss::first-letter{
   float:left;
 }
 /* opening drop caps: each font sets its own capital, tuned so its ink (slant, swash, tail) clears lines 1 to 3 */
-:is(#actblk-intro > .section-gloss, .intro-note)::first-letter{float:left; font-family:var(--display); font-weight:400; font-style:normal; font-size-adjust:none; text-transform:none; letter-spacing:0}
-:is(#actblk-intro > .section-gloss, .intro-note)::first-letter{font-size:4.1em; line-height:.8; margin:6px 10px 0 0; color:var(--accent)}
-html[data-font="garamond"] :is(#actblk-intro > .section-gloss, .intro-note)::first-letter{font-size:4.1em; line-height:.8; margin:6px 12px 0 0; padding:0; color:var(--ink)}
-html[data-font="italic"] :is(#actblk-intro > .section-gloss, .intro-note)::first-letter{font-size:3.6em; line-height:.86; margin:5px 22px 6px 0; padding:0 .04em 0 0; color:var(--ink)}
-html[data-font="plain"] :is(#actblk-intro > .section-gloss, .intro-note)::first-letter{font-size:3.7em; line-height:.8; margin:7px 12px 0 0; padding:0; color:var(--accent)}
-html[data-font="copperplate"] :is(#actblk-intro > .section-gloss, .intro-note)::first-letter{font-size:4.6em; line-height:.66; margin:16px 34px 6px 2px; padding:0; color:var(--ink)}
+:is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{float:left; font-family:var(--display); font-weight:400; font-style:normal; font-size-adjust:none; text-transform:none; letter-spacing:0}
+:is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{font-size:4.1em; line-height:.8; margin:6px 10px 0 0; color:var(--accent)}
+html[data-font="garamond"] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{font-size:4.1em; line-height:.8; margin:6px 12px 0 0; padding:0; color:var(--ink)}
+html[data-font="italic"] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{font-size:3.6em; line-height:.86; margin:5px 22px 6px 0; padding:0 .04em 0 0; color:var(--ink)}
+html[data-font="plain"] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{font-size:3.7em; line-height:.8; margin:7px 12px 0 0; padding:0; color:var(--accent)}
+html[data-font="copperplate"] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note)::first-letter{font-size:4.6em; line-height:.66; margin:16px 34px 6px 2px; padding:0; color:var(--ink)}
 /* Medieval Gothic: a rubricated initial, red Fraktur capital in a thin ochre frame with a faint tint and four corner dots */
-html[data-font="fraktur"] #actblk-adv > .section-gloss{text-align:left; font-style:normal}
+html[data-font="fraktur"] #actblk-adv > .science-gloss{text-align:left; font-style:normal}
 /* Medieval Gothic only: the same initial opens Part Two and the first card of each study */
-html[data-font="fraktur"] :is(#actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{float:left; font-family:var(--display); font-weight:400; font-style:normal; font-size-adjust:none; text-transform:none; letter-spacing:0}
-html[data-font="fraktur"] :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{font-size:3.25em; line-height:1; margin:6px 14px 1px 0; padding:.04em .14em .02em;
-  color:#9b3f2e; border:1px solid #a8822f;
+html[data-font="fraktur"] :is(#actblk-adv > .science-gloss, .orient-opening > p:first-of-type)::first-letter{float:left; font-family:var(--display); font-weight:400; font-style:normal; font-size-adjust:none; text-transform:none; letter-spacing:0}
+html[data-font="fraktur"] :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .science-gloss, .orient-opening > p:first-of-type)::first-letter{font-size:3.25em; line-height:1; margin:6px 14px 1px 0; padding:.04em .14em .02em;
+  color:#8f3f1e; border:1px solid #a8822f;
   background:radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#a8822f 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(176,48,28,.07)}
-html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .section-gloss, .orient-opening > p:first-of-type)::first-letter{color:#d4a878; border-color:#c9a45a;
-  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(212,168,120,.10)}
+html[data-font="fraktur"] body.dark :is(#actblk-intro > .section-gloss, .intro-note, #actblk-adv > .science-gloss, .orient-opening > p:first-of-type)::first-letter{color:#bb986f; border-color:#c9a45a;
+  background:radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) 2px 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px top 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) left 2px bottom 2px/6px 6px no-repeat, radial-gradient(circle,#c9a45a 1.6px,transparent 2.2px) right 2px bottom 2px/6px 6px no-repeat, rgba(187,152,111,.10)}
 #scr-home .sets{
   display:flex; flex-direction:column; align-items:center; gap:12px;
   margin-top:28px; width:100%;
@@ -1882,7 +1883,7 @@ html[data-font="fraktur"] .part-heading, html[data-font="fraktur"] .part-head{fo
 html[data-font="fraktur"] .part-sub{font-size:calc(16px * var(--fk));}
 html[data-font="fraktur"] .section-label, html[data-font="fraktur"] .act-label{font-size:calc(34px * var(--fk));}
 html[data-font="fraktur"] .section-gloss{font-size:calc(16px * var(--fk));}
-html[data-font="fraktur"] #actblk-intro > .section-gloss{font-size:calc(17px * var(--fk));}
+html[data-font="fraktur"] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss){font-size:calc(17px * var(--fk));}
 html[data-font="fraktur"] #scr-home .set-num{font-size:calc(13px * var(--fk));}
 html[data-font="fraktur"] #scr-home .set-card h3{font-size:calc(21px * var(--fk));}
 html[data-font="fraktur"] #scr-home .set-card p{font-size:calc(14.5px * var(--fk));}
@@ -2360,6 +2361,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
         <h2 class="part-heading">Logic as a Science</h2>
         <p class="part-sub">The arts of the three acts, treated more fully</p>
       </div>
+      <div class="section-gloss science-gloss">Logic is also a speculative science, because its end is to know. As a science it has its own object, which is second intentions, that is, the relations that things have only as they are known, such as being a genus, a species, a subject, or a predicate. The art gives the rules for reasoning well, and the science shows why those rules hold, because it considers how our concepts are ordered to one another in definition, in the proposition, and in argument.</div>
       <div class="section-gloss">Each act of the mind opens with its study and is trained by its exercises; these studies and exercises carry the same arts further. They take up what the earlier studies only name: the tree of Porphyry and the kinds of property, supposition, the modal and compound propositions, the figures and their reduction, induction, demonstration, and the modes of the fallacies.</div>
       <div class="act-block" id="actblk-v1">
         <div class="act-label">Logic as a Science · The First Act</div>
@@ -6511,8 +6513,7 @@ if(typeof document!=='undefined'){
       const adv = $('actblk-adv');
       if(adv && adv.style.display!=='none'){
         adv.querySelectorAll('.part-heading, .part-sub').forEach(el=>add(el.textContent));
-        const gloss = adv.querySelector(':scope > .section-gloss');
-        if(gloss) add(gloss.textContent);
+        adv.querySelectorAll(':scope > .section-gloss').forEach(g=>add(g.textContent));
         ['actblk-v1','actblk-v2','actblk-v3'].forEach(id=>addSectionBlock($(id)));
       }
 
