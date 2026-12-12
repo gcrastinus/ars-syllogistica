@@ -2768,12 +2768,12 @@ const PRED_ITEMS = {
     {tier:5, subj:'sheep', t:'This animal is a sheep', w:'Sheep is the lowest species, said of the individual that falls under it.'}
   ],
   diff: [
-    {tier:1, subj:'man', t:'Man is rational', nosort:true, w:'Being able to reason is the difference that divides animal and makes man (Porphyry; the tree).'},
+    {tier:1, subj:'man', t:'Man is rational', nosort:true, w:'Rational, taken from the rational soul, is the difference that divides animal and makes man (Porphyry; the tree). The power to reason flows from that soul as a property.'},
     {tier:1, subj:'triangle', t:'A triangle is three-sided', w:'Having three sides is the difference that marks the triangle off from every other figure.'},
     {tier:2, subj:'angel', t:'An angel has no body', nosort:true, w:'Having no body is the difference that divides substance into the bodily and the spiritual (the tree of Porphyry).'},
     {tier:2, subj:'body', t:'A body is corporeal', w:'Corporeal is the difference that divides substance into the bodily and the spiritual (the tree of Porphyry). Taking up space follows from being a body, as a property, but it is not the difference.'},
-    {tier:3, subj:'animal', t:'An animal can sense', w:'The power of sense is the difference that divides living things and makes the animal (the tree of Porphyry).'},
-    {tier:3, subj:'plant', t:'A plant cannot sense', nosort:true, w:'Lacking the power of sense is the difference that marks the plant off from the animal (the tree of Porphyry).'},
+    {tier:3, subj:'animal', t:'An animal is sentient', w:'Sentient, taken from the sensitive soul and not from the power of sense, is the difference that divides living things and makes the animal (the tree of Porphyry; St. Thomas, Summa theologiae I, q. 77, a. 1, ad 7).'},
+    {tier:3, subj:'plant', t:'A plant is not sentient', nosort:true, w:'Not sentient, having no sensitive soul, is the difference that marks the plant off from the animal (the tree of Porphyry).'},
     {tier:5, subj:'number', t:'This number is even', nosort:true, w:'Even is the difference that divides the genus number into the kinds beneath it.'}
   ],
   prop: [
@@ -2781,6 +2781,7 @@ const PRED_ITEMS = {
     {tier:2, subj:'man13', t:'Man is able to learn grammar', w:'Being able to learn grammar is Aristotle’s own example of a property (Topics I.5): it belongs to man alone, to every man, and always, and it swaps, for whatever can learn grammar is a man.'},
     {tier:2, subj:'triangle', t:'A triangle has its angles equal to two right angles', w:'Having angles equal to two right angles is a property, since it follows from what a triangle is and always goes with it, yet is not what a triangle is (Aristotle’s model of a per se accident).'},
     {tier:3, subj:'square', t:'A square’s diagonals are equal and cut each other in half at right angles', w:'Having such diagonals follows from what a square is, holds of every square and of no other four-sided figure, yet it is not what a square is.'},
+    {tier:3, subj:'animal', t:'An animal is able to sense', w:'The power of sense flows from the sensitive soul, which gives the difference; it belongs to every animal, to animals alone, and always, yet it is a power of the soul and not the soul itself (St. Thomas, Summa theologiae I, q. 77, a. 1, ad 7).'},
     {tier:5, subj:'oak', t:'An oak is able to bear acorns', w:'The power to bear acorns belongs to oaks alone and to every oak, always. A sapling bears none yet, but it has the power. It follows from what an oak is, yet is not what an oak is.'}
   ],
   acc: [
