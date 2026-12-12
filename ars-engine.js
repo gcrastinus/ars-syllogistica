@@ -4603,7 +4603,7 @@ const DEMO_ITEMS = [
   {tier:1, k:'eff', t:'Wherever there is smoke there is fire; there is smoke in the valley; so there is fire in the valley.', why:'Smoke is an effect of fire, so the argument shows the fact, not the reason.'},
   {tier:2, k:'pq', t:'Every body screened from its source of light loses its light; the moon is screened by the earth from the sun; so the moon loses its light.', why:'The screening is the cause of the eclipse, so this gives the reason.'},
   {tier:2, k:'eff', t:'Whatever casts a round shadow in every position is a sphere; the earth casts a round shadow on the moon; so the earth is a sphere.', why:'The round shadow follows from the earth’s shape, so it shows that, not why.'},
-  {tier:2, k:'rem', t:'Whatever is not an animal does not breathe; a wall is not an animal; so a wall does not breathe.', why:'Not being an animal is too wide to be the reason: many animals do not breathe in this way.'},
+  {tier:2, k:'rem', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.', why:'Not being an animal is too wide to be the reason: many animals do not breathe in this way. Aristotle notes that the middle term is placed outside, as the predicate of both premises.'},
   {tier:3, k:'pq', t:'Every figure whose exterior angle equals the two opposite interior angles has angles equal to two right angles; every triangle is such a figure; so every triangle has angles equal to two right angles.', why:'The middle term, that the exterior angle equals the two opposite interior angles, is the proper cause of the property, so this shows why every triangle has it.'},
   {tier:3, k:'rem', t:'Whatever is not an animal does not fly; a stone is not an animal; so a stone does not fly.', why:'Not being an animal is not the reason a stone does not fly, since most animals do not fly either; the middle is too wide.'},
   {tier:3, k:'eff', t:'Every woman who has milk has given birth; this woman has milk; so she has given birth.', why:'Having milk is a sign and effect of having given birth, so this shows the fact.'},
@@ -4632,7 +4632,7 @@ const DEMO_FAULTS = [
   {k:'probable', t:'Most people who study logic reason well; Paul studies logic; so Paul reasons well.'},
   {k:'probable', t:'What is old is usually wise; this man is old; so he is wise.'},
   {k:'notcause', t:'Whatever does not twinkle is near; the planets do not twinkle; so the planets are near.'},
-  {k:'notcause', t:'Whatever is not an animal does not breathe; a wall is not an animal; so a wall does not breathe.'},
+  {k:'notcause', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.'},
   {k:'alien', t:'In any kind where there is something greater and something less, there is something equal; there are squares greater and less than a circle; so there is a square equal to it.'},
   {k:'alien', t:'Every whole is greater than its part; the diameter is a part of the whole circle; so the circle is greater than its diameter.'}
 ];
