@@ -919,7 +919,7 @@ const SOUL_TERMS = {
    the matter of an argument can be weighed by ordinary knowledge and not by
    doctrine. Facts encoded: every tree is a plant and every plant a living
    thing; no plant is an animal; birds, fish and insects are all animals; not
-   every bird flies (the ostrich); nothing made by man is alive. */
+   every bird flies (the ostrich); not every finned thing is a fish (the dolphin); nothing made by man is alive. */
 const NAT_ATOMS = (function(){
   const v = (id,name,tags)=>({id, name, tags});
   return [
@@ -933,8 +933,9 @@ const NAT_ATOMS = (function(){
     v('n_swan','the swan',          ['living','animal','bird','flier']),
     v('n_ostrich','the ostrich',    ['living','animal','bird']),
     v('n_bee','the bee',            ['living','animal','insect','flier']),
-    v('n_ant','the ant',            ['living','animal','insect']),
+    v('n_flea','the flea',          ['living','animal','insect']),
     v('n_salmon','the salmon',      ['living','animal','fish','finned']),
+    v('n_dolphin','the dolphin',    ['living','animal','finned']),
     v('n_dog','the dog',            ['living','animal']),
     v('n_horse','the horse',        ['living','animal']),
     v('n_stone','the stone',        []),
@@ -2379,7 +2380,6 @@ function genDefQ(d){
 const DIV_SOUND_LIST = [
   {dom:'math', whole:'number', members:['even number','odd number']},
   {dom:'math', whole:'triangle', members:['equilateral triangle','isosceles triangle','scalene triangle']},
-  {dom:'math', whole:'figure', members:['triangle','quadrilateral','circle']},
   {dom:'soul', whole:'vital power', members:['vegetative power','sensitive power','rational power']},
   {dom:'soul', whole:'sensitive power', members:['external sense','internal sense']},
   {dom:'ethics', whole:'habit', members:['virtue','vice']}
@@ -2443,8 +2443,11 @@ function genDivComputedQ(d){
     pick = rand(mathList);
     verdict = {v:'sound'};
   } else {
+    /* figure is used only for faulty divisions: the model knows only triangles,
+       quadrilaterals, and circles, and a division into those three is not sound. */
+    const faultList = mathList.concat([{dom:'math', whole:'figure'}]);
     for(let i=0;i<500 && !pick;i++){
-      const base = rand(mathList);
+      const base = rand(faultList);
       const keys = Object.keys(KB_DOMAINS[base.dom].terms).filter(k=>k!==base.whole && DIV_SKIP_TERMS.indexOf(k)<0);
       const n = Math.random()<0.5 ? 2 : 3;
       const members = sample(keys, Math.min(n, keys.length));
@@ -3015,7 +3018,7 @@ function resetSessionOneShots(){
    sits, lies; is shod, is armed; cuts, burns; is cut, is burnt),
    drawn out from the wider corpus but kept to their teaching.
    ================================================================ */
-const CAT_RULES = 'The ten categories (Aristotle) are substance, quantity, quality, relation, action, passion, when (time), where (place), posture, and having. Substance exists in its own right; the other nine are accidents, which exist only in a substance or affect it. St. Thomas derives them (Metaphysics V, lect. 9): what belongs to the substance itself follows from its matter (quantity), from its form (quality), or from a bearing toward something else (relation); what affects the substance does so from within (action, passion) or from outside, either measuring it (when, where, posture) or merely attached to it (having).';
+const CAT_RULES = 'The ten categories (Aristotle) are substance, quantity, quality, relation, action, passion, when (time), where (place), posture, and having. Substance exists in its own right; the other nine are accidents, which exist only in a substance or affect it. St. Thomas derives them (Metaphysics V, lect. 9): what belongs to the substance itself follows from its matter (quantity), from its form (quality), or from a bearing toward something else (relation); what is said of it by reason of a change is action, when the change comes from it, or passion, when the change is received in it from another; what is said of it from outside it either measures it (when, where, posture) or is merely attached to it (having).';
 const CAT_NAME = {sub:'substance', qnt:'quantity', qual:'quality', rel:'relation', act:'action', pas:'passion', whn:'when (time)', whr:'where (place)', pos:'posture', hab:'having'};
 const CAT_KEYS = ['sub','qnt','qual','rel','act','pas','whn','whr','pos','hab'];
 const CAT_DOCTRINE = {
@@ -3112,10 +3115,10 @@ const CAT_PRINCIPLES = [
    correct:'matter; form',
    ds:['form; matter','end; agent','place; time'],
    why:'In his Commentary on the Metaphysics (V, lect. 9) St. Thomas says that what belongs to a substance in its own right follows either from the matter (quantity) or from the form (quality).'},
-  {tier:2, q:'Into which two categories does St. Thomas divide what affects a substance from within, namely the doing and the being-done-to?',
+  {tier:2, q:'Into which two categories does St. Thomas place what is said of a substance by reason of a change it causes or receives?',
    correct:'Action and passion',
    ds:['Quantity and quality','Place and time','Relation and having'],
-   why:'What affects the subject from within is action (in the doer) and passion (in the thing done to), as St. Thomas says (Metaphysics V, lect. 9).'},
+   why:'A change is denominated as action in the one from whom it comes and as passion in the one in whom it is received, as St. Thomas says (Metaphysics V, lect. 9).'},
   {tier:2, q:'Primary substance (this man) differs from secondary substance (man, animal) in that…',
    correct:'Primary substance is the individual thing; secondary substance is the species or genus it belongs to',
    ds:['Primary substance is the species; secondary substance is the individual','Primary substance is an accident; secondary substance is a nature','They differ in name only, and not in what they signify'],
@@ -3559,12 +3562,12 @@ const FAL_ITEMS = [
   {tier:5, k:'divis',   t:'The apostles are twelve. Peter and John are apostles. So Peter and John are twelve.'},
   {tier:1, k:'figura',  t:'Nothing is better than lifelong happiness. A dry crust is better than nothing. So a dry crust is better than lifelong happiness.', w:'The word “nothing” has one meaning, but it has the form of a name, so it seems to name something.'},
   {tier:2, k:'figura',  t:'Nothing is lighter than a feather. This box is lighter than a feather. So this box is nothing.', w:'The word “nothing” has one meaning, but it has the form of a name, so it seems to name something.'},
-  {tier:3, k:'figura',  t:'He is a false friend. So he is a friend, of the false sort.'},
+  {tier:3, k:'secquid', t:'He is a false friend. So he is a friend, of the false sort.', w:'“False” takes away what “friend” means, so what is true only with that qualification is taken as true without it.'},
   {tier:5, k:'secquid', t:'A large mouse is a large animal, since a mouse is an animal and this one is large.', w:'The mouse is large only in respect of mice; that relative greatness is taken as greatness without qualification.'},
   {tier:1, k:'secquid', t:'Cutting people with knives is a crime. Surgeons cut people with knives. So surgeons are criminals.', w:'A rule that holds generally is applied to a special case that the rule does not cover.'},
   {tier:2, k:'accid',   t:'You know your brother. That man in the mask is your brother. So you know that man in the mask.'},
   {tier:3, k:'accid',   t:'I know the man who is coming. Coriscus is the man who is coming. So I know Coriscus.'},
-  {tier:5, k:'accid',   t:'The wine is good. This is the same wine, gone sour. So this is good.'},
+  {tier:5, k:'secquid', t:'The wine is good. This is the same wine, gone sour. So this is good.', w:'The wine was good at one time, and what was true of it only then is taken as true without qualification.'},
   {tier:1, k:'secquid', t:'It is right to give people back what belongs to them. So it is right to hand a madman back his sword.'},
   {tier:2, k:'secquid', t:'Medicine is good for the sick. So medicine is good, and the more of it the better.'},
   {tier:3, k:'secquid', t:'He is a good runner. So he is a good man.'},
@@ -3844,7 +3847,7 @@ const TOPICS = {
   nom:{name:'From the name', gloss:'what the word itself means, or where it came from, is used to settle the question.',
        max:'What the name means tells something of what the thing is, though not always, and never on its own.',
        use:'when the word plainly shows its meaning, or has been misunderstood'},
-  auth:{name:'From authority', gloss:'the judgment of those who know is offered as a reason; the tradition counts it the weakest of the topics, though not worthless.',
+  auth:{name:'From authority', gloss:'the judgment of those who know is offered as a reason; the tradition counts human authority the weakest of the topics, though not worthless, and divine authority the strongest.',
         max:'What those who know a subject agree on may be granted, until better reason appears.',
         use:'when the matter is beyond one’s own competence and the learned agree'}
 };
@@ -3954,7 +3957,7 @@ const ENDOX_ITEMS = [
   {tier:1, k:'dem',t:'The angles of any triangle add to two right angles.'},
   {tier:1, k:'one',t:'Autumn is the finest of the four seasons.'},
   {tier:1, k:'all',t:'Parents should look after their children.'},
-  {tier:1, k:'dem',t:'No odd number can be divided into two equal whole numbers.'},
+  {tier:1, k:'dem',t:'The sum of two odd numbers is always even.'},
   {tier:2, k:'wise',t:'The fever should be let run its course rather than broken early.'},
   {tier:2, k:'one', t:'This poem is the best in the language.'},
   {tier:2, k:'all', t:'It is worse to suffer a great harm than a small one.'},
@@ -4075,7 +4078,7 @@ const DIAL_DOCTRINE = [
   {tier:2, q:'Why is the argument from authority called the weakest of the topics?',
    correct:'Because it gives no reason drawn from the thing itself, only the judgment of those who know',
    ds:['Because authorities are usually wrong','Because it is not a topic at all','Because only the ignorant use it'],
-   why:'It is genuinely a topic and genuinely probable, but it moves us by who says a thing rather than by what makes it so. Hence it is the weakest, though not worthless.'},
+   why:'It is genuinely a topic and genuinely probable, but it moves us by who says a thing rather than by what makes it so. Hence it is the weakest, though not worthless. St. Thomas says this of human authority; the authority of God revealing is the strongest (ST I q.1 a.8 ad 2).'},
   {tier:2, q:'What is the distinguo?',
    correct:'Answering by dividing a term into the sense in which the claim is true and the sense in which it is false',
    ds:['Refusing to answer until the terms are defined','Proving the opposite of what was claimed','Asking a question in reply to a question'],
@@ -4556,7 +4559,7 @@ const SOR_LABEL = {
   valid:'Valid, since every link keeps the rules',
   part:'Invalid, since a premise after the first is particular',
   neg:'Invalid, since a premise before the last is negative',
-  concl:'Invalid, since the conclusion claims more than the premises allow'
+  concl:'Invalid, since the first premise is particular but the conclusion universal'
 };
 function sortitesItem(){
   const n = 3 + Math.floor(Math.random()*2);          /* premises */
@@ -4580,7 +4583,7 @@ function genSoritesQ(){
   return mc4Make({promptRaw:it.html, options:keys.map(k=>SOR_LABEL[k]), correct:SOR_LABEL[it.fault],
     why:{valid:'Only the first premise is particular, if any, and only the last is negative, if any, and the conclusion claims no more than they allow.',
          part:'A particular premise after the first leaves a middle term undistributed.',
-         neg:'A negative premise before the last makes the major term distributed in the conclusion though not in its premise.',
+         neg:'A negative premise before the last becomes, directly or through the conclusion it yields, the negative minor of the next link, and the first figure concludes nothing from a negative minor.',
          concl:'With a particular first premise the conclusion must be particular.'}[it.fault],
     rules:CARG_RULES, mcInstr:'Is this Aristotelian sorites valid?'});
 }
@@ -4622,8 +4625,9 @@ const DEMO_ITEMS = [
   {tier:2, k:'rem', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.', why:'Not being an animal is too wide to be the reason: many animals do not breathe in this way. Aristotle notes that the middle term is placed outside, as the predicate of both premises.'},
   {tier:3, k:'pq', t:'Every figure whose exterior angle equals the two opposite interior angles has angles equal to two right angles; every triangle is such a figure; so every triangle has angles equal to two right angles.', why:'The middle term, that the exterior angle equals the two opposite interior angles, is the proper cause of the property, so this shows why every triangle has it.'},
   {tier:3, k:'rem', t:'Whatever is not an animal does not fly; a stone is not an animal; so a stone does not fly.', why:'Not being an animal is not the reason a stone does not fly, since most animals do not fly either; the middle is too wide.'},
+  {tier:3, k:'rem', t:'Whoever has no vines has no flute players; the Scythians have no vines; so the Scythians have no flute players.', why:'This is Anacharsis’ explanation, which Aristotle cites: lacking vines takes away wine and the feasts where flutes are played, so it is a cause only at a distance, not the proper and proximate cause.'},
   {tier:3, k:'eff', t:'Every woman who has milk has given birth; this woman has milk; so she has given birth.', why:'Having milk is a sign and effect of having given birth, so this shows the fact.'},
-  {tier:3, k:'none', t:'Most mothers love their children; Anna is a mother; so Anna loves her children.', why:'The major holds only for the most part, so the argument is probable, not a demonstration.'},
+  {tier:3, k:'none', t:'Every mother loves her children; Anna is a mother; so Anna loves her children.', why:'The major holds only for the most part, since some mothers fail in love, so the argument is probable, not a demonstration.'},
   {tier:4, k:'none', t:'What the experts agree on is true; the experts agree that the bridge is safe; so the bridge is safe.', why:'Agreement of the experts gives a probable premise, which belongs to dialectic.'},
   {tier:4, k:'pq', t:'Whatever is rational can laugh; every man is rational; so every man can laugh.', why:'Rationality is the proper cause of the power to laugh.'},
   {tier:4, k:'none', t:'Whatever has a fever has an infection; this patient has a fever; so he has an infection.', why:'Fever has many causes, so the major holds only for the most part.'},
@@ -4645,8 +4649,8 @@ const DEMO_FAULT_LABEL = {false:'A premise is false', probable:'A premise is onl
 const DEMO_FAULTS = [
   {k:'false', t:'Every metal is liquid; iron is a metal; so iron is liquid.'},
   {k:'false', t:'Every planet shines by its own light; Mars is a planet; so Mars shines by its own light.'},
-  {k:'probable', t:'Most people who study logic reason well; Paul studies logic; so Paul reasons well.'},
-  {k:'probable', t:'What is old is usually wise; this man is old; so he is wise.'},
+  {k:'probable', t:'Whoever studies logic reasons well; Paul studies logic; so Paul reasons well.'},
+  {k:'probable', t:'The old are wise; this man is old; so he is wise.'},
   {k:'notcause', t:'Whatever does not twinkle is near; the planets do not twinkle; so the planets are near.'},
   {k:'notcause', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.'},
   {k:'alien', t:'In any kind where there is something greater and something less, there is something equal; there are squares greater and less than a circle; so there is a square equal to it.'},
