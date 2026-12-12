@@ -899,15 +899,14 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     return RECITE_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
   }
 
-  function preparePrint(){
-    if (!printSheet) return false;
-    printSheet.replaceChildren();
+  function printableItem(){
+    if (!printSheet || overlay.hidden || document.body.classList.contains('pm-printing')) return null;
     const item = currentItem();
-    if (overlay.hidden || !item || !item.locked || !item.groups || !item.groups.length){
-      document.body.classList.remove('recite-printing');
-      printSheet.setAttribute('aria-hidden', 'true');
-      return false;
-    }
+    return item && item.locked && item.groups && item.groups.length ? item : null;
+  }
+
+  function preparePrint(item){
+    printSheet.replaceChildren();
     const head = document.createElement('header');
     head.className = 'recite-print-head';
     const h = document.createElement('h1');
@@ -965,15 +964,17 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     printSheet.appendChild(cols);
     printSheet.setAttribute('aria-hidden', 'false');
     document.body.classList.add('recite-printing');
-    return true;
+    return h.textContent;
   }
 
   if (printBtn) printBtn.addEventListener('click', () => {
-    if (!preparePrint()) return;
-    window.print();
+    if (printableItem()) window.print();
   });
   window.addEventListener('beforeprint', () => {
-    if (!overlay.hidden) preparePrint();
+    const item = printableItem();
+    if (!item) return;
+    const title = preparePrint(item);
+    window.StudiumPrint.prepare(printSheet, 'Ars Logica', [{ element: printSheet, title }]);
   });
   window.addEventListener('afterprint', () => {
     document.body.classList.remove('recite-printing');

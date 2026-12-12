@@ -1006,20 +1006,14 @@ body.dark .recite-confirm{background:rgba(0, 0, 0, .5)}
 }
 .recite-print{display:none}
 @media print{
-  @page{margin:0.65in 0.7in}
   body.recite-printing{
     background:#fff !important; overflow:visible !important;
     height:auto !important; min-height:0 !important;
   }
-  body.recite-printing .wrap,
-  body.recite-printing #top-right-controls,
-  body.recite-printing #recite-open,
-  body.recite-printing #recite-callout,
-  body.recite-printing #recite-overlay,
-  body.recite-printing .screen{display:none !important}
+  body.recite-printing > *:not(#recite-sheet){display:none !important}
   #recite-callout{display:none !important}
   body.recite-printing #recite-sheet{
-    display:block !important;
+    display:block !important; overflow-wrap:anywhere;
     background:#fff !important; color:#2b2118 !important;
     font-family:var(--text);
     font-size:12pt; line-height:1.4;
@@ -1037,7 +1031,7 @@ body.dark .recite-confirm{background:rgba(0, 0, 0, .5)}
     font-style:italic; font-size:12pt; margin:0; color:#2b2118;
   }
   .recite-print-cols{
-    display:grid; grid-template-columns:1fr 1fr; column-gap:20pt; align-items:start;
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:20pt; align-items:start;
   }
   .recite-print-col h2{
     font-family:var(--display); font-size:10pt; font-weight:600;
@@ -8222,9 +8216,10 @@ if(typeof document!=='undefined'){
 <script src="recitation-quick.js?v=20261206sg"></script>
 <script src="recitation-brief.js?v=20261206sg"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
-<script src="recitation.js?v=recite-phone-2"></script>
+<script src="studium-print.js?v=20261212-print"></script>
+<script src="recitation.js?v=20261212-print"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
-<script src="print-materials.js?v=20261211-sienna"></script>
+<script src="print-materials.js?v=20261212-print"></script>
 <script src="print-logica.js?v=dashboard-settings-1"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>

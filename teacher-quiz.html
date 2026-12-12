@@ -135,11 +135,13 @@ ol.keys{margin:0; padding:0; list-style:none; counter-reset:qn}
   border:1px solid #ccc; padding:8px 11px; border-radius:4px; background:#f9f9f9}
 
 @media print{
-  body{background:#fff}
+  body{background:#fff; min-height:0}
   #maker{display:none !important}
-  #paper{display:block !important; box-shadow:none; border-radius:0; margin:0}
-  .sheet{padding:18px 22px}
-  .sheet.key-sheet{page-break-before:always}
+  #paper{box-shadow:none; border:0; border-radius:0; margin:0; overflow-wrap:anywhere}
+  .sheet{padding:0}
+  .sheet.key-sheet{border:0; page-break-before:always; break-before:page}
+  .qhead, .keynote, .rubric{break-inside:avoid; break-after:avoid}
+  .qsetline, .keyitem .kset{color:#555}
   a{text-decoration:none; color:inherit}
 }
 
@@ -279,6 +281,8 @@ header h1{font:400 64px/1 var(--display); letter-spacing:0; font-weight:400; tex
 </div>
 
 <div id="paper"></div>
+
+<script src="studium-print.js?v=20261212-print"></script>
 
 <script src="ars-engine.js?v=20261212pl"></script>
 <script>
@@ -456,6 +460,10 @@ $('genBtn').onclick = ()=>{
     setStatus(e.message || String(e), 'err');
   }
 };
+window.addEventListener('beforeprint', () => {
+  const paper = $('paper');
+  if (paper.classList.contains('show')) window.StudiumPrint.prepareQuiz(paper, 'Ars Logica');
+});
 $('printBtn').onclick = ()=>window.print();
 
 buildSetList();

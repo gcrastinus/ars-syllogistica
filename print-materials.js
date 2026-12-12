@@ -25,10 +25,9 @@
    studied or is open now; in the unlocked course every item is open.
 
    The printed pages: the chosen study decks (with their study questions, every form, if asked), then the
-   exercises without answers, then on a new page the answers and explanations of both. Every page carries
-   "Studium Institute · © 2026 Timothy Kearns" in light type at the foot. */
+   exercises without answers, then on a new page the answers and explanations of both. StudiumPrint supplies
+   the section headings, page numbers and first-page credit. */
 (function () {
-  const COPY = 'Studium Institute · © 2026 Timothy Kearns';
   const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
   let cfg = null, cat = null, root = null, prevScroll = 0;
 
@@ -118,22 +117,18 @@
 #pm-paper .q-prompt, #pm-paper .qprompt, #pm-paper .qstem, #pm-paper .directions{font-size:inherit !important; line-height:inherit !important; font-family:inherit !important; margin:0 0 4px}
 #pm-paper ol.ch > li, #pm-paper ol.pm-ch > li{font-size:inherit !important; font-family:inherit !important; line-height:1.45}
 #pm-paper ol.ch > li::before, #pm-paper ol.pm-ch > li::before{font-family:inherit !important; font-size:inherit !important}
-#pm-paper .pm-foot{display:none}
-#pm-paper .pm-break{break-before:page; page-break-before:always}
+#pm-paper .pm-sheet + .pm-sheet{break-before:page; page-break-before:always}
 @media screen{ #pm-paper .pm-sheet + .pm-sheet{margin-top:40px; padding-top:30px; border-top:4px double #bbb} }
 @media (max-width:600px){
   #pm-controls h1{font-size:30px}
   #pm-paper{padding:22px 16px}
 }
 @media print{
-  @page{margin:0.6in 0.65in 0.8in}
   html, body{background:#fff !important; height:auto !important; overflow:visible !important}
   body.pm-printing > *:not(#pm-root){display:none !important}
   body.pm-printing #pm-root{position:static !important; overflow:visible !important; background:#fff !important}
   body.pm-printing #pm-controls{display:none !important}
   body.pm-printing #pm-paper{display:block !important; position:static !important; visibility:visible !important; width:auto !important; box-shadow:none; margin:0; padding:0; max-width:none}
-  body.pm-printing #pm-paper .pm-foot{display:block; position:fixed; left:0; right:0; bottom:-0.5in; text-align:center;
-    font-family:var(--text, Georgia, serif); font-weight:300; font-size:9.5pt; color:#999; letter-spacing:.02em}
 }`;
 
   function ensureStyle() {
@@ -214,6 +209,7 @@
     root.querySelectorAll('[data-none]').forEach(b => { b.onclick = () => root.querySelectorAll(`input[data-kind="${b.dataset.none}"]`).forEach(i => { i.checked = false; }); });
     root.querySelector('#pm-print').onclick = run;
     root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    window.addEventListener('beforeprint', preparePages);
     window.addEventListener('afterprint', endPrint);
   }
 
@@ -271,10 +267,16 @@
       .map(x => `(${LETTERS[x]}) ${q.options[x]}`).join('; ');
   }
 
-  /* The line at the foot of every page. Chromium does not repeat a fixed element on each printed page, but it
-     prints the page-margin box @bottom-center; Safari and Firefox repeat the fixed .pm-foot instead. The @page
-     rule is added only while these pages are printed, so printing the course page itself is unchanged. */
-  const CHROMIUM = !!(navigator.userAgentData && (navigator.userAgentData.brands || []).some(b => /Chromium/.test(b.brand)));
+  function preparePages() {
+    if (!document.body.classList.contains('pm-printing')) return;
+    const paper = root.querySelector('#pm-paper');
+    const sheets = Array.from(paper.children, element => ({
+      element, title: element.querySelector('.pm-dt, .pm-set').textContent
+    }));
+    const key = paper.querySelector('.pm-answers');
+    if (key) sheets[sheets.length - 1].title = 'Answers and explanations' + (sheets.length === 2 ? ' · ' + sheets[0].title : '');
+    window.StudiumPrint.prepare(paper, cfg.app, sheets);
+  }
   let wasDark = false;
   function startPrint() {
     wasDark = document.body.classList.contains('dark');
@@ -282,13 +284,6 @@
     document.body.classList.add('pm-printing');
     document.documentElement.style.overflow = '';
     if (cfg.beforePrint) try { cfg.beforePrint(); } catch (e) { console.warn(e); }
-    if (CHROMIUM && !document.getElementById('pm-page')) {
-      const st = document.createElement('style');
-      st.id = 'pm-page';
-      st.textContent = `@media print{ body.pm-printing #pm-paper .pm-foot{display:none !important}
-        @page{ @bottom-center{ content:"${COPY}"; font-family:Georgia, serif; font-weight:300; font-size:9.5pt; color:#999; vertical-align:middle } } }`;
-      document.head.appendChild(st);
-    }
   }
   function endPrint() {
     if (document.body.classList.contains('pm-printing') && cfg.afterPrint) try { cfg.afterPrint(); } catch (e) { console.warn(e); }
@@ -296,8 +291,7 @@
     if (box) { box.classList.remove('show'); box.innerHTML = ''; }
     document.body.classList.remove('pm-printing');
     if (wasDark) { document.body.classList.add('dark'); wasDark = false; }
-    const st = document.getElementById('pm-page');
-    if (st) st.remove();
+    if (box) window.StudiumPrint.clear(box);
     if (root && !root.hidden) document.documentElement.style.overflow = 'hidden';
   }
 
@@ -354,7 +348,8 @@
     status('Preparing the pages…');
     try {
       const date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-      let study = '', exq = '', keyStudy = '', keyEx = '';
+      const study = [], exercises = [];
+      let keyStudy = '', keyEx = '';
       const short = [];
       for (const d of decks) {
         const got = await d.load();
@@ -374,7 +369,7 @@
           h += '</ol>';
           keyStudy += kh + '</ol>';
         }
-        study += h + '</section>';
+        study.push(h + '</section>');
       }
       let num = 0;
       for (const x of exs) {
@@ -382,34 +377,38 @@
         try { items = await x.draw(n, level); } catch (e) { console.warn(e); }
         if (!items.length) { short.push(`${plain(x.title)} gave no questions.`); continue; }
         if (items.length < n) short.push(`${plain(x.title)} gave ${items.length} of ${n}.`);
-        exq += `<h3 class="pm-set">${x.title}</h3><ol class="pm-qs">`;
+        let exq = `<h3 class="pm-set">${x.title}</h3><ol class="pm-qs">`;
         keyEx += `<h3 class="pm-set">${x.title}</h3><ol class="pm-keys">`;
         items.forEach(it => {
           num++;
           exq += `<li class="pm-q"><span class="pm-n">${num}.</span>${it.instr ? `<div class="pm-instr">${it.instr}</div>` : ''}<div>${it.stem || ''}</div>${it.body || ''}</li>`;
           keyEx += `<li class="pm-k"><span class="pm-n">${num}.</span><div class="pm-ka">${it.key || ''}</div>${it.explain ? `<div class="pm-kx">${it.explain}</div>` : ''}</li>`;
         });
-        exq += '</ol>';
+        exercises.push(exq + '</ol>');
         keyEx += '</ol>';
       }
       const levelLabel = multi ? '' : cat.levels && cat.levels.length ? ((cat.levels.find(l => String(l.v) === String(level)) || {}).label || '') : '';
-      let paper = '';
-      if (study) paper += `<div class="pm-sheet"><div class="pm-title">${esc(cfg.app)} · ${esc(W.deckSheet)}</div><div class="pm-meta">${date}</div>${study}</div>`;
-      if (exq) paper += `<div class="pm-sheet${study ? ' pm-break' : ''}"><div class="pm-title">${esc(cfg.app)} · Exercises</div><div class="pm-meta">${[date, levelLabel].filter(Boolean).join(' · ')}</div>
-        <div class="pm-namerow"><span>Name</span><span class="sm">Date</span></div>${exq}</div>`;
-      if (keyStudy || keyEx) paper += `<div class="pm-sheet pm-break"><div class="pm-title">${esc(cfg.app)} · Answers and Explanations</div><div class="pm-meta">${date}</div>
-        ${keyStudy ? `<h2 class="pm-dt">${esc(W.studyQHeading)}</h2>${keyStudy}` : ''}${keyEx ? `<h2 class="pm-dt"${keyStudy ? ' style="margin-top:24px"' : ''}>Exercises</h2>${keyEx}` : ''}</div>`;
-      paper += `<div class="pm-foot">${COPY}</div>`;
+      if (!study.length && !exercises.length) { status(esc(short.join(' ')), true); return; }
+      function sheet(title, meta, body, extra = '') {
+        return `<div class="pm-sheet${extra}"><div class="pm-title">${esc(cfg.app)} · ${esc(title)}</div><div class="pm-meta">${esc(meta)}</div>${body}</div>`;
+      }
+      let paper = study.map(body => sheet(W.deckSheet, date, body)).join('');
+      const nameRow = '<div class="pm-namerow"><span>Name</span><span class="sm">Date</span></div>';
+      paper += exercises.map(body => sheet('Exercises', [date, levelLabel].filter(Boolean).join(' · '), nameRow + body)).join('');
+      if (keyStudy || keyEx) paper += sheet('Answers and Explanations', date,
+        (keyStudy ? `<h2 class="pm-dt">${esc(W.studyQHeading)}</h2>${keyStudy}` : '') +
+        (keyEx ? `<h2 class="pm-dt"${keyStudy ? ' style="margin-top:24px"' : ''}>Exercises</h2>${keyEx}` : ''), ' pm-answers');
       const box = root.querySelector('#pm-paper');
       box.innerHTML = paper;
       box.classList.add('show');
       await flattenSvgs(box);
-      status(short.length ? short.join(' ') : '');
+      status(esc(short.join(' ')));
       startPrint();
       await new Promise(r => setTimeout(r, 60));
       window.print();
       if (!('onafterprint' in window)) endPrint();
     } catch (e) {
+      if (document.body.classList.contains('pm-printing')) endPrint();
       console.error(e);
       status('The pages could not be prepared: ' + esc(e.message || String(e)), true);
     } finally {
@@ -417,6 +416,6 @@
     }
   }
 
-  function init(c) { cfg=c; }
+  function init(c) { cfg=c; W=words(); }
   window.PrintMaterials = { init, open, close };
 })();
