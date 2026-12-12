@@ -4,7 +4,15 @@
   'use strict';
   if (typeof window === 'undefined' || window.StudiumPrint) return;
 
-  const credit = '© 2026 Timothy Kearns · Studium Institute';
+  // The year of first publication, then the current year once it differs.
+  const credit = () => {
+    const year = new Date().getFullYear();
+    return '© ' + (year > 2026 ? '2026–' + year : '2026') + ' Timothy Kearns · Studium Institute';
+  };
+  // An answer key is detached before the quiz is handed out, so a total that
+  // counts its pages would mislead. Its pages say whose they are instead.
+  const folio = (n, total, key, keyed) =>
+    key ? 'Answer key · page ' + n : keyed ? 'Page ' + n : 'Page ' + n + ' of ' + total;
   const clean = text => String(text || '').replace(/[\s\x00-\x1f\x7f]+/g, ' ').trim();
   // Course titles and user-defined labels are data, including inside a style element.
   const quote = text => '"' + text.replace(/["\\<>]/g, ch => '\\' + ch.codePointAt(0).toString(16) + ' ') + '"';
@@ -32,19 +40,24 @@
   const rule = 'border-bottom: 0.5pt solid #abb0b4;';
   function pagedCSS(sheets) {
     // A different page name begins a fresh sheet without resetting either counter.
+    // Print engines reset a counter on every page of a name, not on its first, so
+    // the key's pages keep counting from the quiz rather than starting again.
+    const keyed = sheets.some(sheet => sheet.key);
+    const count = keyed ? '"Page " counter(page)' : '"Page " counter(page) " of " counter(pages)';
     return base + `
       @page {
         margin: .9in .78in .78in;
-        @bottom-right { content: "Page " counter(page) " of " counter(pages); ${type} }
+        @bottom-right { content: ${count}; ${type} }
       }
-      @page :first { @bottom-left { content: ${quote(credit)}; ${type} } }
-    ` + sheets.map(({label}, i) => `
+      @page :first { @bottom-left { content: ${quote(credit())}; ${type} } }
+    ` + sheets.map(({label, key}, i) => `
       [data-si-page="${i}"] { page: studium${i} }
       @page studium${i} {
         @top-center {
           content: ${quote(label)}; ${type} ${rule}
           width: 100%; margin: .18in 0 .16in; text-align: left; white-space: pre-wrap;
         }
+        ${key ? `@bottom-right { content: "Answer key · page " counter(page); ${type} }` : ''}
       }
     `).join('');
   }
@@ -65,7 +78,7 @@
     clear();
     if (!paper || !sections.length) return;
     const style = document.createElement('style');
-    const sheets = sections.map(({element, title}) => ({element, label: banner(course, title)}));
+    const sheets = sections.map(({element, title, key}) => ({element, key: !!key, label: banner(course, title)}));
     current = {paper, style, sheets};
     paper.setAttribute('data-si-paper', '');
     sheets.forEach(({element}, i) => element.setAttribute('data-si-page', i));
@@ -91,7 +104,7 @@
     const topic = topics.length > 2 ? topics[0] + ' + ' + (topics.length - 1) : topics.join(' · ');
     const title = kind => [kind, topic].filter(Boolean).join(' · ');
     const sheets = [{element: student, title: title('Quiz')}];
-    if (key) sheets.push({element: key, title: title('Answer key')});
+    if (key) sheets.push({element: key, title: title('Answer key'), key: true});
     prepare(paper, course, sheets);
   }
 
@@ -121,7 +134,7 @@
         ${base}
         @page { margin: .5in .72in }
         [data-si-page] + [data-si-page] { break-before: page }
-        [data-si-page] > :not(.si-pages) { display: none !important }
+        [data-si-paper]:not([data-si-measuring]) [data-si-page] > :not(.si-pages) { display: none !important }
       }
       @media screen {
         [data-si-measuring] .si-pages { width: 6.7in; max-width: none }
@@ -152,7 +165,8 @@
     try {
       for (const sheet of sheets) {
         const nodes = Array.from(sheet.element.children).filter(node =>
-          !node.matches('button, iframe, nav, .print-controls, [hidden], .print-list > a'));
+          !node.matches('button, iframe, nav, .print-controls, [hidden], .print-list > a') &&
+          getComputedStyle(node).display !== 'none'); // Hidden on paper by the course's print rules.
         const host = sheet.pages = box(sheet.element, 'si-pages');
         let content, limit, used;
         const path = [];
@@ -162,8 +176,8 @@
           box(main, 'si-running', sheet.label);
           content = box(main, 'si-content');
           const bottom = box(leaf, 'si-folio');
-          box(bottom, 'si-credit', pages.length ? '' : credit);
-          pages.push(box(bottom, 'si-count', 'Page 1'));
+          box(bottom, 'si-credit', pages.length ? '' : credit());
+          pages.push({count: box(bottom, 'si-count', 'Page 1'), key: sheet.key});
           limit = bottom.offsetTop - content.offsetTop - 16;
           used = false;
           for (const level of path) open(level);
@@ -245,7 +259,8 @@
         nextPage();
         for (const node of nodes) place(node);
       }
-      pages.forEach((count, i) => { count.textContent = 'Page ' + (i + 1) + ' of ' + pages.length; });
+      const keyed = sheets.some(sheet => sheet.key);
+      pages.forEach(({count, key}, i) => { count.textContent = folio(i + 1, pages.length, key, keyed); });
     } finally {
       measuring.remove();
       paper.removeAttribute('data-si-measuring');

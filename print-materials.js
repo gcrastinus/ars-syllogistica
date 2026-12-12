@@ -270,11 +270,16 @@
   function preparePages() {
     if (!document.body.classList.contains('pm-printing')) return;
     const paper = root.querySelector('#pm-paper');
-    const sheets = Array.from(paper.children, element => ({
-      element, title: element.querySelector('.pm-dt, .pm-set').textContent
-    }));
-    const key = paper.querySelector('.pm-answers');
-    if (key) sheets[sheets.length - 1].title = 'Answers and explanations' + (sheets.length === 2 ? ' · ' + sheets[0].title : '');
+    // The running heading names the one deck or exercise set on a sheet, or else the sheet itself.
+    const sheets = Array.from(paper.children, element => {
+      const names = Array.from(element.querySelectorAll(':scope > .pm-deck > .pm-dt, :scope > .pm-set'), n => n.textContent);
+      return { element, title: names.length === 1 ? names[0] : element.dataset.title };
+    });
+    const key = sheets.find(s => s.element.classList.contains('pm-answers'));
+    if (key) {
+      key.key = true;
+      key.title = 'Answers and explanations' + (sheets.length === 2 ? ' · ' + sheets[0].title : '');
+    }
     window.StudiumPrint.prepare(paper, cfg.app, sheets);
   }
   let wasDark = false;
@@ -348,8 +353,7 @@
     status('Preparing the pages…');
     try {
       const date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-      const study = [], exercises = [];
-      let keyStudy = '', keyEx = '';
+      let study = '', exq = '', keyStudy = '', keyEx = '';
       const short = [];
       for (const d of decks) {
         const got = await d.load();
@@ -369,7 +373,7 @@
           h += '</ol>';
           keyStudy += kh + '</ol>';
         }
-        study.push(h + '</section>');
+        study += h + '</section>';
       }
       let num = 0;
       for (const x of exs) {
@@ -377,24 +381,25 @@
         try { items = await x.draw(n, level); } catch (e) { console.warn(e); }
         if (!items.length) { short.push(`${plain(x.title)} gave no questions.`); continue; }
         if (items.length < n) short.push(`${plain(x.title)} gave ${items.length} of ${n}.`);
-        let exq = `<h3 class="pm-set">${x.title}</h3><ol class="pm-qs">`;
+        exq += `<h3 class="pm-set">${x.title}</h3><ol class="pm-qs">`;
         keyEx += `<h3 class="pm-set">${x.title}</h3><ol class="pm-keys">`;
         items.forEach(it => {
           num++;
           exq += `<li class="pm-q"><span class="pm-n">${num}.</span>${it.instr ? `<div class="pm-instr">${it.instr}</div>` : ''}<div>${it.stem || ''}</div>${it.body || ''}</li>`;
           keyEx += `<li class="pm-k"><span class="pm-n">${num}.</span><div class="pm-ka">${it.key || ''}</div>${it.explain ? `<div class="pm-kx">${it.explain}</div>` : ''}</li>`;
         });
-        exercises.push(exq + '</ol>');
+        exq += '</ol>';
         keyEx += '</ol>';
       }
       const levelLabel = multi ? '' : cat.levels && cat.levels.length ? ((cat.levels.find(l => String(l.v) === String(level)) || {}).label || '') : '';
-      if (!study.length && !exercises.length) { status(esc(short.join(' ')), true); return; }
+      if (!study && !exq) { status(esc(short.join(' ')), true); return; }
+      /* Three sheets at most, each from a new page: the study decks, the exercises (one name line), the answers. */
       function sheet(title, meta, body, extra = '') {
-        return `<div class="pm-sheet${extra}"><div class="pm-title">${esc(cfg.app)} · ${esc(title)}</div><div class="pm-meta">${esc(meta)}</div>${body}</div>`;
+        return `<div class="pm-sheet${extra}" data-title="${esc(title)}"><div class="pm-title">${esc(cfg.app)} · ${esc(title)}</div><div class="pm-meta">${esc(meta)}</div>${body}</div>`;
       }
-      let paper = study.map(body => sheet(W.deckSheet, date, body)).join('');
+      let paper = study ? sheet(W.deckSheet, date, study) : '';
       const nameRow = '<div class="pm-namerow"><span>Name</span><span class="sm">Date</span></div>';
-      paper += exercises.map(body => sheet('Exercises', [date, levelLabel].filter(Boolean).join(' · '), nameRow + body)).join('');
+      if (exq) paper += sheet('Exercises', [date, levelLabel].filter(Boolean).join(' · '), nameRow + exq);
       if (keyStudy || keyEx) paper += sheet('Answers and Explanations', date,
         (keyStudy ? `<h2 class="pm-dt">${esc(W.studyQHeading)}</h2>${keyStudy}` : '') +
         (keyEx ? `<h2 class="pm-dt"${keyStudy ? ' style="margin-top:24px"' : ''}>Exercises</h2>${keyEx}` : ''), ' pm-answers');
