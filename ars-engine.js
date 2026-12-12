@@ -4282,7 +4282,7 @@ function genSuppositionQ(d){
 }
 
 /* ---------------- XXIII. COMPOUND AND EXPONIBLE PROPOSITIONS (Maritain, pp. 99–110, 135) ---------------- */
-const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
+const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb; an “or” that joins two terms in one predicate, as in “Every animal is either rational or irrational,” leaves the proposition simple. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
 const COMP_KIND = {cop:'Copulative', disj:'Disjunctive', conj:'Conjunctive', cond:'Conditional', caus:'Causal',
   excl:'Exclusive', exc:'Exceptive', redup:'Reduplicative', simp:'Simple (categorical)'};
 const COMP_TRUE = {
@@ -4315,7 +4315,7 @@ const COMP_ITEMS = [
   {tier:2, k:'disj', s:'Either we leave at dawn or we miss the tide', p:'we leave at dawn', q:'we miss the tide', np:'we do not leave at dawn', nq:'we do not miss the tide'},
   {tier:2, k:'disj', strict:true, s:'The prisoner is either guilty or innocent', why:'The parts exclude each other and exhaust the case, so the disjunction is strict.'},
   {tier:2, k:'disj', s:'Either the key is in the drawer or it is in the car', p:'the key is in the drawer', q:'it is in the car', np:'the key is not in the drawer', nq:'it is not in the car'},
-  {tier:3, k:'disj', strict:true, s:'Every animal is either rational or irrational', why:'The disjunction is hidden in the predicate: each animal is rational or it is irrational.'},
+  {tier:3, k:'simp', s:'Every animal is either rational or irrational', why:'The “or” joins two terms in one predicate, not two propositions, so the proposition is categorical with a disjunct predicate. “Either every animal is rational or every animal is irrational” would be disjunctive, and false.'},
   {tier:1, k:'conj', s:'No one can be both the judge and the accused in one case', why:'It denies that two propositions are true together, without denying that both may be false.'},
   {tier:2, k:'conj', s:'No one can be both asleep and awake', why:'It denies that the two are true together; it is a conjunctive proposition.'},
   {tier:2, k:'conj', s:'The road cannot be both open and closed', why:'It denies that both parts are true together.'},
@@ -4362,7 +4362,7 @@ function genCompClassifyQ(d){
   const tiers = d<=1 ? [1] : d===2 ? [1,2] : d===3 ? [1,2,3] : d===4 ? [2,3,4] : [3,4,5];
   const pool = COMP_ITEMS.filter(x=>kinds.indexOf(x.k)>=0 && tiers.indexOf(x.tier)>=0);
   const it = advPick('comp-k', pool, x=>x.s);
-  const near = {cop:['simp','disj','caus'], simp:['cop','conj'], disj:['conj','cop'], conj:['disj','cop'],
+  const near = {cop:['simp','disj','caus'], simp:['cop','disj','conj'], disj:['conj','cop'], conj:['disj','cop'],
     cond:['caus','disj'], caus:['cond','cop'], excl:['exc','redup'], exc:['excl','cop'], redup:['excl','caus']}[it.k];
   const opts = [it.k].concat(advDistract(it.k, near.filter(k=>kinds.indexOf(k)>=0), kinds));
   return mc4Make({prompt:it.s, options:opts.map(k=>COMP_KIND[k]), correct:COMP_KIND[it.k],
@@ -4476,10 +4476,11 @@ function genReduceOpQ(d){
   const keys = Object.keys(RED_TABLE).filter(k=> d>=5 || RED_TABLE[k].op[0]!=='c');
   const k = advPick('red-op', keys, x=>x);
   const fig = +k[0], mood = k.slice(1), r = RED_TABLE[k];
-  const wrong = sample(Object.keys(RED_OP).filter(o=>o!==r.op), 3);
+  /* any mood can be reduced to the impossible, so that option is offered only for Baroco and Bocardo */
+  const wrong = sample(Object.keys(RED_OP).filter(o=>o!==r.op && (r.op[0]==='c' || o[0]!=='c')), 3);
   return mc4Make({promptRaw:syllHtml(fig, mood), options:[RED_OP[r.op]].concat(wrong.map(o=>RED_OP[o])), correct:RED_OP[r.op],
     why:`The letters of ${VALID[fig][mood]} call for this, and the result is a syllogism in ${r.to}.`,
-    rules:RED_RULES, mcInstr:'How is this mood reduced to the first figure?'});
+    rules:RED_RULES, mcInstr:'How does the name of this mood direct that it be reduced to the first figure?'});
 }
 function genMoodReductionQ(d){
   const r = Math.random();
@@ -4628,13 +4629,13 @@ const PERSE_WHY = {p1:'The predicate is the definition of the subject or part of
 const DEMO_FAULT_LABEL = {false:'A premise is false', probable:'A premise is only probable, not necessary', notcause:'The middle term is not the cause', alien:'It proceeds from principles of another science or common to all'};
 const DEMO_FAULTS = [
   {k:'false', t:'Every metal is liquid; iron is a metal; so iron is liquid.'},
-  {k:'false', t:'Every bird can fly; the penguin is a bird; so the penguin can fly.'},
+  {k:'false', t:'Every planet shines by its own light; Mars is a planet; so Mars shines by its own light.'},
   {k:'probable', t:'Most people who study logic reason well; Paul studies logic; so Paul reasons well.'},
   {k:'probable', t:'What is old is usually wise; this man is old; so he is wise.'},
   {k:'notcause', t:'Whatever does not twinkle is near; the planets do not twinkle; so the planets are near.'},
   {k:'notcause', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.'},
   {k:'alien', t:'In any kind where there is something greater and something less, there is something equal; there are squares greater and less than a circle; so there is a square equal to it.'},
-  {k:'alien', t:'Every whole is greater than its part; the diameter is a part of the whole circle; so the circle is greater than its diameter.'}
+  {k:'alien', t:'Every line can be divided without end; the number seven can be drawn as a line seven inches long; so the number seven can be divided without end.'}
 ];
 const DEMO_FAULT_WHY = {false:'A demonstration must proceed from true premises.', probable:'The premises of a demonstration must be necessary, not true only for the most part.',
   notcause:'The middle term is true but is not the proper cause of the conclusion, so this shows only the fact.',
