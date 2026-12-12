@@ -1219,14 +1219,6 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   function syncOptionsMenu(){
     if (!optionsList) return;
     optionsList.replaceChildren();
-    /* On a phone held upright the boxed "?" gives way, and "What is recitation?" is the first entry here. */
-    if (desc && overlay.classList.contains('is-phone') && !overlay.classList.contains('is-land')){
-      const help = document.createElement('button');
-      help.type = 'button'; help.className = 'recite-options-item'; help.setAttribute('role', 'menuitem');
-      help.textContent = 'What is recitation?';
-      help.addEventListener('click', () => { closeOptions(); desc.open = true; });
-      optionsList.appendChild(help);
-    }
     secondaryButtons().forEach(btn => {
       const item = document.createElement('button');
       item.type = 'button';

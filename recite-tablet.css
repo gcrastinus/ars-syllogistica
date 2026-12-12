@@ -2,12 +2,12 @@
    The top line: title, a boxed "?" (What is recitation?), the deck chooser with Brief Outline / Full Study / Mastery,
    Done when it applies, Show with a caret for the rest (Past recitations, Print, Start a new recitation), Saved, and a
    boxed × to close, as in the Recitation Tablet of Elementa.  On a narrow screen one short button names the deck and
-   the kind and opens the chooser on its own line beneath.  On a phone the tablet covers the screen with a dark edge. */
+   the kind and opens the chooser on a second row.  On a phone the tablet covers the screen with a dark edge. */
 .recite-top{justify-content:flex-start; flex-wrap:nowrap; gap:10px; margin-bottom:10px; position:relative; min-width:0}
 .recite-top h2{flex:0 0 auto; white-space:nowrap; margin:0}
 .recite-top > [hidden]{display:none !important}
 /* the boxed "?" */
-.recite-desc{position:static; flex:0 0 auto; width:auto; margin:0; background:none; border:none; box-shadow:none}
+.recite-top .recite-desc{position:static; flex:0 0 auto; width:auto; min-width:0; order:0; margin:0; background:none; border:none; box-shadow:none}
 .recite-desc summary{
   width:44px; height:44px; padding:0; box-sizing:border-box; justify-content:center; gap:0;
   font-size:0; letter-spacing:0; background:var(--card); border:1.5px solid var(--wine); border-radius:10px;
@@ -36,18 +36,31 @@
 .recite-x{width:44px; height:44px; min-width:44px; padding:0 !important; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; border-radius:10px}
 .recite-tools:not(:has(> :not([hidden]))){display:none}
 
-/* narrow screens: one short button for the deck and the kind; the chooser opens on its own line beneath, in the tablet */
+/* narrow screens: one short button for the deck and the kind.  The line is a grid, so that nothing on it moves
+   when the chooser opens: [?] [deck · kind ▾] [Done] [Show ▾] [×], and on a phone held sideways the title first.
+   The chooser (the deck list and Brief / Full / Mastery) opens on a second row inside the tablet. */
+.recite-overlay.is-compact .recite-top{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto auto; column-gap:6px; row-gap:0; align-items:center}
 .recite-overlay.is-compact .recite-top h2{display:none}
-.recite-overlay.is-compact .recite-top .recite-ctl-btn{display:flex; flex:1 1 auto; min-width:0; max-width:24em; gap:8px}
+.recite-overlay.is-compact .recite-desc{grid-area:1/1}
+.recite-overlay.is-compact .recite-top .recite-ctl-btn{display:flex; grid-area:1/2; min-width:0; max-width:none; gap:8px}
 .recite-ctl-label{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; line-height:1.3}
+.recite-overlay.is-compact .recite-top > .recite-done{grid-area:1/3}
+.recite-overlay.is-compact .recite-split{grid-area:1/4; margin:0}
+.recite-overlay.is-compact .recite-top > .recite-x{grid-area:1/5; margin:0}
+.recite-overlay.is-compact .recite-top .recite-saved{position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0)}
 .recite-overlay.is-compact .recite-top .recite-tools-row{
-  display:none; order:99; flex:1 0 100%; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:8px;
+  grid-row:2; grid-column:1/-1; display:none; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; min-width:0;
 }
-.recite-overlay.is-compact .recite-top.ctl-open{flex-wrap:wrap; row-gap:8px}
 .recite-overlay.is-compact .recite-top.ctl-open .recite-tools-row{display:flex}
-.recite-overlay.is-compact .recite-top .recite-picker{width:100% !important; max-width:none !important; flex:none}
-.recite-overlay.is-compact .recite-top .recite-kind-bar{flex:none}
-.recite-overlay.is-compact .recite-split{margin-left:auto}
+.recite-overlay.is-compact .recite-top .recite-picker{flex:1 1 12em; width:auto !important; min-width:0; max-width:none !important}
+.recite-overlay.is-compact .recite-top .recite-kind-bar{flex:0 0 auto}
+.recite-overlay.is-compact.is-phone.is-land .recite-top{grid-template-columns:auto auto minmax(0,1fr) auto auto auto}
+.recite-overlay.is-compact.is-phone.is-land .recite-top h2{display:block; grid-area:1/1; font-size:19px}
+.recite-overlay.is-compact.is-phone.is-land .recite-desc{grid-area:1/2}
+.recite-overlay.is-compact.is-phone.is-land .recite-top .recite-ctl-btn{grid-area:1/3; max-width:24em}
+.recite-overlay.is-compact.is-phone.is-land .recite-top > .recite-done{grid-area:1/4}
+.recite-overlay.is-compact.is-phone.is-land .recite-split{grid-area:1/5}
+.recite-overlay.is-compact.is-phone.is-land .recite-top > .recite-x{grid-area:1/6}
 
 /* phones, either way round: the whole screen, a dark edge, and the page's own controls hidden behind */
 body.recite-lock.recite-phone :is(#top-right-controls, .top-right-controls, .pm-btn, #recite-callout, #lectio-home, #home-corner){display:none !important}
@@ -59,8 +72,6 @@ body.dark .recite-overlay.is-phone{background:rgba(0, 0, 0, .9)}
 .recite-overlay.is-phone .recite-panel{padding:8px; border-radius:12px; overflow:hidden}
 .recite-overlay.is-phone .recite-panel > *{flex-shrink:0}
 .recite-overlay.is-phone .recite-top{gap:6px; margin-bottom:4px}
-.recite-overlay.is-phone:not(.is-land) .recite-desc summary{display:none}
-.recite-overlay.is-phone.is-land .recite-top h2{display:block; font-size:19px}
 .recite-overlay.is-phone .recite-desc summary, .recite-overlay.is-phone .recite-x{width:42px; height:42px; min-width:42px}
 .recite-overlay.is-phone .recite-ctl-btn, .recite-overlay.is-phone .recite-split .recite-show-btn,
 .recite-overlay.is-phone .recite-split .recite-options-btn, .recite-overlay.is-phone .recite-top > .recite-done{min-height:42px}
