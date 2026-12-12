@@ -1,0 +1,76 @@
+/* ============ Recitation Tablet: one line of controls; the whole screen on a phone (12 Dec 2026) ============
+   The top line: title, a boxed "?" (What is recitation?), the deck chooser with Brief Outline / Full Study / Mastery,
+   Done when it applies, Show with a caret for the rest (Past recitations, Print, Start a new recitation), Saved, and a
+   boxed × to close, as in the Recitation Tablet of Elementa.  On a narrow screen one short button names the deck and
+   the kind and opens the chooser beneath the line.  On a phone the tablet covers the screen with a dark edge. */
+.recite-top{justify-content:flex-start; flex-wrap:nowrap; gap:10px; margin-bottom:10px; position:relative; min-width:0}
+.recite-top h2{flex:0 0 auto; white-space:nowrap; margin:0}
+.recite-top > [hidden]{display:none !important}
+/* the boxed "?" */
+.recite-desc{position:static; flex:0 0 auto; width:auto; margin:0; background:none; border:none; box-shadow:none}
+.recite-desc summary{
+  width:44px; height:44px; padding:0; box-sizing:border-box; justify-content:center; gap:0;
+  font-size:0; letter-spacing:0; background:var(--card); border:1.5px solid var(--wine); border-radius:10px;
+}
+.recite-desc summary::after{content:none}
+.recite-desc summary::before{content:"?"; font:700 24px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; color:var(--wine)}
+.recite-desc[open] summary{background:var(--wine)}
+.recite-desc[open] summary::before{color:var(--card)}
+.recite-desc-body{left:0; right:auto; width:min(34em, 100%); max-height:min(60vh, 30em); top:calc(100% + 6px)}
+/* the chooser takes the room that is left on the line */
+.recite-top .recite-tools-row{flex:1 1 auto; width:auto; min-width:0; flex-wrap:nowrap}
+.recite-top .recite-picker{flex:0 1 auto; min-width:6em; max-width:22em}
+.recite-top .recite-kind-bar{flex:0 0 auto}
+.recite-ctl-btn{display:none}
+.recite-top > .recite-done{flex:0 0 auto; min-height:44px; white-space:nowrap}
+/* Show with its caret */
+.recite-split{display:flex; flex:0 0 auto; align-items:stretch; position:relative}
+.recite-split .recite-show-btn{min-height:44px; border-radius:9px 0 0 9px; border-right-width:0}
+.recite-split .recite-options{display:flex; position:relative}
+.recite-split .recite-options[hidden]{display:flex}
+.recite-split .recite-options-btn{min-height:44px; min-width:42px; padding:0 10px; border-radius:0 9px 9px 0}
+.recite-split .recite-show-btn[hidden] + .recite-options .recite-options-btn{border-radius:9px}
+.recite-split .recite-show-btn.is-ready + .recite-options .recite-options-btn{border-left-color:var(--ink)}
+.recite-top .recite-saved{flex:0 0 auto}
+/* the boxed × */
+.recite-x{width:44px; height:44px; min-width:44px; padding:0 !important; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; border-radius:10px}
+.recite-tools:not(:has(> :not([hidden]))){display:none}
+
+/* narrow screens: one short button for the deck and the kind; the chooser opens beneath the line */
+.recite-overlay.is-compact .recite-top h2{display:none}
+.recite-overlay.is-compact .recite-top .recite-ctl-btn{display:flex; flex:1 1 auto; min-width:0; max-width:24em; gap:8px}
+.recite-ctl-label{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; line-height:1.3}
+.recite-overlay.is-compact .recite-top .recite-tools-row{
+  position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:8;
+  display:none; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px; padding:10px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.recite-overlay.is-compact .recite-top.ctl-open .recite-tools-row{display:flex}
+.recite-overlay.is-compact .recite-top .recite-picker{width:100% !important; max-width:none !important; flex:none}
+.recite-overlay.is-compact .recite-top .recite-kind-bar{flex:none}
+.recite-overlay.is-compact .recite-split{margin-left:auto}
+
+/* phones, either way round: the whole screen, a dark edge, and the page's own controls hidden behind */
+body.recite-lock.recite-phone :is(#top-right-controls, .top-right-controls, .pm-btn, #recite-callout, #lectio-home, #home-corner){display:none !important}
+.recite-overlay.is-phone{
+  padding:max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+  background:rgba(30, 22, 14, .86);
+}
+body.dark .recite-overlay.is-phone{background:rgba(0, 0, 0, .9)}
+.recite-overlay.is-phone .recite-panel{padding:8px; border-radius:12px; overflow:hidden}
+.recite-overlay.is-phone .recite-panel > *{flex-shrink:0}
+.recite-overlay.is-phone .recite-top{gap:6px; margin-bottom:4px}
+.recite-overlay.is-phone:not(.is-land) .recite-desc summary{display:none}
+.recite-overlay.is-phone.is-land .recite-top h2{display:block; font-size:19px}
+.recite-overlay.is-phone .recite-desc summary, .recite-overlay.is-phone .recite-x{width:42px; height:42px; min-width:42px}
+.recite-overlay.is-phone .recite-ctl-btn, .recite-overlay.is-phone .recite-split .recite-show-btn,
+.recite-overlay.is-phone .recite-split .recite-options-btn, .recite-overlay.is-phone .recite-top > .recite-done{min-height:42px}
+.recite-overlay.is-phone .recite-ctl-btn{padding:6px 10px}
+.recite-overlay.is-phone .recite-columns, .recite-overlay.is-phone .recite-columns.is-split{flex:1 1 auto; min-height:0; margin-top:6px; gap:8px}
+.recite-overlay.is-phone .recite-columns.is-split{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.recite-overlay.is-phone.is-land .recite-columns.is-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+.recite-overlay.is-phone .recite-text, .recite-overlay.is-phone .recite-full{height:100%; min-height:0}
+.recite-overlay.is-phone .recite-text{font-size:18px; padding:10px 12px}
+.recite-overlay.is-phone.is-land.is-typing .recite-top{display:none}
+.recite-overlay.is-phone.is-land.is-typing .recite-columns{margin-top:0}
+.recite-overlay.is-phone .recite-desc-body{width:auto; right:0}

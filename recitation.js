@@ -1213,12 +1213,20 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
   function secondaryButtons(){
     /* Print, New, and Done fold into Options when the line is crowded.
        Brief Outline / Full Study / Mastery / Hide stay on the line. */
-    return [printBtn, newBtn, doneBtn].filter(Boolean);
+    return [past, printBtn, newBtn].filter(Boolean);
   }
 
   function syncOptionsMenu(){
     if (!optionsList) return;
     optionsList.replaceChildren();
+    /* On a phone held upright the boxed "?" gives way, and "What is recitation?" is the first entry here. */
+    if (desc && overlay.classList.contains('is-phone') && !overlay.classList.contains('is-land')){
+      const help = document.createElement('button');
+      help.type = 'button'; help.className = 'recite-options-item'; help.setAttribute('role', 'menuitem');
+      help.textContent = 'What is recitation?';
+      help.addEventListener('click', () => { closeOptions(); desc.open = true; });
+      optionsList.appendChild(help);
+    }
     secondaryButtons().forEach(btn => {
       const item = document.createElement('button');
       item.type = 'button';
@@ -1325,56 +1333,16 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     return { w, cap, reserve, rowW };
   }
 
-  let layoutBusy = false;
+  /* The chooser is as wide as its longest title, up to 22em, and gives way when the line is crowded; on a narrow
+     screen it opens beneath the line instead (see the end of this file). */
   function layoutTabletTools(){
-    if (layoutBusy || !picker || !overlay || overlay.hidden) return;
-    const row = toolsRow;
-    if (!row) return;
-    layoutBusy = true;
-    try {
-      const wasOptionsOpen = optionsList && !optionsList.hidden;
-      row.classList.remove('is-compact');
-      row.classList.remove('is-stacked');
-      if (optionsWrap) optionsWrap.hidden = true;
-      secondaryButtons().forEach(btn => btn.classList.remove('recite-in-options'));
-
-      const fontSize = (menuBtn && parseFloat(getComputedStyle(menuBtn).fontSize)) || 16;
-      const minW = 3 * fontSize;
-      const readableMin = 10 * fontSize;
-      const maxPref = 22 * fontSize;
-      const needed = measureLongestTitle();
-
-      /* Shrink the picker first so the kind buttons can be measured at their natural width,
-         then give the picker whatever remains, up to the longest title. */
-      picker.style.width = Math.round(minW) + 'px';
-      picker.style.maxWidth = Math.round(minW) + 'px';
-      applyPickerSize(row, needed, minW, maxPref, 'expanded');
-
-      if (anySecondaryVisible() && rowOverflows(row)){
-        row.classList.add('is-compact');
-        if (optionsWrap) optionsWrap.hidden = false;
-        secondaryButtons().forEach(btn => btn.classList.add('recite-in-options'));
-        syncOptionsMenu();
-        applyPickerSize(row, needed, minW, maxPref, 'compact');
-        if (wasOptionsOpen && optionsBtn){
-          optionsList.hidden = false;
-          optionsBtn.setAttribute('aria-expanded', 'true');
-        }
-      } else if (!row.classList.contains('is-compact')) {
-        closeOptions();
-      }
-      const pickerW = picker.getBoundingClientRect().width;
-      if (rowOverflows(row) || pickerW + 1 < Math.min(needed, readableMin)){
-        /* Too little room for a readable lesson title on the same line:
-           the picker takes its own row, and the kind / Hide / Options controls sit beneath. */
-        row.classList.add('is-stacked');
-        applyPickerSize(row, needed, readableMin, maxPref, 'stacked');
-      } else if (rowOverflows(row)) {
-        applyPickerSize(row, needed, minW, maxPref, row.classList.contains('is-compact') ? 'compact' : 'expanded');
-      }
-    } finally {
-      layoutBusy = false;
-    }
+    if (!picker || !overlay || overlay.hidden) return;
+    if (optionsWrap) optionsWrap.hidden = false;
+    secondaryButtons().forEach(btn => btn.classList.add('recite-in-options'));
+    if (overlay.classList.contains('is-compact')){ picker.style.width = ''; picker.style.maxWidth = ''; return; }
+    const fontSize = (menuBtn && parseFloat(getComputedStyle(menuBtn).fontSize)) || 16;
+    picker.style.width = Math.round(Math.min(measureLongestTitle(), 22 * fontSize)) + 'px';
+    picker.style.maxWidth = '';
   }
 
   if (optionsBtn && optionsList){
@@ -1392,6 +1360,99 @@ function renderReciteReminder(){ renderReciteReminderImpl(); }
     ro.observe(toolsRow);
   }
   window.addEventListener('resize', () => { if (!overlay.hidden) layoutTabletTools(); });
+
+  /* ---------- One line of controls, and the tablet on a phone (Timothy, 12 Dec 2026) ----------
+     The top line holds everything: the title, a boxed "?" that opens "What is recitation?", the deck chooser with
+     Brief Outline / Full Study / Mastery, Done when it applies, Show with a caret that opens the rest (Past recitations,
+     Print, Start a new recitation), Saved, and a boxed × to close.  As in the Recitation Tablet of Elementa.
+     On a phone (either way round) the tablet covers the whole screen with a dark edge, and the page's own controls
+     are hidden behind it.  One short button names the deck and the kind and opens the chooser beneath the line.
+     With the keyboard up, the tablet shrinks to the part of the screen that is still visible. */
+  const topLine = overlay.querySelector('.recite-top');
+  const closeBtnEl = document.getElementById('recite-close');
+  const actionsEl = document.getElementById('recite-actions');
+  const split = document.createElement('div');
+  split.className = 'recite-split';
+  const ctlBtn = document.createElement('button');
+  ctlBtn.type = 'button'; ctlBtn.className = 'recite-menu-btn recite-ctl-btn'; ctlBtn.id = 'recite-ctl-btn';
+  ctlBtn.setAttribute('aria-expanded', 'false'); ctlBtn.setAttribute('aria-controls', 'recite-tools-row');
+  ctlBtn.innerHTML = '<span class="recite-ctl-label" id="recite-ctl-label">Choose a deck</span><span class="recite-caret" aria-hidden="true">▾</span>';
+  if (topLine && toolsRow && closeBtnEl){
+    const savedNow = document.getElementById('recite-saved');
+    topLine.insertBefore(ctlBtn, savedNow || closeBtnEl);
+    topLine.insertBefore(toolsRow, savedNow || closeBtnEl);
+    if (doneBtn) topLine.insertBefore(doneBtn, savedNow || closeBtnEl);
+    topLine.insertBefore(split, savedNow || closeBtnEl);
+    split.appendChild(seeBtn);
+    if (optionsWrap) split.appendChild(optionsWrap);
+    if (actionsEl) actionsEl.hidden = true;
+    closeBtnEl.classList.add('recite-x');
+    closeBtnEl.setAttribute('aria-label', 'Close'); closeBtnEl.title = 'Close';
+    closeBtnEl.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  }
+  if (optionsBtn){
+    optionsBtn.innerHTML = '<span aria-hidden="true">▾</span>';
+    optionsBtn.setAttribute('aria-label', 'More: past recitations, print, start a new recitation');
+    optionsBtn.title = 'More: past recitations, print, start a new recitation';
+  }
+  if (desc){
+    const sum = desc.querySelector('summary');
+    if (sum){ sum.setAttribute('aria-label', 'What is recitation?'); sum.title = 'What is recitation?'; }
+  }
+  past.classList.add('recite-in-options');
+
+  const phoneMQ = root.matchMedia ? root.matchMedia('(max-width:700px), (max-height:520px)') : null;
+  const compactMQ = root.matchMedia ? root.matchMedia('(max-width:820px), (max-height:520px)') : null;
+  const isPhone = () => overlay.classList.contains('is-phone');
+  function fitViewport(){
+    const vv = root.visualViewport;
+    if (!overlay.hidden && vv && isPhone()){
+      overlay.style.top = vv.offsetTop + 'px'; overlay.style.bottom = 'auto'; overlay.style.height = vv.height + 'px';
+    } else { overlay.style.top = overlay.style.bottom = overlay.style.height = ''; }
+  }
+  function syncPhone(){
+    const ph = !!(phoneMQ && phoneMQ.matches);
+    overlay.classList.toggle('is-phone', ph);
+    overlay.classList.toggle('is-compact', !!(compactMQ && compactMQ.matches));
+    overlay.classList.toggle('is-land', ph && root.innerWidth > root.innerHeight);
+    document.body.classList.toggle('recite-phone', ph);
+    fitViewport();
+    if (!overlay.hidden) layoutTabletTools();
+  }
+  function setCtl(open){
+    if (!topLine) return;
+    topLine.classList.toggle('ctl-open', !!open);
+    ctlBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function paintCtl(){
+    const lab = document.getElementById('recite-ctl-label');
+    if (!lab) return;
+    const tmp = document.createElement('span'); tmp.innerHTML = menuLabel.innerHTML;
+    let s = (tmp.textContent || '').replace(/\s+/g, ' ').trim() || 'Choose a deck';
+    if (selectedKey && kindBox && !kindBox.hidden) s += ' · ' + ({ 'Brief Outline': 'Brief', 'Full Study': 'Full', 'Mastery': 'Mastery' })[kindLabel(selectedKey)];
+    lab.textContent = s;
+    ctlBtn.title = s;
+    if (!selectedKey && overlay.classList.contains('is-compact')) setCtl(true);
+  }
+  ctlBtn.addEventListener('click', e => { e.stopPropagation(); closeMenu(); closeOptions(); setCtl(!topLine.classList.contains('ctl-open')); });
+  /* choosing a deck or a kind folds the chooser away on a phone */
+  menuList.addEventListener('click', e => { if (overlay.classList.contains('is-compact') && selectedKey && e.target.closest('.recite-opt')) setTimeout(() => setCtl(false), 0); });
+  if (kindBox) kindBox.addEventListener('click', e => { if (overlay.classList.contains('is-compact') && e.target.closest('button')) setTimeout(() => setCtl(false), 0); });
+  document.addEventListener('pointerdown', e => {
+    if (overlay.hidden || !topLine || !topLine.classList.contains('ctl-open') || !selectedKey) return;
+    if (!e.target.closest('#recite-tools-row, #recite-ctl-btn')) setCtl(false);
+  }, true);
+  text.addEventListener('focus', () => overlay.classList.add('is-typing'));
+  text.addEventListener('blur', () => overlay.classList.remove('is-typing'));
+  if (phoneMQ){ if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', syncPhone); else if (phoneMQ.addListener) phoneMQ.addListener(syncPhone); }
+  root.addEventListener('resize', syncPhone);
+  root.addEventListener('orientationchange', () => setTimeout(syncPhone, 120));
+  if (root.visualViewport){ root.visualViewport.addEventListener('resize', fitViewport); root.visualViewport.addEventListener('scroll', fitViewport); }
+  new MutationObserver(() => { if (!overlay.hidden){ syncPhone(); paintCtl(); } else { setCtl(false); fitViewport(); } })
+    .observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(paintCtl).observe(menuLabel, { childList: true, characterData: true, subtree: true });
+  if (kindBox) new MutationObserver(paintCtl).observe(kindBox, { attributes: true, subtree: true, attributeFilter: ['hidden', 'aria-pressed'] });
+  syncPhone();
 
   renderReciteReminder();
 })();
