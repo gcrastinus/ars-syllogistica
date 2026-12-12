@@ -1254,10 +1254,7 @@ function genEquipQ(d, S, P){
     expected = immProp(t==='A' ? 'I' : 'O', S, P);
   } else {
     t = rand(['I','O']);
-    equipNone = t==='I' ? 'postI' : 'postO';
-    note = t==='I'
-      ? 'The negative stands after the subject of a particular affirmative.'
-      : 'The negative is repeated after the negative.';
+    equipNone = t==='I' ? 'postI' : 'postO';   /* no note here: a note on these items alone would give the answer away */
   }
   return {kind:'imm', sub:'op', op:'equipollent', pr:immProp(t, S, P),
     expected, perAcc:false, S, P, stem:equipStem(place, t, S, P), note, equipNone};
@@ -1346,7 +1343,7 @@ function immMistakeOp(q, parsed){
   if(q.op==='equipollent'){
     if(!q.expected){
       return q.equipNone==='postO'
-        ? 'A second negative after the negative is only a repetition, and it makes no equipollent. Subcontraries have no equipollent, so the answer is “none.”'
+        ? 'A second negative after the negative is what John of St. Thomas calls a useless repetition, and it makes no equipollent. Subcontraries have no equipollent, so the answer is “none.”'
         : 'A negative after the subject of a particular affirmative makes the particular negative itself. It does not make an equipollent of the opposed proposition. Subcontraries have no equipollent, so the answer is “none.”';
     }
     if(parsed && parsed.none)
@@ -1438,7 +1435,7 @@ function hcConcl(major, minor){
 const HYP_MOODS = {
   cond:  {PP:true, TT:true, AC:false, DA:false},
   conj:  {PT1:true, PT2:true, TP1:false, TP2:false},
-  disjS: {PT1:true, PT2:true, TP1:true,  TP2:true},   // strict: both moods lawful
+  disjS: {PT1:true, PT2:true, TP1:true,  TP2:true, PP1:false, TT1:false},   // strict: both moods lawful; positing one to posit the other, or removing one to remove the other, is not
   disjI: {PT1:false, PT2:false, TP1:true, TP2:true}   // broad: tollendo ponens only
 };
 const HYP_INFO = {
@@ -1461,12 +1458,16 @@ const HYP_INFO = {
   TPI:{name:'the mood that affirms by denying (<em>modus tollendo ponens</em>)', en:'the mood that affirms by denying',
       why:'The disjunction asserts that at least one member holds, so if one is removed, the other must be granted.'},
   PTI:{name:'the fallacy of the mood that denies by affirming (<em>modus ponendo tollens</em>), in a broad disjunction', en:'the fallacy of the mood that denies by affirming, in a broad disjunction',
-      why:'A broad disjunction permits both members together; positing one removes nothing.'}
+      why:'A broad disjunction permits both members together; positing one removes nothing.'},
+  PPS:{name:'the fallacy of positing one member of a strict disjunction to posit the other', en:'the fallacy of positing one member of a strict disjunction to posit the other',
+      why:'Exactly one member holds, so to posit one is to remove the other, not to posit it.'},
+  TTS:{name:'the fallacy of removing one member of a strict disjunction to remove the other', en:'the fallacy of removing one member of a strict disjunction to remove the other',
+      why:'Exactly one member holds, so if one is removed the other stands; it is not removed with it.'}
 };
 function hypMoodKey(q){
   const pt = q.mood.indexOf('PT')===0;
   if(q.hkind==='conj')  return pt ? 'PT'  : 'TP';
-  if(q.hkind==='disjS') return pt ? 'PTS' : 'TPS';
+  if(q.hkind==='disjS') return q.mood==='PP1' ? 'PPS' : q.mood==='TT1' ? 'TTS' : pt ? 'PTS' : 'TPS';
   if(q.hkind==='disjI') return pt ? 'PTI' : 'TPI';
   return q.mood;
 }
@@ -1478,6 +1479,8 @@ function hcMinorConcl(kind, mood, ant, cons){
     if(mood==='AC') return {minor:cons, concl:ant};
     return {minor:negOf(ant), concl:negOf(cons)};
   }
+  if(mood==='PP1') return {minor:{c:'A',neg:false}, concl:{c:'B',neg:false}};
+  if(mood==='TT1') return {minor:{c:'A',neg:true},  concl:{c:'B',neg:true}};
   if(mood==='PT1') return {minor:{c:'A',neg:false}, concl:{c:'B',neg:true}};
   if(mood==='PT2') return {minor:{c:'B',neg:false}, concl:{c:'A',neg:true}};
   if(mood==='TP1') return {minor:{c:'A',neg:true},  concl:{c:'B',neg:false}};
@@ -1514,7 +1517,7 @@ function hcBuildProp(d, mode, kind, mood){
   const NC = {PT1:[[1,false],[2,true]], PT2:[[2,false],[1,true]], TP1:[[1,true],[2,false]], TP2:[[2,true],[1,false]]};
   const MAP = {
     cond:{PP:[[1,false],[2,false]], TT:[[2,true],[1,true]], AC:[[2,false],[1,false]], DA:[[1,true],[2,true]]},
-    conj:NC, disjS:NC, disjI:NC
+    conj:NC, disjS:Object.assign({PP1:[[1,false],[2,false]], TT1:[[1,true],[2,true]]}, NC), disjI:NC
   };
   const mm = MAP[kind][mood];
   const comp = i => i===1 ? P1 : P2;
@@ -1563,14 +1566,15 @@ function hcBuild(d, mode, kind, mood){
 function genHypQ(d, mode, kind){
   const wantValid = Math.random()<0.5;
   let pool = Object.keys(HYP_MOODS[kind]).filter(m=>HYP_MOODS[kind][m]===wantValid);
-  if(!pool.length) pool = Object.keys(HYP_MOODS[kind]);   // strict disjunction: every mood lawful
+  if(!pool.length) pool = Object.keys(HYP_MOODS[kind]);
   const q = hcBuild(d, mode, kind, rand(pool));
   q.kind = 'hyp';
   return q;
 }
 function genHypConclQ(d, mode){
   const kind = rand(d>=2 ? ['cond','conj','disjS','disjI'] : ['cond','conj']);
-  const q = hcBuild(d, mode, kind, rand(Object.keys(HYP_MOODS[kind])));
+  /* the two fallacious strict moods are for judging only: given their minor, something does follow */
+  const q = hcBuild(d, mode, kind, rand(Object.keys(HYP_MOODS[kind]).filter(m=>m!=='PP1' && m!=='TT1')));
   q.kind = 'hypc';
   if(q.style==='sing') q.expected = q.computed;   // {c,neg} or null
   else q.expectedProp = q.valid ? q.resolvedConcl : null;
@@ -1611,6 +1615,8 @@ function hypMistake(q, saidValid){
   if(!q.valid){
     if(k==='AC') return 'Perhaps the conditional was read backwards, as though “if B, then C” also said “if C, then B”. The consequent can be true from other causes, and so the diagram leaves the subject two possible regions.';
     if(k==='DA') return '“If B, then C” does not say “only if B, C”. Removing the antecedent does not remove the consequent; this error is the reverse of the mood that denies by denying.';
+    if(k==='PPS') return 'In a strict disjunction the members exclude each other, so positing one removes the other. Concluding the other is to read “or” as “and.”';
+    if(k==='TTS') return 'In a strict disjunction one member must hold, so removing one posits the other. Removing both at once would leave neither, which the disjunction forbids.';
     if(k==='PTI') return 'The marker matters: this “or” is the broad one, so the members may stand together and positing one removes nothing. Only the strict disjunction, marked “but not both”, allows the mood that denies by affirming.';
     return 'It is tempting to read the conjunctive as a disjunctive, as though one of the two must hold. But “not both” asserts neither, and both members may fail together.';
   }
@@ -3996,6 +4002,14 @@ const RESP_ITEMS = [
    k:'conc', w:'Everything in the objection is true, and none of it bears on the thesis, which was about birds, not about flying things. So everything is granted, but the conclusion does not follow.'},
   {tier:1, th:'This road is the shortest way to the town.', ob:'But the bridge on it is down, so nobody can get through.',
    k:'full', w:'The objection is simply right, and it defeats the thesis as stated. The honest move is to concede and say instead that it is the shortest way when passable.'},
+  {tier:1, th:'Whales are mammals.', ob:'But whales breathe through gills, as fish do, and no mammal breathes through gills.',
+   k:'deny', w:'Whales breathe air through lungs, and they come to the surface to do it. The premise is simply false, so it is denied, and nothing needs to be distinguished.'},
+  {tier:2, th:'A just ruler seeks the common good.', ob:'But Aristotle teaches that justice is the advantage of the stronger.',
+   k:'deny', w:'Aristotle teaches no such thing. It is Thrasymachus who says it in Plato’s Republic, and Socrates refutes him. The premise is simply false, so the respondent denies it and says where the saying comes from.'},
+  {tier:3, th:'We can know some things with certainty through the senses.', ob:'But the senses always deceive us.',
+   k:'deny', w:'The senses do not always deceive. About their proper objects, as sight about color, they are reliable, and error comes when we judge beyond what they show. So the premise is denied.'},
+  {tier:5, th:'The Roman Republic lasted for centuries.', ob:'But it fell within a generation of its founding.',
+   k:'deny', w:'This is simply false. The Republic stood from the expulsion of the kings, about 509 B.C., until the time of Augustus, almost five centuries. The premise is denied.'},
   {tier:2, th:'A definition must fit exactly what it defines.', ob:'But “man is a rational animal” fits every man, and so does “man is a featherless biped.” So exact fit is not enough.',
    k:'conc', w:'Both premises may be granted, and the conclusion still does not follow, since the thesis said that exact fit is necessary, not that it is sufficient. The form is at fault, not the matter.'},
   {tier:2, th:'Nobody willingly does what harms him.', ob:'But men drink themselves sick knowing it will harm them. So some do it willingly.',
@@ -4848,7 +4862,8 @@ function formatQuizItem(q){
 
   if(q.kind==='imm'){
     if(q.sub==='op'){
-      out.instr = q.equipNone
+      /* every equipollence item gets the same instruction, so the wording does not tell which have none */
+      out.instr = q.op==='equipollent'
         ? 'Does this placing of the negative make an equipollent of an opposed proposition? If it does, give it in standard form; if not, write “none.”'
         : `Give the ${q.op} in standard form (or “none”).`;
       out.stemHtml = `<div class="qprompt">${q.note ? q.note+' ' : ''}${q.stem || immPropText(q.pr)}.</div>`;
