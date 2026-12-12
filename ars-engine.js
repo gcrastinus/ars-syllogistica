@@ -1924,7 +1924,8 @@ const MODAL_GLOSS = {
    (I.14–15), and in the third figure with contingent or assertoric premises
    (I.20–21), the conclusion is contingent; in the second figure two contingent
    premises give nothing (I.17). Contingent premises are never mixed with
-   necessary ones, nor used in the fourth figure, which Aristotle does not have. */
+   necessary ones, nor used in the fourth figure, which Aristotle does not have,
+   nor set on a form that is invalid without the modes. */
 const MOD_RANK = {nec:3, assert:2, cont:1};
 const MOD_PRE = {nec:'Necessarily, ', assert:'', cont:'Contingently, '};
 const MOD_NAME = {nec:'necessary', assert:'assertoric', cont:'contingent'};
@@ -1960,9 +1961,13 @@ function modalRuleClause(q){
 }
 function genModalSyllQ(d, mode){
   const base = genValidityQ(d, mode);
-  const pairs = modalPairs(base.fig, d);
-  /* in the second figure, half the items set two contingent premises */
-  const mods = (base.fig===2 && d>=3 && Math.random()<0.5) ? ['cont','cont'] : rand(pairs).slice();
+  /* contingent premises only on forms valid without the modes: on an invalid
+     form Aristotle and St. Albert would complete some moods by converting a
+     contingent premise to the opposite quality, while John of St. Thomas takes
+     the contingent as the possible, which has no such conversion */
+  const pairs = modalPairs(base.fig, d).filter(p => base.valid || p.indexOf('cont')<0);
+  /* in the second figure, half the valid items set two contingent premises */
+  const mods = (base.valid && base.fig===2 && d>=3 && Math.random()<0.5) ? ['cont','cont'] : rand(pairs).slice();
   const weaker = MOD_RANK[mods[0]] <= MOD_RANK[mods[1]] ? mods[0] : mods[1];
   const answer = base.valid ? modalConclusion(base.fig, mods) : 'none';
   const mlines = base.lines.map((l,i)=> MOD_PRE[mods[i]] ? MOD_PRE[mods[i]]+decap(l) : l);
