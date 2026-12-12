@@ -873,7 +873,7 @@ window.__arsQuickRecitations = /*DATA*/{
   ],
   "adv-comp": [
     {
-      "html": "A simple, or categorical, proposition joins two terms by the copula “is,” while a <strong>compound</strong>, or hypothetical, proposition joins two propositions by a connecting word other than the verb, such as “and,” “or,” or “if.”",
+      "html": "A simple, or categorical, proposition joins two terms by the copula “is,” whereas a <strong>compound</strong>, or hypothetical, proposition joins two propositions by a connecting word other than the verb, such as “and,” “or,” or “if.”",
       "card": 1,
       "from": [
         1
@@ -1248,7 +1248,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "To retort an argument is to draw the opposite conclusion from its own premises, and a dilemma that can be retorted fails the third rule, while a sound dilemma cannot be retorted.",
+      "html": "To retort an argument is to draw the opposite conclusion from its own premises, and a dilemma that can be retorted fails the third rule, whereas a sound dilemma cannot be retorted.",
       "card": 6,
       "from": [
         18,
@@ -1330,7 +1330,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "The syllogism proves that a subject and predicate agree because both agree with a third term, while induction proves that a property belongs to a nature by producing the cases in which they are found together.",
+      "html": "The syllogism proves that a subject and predicate agree because both agree with a third term, whereas induction proves that a property belongs to a nature by producing the cases in which they are found together.",
       "card": 6,
       "from": [
         18

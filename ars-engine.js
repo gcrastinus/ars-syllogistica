@@ -512,9 +512,9 @@ function importExplain(fig, t1, t2, T, roles){
   const j = importPremise(fig, t1, t2, T);
   if(j>=0){
     const tp = premiseTerms(fig, j, roles);
-    return `The affirmative premise “${propText('A', tp[0], tp[1])}” asserts that something falls under “${name}”, and the ⊗ marks that existence.`;
+    return `The affirmative premise “${propText('A', tp[0], tp[1])}” asserts that something falls under “${name},” and the ⊗ marks that existence.`;
   }
-  return `No premise asserts that something falls under “${name}”, since it appears only in a negative premise. The diagram writes the particular negative conclusion with an ×, so it must suppose such a thing, and the ⊗ marks that supposition. On the traditional reading the mood is valid without it, because a particular negative asserts no existence and is true even if nothing falls under “${name}”.`;
+  return `No premise asserts that something falls under “${name},” since it appears only in a negative premise. The diagram writes the particular negative conclusion with an ×, so it must suppose such a thing, and the ⊗ marks that supposition. On the traditional reading the mood is valid without it, because a particular negative asserts no existence and is true even if nothing falls under “${name}.”`;
 }
 const V2 = {
   circles:{A:{x:170,y:150,r:90}, B:{x:270,y:150,r:90}}, W:440, H:290,
@@ -763,12 +763,12 @@ function vennMistake3(q, user){
     return 'This syllogism needs no ⊗. Once the premises are drawn, the conclusion is already in the diagram, so nothing more about existence has to be shown.';
   if(imp && user[imp.regions[0]]==='x')
     return impSrc>=0
-      ? `The cell is right, but the mark should be a ⊗, not an ×. No particular premise says that something is here. The existence comes from the affirmative premise “${q.lines[impSrc]}”, which asserts that something falls under “${impName}”; the ⊗ marks existence of that kind.`
+      ? `The cell is right, but the mark should be a ⊗, not an ×. No particular premise says that something is here. The existence comes from the affirmative premise “${q.lines[impSrc]},” which asserts that something falls under “${impName}”; the ⊗ marks existence of that kind.`
       : `The cell is right, but the mark should be a ⊗, not an ×. No premise says that something is here. The diagram writes the conclusion with an ×, and so must suppose that something falls under “${impName}”; the ⊗ marks that supposition.`;
   if(imp && user[imp.regions[0]]!=='imp')
     return impSrc>=0
-      ? `The conclusion asserts an existence that the premises, as drawn, do not yet show. The affirmative premise “${q.lines[impSrc]}” asserts that something falls under “${impName}”, so a ⊗ goes in the only unshaded region of “${impName}”. Missing this is the commonest slip here. On the modern reading, which gives no universal proposition existential import, these moods (the five weakened ones and Darapti, Felapton, Bramantip, and Fesapo) fail for exactly this reason.`
-      : `The conclusion is drawn as an ×, so the diagram must suppose that something falls under “${impName}”, and a ⊗ goes in the only unshaded region of “${impName}”. No premise asserts this, since “${impName}” appears only in a negative premise. On the traditional reading the mood is valid anyway, because a particular negative asserts no existence and is true even if nothing falls under “${impName}”; the ⊗ only lets the diagram show the conclusion.`;
+      ? `The conclusion asserts an existence that the premises, as drawn, do not yet show. The affirmative premise “${q.lines[impSrc]}” asserts that something falls under “${impName},” so a ⊗ goes in the only unshaded region of “${impName}.” Missing this is the commonest slip here. On the modern reading, which gives no universal proposition existential import, these moods (the five weakened ones and Darapti, Felapton, Bramantip, and Fesapo) fail for exactly this reason.`
+      : `The conclusion is drawn as an ×, so the diagram must suppose that something falls under “${impName},” and a ⊗ goes in the only unshaded region of “${impName}.” No premise asserts this, since “${impName}” appears only in a negative premise. On the traditional reading the mood is valid anyway, because a particular negative asserts no existence and is true even if nothing falls under “${impName}”; the ⊗ only lets the diagram show the conclusion.`;
   if(strayImp.length)
     return `The ⊗ is in the wrong cell. It belongs in the only region of “${impName}” that the shading leaves open, and nowhere else.`;
   const expX = REGIONS3.filter(r=>q.expect[r]==='x'), usrX = REGIONS3.filter(r=>user[r]==='x');
@@ -1453,7 +1453,7 @@ const HYP_INFO = {
   TP:{name:'the fallacy of the mood that affirms by denying (<em>modus tollendo ponens</em>)', en:'the fallacy of the mood that affirms by denying',
       why:'A conjunctive asserts neither member; both may be absent together, so denying one posits nothing.'},
   PTS:{name:'the mood that denies by affirming (<em>modus ponendo tollens</em>), in a strict disjunction', en:'the mood that denies by affirming, in a strict disjunction',
-      why:'Marked “but not both”, the disjunction is strict: exactly one member holds, so to posit one is to remove the other.'},
+      why:'Marked “but not both,” the disjunction is strict: exactly one member holds, so to posit one is to remove the other.'},
   TPS:{name:'the mood that affirms by denying (<em>modus tollendo ponens</em>), in a strict disjunction', en:'the mood that affirms by denying, in a strict disjunction',
       why:'Exactly one member must hold, so if one is removed the other stands.'},
   TPI:{name:'the mood that affirms by denying (<em>modus tollendo ponens</em>)', en:'the mood that affirms by denying',
@@ -1614,17 +1614,17 @@ function checkHypAnswer(q, input){
 function hypMistake(q, saidValid){
   const k = hypMoodKey(q);
   if(!q.valid){
-    if(k==='AC') return 'Perhaps the conditional was read backwards, as though “if B, then C” also said “if C, then B”. The consequent can be true from other causes, and so the diagram leaves the subject two possible regions.';
-    if(k==='DA') return '“If B, then C” does not say “only if B, C”. Removing the antecedent does not remove the consequent; this error is the reverse of the mood that denies by denying.';
+    if(k==='AC') return 'Perhaps the conditional was read backwards, as though “if B, then C” also said “if C, then B.” The consequent can be true from other causes, and so the diagram leaves the subject two possible regions.';
+    if(k==='DA') return '“If B, then C” does not say “only if B, C.” Removing the antecedent does not remove the consequent; this error is the reverse of the mood that denies by denying.';
     if(k==='PPS') return 'In a strict disjunction the members exclude each other, so positing one removes the other. Concluding the other is to read “or” as “and.”';
     if(k==='TTS') return 'In a strict disjunction one member must hold, so removing one posits the other. Removing both at once would leave neither, which the disjunction forbids.';
-    if(k==='PTI') return 'The marker matters: this “or” is the broad one, so the members may stand together and positing one removes nothing. Only the strict disjunction, marked “but not both”, allows the mood that denies by affirming.';
+    if(k==='PTI') return 'The marker matters: this “or” is the broad one, so the members may stand together and positing one removes nothing. Only the strict disjunction, marked “but not both,” allows the mood that denies by affirming.';
     return 'It is tempting to read the conjunctive as a disjunctive, as though one of the two must hold. But “not both” asserts neither, and both members may fail together.';
   }
   if(k==='PP') return 'The conditional asserts exactly this, that if the antecedent is granted, the consequent must be granted.';
   if(k==='TT') return 'The mood that denies by denying reasons from the consequent back to the antecedent, and so it seems suspect; but once the consequent is denied, no case remains in which the antecedent could hold.';
   if(k==='TPS'||k==='TPI') return 'The disjunction asserts that at least one member holds, so if one is denied, the other must be granted. The mood that affirms by denying is the proper mood of the disjunctive.';
-  if(k==='PTS') return 'Marked “but not both”, this disjunction is strict: its members exclude each other, so the mood that denies by affirming holds here as it does for the conjunctive.';
+  if(k==='PTS') return 'Marked “but not both,” this disjunction is strict: its members exclude each other, so the mood that denies by affirming holds here as it does for the conjunctive.';
   return 'The conjunctive denies that its members hold together, so if one member holds, the other does not. The mood that denies by affirming is its one lawful mood.';
 }
 function hypcMistake(q, ans){
@@ -1816,7 +1816,7 @@ function modalEquipMistake(q){
     return 'The negations are folded step by step: “impossible” is “necessary not”; a negation <em>before</em> the mode turns “necessary” into “possible not” and “possible” into “necessary not”; a negation <em>after</em> the mode changes only the dictum (what is said). Both expressions come to the same corner.';
   const pair = [q.c1, q.c2].sort().join('');
   if(pair==='NnPn') return '“Not necessary” is not “impossible”: denying the stronger mode grants only the weaker denial, possible-not. This is the commonest modal slip.';
-  if(pair==='NpPp') return '“Possible” does not rise to “necessary”, since the inference from the possible to the necessary does not hold.';
+  if(pair==='NpPp') return '“Possible” does not rise to “necessary,” since the inference from the possible to the necessary does not hold.';
   if(pair==='NnPp' || pair==='NpPn') return 'These are contradictories, not equipollents (equal in force), since they always take opposite truth-values.';
   if(pair==='NpNn') return 'These are contraries, both false of whatever is contingent, and not equipollents.';
   if(pair==='PpPn') return 'These are subcontraries, both true of whatever is contingent, and not equipollents.';
@@ -1846,7 +1846,7 @@ function genModalSquareQ(d, mode){
 }
 function modalSquareMistake(q){
   if(q.rel==='contrary' && q.given==='F')
-    return '“Necessary” and “impossible” may both fail, precisely of whatever is contingent either way. The true contradictory of “necessary” is “possible not”, not “impossible”.';
+    return '“Necessary” and “impossible” may both fail, precisely of whatever is contingent either way. The true contradictory of “necessary” is “possible not,” not “impossible.”';
   if(q.rel==='subcontrary' && q.given==='T')
     return '“Possible” and “possible not” may both be true, namely of everything contingent. Only their joint falsehood is excluded.';
   if(q.rel==='subalternDown' && q.given==='F')
@@ -1963,7 +1963,7 @@ function genModalSyllQ(d, mode){
   const base = genValidityQ(d, mode);
   /* contingent premises only on forms valid without the modes: on an invalid
      form Aristotle and St. Albert would complete some moods by converting a
-     contingent premise to the opposite quality, while John of St. Thomas takes
+     contingent premise to the opposite quality, whereas John of St. Thomas takes
      the contingent as the possible, which has no such conversion */
   const pairs = modalPairs(base.fig, d).filter(p => base.valid || p.indexOf('cont')<0);
   /* in the second figure, half the valid items set two contingent premises */
@@ -2467,7 +2467,7 @@ function genDivComputedQ(d){
     if(v.v==='deficient')
       return `The members leave part of the whole out: ${v.witness.name} is ${art(pick.whole)} ${pick.whole} that belongs to none of the members.`;
     if(v.v==='overlap')
-      return `The members overlap, since ${v.witness.name} falls under both “${v.pair[0]}” and “${v.pair[1]}”.`;
+      return `The members overlap, since ${v.witness.name} falls under both “${v.pair[0]}” and “${v.pair[1]}.”`;
     return `The member “${v.member}” does not belong to the whole being divided: ${v.witness.name} is ${art(v.member)} ${v.member} but not ${art(pick.whole)} ${pick.whole}.`;
   };
   const faults = verdict.v==='sound' ? [] : divFaults(pick.dom, pick.whole, pick.members);
@@ -2888,7 +2888,7 @@ function genPredIdentifyQ(d, forcedTarget){
   return mc4Make({ruleShow: d>=5 ? '' : PRED_DOCTRINE[target],
     options: optKinds.map(k=>chosen[k].t),
     correct: chosen[target].t,
-    why: `In “${chosen[target].t}”, ${lcProp(chosen[target].w)} Of the others, ${glossOthers}.`,
+    why: `In “${chosen[target].t},” ${lcProp(chosen[target].w)} Of the others, ${glossOthers}.`,
     rules: PRED_RULES,
     mcInstr: `In which of these does the predicate give the ${PRED_NAME[target].toUpperCase()} of the subject?`});
 }
@@ -3026,12 +3026,12 @@ const PRED_PAIRS = [
    ds:['“Man is an animal,” since it says what kind of thing a man is','Both, since each states part of what a man is, and so each is a difference','Neither, since both state properties that follow from what man is'],
    why:'Animal is the genus, the wider kind man shares with the brutes; rational is the difference that divides animal and makes man (the tree of Porphyry).'},
   {tier:1, q:'“Man is able to laugh.” “This man is laughing.” Which gives the property?',
-   correct:'“Man is able to laugh”, since the power stays while the act comes and goes',
-   ds:['“This man is laughing”, since the act is what we see, and the power we do not','Both, since they say the same thing about man in different words','Neither, since laughing is part of what a man is, and so his difference'],
+   correct:'“Man is able to laugh,” since the power stays while the act comes and goes',
+   ds:['“This man is laughing,” since the act is what we see, and the power we do not','Both, since they say the same thing about man in different words','Neither, since laughing is part of what a man is, and so his difference'],
    why:'Porphyry says a man is always able to laugh, though not always laughing. The power is the property; the act is an accident.'},
   {tier:2, q:'“Man is able to learn grammar.” “This boy knows grammar.” Which gives an accident?',
-   correct:'“This boy knows grammar”, since knowledge is gained and can be lost',
-   ds:['“Man is able to learn grammar”, since not every man goes on to learn it','Both, since grammar is an art, and every art is an accident of man','Neither, since both are properties that belong to man alone'],
+   correct:'“This boy knows grammar,” since knowledge is gained and can be lost',
+   ds:['“Man is able to learn grammar,” since not every man goes on to learn it','Both, since grammar is an art, and every art is an accident of man','Neither, since both are properties that belong to man alone'],
    why:'Being able to learn grammar is Aristotle’s example of a property (Topics I.5); actually knowing it is an accident of this boy.'}
 ];
 /* The kinds of question this exercise can ask. Each is drilled with a
@@ -3196,7 +3196,7 @@ const CAT_PRINCIPLES = [
   {tier:2, q:'Primary substance (this man) differs from secondary substance (man, animal) in that…',
    correct:'Primary substance is the individual thing; secondary substance is the species or genus it belongs to',
    ds:['Primary substance is the species; secondary substance is the individual','Primary substance is an accident; secondary substance is a nature','They differ in name only, and not in what they signify'],
-   why:'Aristotle says (Categories 5) that an individual is a substance in the fullest sense (primary), while the species and genera it falls under are substances in a secondary way.'},
+   why:'Aristotle says (Categories 5) that an individual is a substance in the fullest sense (primary), whereas the species and genera it falls under are substances in a secondary way.'},
   {tier:2, q:'Under which category do a “number” and a “line two feet long” fall?',
    correct:'Quantity',
    ds:['Quality','Relation','Substance'],
@@ -3329,7 +3329,7 @@ function enthMistake(q, res){
   if(q.none && res && !res.none)
     return 'Nothing can complete this one, since no arrangement of the remaining term yields a valid mood with that conclusion. A conclusion can claim more than any added premise could support, because a particular or negative premise sets limits that no added premise can overcome.';
   if(!q.none && res && res.none)
-    return `A premise does complete it, for instance “${q.accepted[0].text}”. The middle term is joined to the ${q.missingRole==='major'?'predicate':'subject'} of the conclusion, and the mood is then tested.`;
+    return `A premise does complete it, for instance “${q.accepted[0].text}.” The middle term is joined to the ${q.missingRole==='major'?'predicate':'subject'} of the conclusion, and the mood is then tested.`;
   if(res && res.parsedAns){
     const su = normTerm(res.parsedAns.s), pu = normTerm(res.parsedAns.p);
     const mKey = termKey(q.roles.M), xKey = termKey(q.missingRole==='major' ? q.roles.P : q.roles.S);
@@ -3349,7 +3349,7 @@ const ENTH_POOL = [
   {tier:1, txt:'It must have rained; the streets are wet.',
    correct:'Whenever the streets are wet, it has rained',
    traps:['Whenever it rains, the streets are wet','The streets are usually dry','Rain always wets something'],
-   why:'To conclude validly we need the suspicious premise, not the familiar one. The familiar premise, “rain wets streets”, is true but yields only the fallacy of affirming the consequent. The valid completion, “wet streets mean rain”, is refuted by every street-sweeper. This is Aristotle’s refutable sign.'},
+   why:'To conclude validly we need the suspicious premise, not the familiar one. The familiar premise, “rain wets streets,” is true but yields only the fallacy of affirming the consequent. The valid completion, “wet streets mean rain,” is refuted by every street-sweeper. This is Aristotle’s refutable sign.'},
   {tier:1, txt:'She has given birth, for she has milk.',
    correct:'Whoever has milk has given birth',
    traps:['Whoever has given birth has milk','Some mothers have milk','Milk is nourishing'],
@@ -3361,7 +3361,7 @@ const ENTH_POOL = [
   {tier:2, txt:'I think, therefore I am.',
    correct:'Whatever thinks, is',
    traps:['Whatever is, thinks','I think that I am','Whatever doubts, exists'],
-   why:'This is Descartes’s cogito, completed as the schools would complete it, with the tacit major “whatever thinks, is.” The converse, “whatever is, thinks”, would fill the world with minds.'},
+   why:'This is Descartes’s cogito, completed as the schools would complete it, with the tacit major “whatever thinks, is.” The converse, “whatever is, thinks,” would fill the world with minds.'},
   {tier:2, txt:'Dorieus has won a crown, for he has won at Olympia.',
    correct:'The prize at Olympia is a crown',
    traps:['Dorieus is a great athlete','Crowns are given for victories','Whoever wins a crown has won at Olympia'],
@@ -3549,7 +3549,7 @@ const FAL_KINDS = {
     app:'One word is used, so it seems to name one thing.',
     def:'The one word is naming two different things.',
     ans:'By having him state the word twice, once for each premise, in different words.',
-    doc:'EQUIVOCATION uses a single word in two senses. The case given in De fallaciis, the treatise attributed to St. Thomas, is “dog”, which means the barking animal, the star, and a fish of the sea.'},
+    doc:'EQUIVOCATION uses a single word in two senses. The case given in De fallaciis, the treatise attributed to St. Thomas, is “dog,” which means the barking animal, the star, and a fish of the sea.'},
   amphi:{side:'dict', mod:'amphiboly, or syntactic ambiguity', name:'Amphiboly — one phrase, two readings',
     app:'One sentence is used, so it seems to make one claim.',
     def:'The grammar allows two readings, and the argument takes each in turn.',
@@ -3600,7 +3600,7 @@ const FAL_KINDS = {
     def:'The impossible conclusion follows from the other premises; the premise blamed for it did nothing toward it.',
     ans:'By showing that the impossible conclusion follows without that premise, so that the argument proves nothing against it.',
     doc:'NOT THE CAUSE AS CAUSE, as <em>De fallaciis</em> explains it (ch. 17), counts among the premises one that does nothing toward the conclusion, chiefly in an argument to the impossible, so that a true premise is rejected for an absurdity it did not produce.'},
-  conseq:{side:'extra', mod:'affirming the consequent when it takes the form of an “if”, and the undistributed middle in the categorical form. Modern books count these as two faults, but Aristotle and the schools counted them as one, the fallacy of the consequent', name:'The consequent — arguing backwards along a one-way link',
+  conseq:{side:'extra', mod:'affirming the consequent when it takes the form of an “if,” and the undistributed middle in the categorical form. Modern books count these as two faults, but Aristotle and the schools counted them as one, the fallacy of the consequent', name:'The consequent — arguing backwards along a one-way link',
     app:'The link really does hold one way, so it looks as though it must hold the other way too.',
     def:'The link runs one way only, since the mark belongs to more things than the one named, so finding the mark does not find the thing.',
     ans:'By asking what else carries the same mark; if anything else does, the argument proves nothing.',
@@ -3832,7 +3832,7 @@ const FAL_DOCTRINE = [
   {tier:3, q:'What makes an argument sophistical, if both its premises may be true?',
    correct:'It depends on a hidden rule that is false but looks true',
    ds:['It is stated too quickly to follow','Its conclusion is false','It uses technical words'],
-   why:'De fallaciis, the treatise attributed to St. Thomas, gives the example “Socrates is an animal, therefore a man”, which has a true premise and a false conclusion, because the rule it depends on (that whatever the genus is said of, the species is said of) is false.'},
+   why:'De fallaciis, the treatise attributed to St. Thomas, gives the example “Socrates is an animal, therefore a man,” which has a true premise and a false conclusion, because the rule it depends on (that whatever the genus is said of, the species is said of) is false.'},
   {tier:3, q:'The sophist drives the respondent into five different awkward positions. Why five, and why those?',
    correct:'Each offends a different science, so that he appears to know them all',
    ds:['They are the five parts of a syllogism','They are the five predicables applied to argument','They are the five ways a premise can be false'],
