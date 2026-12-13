@@ -2147,7 +2147,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=codex-4">
+<link rel="stylesheet" href="codex-logica.css?v=codex-5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2155,6 +2155,44 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <header class="cx-top" id="cx-top">
 <a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><span class="cx-app">Ars Logica</span>
 <div class="cx-ctl">
+<!-- Round 5 (Timothy, 13 Dec 2026): read aloud and its speed, the two workshops, the + menu, then the Recitation Tablet at the far right. -->
+<div id="top-right-controls" class="top-right-controls">
+<div id="speak-unit" class="speak-unit">
+<button id="speak-toggle" type="button" title="Read this screen aloud" aria-label="Read this screen aloud"><svg class="ctl-ico ctl-play" viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+<div id="speak-rate" class="speak-rate">
+  <button type="button" class="speak-rate-btn" aria-haspopup="listbox" aria-expanded="false" title="Reading speed" aria-label="Reading speed">▾</button>
+  <ul class="speak-rate-menu" role="listbox" hidden>
+    <li role="option" data-rate="0.5" aria-selected="false">0.5×</li>
+    <li role="option" data-rate="1" aria-selected="true">1×</li>
+    <li role="option" data-rate="1.5" aria-selected="false">1.5×</li>
+    <li role="option" data-rate="2" aria-selected="false">2×</li>
+  </ul>
+</div>
+</div>
+<div class="lab-tools" id="lab-tools">
+<button type="button" id="lab1-open" class="lab-open" title="The Venn Diagram Workshop" aria-label="The Venn Diagram Workshop" data-tip="The Venn Diagram Workshop">
+  <svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg>
+</button>
+<button type="button" id="lab2-open" class="lab-open" title="The Square of Opposition" aria-label="The Square of Opposition" data-tip="The Square of Opposition">
+  <svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18"/><path d="M7 7L25 25M25 7L7 25"/></svg>
+</button>
+</div>
+<button id="dark-toggle" title="Light / dark" aria-label="Toggle dark mode" hidden><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+<div class="set-wrap" id="set-wrap">
+<button type="button" id="set-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="set-menu"><span aria-hidden="true">+</span></button>
+<div class="set-menu" id="set-menu" aria-label="Menu" hidden>
+  <div class="si-nav"><div class="si-row"><a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a><button type="button" class="si-tog" id="si-acct-btn" aria-expanded="false" aria-controls="si-acct" aria-label="Sign in or sign out"><span aria-hidden="true">▾</span></button></div>
+  <div class="si-list" id="si-acct" hidden><div class="set-account" data-studium-account></div></div></div>
+  <div class="set-group"><button type="button" class="set-exp" id="set-display-btn" aria-expanded="false" aria-controls="set-display"><span>Display</span><span class="set-arrow" aria-hidden="true">▾</span></button>
+  <div class="set-sub" id="set-display" hidden>
+  <button type="button" role="menuitemcheckbox" id="set-dark" aria-checked="false"><span class="set-check" aria-hidden="true"></span><span>Dark mode</span></button>
+  <div class="set-head" id="set-font-head">Font</div>
+  <div class="set-fonts" role="group" aria-labelledby="set-font-head"></div>
+  </div></div>
+</div>
+</div>
+</div>
+<button type="button" id="pm-btn" class="pm-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="pm-menu"><span aria-hidden="true">+</span></button>
 <button type="button" id="recite-open" class="recite-open" title="Recitation Tablet" aria-label="Recitation Tablet">
   <svg class="recite-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
     <rect class="tab-wood" x="3" y="2.5" width="44" height="59" rx="2.5"/>
@@ -2174,43 +2212,6 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <path class="tab-stylus-end" d="M61.24 36.47 L55.59 40.35 L54.81 38.85 Z"/>
   </svg>
 </button>
-<div class="lab-tools" id="lab-tools">
-<button type="button" id="lab1-open" class="lab-open" title="The Venn Diagram Workshop" aria-label="The Venn Diagram Workshop" data-tip="The Venn Diagram Workshop">
-  <svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg>
-</button>
-<button type="button" id="lab2-open" class="lab-open" title="The Square of Opposition" aria-label="The Square of Opposition" data-tip="The Square of Opposition">
-  <svg class="lab-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18"/><path d="M7 7L25 25M25 7L7 25"/></svg>
-</button>
-</div>
-<div id="top-right-controls" class="top-right-controls">
-<div id="speak-unit" class="speak-unit">
-<button id="speak-toggle" type="button" title="Read this screen aloud" aria-label="Read this screen aloud"><svg class="ctl-ico ctl-play" viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-<div id="speak-rate" class="speak-rate">
-  <button type="button" class="speak-rate-btn" aria-haspopup="listbox" aria-expanded="false" title="Reading speed" aria-label="Reading speed">▾</button>
-  <ul class="speak-rate-menu" role="listbox" hidden>
-    <li role="option" data-rate="0.5" aria-selected="false">0.5×</li>
-    <li role="option" data-rate="1" aria-selected="true">1×</li>
-    <li role="option" data-rate="1.5" aria-selected="false">1.5×</li>
-    <li role="option" data-rate="2" aria-selected="false">2×</li>
-  </ul>
-</div>
-</div>
-<button id="dark-toggle" title="Light / dark" aria-label="Toggle dark mode" hidden><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
-<div class="set-wrap" id="set-wrap">
-<button type="button" id="set-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="set-menu"><span aria-hidden="true">+</span></button>
-<div class="set-menu" id="set-menu" aria-label="Menu" hidden>
-  <div class="si-nav"><div class="si-row"><a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a><button type="button" class="si-tog" id="si-acct-btn" aria-expanded="false" aria-controls="si-acct" aria-label="Sign in or sign out"><span aria-hidden="true">▾</span></button></div>
-  <div class="si-list" id="si-acct" hidden><div class="set-account" data-studium-account></div></div></div>
-  <div class="set-group"><button type="button" class="set-exp" id="set-display-btn" aria-expanded="false" aria-controls="set-display"><span>Display</span><span class="set-arrow" aria-hidden="true">▾</span></button>
-  <div class="set-sub" id="set-display" hidden>
-  <button type="button" role="menuitemcheckbox" id="set-dark" aria-checked="false"><span class="set-check" aria-hidden="true"></span><span>Dark mode</span></button>
-  <div class="set-head" id="set-font-head">Font</div>
-  <div class="set-fonts" role="group" aria-labelledby="set-font-head"></div>
-  </div></div>
-</div>
-</div>
-</div>
-<button type="button" id="pm-btn" class="pm-btn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="pm-menu"><span aria-hidden="true">+</span></button>
 </div>
 </header>
 <div class="pm-menu" id="pm-menu" aria-label="Menu" hidden>
@@ -2651,6 +2652,8 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       <button class="back-btn" id="orient-back">⟵ Return</button>
       <div class="quiz-title" id="orient-title">What is Logic?</div>
       <div class="badge" id="orient-badge">Study</div>
+      <!-- Round 5 (Timothy, 13 Dec 2026): "Start this section over" stands at the right end of the Return row, shown only when an unfinished study is resumed. -->
+      <button class="back-btn deck-restart-btn" type="button" id="orient-restart" hidden>Start this section over</button>
     </div>
     </div>
     <div class="cx-recto cx-problem">
@@ -4764,7 +4767,8 @@ if(typeof document!=='undefined'){
   function openStudy(d, resume){
     orientStudyId = d.id;
     const pl = resume ? deckPlaces()[d.id] : null;
-    const at = (pl && pl.card > 0 && pl.card < d.deck.length) ? pl.card : 0;
+    /* Round 5 (Timothy, 13 Dec 2026): a study whose last card was reached opens again at card 1, with no resume. */
+    const at = (pl && pl.card > 0 && pl.card < d.deck.length-1) ? pl.card : 0;
     orientResumeAt = at > 0 ? at : -1;
     if(at > 0) navSetReached('s:'+d.id, at);
     orientOpen(d.deck, d.title, 'Study', null, at);
@@ -4884,11 +4888,9 @@ if(typeof document!=='undefined'){
     const f = orientDeck[orientIdx], body = $('orient-body');
     let h = '';
     if(orientResumeAt >= 0 && (orientIdx !== orientResumeAt || !orientStudyId || rev)) orientResumeAt = -1;
-    if(orientResumeAt >= 0)
-      h += `<div class="deck-restart"><button class="back-btn deck-restart-btn" type="button" id="orient-restart">Start this section over</button></div>`;
+    $('orient-restart').hidden = !(orientResumeAt >= 0);
     if(leadSkipFirst())
       h += `<div class="lead-skip-top"><button class="submit-btn" type="button" id="lead-skip-top">Skip to the Exercise ⟶</button></div>`;
-    h += `<div class="orient-prog">Step ${orientIdx+1} of ${orientDeck.length}</div>`;
     if(f.h) h += `<div class="orient-text${orientStudyId && orientIdx===0 ? ' orient-opening' : ''}">${f.h}</div>`;
     if(f.src) h += `<div class="orient-src"><strong>Sources:</strong> ${f.src}</div>`;
     const q = f.q ? orientCurQ() : null;
@@ -4901,13 +4903,16 @@ if(typeof document!=='undefined'){
       h += studyCheckHTML(qhtml, orientCheckOpen || orientTry>0);
     }
     h += orientNoteHTML();
+    /* Round 5 (Timothy, 13 Dec 2026): the page number stands at the bottom right of the text, above Continue */
+    h += `<div class="orient-prog">Step ${orientIdx+1} of ${orientDeck.length}</div>`;
     orientCheckOpen = false;
     body.innerHTML = h;
     $('scr-orient').classList.toggle('is-first-page', orientIdx===0);   /* The Codex: the title stands large on a deck's first page only */
-    if($('orient-restart')) $('orient-restart').onclick = ()=>{
+    $('orient-restart').onclick = ()=>{
       orientResumeAt = -1; orientIdx = 0; orientTry = 0; orientResetOrder();
       if(orientStudyId) deckPlaceSet(orientStudyId, 0);
       if(NAV && orientStudyId) NAV.go({r:'study', id:orientStudyId, card:0}, '#study/'+orientStudyId, 'replace');
+      $('orient-restart').hidden = true;
       renderOrient(); window.scrollTo(0, 0);
     };
     if($('lead-skip-top')) $('lead-skip-top').onclick = leadStart;
@@ -4986,7 +4991,12 @@ if(typeof document!=='undefined'){
     const top = $('scr-orient'); if(top && top.scrollIntoView) top.scrollIntoView({behavior:'smooth', block:'start'});
   }
   $('orient-back').onclick = ()=>{
-    if(orientStudyId && !rev && orientDeck) deckPlaceSet(orientStudyId, orientIdx);
+    if(orientStudyId && !rev && orientDeck){
+      /* Round 5 (Timothy, 13 Dec 2026): once the last card has been reached, the study keeps no place (it opens at card 1) */
+      const last = orientDeck.length-1;
+      const reachedLast = orientIdx >= last || (navReached()[navOrientKey()] || 0) >= last;
+      deckPlaceSet(orientStudyId, reachedLast ? 0 : orientIdx);
+    }
     orientLead = null; rev = null; show('scr-home');
   };
 
@@ -5071,11 +5081,12 @@ if(typeof document!=='undefined'){
   function renderReview(){
     if(typeof window.__arsStopSpeak==='function') window.__arsStopSpeak();
     const body = $('orient-body');
+    $('orient-restart').hidden = true;
     $('scr-orient').classList.toggle('is-first-page', rev.i===0);
     if(rev.i >= rev.items.length){
       setStudyFlag('rev', rev.d.id);
-      body.innerHTML = `<div class="orient-prog">Review complete</div>`
-        + `<div class="orient-text rev-result"><p><strong>${rev.score} of ${rev.items.length}</strong> answered correctly.</p></div>`;
+      body.innerHTML = `<div class="orient-text rev-result"><p><strong>${rev.score} of ${rev.items.length}</strong> answered correctly.</p></div>`
+        + `<div class="orient-prog">Review complete</div>`;
       setOrientNav(`<button class="submit-btn" type="button" id="rev-again">Review again ⟶</button>`
         + `<button class="back-btn" type="button" id="rev-study">Study the deck</button>`
         + `<button class="back-btn" type="button" id="rev-home">Return home</button>`);
@@ -5085,7 +5096,7 @@ if(typeof document!=='undefined'){
       return;
     }
     const q = rev.items[rev.i];
-    body.innerHTML = `<div class="orient-prog">Question ${rev.i+1} of ${rev.items.length}</div>` + orientQuestionHTML(q);
+    body.innerHTML = orientQuestionHTML(q) + `<div class="orient-prog">Question ${rev.i+1} of ${rev.items.length}</div>`;
     setOrientNav('');
     orientBindOpts(answerReview);
   }
@@ -7891,7 +7902,7 @@ if(typeof document!=='undefined'){
       let sub = '';
       if(it.k==='d'){
         const pl = deckPlaces()[it.d.id];
-        if(pl && pl.card>0 && pl.card<it.d.deck.length) sub = 'This study resumes at card ' + (pl.card+1) + ' of ' + it.d.deck.length + '.';
+        if(pl && pl.card>0 && pl.card<it.d.deck.length-1) sub = 'This study resumes at card ' + (pl.card+1) + ' of ' + it.d.deck.length + '.';
       } else if(it.k==='r') sub = RECITE_STEP_SUB;
       else if(next.mastery) sub = 'Every open exercise is passed. This one is next to master at Level V.';
       ch += `<button type="button" class="cc-btn" id="cc-btn">${cEsc(cPlain(cTitle(it)))} <span aria-hidden="true">⟶</span></button>`
