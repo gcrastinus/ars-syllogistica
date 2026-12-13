@@ -669,3 +669,23 @@ html[data-app] .deck-recite-btn .recite-icon :is(.tab-hole, .tab-stylus-end){fil
   html[data-app] #scr-orient .orient-prog{opacity:1}
   html[data-app] #scr-orient .deck-restart-btn{display:none !important}
 }
+
+/* ---------- 14. Round 5 sweep (13 Dec 2026): the same column, rows and quiet details on the remaining screens ---------- */
+/* the credits and the end of a set: the same 38rem column as the decks */
+html[data-app] :is(#scr-credits, #scr-done).active{max-width:calc(38rem + 3.2rem)}
+/* the credits and the course page: Return in the quiet row above the title, as on the decks and the exercises */
+html[data-app] :is(#scr-credits, #scr-progress) .quiz-top .back-btn{order:0; margin:0 0 1.4rem}
+/* the workshops: the program buttons, the terms and the presets stand at the left, like every other row of buttons;
+   a row that wraps keeps a gap between its lines */
+html[data-app] .mode-row{row-gap:.6rem}
+html[data-app] .lab-terms{text-align:left}
+html[data-app] .preset-row{justify-content:flex-start; max-width:none; margin-left:0; margin-right:0}
+/* the daily count does not compete with the headings */
+html[data-app] .daily-num{font-size:1.1rem; font-weight:400}
+/* the bar stays at the top of the window, so a page scrolled into view (a new card, the next question) and the course
+   page's list of sections stop below it instead of under it */
+html[data-app]{scroll-padding-top:68px}
+html[data-app] .course-rail{top:calc(var(--cx-top-h) + 16px)}
+@media (max-width:860px){
+  html[data-app]{scroll-padding-top:64px}
+}
