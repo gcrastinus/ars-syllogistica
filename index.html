@@ -14,7 +14,7 @@ window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
    the dark-mode code below keeps data-mode in step with body.dark. */
 try{ if(localStorage.getItem('arsDark')==='1') document.documentElement.setAttribute('data-mode','dark'); }catch(e){}
 </script>
-<link rel="stylesheet" href="codex.css?v=codex-1">
+<link rel="stylesheet" href="codex.css?v=codex-2">
 <script>
 /* Font choice (arsFont): set before first paint; the web font loads only when chosen. */
 (function(){
@@ -33,7 +33,7 @@ try{ if(localStorage.getItem('arsDark')==='1') document.documentElement.setAttri
   --paper:#f6f0e1; --paper2:#efe6cf; --card:#fbf9f2; --ink:#2b2118; --ink-soft:#5a4a38;
   --line:#d9c9a3; --frame:#d3c29c; --wine:#8f3f1e; --sage:#2f5a4c;
   --accent:#6b4a2b; --orn:#8c6a28; --hover:#ede4cf;
-  --panel:#e4e9e8; --panel2:#fbf6e8; --track:#e6dcc2;
+  --panel:#e8e0cf; --panel2:#fbf6e8; --track:#e6dcc2;
   --gold:var(--accent); --gold-soft:var(--frame);
   --good-text:#2f5a4c; --bad-text:#8f3f1e; --sel-text:#f6f0e1;
   --venn-line:#5a4a38; --venn-shade:#6b4a2b; --venn-mark:#8f3f1e;
@@ -46,7 +46,7 @@ body.dark{
   --paper:#2a2219; --paper2:#211b14; --card:#332a20; --ink:#e9dfc8; --ink-soft:#c8b897;
   --line:#5a4b38; --frame:#6b5a43; --wine:#bb986f; --sage:#93c2ad;
   --accent:#bb986f; --orn:#efe3c6; --hover:#3d3328;
-  --panel:#30353a; --panel2:#352c22; --track:#40362a;
+  --panel:#25201a; --panel2:#352c22; --track:#40362a;
   --gold:var(--accent); --gold-soft:var(--frame);
   --good-text:#93c2ad; --bad-text:#dd8f63; --sel-text:#1a1611;
   --venn-line:#c8b691; --venn-shade:#c8b691; --venn-mark:#dd8f63;
@@ -57,7 +57,8 @@ body.dark{
    burnt sienna of --bad-text, so they stay distinct from the accent and from the green of right answers. */
 /* Accents from the painting of the cloth doll (11 Dec 2026), on the older brown: the cream of the dress for cards, the pale
    blue of the wall for panels (in dark mode the wall in shadow), the green of the bow for right answers, and the ochre of
-   the skirt for ornaments. */
+   the skirt for ornaments. The panels are now a warm neutral (13 Dec 2026), and the Codex tokens in codex.css set the
+   Logica accent to light brown. */
 body.dark :is(.feedback.bad,.st-lapsed,.orient-explain.bad,.fb-verdict.bad,.fb-points.lose,.orient-opt.chosen){--wine:var(--bad-text)}
 
 *{box-sizing:border-box; margin:0; padding:0}

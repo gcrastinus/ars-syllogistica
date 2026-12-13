@@ -24,7 +24,7 @@
 }
 :root[data-app=grammatica]{--cx-bg:#221110;--cx-verso:#2f1815;--cx-acc:#eca392;--cx-on-acc:#221110}
 :root[data-app=lectio]{--cx-bg:#0f2118;--cx-verso:#163023;--cx-acc:#a2d3b0;--cx-on-acc:#0f2118}
-:root[data-app=logica]{--cx-bg:#0f1a2d;--cx-verso:#16253f;--cx-acc:#a7c0ea;--cx-on-acc:#0f1a2d}
+:root[data-app=logica]{--cx-bg:#1a1612;--cx-verso:#25201a;--cx-acc:#c2a07c;--cx-on-acc:#1a1612}
 :root[data-app=rhetorica]{--cx-bg:#1f150a;--cx-verso:#2c1e10;--cx-acc:#e0b388;--cx-on-acc:#1f150a}
 :root[data-app=elementa]{--cx-bg:#19132a;--cx-verso:#241c38;--cx-acc:#cab6ec;--cx-on-acc:#19132a}
 :root[data-app=musica]{--cx-bg:#1a180c;--cx-verso:#262312;--cx-acc:#d8cc8a;--cx-on-acc:#1a180c}
@@ -38,7 +38,7 @@
 }
 :root[data-mode=light][data-app=grammatica]{--cx-acc:#9b2f22}
 :root[data-mode=light][data-app=lectio]{--cx-acc:#2c6845}
-:root[data-mode=light][data-app=logica]{--cx-acc:#2d4f86}
+:root[data-mode=light][data-app=logica]{--cx-acc:#725338}
 :root[data-mode=light][data-app=rhetorica]{--cx-acc:#8a5320}
 :root[data-mode=light][data-app=elementa]{--cx-acc:#5d4793}
 :root[data-mode=light][data-app=musica]{--cx-acc:#6c6120}
