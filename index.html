@@ -2148,7 +2148,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=codex-8">
+<link rel="stylesheet" href="codex-logica.css?v=codex-9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2479,6 +2479,12 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     </div>
     <div class="cx-recto cx-problem">
     <div class="q-card">
+      <!-- The examination paper (13 Dec 2026): the question's number hangs in the left margin; the question and its
+           answers stand in .cx-qbody beside it; Next and the keyboard line make the foot of the page. -->
+      <!-- codex: new wording, for T to check -->
+      <!-- (the question's number in the margin, "1.", "2.", and so on: the count of the run's answers so far, plus one) -->
+      <div class="cx-qnum" id="q-num" aria-hidden="true"></div>
+      <div class="cx-qbody">
       <div class="q-instr" id="q-instr"></div>
       <div id="q-body"></div>
       <div class="answer-row" id="vi-row">
@@ -2508,6 +2514,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       </div>
       <div class="input-hint" id="input-hint" style="display:none"></div>
       <div class="feedback" id="feedback"></div>
+      </div>
       <div class="next-row"><button class="next-btn" id="btn-next">Next Question ⟶</button></div>
     </div>
     <div class="kbd-hint" id="kbd-hint"></div>
@@ -2800,7 +2807,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <div id="recite-sheet" class="recite-print" aria-hidden="true"></div>
 
 <script src="nav.js?v=recite-sections-1"></script>
-<script src="ars-engine.js?v=20261212d3"></script>
+<script src="ars-engine.js?v=20261213exam"></script>
 <script src="ars-advanced.js?v=20261212d3"></script>
 <script src="course-text.js?v=20261202cs"></script>
 <script src="course-quotes.js?v=20261202cs"></script>
@@ -5464,6 +5471,10 @@ if(typeof document!=='undefined'){
     state.pendingComplete = false;
     $('btn-next').textContent = 'Next Question ⟶';
     $('scr-quiz').classList.toggle('is-first-page', state.answered===0);   /* The Codex: the set's title stands large over its first question only */
+    /* The examination paper (13 Dec 2026): the question's number in the margin is the count of this run's answers so far,
+       plus one; the answer taken on the last question is unmarked. */
+    $('q-num').textContent = (state.answered+1) + '.';
+    cxClearPick();
     updateProgress();
     $('q-instr').textContent = state.q.kind==='venn3'
       ? (state.q.sub==='pair' ? 'Diagram what the two premises together assert.'
@@ -5488,7 +5499,7 @@ if(typeof document!=='undefined'){
       body.innerHTML = `<div class="prose-arg">“${q.prose}”</div>
         <div class="q-instr" style="margin-top:12px">What premise is left unsaid?</div>`;
     } else if(q.kind==='conclusion' || q.kind==='hypc'){
-      body.innerHTML = `<div class="syllogism">${q.lines[0]}.<br>${q.lines[1]}.<br>
+      body.innerHTML = `<div class="syllogism"><div class="cx-line">${q.lines[0]}.</div><div class="cx-line">${q.lines[1]}.</div>
         <div class="concl"><span class="therefore">∴</span><em>?</em></div></div>`;
     } else if(q.kind==='venn'){
       state.venn = {A:'none', AB:'none', B:'none'};
@@ -5502,8 +5513,8 @@ if(typeof document!=='undefined'){
     } else if(q.kind==='venn3'){
       state.venn3 = {}; REGIONS3.forEach(r=>state.venn3[r]='none');
       const conclHtml = q.sub==='syll'
-        ? `<br><div class="concl"><span class="therefore">∴</span>${q.concl}.</div>` : '';
-      body.innerHTML = `<div class="syllogism">${q.lines[0]}.<br>${q.lines[1]}.${conclHtml}</div>
+        ? `<div class="concl"><span class="therefore">∴</span>${q.concl}.</div>` : '';
+      body.innerHTML = `<div class="syllogism"><div class="cx-line">${q.lines[0]}.</div><div class="cx-line">${q.lines[1]}.</div>${conclHtml}</div>
         <div class="venn-wrap"><div id="venn-box"></div>
         ${q.sub==='syll' ? '<div class="venn-legend" data-directions>Click a region: once to shade it (declared empty) · twice for an × (region marked; for I, something exists) · three times for a ⊗ (existence asserted by an affirmative universal) · a fourth time to clear</div>' + vennKeyHtml() : '<div class="venn-legend" data-directions>Click a region: once to shade it (declared empty) · twice for an × (region marked; for I, something exists) · a third time to clear</div>'}
         <div class="venn-submit-row"><button class="submit-btn" id="btn-venn-submit">Submit Diagram</button></div></div>`;
@@ -5532,7 +5543,7 @@ if(typeof document!=='undefined'){
         body.innerHTML = mg + `<div class="syllogism" style="width:auto; text-align:center">“${q.item.sent}.”</div>`;
       }
     } else if(q.kind==='modsyll'){
-      body.innerHTML = `<div class="syllogism">${q.mlines[0]}.<br>${q.mlines[1]}.<br>
+      body.innerHTML = `<div class="syllogism"><div class="cx-line">${q.mlines[0]}.</div><div class="cx-line">${q.mlines[1]}.</div>
         <div class="concl"><span class="therefore">∴</span>${q.concl} <em>(in what mode?)</em></div></div>`;
     } else if(q.kind==='mc4'){
       /* rule/definitions first, then the material, then the question itself —
@@ -5546,12 +5557,12 @@ if(typeof document!=='undefined'){
     } else if(q.kind==='soundness'){
       const g = (q.gloss && q.gloss.length)
         ? `<div class="gloss"><div class="gloss-head">Key terms</div>${q.gloss.map(x=>`<div><em>${x.term}</em>: ${x.def}</div>`).join('')}</div>` : '';
-      body.innerHTML = g + `<div class="syllogism">${q.lines[0]}.<br>${q.lines[1]}.<br>
+      body.innerHTML = g + `<div class="syllogism"><div class="cx-line">${q.lines[0]}.</div><div class="cx-line">${q.lines[1]}.</div>
         <div class="concl"><span class="therefore">∴</span>${q.concl}.</div></div>`;
     } else if(q.kind==='chain'){
       body.innerHTML = `<div class="syllogism chain-wrap">${q.html}</div>`;
     } else {
-      body.innerHTML = `<div class="syllogism">${q.lines[0]}.<br>${q.lines[1]}.<br>
+      body.innerHTML = `<div class="syllogism"><div class="cx-line">${q.lines[0]}.</div><div class="cx-line">${q.lines[1]}.</div>
         <div class="concl"><span class="therefore">∴</span>${q.concl}.</div></div>`;
     }
     const typed = q.kind==='conclusion' || q.kind==='hypc' || q.kind==='enth' || (q.kind==='imm' && q.sub==='op');
@@ -5643,7 +5654,7 @@ if(typeof document!=='undefined'){
     if(!res.correct && !q.emptyS) detail += `<div class="fb-why">${immMistakeOp(q, res.parsedAns)}</div>`;
     const marks = immMarks(q.expected || q.pr);
     const labels = {A:termLabel(q.S), B:termLabel(q.P)};
-    detail += `<div class="fb-venn">${svgVenn(V2, labels, marks.shaded, marks.xs)}
+    detail += `<div class="fb-venn">${svgVenn(V2, labels, marks.shaded, marks.xs, {bigLabels:true})}
       <div class="venn-cap">${q.expected
         ? `“${eTxt}” pictured on the original circles; a complement is simply the region outside its circle.`
         : q.emptyS ? 'The original proposition; with its subject empty, the operation yields nothing that follows.'
@@ -5663,13 +5674,14 @@ if(typeof document!=='undefined'){
     if(!ok) detail += `<div class="fb-why">${immMistakeTruth(q, choice)}</div>`;
     const marks = immMarks(q.p1);
     const labels = {A:termLabel(q.S), B:termLabel(q.P)};
-    detail += `<div class="fb-venn">${svgVenn(V2, labels, marks.shaded, marks.xs)}
+    detail += `<div class="fb-venn">${svgVenn(V2, labels, marks.shaded, marks.xs, {bigLabels:true})}
       <div class="venn-cap">The first proposition pictured${q.given==='F'
         ? ', assumed false, so that exactly this picture is denied' : ''}.</div></div>`;
     fbHTML(ok, pts, detail);
     finishOrNext();
   }
   function tfAnswer(v){
+    cxPick({T:'btn-true', F:'btn-false', U:'btn-und'}[v]);
     if(state.q && state.q.kind==='modal' && state.q.sub==='msq') answerModalSquare(v);
     else answerImmTruth(v);
   }
@@ -5688,12 +5700,12 @@ if(typeof document!=='undefined'){
     });
     const labels = {S:termLabel(q.roles.S), P:termLabel(q.roles.P), M:termLabel(q.roles.M)};
     const box = $('venn-box');
-    box.innerHTML = svgVenn(V3, labels, shaded, xs, {cls:'clickable'});
+    box.innerHTML = svgVenn(V3, labels, shaded, xs, {cls:'clickable', bigLabels:true});
     box.querySelector('svg').addEventListener('click', e=>{
       if(state.locked) return;
-      const svg = box.querySelector('svg'), rect = svg.getBoundingClientRect();
-      const x = (e.clientX-rect.left)/rect.width*V3.W;
-      const y = (e.clientY-rect.top)/rect.height*V3.H;
+      const svg = box.querySelector('svg'), rect = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      const x = vb.x + (e.clientX-rect.left)/rect.width*vb.width;
+      const y = vb.y + (e.clientY-rect.top)/rect.height*vb.height;
       let reg = '';
       for(const k of ['S','P','M']){
         const c = V3.circles[k];
@@ -5719,7 +5731,7 @@ if(typeof document!=='undefined'){
       : 'Universals shade a lens of two cells; a particular’s × goes where the shading leaves room.';
     if(!ok) detail += `<div class="fb-why">${vennMistake3(q, state.venn3)}</div>`;
     const labels = {S:termLabel(q.roles.S), P:termLabel(q.roles.P), M:termLabel(q.roles.M)};
-    detail += `<div class="fb-venn">${svgVenn(V3, labels, q.diag.shaded, q.diag.xs)}
+    detail += `<div class="fb-venn">${svgVenn(V3, labels, q.diag.shaded, q.diag.xs, {bigLabels:true})}
       <div class="venn-cap">The correct diagram.</div>${q.sub==='syll' ? vennKeyHtml() : ''}</div>`;
     fbHTML(ok, pts, detail);
     finishOrNext();
@@ -5727,6 +5739,7 @@ if(typeof document!=='undefined'){
 
   /* ---- set VII: soundness ---- */
   function answerSound(choice){
+    cxPick({sound:'btn-sound', unsound:'btn-vun', invalid:'btn-inv2'}[choice]);
     if(state.locked || !state.q || state.q.kind!=='soundness') return;
     state.locked = true;
     ['btn-sound','btn-vun','btn-inv2'].forEach(id=>$(id).disabled=true);
@@ -5760,12 +5773,12 @@ if(typeof document!=='undefined'){
     const q = state.q, marks = vennStateToMarks(state.venn);
     const labels = {A:termLabel(q.left), B:termLabel(q.right)};
     const box = $('venn-box');
-    box.innerHTML = svgVenn(V2, labels, marks.shaded, marks.xs, {cls:'clickable'});
+    box.innerHTML = svgVenn(V2, labels, marks.shaded, marks.xs, {cls:'clickable', bigLabels:true});
     box.querySelector('svg').addEventListener('click', e=>{
       if(state.locked) return;
-      const svg = box.querySelector('svg'), rect = svg.getBoundingClientRect();
-      const x = (e.clientX-rect.left)/rect.width*V2.W;
-      const y = (e.clientY-rect.top)/rect.height*V2.H;
+      const svg = box.querySelector('svg'), rect = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      const x = vb.x + (e.clientX-rect.left)/rect.width*vb.width;
+      const y = vb.y + (e.clientY-rect.top)/rect.height*vb.height;
       const dA = (x-V2.circles.A.x)**2+(y-V2.circles.A.y)**2 <= V2.circles.A.r**2;
       const dB = (x-V2.circles.B.x)**2+(y-V2.circles.B.y)**2 <= V2.circles.B.r**2;
       const reg = dA&&dB ? 'AB' : dA ? 'A' : dB ? 'B' : null;
@@ -5790,7 +5803,7 @@ if(typeof document!=='undefined'){
       detail += `<div class="fb-why">The ⊗ is also correct, but it is not required here. “All S are P” asserts that some S exists, and since every S is P, that S is in the overlap.</div>`;
     const cm = vennStateToMarks(q.correct);
     const labels = {A:termLabel(q.left), B:termLabel(q.right)};
-    detail += `<div class="fb-venn">${svgVenn(V2, labels, cm.shaded, cm.xs)}
+    detail += `<div class="fb-venn">${svgVenn(V2, labels, cm.shaded, cm.xs, {bigLabels:true})}
       <div class="venn-cap">The correct diagram.</div></div>`;
     fbHTML(ok, pts, detail);
     finishOrNext();
@@ -5818,7 +5831,7 @@ if(typeof document!=='undefined'){
       if(ambig)
         cap += ` Where a “some” could sit in more than one open cell, each candidate is marked <strong>×?</strong>, since the × belongs in one of those cells, but the premises do not say which.`;
     }
-    return `<div class="fb-venn">${svgVenn(V3, labels, diag.shaded, diag.xs)}<div class="venn-cap">${cap}</div>${vennKeyHtml()}</div>`;
+    return `<div class="fb-venn">${svgVenn(V3, labels, diag.shaded, diag.xs, {bigLabels:true})}<div class="venn-cap">${cap}</div>${vennKeyHtml()}</div>`;
   }
   function diagramBlock3(q){
     const labels = {S:termLabel(q.roles.S), P:termLabel(q.roles.P), M:termLabel(q.roles.M)};
@@ -5835,7 +5848,7 @@ if(typeof document!=='undefined'){
         ? `${importExplain(q.fig, q.t1, q.t2, diag.importTerm, q.roles)} With the ⊗, the diagram yields: `
         : 'The diagram yields: ') + a.text + '.';
     }
-    return `<div class="fb-venn">${svgVenn(V3, labels, diag.shaded, diag.xs)}<div class="venn-cap">${cap}</div>${vennKeyHtml()}</div>`;
+    return `<div class="fb-venn">${svgVenn(V3, labels, diag.shaded, diag.xs, {bigLabels:true})}<div class="venn-cap">${cap}</div>${vennKeyHtml()}</div>`;
   }
 
   function figMood(q){ return `${q.mood}-${q.fig}`; }
@@ -5896,7 +5909,21 @@ if(typeof document!=='undefined'){
       });
     }catch(e){ /* the record is a convenience; never let it break the exercise */ }
   }
+  /* The examination paper (13 Dec 2026): the answer taken is marked once it is checked: its ring filled, then a tick
+     if it is right or a cross if it is wrong. Presentation only; the scoring and the keys are untouched. */
+  var cxPickId = null;
+  function cxPick(id){ if(!state.locked) cxPickId = id || null; }
+  function cxMarkPick(ok){
+    const b = cxPickId ? $(cxPickId) : null;
+    cxPickId = null;
+    if(b && b.disabled) b.classList.add('cx-chosen', ok ? 'cx-right' : 'cx-wrong');
+  }
+  function cxClearPick(){
+    cxPickId = null;
+    document.querySelectorAll('#scr-quiz .ans-btn').forEach(b=>b.classList.remove('cx-chosen', 'cx-right', 'cx-wrong'));
+  }
   function fbHTML(ok, pts, detailHTML){
+    cxMarkPick(ok);
     if(!ok) recordMistake(detailHTML);
     const fb = $('feedback');
     fb.className = 'feedback show '+(ok?'good':'bad');
@@ -6098,6 +6125,7 @@ if(typeof document!=='undefined'){
     finishOrNext();
   }
   function answerQuad(i){
+    cxPick('qbtn-'+i);
     const q = state.q;
     if(!q) return;
     if(q.kind==='mc4') answerMc4(i);
@@ -6118,6 +6146,7 @@ if(typeof document!=='undefined'){
     finishOrNext();
   }
   function answerValidity(saysValid){
+    cxPick(saysValid ? 'btn-v' : 'btn-i');
     if(state.locked) return;
     if(state.q && state.q.kind==='chain') return answerChain(saysValid);
     if(state.q && state.q.kind==='hyp') return answerHyp(saysValid);

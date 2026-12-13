@@ -598,12 +598,35 @@ function svgVenn(layout, labels, shaded, xs, opts){
     fills += `<rect width="${layout.W}" height="${layout.H}" fill="url(#${id}h)" mask="url(#${id}m${i})"/>`;
   });
   const strokes = keys.map(k=>`<circle cx="${cs[k].x}" cy="${cs[k].y}" r="${cs[k].r}" fill="none" stroke="var(--venn-line)" stroke-width="2"/>`).join('');
+  /* opts.bigLabels (the exercise page, 13 Dec 2026): the term labels are set at 26 units, broken at the spaces into
+     lines of at most 15 letters, and the drawing grows above (and, for the lower circle, below) to hold the extra
+     lines; so a label stays at 18px or more wherever the drawing is 320px wide or wider. The circles, the regions and
+     the marks keep their places; only the viewBox grows. */
+  let vbY = 0, vbH = layout.H;
   const labEls = keys.map(k=>{
     const p = layout.lab[k];
     const txt = String(labels[k]);
+    if(opts.bigLabels){
+      const FS = 26, LH = 30, MAX = 15;
+      const lines = [];
+      txt.split(' ').forEach(w=>{
+        const last = lines.length ? lines[lines.length-1] : null;
+        if(last!==null && (last+' '+w).length<=MAX) lines[lines.length-1] = last+' '+w; else lines.push(w);
+      });
+      const widest = Math.max.apply(null, lines.map(l=>l.length));
+      const half = widest*0.5*FS/2 + 4;
+      const x = Math.round(Math.min(Math.max(p[0], half), layout.W-half));
+      const below = p[1] > layout.H/2;
+      const y0 = below ? p[1]+4 : p[1]-(lines.length-1)*LH;
+      if(!below) vbY = Math.min(vbY, y0-FS);
+      else vbH = Math.max(vbH, y0+(lines.length-1)*LH+FS*0.35);
+      return `<text class="venn-lab" x="${x}" y="${y0}" font-size="${FS}" font-style="italic" text-anchor="middle" fill="var(--ink-soft)" font-family="inherit">`
+        + lines.map((l,i)=>`<tspan x="${x}"${i ? ` dy="${LH}"` : ''}>${l}</tspan>`).join('') + `</text>`;
+    }
     const fs = txt.length>18 ? 12 : txt.length>13 ? 14 : 16;
     return `<text x="${p[0]}" y="${p[1]}" font-size="${fs}" font-style="italic" text-anchor="middle" fill="var(--ink-soft)" font-family="inherit">${txt}</text>`;
   }).join('');
+  vbH = Math.ceil(vbH - vbY); vbY = Math.floor(vbY);
   /* Existence marks: one definite cell → × (or ⊗ for import).
      Several open cells for the same “some” → ×? (or ⊗?) in the centre of
      each candidate cell, so the mark never sits on a circle’s edge. */
@@ -625,7 +648,7 @@ function svgVenn(layout, labels, shaded, xs, opts){
       return `<text x="${px}" y="${py+dy}" font-size="${fs}" text-anchor="middle" fill="var(--venn-mark)" font-weight="bold" font-family="inherit">${base}</text>`;
     }).join('');
   }).join('');
-  return `<svg viewBox="0 0 ${layout.W} ${layout.H}" class="venn ${opts.cls||''}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${fills}${strokes}${labEls}${xEls}</svg>`;
+  return `<svg viewBox="0 ${vbY} ${layout.W} ${vbH}" class="venn ${opts.cls||''}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${fills}${strokes}${labEls}${xEls}</svg>`;
 }
 function termLabel(t){
   if(t.kind==='g') return plural(t.s);

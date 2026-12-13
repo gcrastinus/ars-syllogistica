@@ -690,3 +690,189 @@ html[data-app] .course-rail{top:calc(var(--cx-top-h) + 16px)}
 @media (max-width:860px){
   html[data-app]{scroll-padding-top:64px}
 }
+
+/* ---------- 15. The exercise page as an examination paper (Timothy, 13 Dec 2026: "let's do logic exercise type A") ----------
+   No card: a ruled head with the set's title at the left and the running score at the right over a double rule; the
+   question's number hangs in the left margin beside a ruled margin line; the instruction in italic; key terms as a small
+   ruled glossary; the argument as ruled lines with the conclusion under a dark rule; the answers as (a), (b), (c) rows
+   with a ring that fills when the answer is taken and a tick or a cross once it is checked; the remarks under the
+   answers, behind an accent rule; a ruled foot with the keyboard line and Next. Everything here is under #scr-quiz, so
+   the decks, the contents, the level picker, the workshops and the menus do not change. */
+html[data-app] #scr-quiz{--cx-num-w:3.2rem; --cx-gut:1.2rem}
+
+/* the head */
+html[data-app] #scr-quiz.screen .cx-exside .quiz-title{
+  order:4; flex:1 1 auto; width:auto; min-width:0; align-self:baseline; margin:1.4rem 0 0; padding:0 0 .55rem;
+  font:400 1.5rem/1.2 var(--display); text-transform:none; letter-spacing:0; text-align:left; color:var(--cx-ink);
+}
+html[data-app] #scr-quiz.screen.is-first-page .cx-exside .quiz-title{font-size:clamp(1.9rem, 1.3rem + 1.4vw, 2.4rem); line-height:1.12}
+html[data-app] #scr-quiz.screen .cx-exside .progress-wrap{
+  order:5; flex:0 0 auto; width:auto; max-width:none; align-self:baseline; margin:1.4rem 0 0 auto; padding:0 0 .55rem;
+}
+html[data-app] #scr-quiz.screen .cx-exside .progress-label{
+  display:block; margin:0; white-space:nowrap; text-align:right; color:var(--cx-muted);
+  font-size:1rem; font-style:normal; font-variant:normal; line-height:1.2; letter-spacing:.04em;
+}
+html[data-app] #scr-quiz.screen .cx-exside::after{display:block; border-top:3px double var(--cx-rule-strong)}
+
+/* the page: the number in the margin, the question beside it, the foot under both */
+html[data-app] #scr-quiz .cx-recto.cx-problem{
+  display:grid; grid-template-columns:var(--cx-num-w) minmax(0,1fr) auto;
+  grid-template-areas:"num body body" "kbd kbd next"; align-items:stretch;
+}
+html[data-app] #scr-quiz .cx-problem .q-card{display:contents}
+html[data-app] #scr-quiz .cx-qnum{
+  grid-area:num; box-sizing:border-box; padding:.2rem .6rem 0 0; text-align:right; border-right:1px solid var(--cx-rule-strong);
+  font-family:var(--display); font-size:2rem; line-height:1; white-space:nowrap; color:var(--cx-acc);
+}
+html[data-app] #scr-quiz .cx-qbody{grid-area:body; min-width:0; padding-left:var(--cx-gut)}
+html[data-app] #scr-quiz .cx-problem .next-row{
+  grid-area:next; display:flex; align-items:center; justify-content:flex-end;
+  margin:2rem 0 0; padding:1rem 0 0; border-top:1px solid var(--cx-rule); text-align:right;
+}
+html[data-app] #scr-quiz .cx-problem .kbd-hint{
+  grid-area:kbd; display:flex; align-items:center; margin:2rem 0 0; padding:1rem 1.4rem 0 0; border-top:1px solid var(--cx-rule);
+  text-align:left; color:var(--cx-muted); font-size:var(--cx-small); line-height:1.45;
+}
+
+/* the instruction */
+html[data-app] #scr-quiz #q-instr{
+  max-width:none; margin:0 0 1.1rem; text-align:left; color:var(--cx-ink);
+  font-style:italic; font-weight:400; font-size:1rem; line-height:1.55;
+}
+html[data-app] #scr-quiz #q-body .q-instr{
+  text-align:left; color:var(--cx-ink); font-style:italic; font-weight:400; font-size:1rem; line-height:1.55; margin-bottom:.6rem;
+}
+html[data-app] #scr-quiz #q-body .mc-question{
+  max-width:none; margin:1.1rem 0 0; text-align:left; color:var(--cx-ink);
+  font-style:italic; font-weight:400; font-size:1rem; line-height:1.55;
+}
+html[data-app] #scr-quiz #q-body > .mc-question:first-child{margin-top:0}
+
+/* key terms and the other glosses: a small ruled glossary */
+html[data-app] #scr-quiz #q-body .gloss{
+  max-width:none; margin:0 0 1.3rem; padding:.4rem 0; background:transparent;
+  border:0 !important; border-top:1px solid var(--cx-rule) !important; border-bottom:1px solid var(--cx-rule) !important;
+  font-size:var(--cx-small); line-height:1.5; color:var(--cx-ink); text-align:left;
+}
+html[data-app] #scr-quiz #q-body .gloss:has(> .gloss-head){border-top:0 !important; padding:0}
+html[data-app] #scr-quiz #q-body .gloss-head{
+  margin:0 0 .3rem; font-style:italic; font-weight:400; font-size:var(--cx-small); letter-spacing:0; text-transform:none; color:var(--cx-acc);
+}
+html[data-app] #scr-quiz #q-body .gloss-head ~ div{padding:.25rem 0 .25rem 1.4em; text-indent:-1.4em; border-top:1px solid var(--cx-rule)}
+html[data-app] #scr-quiz #q-body .rule-view{
+  max-width:none; margin:0 0 1.3rem; padding:.5rem 0; background:transparent;
+  border:0 !important; border-top:1px solid var(--cx-rule) !important; border-bottom:1px solid var(--cx-rule) !important;
+  font-size:var(--cx-small); line-height:1.5; color:var(--cx-ink);
+}
+html[data-app] #scr-quiz #q-body .rule-view .rule-tag{margin:0 0 .2rem; font-size:var(--cx-small); letter-spacing:.04em}
+html[data-app] #scr-quiz #q-body .disp-block{max-width:none; margin:0 0 1.3rem; text-align:left; font-size:1rem}
+
+/* the argument: ruled lines, the conclusion under a dark rule */
+html[data-app] #scr-quiz #q-body .syllogism{
+  width:auto; max-width:none; margin:0 0 1.5rem; text-align:left !important; font-size:1.35rem; line-height:1.5;
+}
+html[data-app] #scr-quiz #q-body .syllogism .cx-line{padding:.35rem 0 .2rem; border-bottom:1px solid var(--cx-rule)}
+html[data-app] #scr-quiz #q-body .syllogism .concl{margin-top:.35rem; padding:.35rem 0 .2rem; border-top:1px solid var(--cx-ink)}
+html[data-app] #scr-quiz #q-body .chain-wrap .chain-line{
+  white-space:normal; margin:0; padding:.3rem 0 .2rem; border-bottom:1px solid var(--cx-rule);
+}
+html[data-app] #scr-quiz #q-body .chain-wrap .chain-line.concl{margin:.35rem 0 0; padding:.3rem 0 .2rem; border-top:1px solid var(--cx-ink); border-bottom:1px solid var(--cx-rule)}
+html[data-app] #scr-quiz #q-body .chain-wrap .chain-line:last-child{border-bottom:0}
+html[data-app] #scr-quiz #q-body .prose-arg{margin:0 0 1.5rem; text-align:left; font-size:1.2rem; line-height:1.6}
+
+/* the answers: lettered rows, a ring before each; the ring fills when the answer is taken, and a tick or a cross
+   follows it once it is checked */
+html[data-app] #scr-quiz .answer-row{flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:0; margin:1.4rem 0 0; counter-reset:cx-choice}
+html[data-app] #scr-quiz .answer-row > .ans-btn{
+  counter-increment:cx-choice;
+  display:flex; align-items:center; justify-content:flex-start; gap:0; width:100%; min-height:52px; margin:0; padding:.3rem .4rem;
+  text-align:left; font-size:1rem; font-weight:400; line-height:1.4; letter-spacing:0; text-transform:none;
+  color:var(--cx-ink); background:transparent !important; border:0 !important; border-bottom:1px solid var(--cx-rule) !important;
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn:first-child{border-top:1px solid var(--cx-rule) !important}
+/* codex: new wording, for T to check: the letters (a), (b), (c), (d) before the answers */
+html[data-app] #scr-quiz .answer-row > .ans-btn::before{
+  content:"(" counter(cx-choice, lower-alpha) ")"; order:-1; flex:none; box-sizing:border-box;
+  width:calc(22px + .8rem + 2.1rem); padding-left:calc(22px + .8rem); font-style:italic; color:var(--cx-muted);
+  background:radial-gradient(circle closest-side, transparent calc(100% - 2.5px), var(--cx-acc) calc(100% - 2px), var(--cx-acc) calc(100% - .5px), transparent 100%) no-repeat left center / 22px 22px;
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn:hover:not(:disabled){color:var(--cx-acc) !important; background:transparent !important}
+html[data-app] #scr-quiz .answer-row > .ans-btn:hover:not(:disabled)::before{
+  background-image:radial-gradient(circle closest-side, var(--cx-acc) calc(100% - .5px), transparent 100%);
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn.cx-chosen::before{
+  background-image:radial-gradient(circle closest-side, var(--cx-ink) calc(100% - .5px), transparent 100%);
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn.cx-right{color:var(--cx-ok) !important}
+html[data-app] #scr-quiz .answer-row > .ans-btn.cx-wrong{color:var(--cx-bad) !important}
+html[data-app] #scr-quiz .answer-row > .ans-btn:where(.cx-right, .cx-wrong)::after{
+  content:""; flex:none; width:1.8rem; height:1.2rem; margin-left:auto; background:currentColor;
+  -webkit-mask:var(--cx-mark) right center / 1.2rem 1.2rem no-repeat; mask:var(--cx-mark) right center / 1.2rem 1.2rem no-repeat;
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn.cx-right{
+  --cx-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 10.5l4.2 4.2L16.5 5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+html[data-app] #scr-quiz .answer-row > .ans-btn.cx-wrong{
+  --cx-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 4.5l11 11M15.5 4.5l-11 11' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+/* the typed answers: a ruled line to write on, Submit beside it */
+html[data-app] #scr-quiz .type-row{justify-content:flex-start; align-items:flex-end; gap:.8rem; margin:1.4rem 0 0}
+html[data-app] #scr-quiz .type-input{
+  flex:1 1 16rem; width:auto; min-height:48px; padding:.3rem .2rem; background:transparent;
+  border:0 !important; border-bottom:1px solid var(--cx-rule-strong) !important;
+}
+html[data-app] #scr-quiz .type-input:focus{border-bottom-color:var(--cx-acc) !important}
+html[data-app] #scr-quiz .input-hint{margin:.6rem 0 0; text-align:left; font-style:italic; font-size:var(--cx-small); line-height:1.45; color:var(--cx-muted)}
+
+/* the diagrams to draw */
+html[data-app] #scr-quiz .venn-wrap{margin-top:1.2rem}
+html[data-app] #scr-quiz :where(.venn-legend, .venn-key){text-align:left; font-size:var(--cx-small); line-height:1.45; color:var(--cx-muted)}
+html[data-app] #scr-quiz .venn-submit-row{justify-content:flex-start; margin-top:1rem}
+
+/* the remarks: under the answers, behind an accent rule; the verdict and the points on the first line */
+html[data-app] #scr-quiz .feedback{
+  margin:1.6rem 0 0; padding:.2rem 0 .2rem 1rem; background:transparent; text-align:left; font-size:1rem; line-height:1.55;
+  border:0 !important; border-left:3px solid var(--cx-acc) !important;
+}
+html[data-app] #scr-quiz .feedback.show{display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.35em}
+html[data-app] #scr-quiz .feedback > .fb-verdict{order:0}
+html[data-app] #scr-quiz .feedback > .fb-points{order:1}
+html[data-app] #scr-quiz .feedback > .fb-detail{order:2; flex:0 0 100%; min-width:0; margin:.5rem 0 0}
+html[data-app] #scr-quiz .feedback > .fb-detail:only-child{margin-top:0}
+html[data-app] #scr-quiz .feedback :where(.fb-standard, .fb-why){
+  margin:.7rem 0 0; padding:.6rem 0 0; background:transparent; border-left:0; font-size:1rem; font-style:normal; line-height:1.55; color:var(--cx-ink);
+}
+html[data-app] #scr-quiz .feedback .fb-venn{margin:.9rem 0 0; padding:.9rem 0 0; border-top:1px solid var(--cx-rule) !important; text-align:center}
+html[data-app] #scr-quiz .feedback .fb-venn .venn{max-width:440px}
+html[data-app] #scr-quiz .feedback .venn-cap{max-width:none; text-align:left; font-size:var(--cx-small); line-height:1.45}
+
+@media (max-width:860px){
+  html[data-app] #scr-quiz{--cx-num-w:2.6rem; --cx-gut:.8rem}
+  html[data-app] #scr-quiz.screen .cx-exside .quiz-title{font-size:1.3rem}
+  html[data-app] #scr-quiz.screen.is-first-page .cx-exside .quiz-title{font-size:clamp(1.5rem, 1.2rem + 1.6vw, 1.9rem)}
+  html[data-app] #scr-quiz.screen .cx-exside .progress-label{font-size:18px; letter-spacing:.03em}
+  html[data-app] #scr-quiz .cx-recto.cx-problem{grid-template-columns:var(--cx-num-w) minmax(0,1fr); grid-template-areas:"num body" "next next" "kbd kbd"}
+  html[data-app] #scr-quiz .cx-qnum{font-size:1.5rem; padding-right:.45rem}
+  html[data-app] #scr-quiz .cx-problem .next-row{justify-content:flex-start; margin-top:1.6rem}
+  html[data-app] #scr-quiz .cx-problem .kbd-hint{margin-top:.8rem; padding:0; border-top:0}
+  html[data-app] #scr-quiz #q-body .syllogism{font-size:1.2rem}
+  html[data-app] #scr-quiz #q-body .prose-arg{font-size:1.1rem}
+}
+/* on a narrow phone each diagram takes the whole width of the window, over the margin, so its labels stay at 18px or more */
+@media (max-width:520px){
+  html[data-app] #scr-quiz #q-body .venn-wrap .venn{
+    width:calc(100% + var(--cx-num-w) + var(--cx-gut) + 2.2rem); max-width:none;
+    margin-left:calc(-1 * (var(--cx-num-w) + var(--cx-gut) + 1.1rem)); margin-right:0; background:var(--cx-bg);
+  }
+  html[data-app] #scr-quiz .feedback .fb-venn .venn{
+    width:calc(100% + var(--cx-num-w) + var(--cx-gut) + 3.2rem + 3px); max-width:none;
+    margin-left:calc(-1 * (var(--cx-num-w) + var(--cx-gut) + 2.1rem + 3px)); margin-right:0; background:var(--cx-bg);
+  }
+}
+@media print{
+  html[data-app] #scr-quiz .cx-recto.cx-problem{display:block}
+  html[data-app] #scr-quiz .cx-qnum{display:none}
+  html[data-app] #scr-quiz .cx-qbody{padding-left:0}
+}
