@@ -611,9 +611,9 @@ html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-pag
 
 /* ---------- 13. The Codex, round 5 (Timothy, 13 Dec 2026) ----------
    The bar is the same in every Studium app: the same height and padding; Studium Institute a plain link; at the right,
-   from the right, the + menu (always at the far right), read aloud and its speed, the Recitation Tablet (a little wider
-   than its neighbours), then the course's own tools (the Venn Diagram Workshop and the Square of Opposition); the
-   order is the order of the markup (round 6, Timothy, 13 Dec 2026). The study decks: the running head
+   left to right, the Recitation Tablet (always the leftmost of the group, a little wider than its neighbours), the
+   course's own tools (the Venn Diagram Workshop and the Square of Opposition), read aloud and its speed, and the + menu
+   (always at the far right); the order is the order of the markup (Timothy, 13 Dec 2026). The study decks: the running head
    alone on its line, the page number at the bottom right of the text, faint, above Continue; "Start this section over"
    at the right end of the Return row. */
 html[data-app] body{--cx-top-h:68px}
