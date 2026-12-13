@@ -130,3 +130,14 @@ html[data-app] .note{color:var(--cx-muted)}
 html[data-app] .setlist :is(.part-heading, .part-head){font-size:1.2rem; margin:1rem 0 .3rem}
 html[data-app] .setlist .part-divider{margin:1.2rem 0 .4rem}
 html[data-app] header.cx-top{margin:0; text-align:left}
+
+/* Round 5 (Timothy, 13 Dec 2026): the bar as in every Studium app: the same padding, controls 44px high, and Studium
+   Institute (and the course's name) plain links, with no underline or highlight on hover. */
+html[data-app] .cx-top{padding:.55rem 1.6rem; min-height:68px}
+html[data-app] .cx-top :is(.cx-site, .cx-site:hover){color:var(--cx-ink); text-decoration:none; background:none; cursor:pointer}
+html[data-app] .cx-top a.cx-app:hover{text-decoration:none; color:var(--cx-acc); background:none}
+html[data-app] .cx-ctl #dark-toggle{width:44px; height:44px; min-width:44px}
+html[data-app] .cx-ctl .dashboard-menu > summary{min-width:44px; min-height:44px; height:44px; font-size:26px; line-height:1}
+@media (max-width:860px){
+  html[data-app] .cx-top{padding:.5rem 1.1rem; min-height:64px}
+}
