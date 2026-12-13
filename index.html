@@ -8390,14 +8390,14 @@ if (window.studiumCatalogueVisit || new URLSearchParams(location.search).get('we
 <style id="tablet-title-line">
 /* Recitation Tablet title line (T, Dec 13): the title, "What is recitation? ▸", Saved, Past recitations and Close
    sit on one center line, evenly spaced; the toggle is a quiet text toggle with its arrow right after the words. */
-html body .recite-panel .recite-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:16px;row-gap:8px}
-html body .recite-panel .recite-top > h2{margin:0;line-height:1.2}
-html body .recite-panel .recite-top .recite-desc{flex:0 0 auto;width:auto;min-width:0;margin:0 auto 0 8px;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
-html body .recite-panel .recite-top .recite-desc > summary{display:inline-flex;align-items:center;justify-content:flex-start;gap:.45em;min-height:44px;padding:0 4px;border:0;background:none;font-size:18px;line-height:1.2}
-html body .recite-panel .recite-top .recite-desc > summary::after{margin:0}
-html body .recite-panel .recite-top .recite-desc-body{left:0;right:auto;width:min(30em,80vw)}
-html body .recite-panel .recite-top :is(.recite-saved,.recite-past,#recite-close){margin:0}
-@media (max-width:800px){html body .recite-panel .recite-top .recite-desc{order:3;flex:1 1 100%;margin:0}}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:16px;row-gap:8px}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top > h2{margin:0;line-height:1.2}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc{flex:0 0 auto;width:auto;min-width:0;margin:0 auto 0 8px;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc > summary{display:inline-flex;align-items:center;justify-content:flex-start;gap:.45em;min-height:44px;padding:0 4px;border:0;background:none;font-size:18px;line-height:1.2}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc > summary::after{margin:0}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc-body{left:0;right:auto;width:min(30em,80vw)}
+html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top :is(.recite-saved,.recite-past,#recite-close){margin:0}
+@media (max-width:800px){html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top > h2{flex:1 1 100%}html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc{order:3;flex:1 1 100%;margin:0}}
 </style>
 </body>
 </html>
