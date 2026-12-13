@@ -2021,7 +2021,7 @@ html[data-font="italic"] .fb-why{font-size:1.06em}
   text-decoration-thickness:1px;
 }
 /* ------- directed course of study: home on this path, and the course page (Dec 2026) ------- */
-body.course-home #scr-home .cx-home-recto > :not(header):not(.teacher-note):not(.designer-credit):not(.si-home):not(.lic-note){display:none !important}
+body.course-home #scr-home .cx-home-rest > :not(.teacher-note):not(.designer-credit):not(.si-home):not(.lic-note){display:none !important}
 body.course-home #scr-home .teacher-note{margin-top:40px}
 .course-start{margin:26px auto 6px; text-align:center}
 .course-start-btn{font-family:var(--display); font-size:26px; letter-spacing:.04em; padding:16px 34px; min-height:60px;
@@ -2147,7 +2147,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=codex-1">
+<link rel="stylesheet" href="codex-logica.css?v=codex-2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2285,7 +2285,11 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       </div>
       <div class="mode-note" id="storage-notice" data-directions style="display:none"></div>
     </header>
+    </div>
+    </div>
 
+    <!-- The Codex, round 2 (Dec 2026): from Method on, the contents leave the picture behind and stand in one wider column in the middle of the page. -->
+    <div class="cx-home-rest">
     <h2 class="part-heading part-head" id="method-title">Method</h2>
     <div class="sets" id="sets-method" role="group" aria-labelledby="method-title"></div>
 
@@ -2406,7 +2410,6 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="si-home"><a href="https://studiuminstitute.org/">Studium Institute</a></div>
     <p class="lic-note">© 2026 Timothy Kearns · Studium Institute. Content licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (non-commercial use); all commercial rights reserved. Quoted passages are credited on the <a href="#translations" id="credits-link">Translations Used</a> page.</p>
 
-    </div>
     </div>
   </div>
 
@@ -4900,6 +4903,7 @@ if(typeof document!=='undefined'){
     h += orientNoteHTML();
     orientCheckOpen = false;
     body.innerHTML = h;
+    $('scr-orient').classList.toggle('is-first-page', orientIdx===0);   /* The Codex: the title stands large on a deck's first page only */
     if($('orient-restart')) $('orient-restart').onclick = ()=>{
       orientResumeAt = -1; orientIdx = 0; orientTry = 0; orientResetOrder();
       if(orientStudyId) deckPlaceSet(orientStudyId, 0);
@@ -5067,6 +5071,7 @@ if(typeof document!=='undefined'){
   function renderReview(){
     if(typeof window.__arsStopSpeak==='function') window.__arsStopSpeak();
     const body = $('orient-body');
+    $('scr-orient').classList.toggle('is-first-page', rev.i===0);
     if(rev.i >= rev.items.length){
       setStudyFlag('rev', rev.d.id);
       body.innerHTML = `<div class="orient-prog">Review complete</div>`

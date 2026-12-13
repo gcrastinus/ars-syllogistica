@@ -476,3 +476,60 @@ html[data-app] #pm-root #pm-controls, html[data-app] #pm-root #pm-controls *{fon
   html[data-app] .screen.cx-work.active, html[data-app] .cx-spread{display:block !important}
   html[data-app] .cx-problem, html[data-app] .cx-recto{min-height:0 !important; padding:0 !important; max-width:none !important}
 }
+
+/* ---------- 11. The Codex, round 2 (Timothy, 13 Dec 2026) ----------
+   The contents: the picture stays beside the title and the opening text only; from Method on, the course stands in one
+   wider column in the middle of the page. The study decks (and the lead-ins and reviews that share their screen): one
+   page frame, no split; the title large and centered on the first page, then a running head at the top left with the
+   page number at the top right. */
+html[data-app] .cx-home .cx-home-recto{padding-bottom:3rem}
+html[data-app] .cx-home-rest{max-width:54rem; margin:0 auto; padding:0 2.6rem 3.4rem; text-align:left}
+html[data-app] .cx-home-rest > #method-title{margin-top:3.4rem}
+
+html[data-app] #scr-orient.screen.cx-work.active{
+  display:block; position:relative; max-width:44rem; margin:0 auto; padding:1.4rem 2.2rem 4rem;
+}
+html[data-app] #scr-orient .cx-exside{
+  position:static; top:auto; height:auto; overflow:visible; background:transparent; padding:0;
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:0 1rem;
+}
+html[data-app] #scr-orient .cx-exside .back-btn{order:0}
+html[data-app] #scr-orient .cx-exside .badge{order:1}
+/* later pages: the title as a running head, in small letter-spaced capitals, over a thin rule; room is kept at the right
+   for the page number */
+html[data-app] #scr-orient .cx-exside .quiz-title{
+  order:2; flex:0 0 100%; width:100%; margin:1.6rem 0 0; padding:0 9em .5rem 0;
+  font:400 max(18px, .86rem)/1.4 var(--text); text-transform:uppercase; letter-spacing:.1em; text-align:left;
+  color:var(--cx-muted); border-bottom:1px solid var(--cx-rule);
+}
+/* the first page: the title large and centered at the head of the page, under the page number */
+html[data-app] #scr-orient.is-first-page .cx-exside .quiz-title{
+  padding:2.4rem 0 0; border-bottom:0; text-align:center; text-transform:none; letter-spacing:0;
+  font:400 clamp(2rem, 1.4rem + 1.6vw, 2.6rem)/1.15 var(--display); color:var(--cx-ink);
+}
+/* the page number, at the top right of the frame, on the running head's line */
+html[data-app] #scr-orient :is(.cx-recto, .q-card, #orient-body){position:static}
+html[data-app] #scr-orient .orient-prog{
+  position:absolute; top:calc(1.4rem + 48px + 1.6rem); right:2.2rem; margin:0; white-space:nowrap;
+  font:400 max(18px, .86rem)/1.4 var(--text); font-style:normal; font-variant:normal; letter-spacing:.06em;
+  text-align:right; color:var(--cx-muted);
+}
+html[data-app] #scr-orient .cx-recto.cx-problem{
+  display:block; min-height:0; max-width:none; padding:0; margin:1.6rem 0 0;
+}
+html[data-app] #scr-orient.is-first-page .cx-recto.cx-problem{margin-top:2rem}
+
+@media (max-width:860px){
+  html[data-app] .cx-home .cx-home-recto{padding-bottom:0}
+  html[data-app] .cx-home-rest{max-width:none; padding:0 1.1rem 2.4rem}
+  html[data-app] .cx-home-rest > #method-title{margin-top:2.6rem}
+  html[data-app] #scr-orient.screen.cx-work.active{max-width:none; padding:1rem 1.1rem 3rem}
+  html[data-app] #scr-orient .cx-exside .quiz-title{margin-top:1.2rem; font-size:18px; letter-spacing:.06em; padding-right:8em}
+  html[data-app] #scr-orient.is-first-page .cx-exside .quiz-title{padding:2rem 0 0; font-size:clamp(1.6rem, 1.2rem + 2vw, 2rem)}
+  html[data-app] #scr-orient .orient-prog{top:calc(1rem + 48px + 1.2rem); right:1.1rem; font-size:18px; letter-spacing:.03em}
+}
+@media print{
+  html[data-app] .cx-home-rest{max-width:none !important; padding:0 !important}
+  html[data-app] #scr-orient.screen.cx-work.active{max-width:none !important; padding:0 !important}
+  html[data-app] #scr-orient .orient-prog{position:static !important}
+}
