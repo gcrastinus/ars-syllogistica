@@ -1,0 +1,69 @@
+/* The Codex: shared look for the Studium Institute sites.
+   Vendor this file into an app as codex.css (fonts beside it in codex-fonts/).
+   Tokens first; then the few shared parts (header, spread, buttons, focus).
+   Each app maps its own CSS variables onto these tokens. */
+
+@font-face{font-family:"Caslon";src:url(codex-fonts/normal.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Caslon";src:url(codex-fonts/italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Caslon";src:url(codex-fonts/bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Caslon Display";src:url(codex-fonts/display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gentium";src:url(codex-fonts/gentium-greek.woff2) format("woff2");unicode-range:U+0370-03FF;font-display:swap}
+@font-face{font-family:"Gentium";src:url(codex-fonts/gentium-greek-ext.woff2) format("woff2");unicode-range:U+1F00-1FFF;font-display:swap}
+@font-face{font-family:"Gentium";src:url(codex-fonts/gentium-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+
+/* Dark is the default ground. Set data-app on <html>. */
+:root{
+  --cx-ink:#eee4cf; --cx-muted:#bcb099; --cx-rule:rgba(238,228,207,.15); --cx-rule-strong:rgba(238,228,207,.32);
+  --cx-bg:#1c1712; --cx-verso:#272019; --cx-acc:#e6957a; --cx-on-acc:#1c1712;
+  --cx-ok:#a2d3b0; --cx-bad:#eca392;
+  --cx-serif:Caslon,"Libre Caslon Text",Georgia,serif;
+  --cx-display:"Caslon Display",Caslon,Georgia,serif;
+  --cx-greek:Gentium,"Gentium Book Plus","Gentium Plus",serif;
+  --cx-small:max(18px,.88rem);
+  color-scheme:dark;
+}
+:root[data-app=grammatica]{--cx-bg:#221110;--cx-verso:#2f1815;--cx-acc:#eca392;--cx-on-acc:#221110}
+:root[data-app=lectio]{--cx-bg:#0f2118;--cx-verso:#163023;--cx-acc:#a2d3b0;--cx-on-acc:#0f2118}
+:root[data-app=logica]{--cx-bg:#0f1a2d;--cx-verso:#16253f;--cx-acc:#a7c0ea;--cx-on-acc:#0f1a2d}
+:root[data-app=rhetorica]{--cx-bg:#1f150a;--cx-verso:#2c1e10;--cx-acc:#e0b388;--cx-on-acc:#1f150a}
+:root[data-app=elementa]{--cx-bg:#19132a;--cx-verso:#241c38;--cx-acc:#cab6ec;--cx-on-acc:#19132a}
+:root[data-app=musica]{--cx-bg:#1a180c;--cx-verso:#262312;--cx-acc:#d8cc8a;--cx-on-acc:#1a180c}
+
+/* Light: one cream ground for every app; the accent darkens per app so it reads on cream. */
+:root[data-mode=light]{
+  --cx-bg:#f2ecdf; --cx-verso:#e7dfcd; --cx-ink:#24201a; --cx-muted:#5d554a;
+  --cx-rule:rgba(36,32,26,.16); --cx-rule-strong:rgba(36,32,26,.34);
+  --cx-acc:#9a3f22; --cx-on-acc:#f2ecdf; --cx-ok:#2f6b45; --cx-bad:#9a2f22;
+  color-scheme:light;
+}
+:root[data-mode=light][data-app=grammatica]{--cx-acc:#9b2f22}
+:root[data-mode=light][data-app=lectio]{--cx-acc:#2c6845}
+:root[data-mode=light][data-app=logica]{--cx-acc:#2d4f86}
+:root[data-mode=light][data-app=rhetorica]{--cx-acc:#8a5320}
+:root[data-mode=light][data-app=elementa]{--cx-acc:#5d4793}
+:root[data-mode=light][data-app=musica]{--cx-acc:#6c6120}
+
+/* Shared parts. Prefix cx- so nothing collides with an app's own classes. */
+.cx-top{display:flex;align-items:center;gap:1rem;padding:.55rem 1.6rem;border-bottom:1px solid var(--cx-rule);background:var(--cx-bg);color:var(--cx-ink);font-family:var(--cx-serif);position:relative;z-index:50}
+.cx-top .cx-site{text-decoration:none;color:inherit}
+.cx-top .cx-app{font-style:italic;color:var(--cx-acc);text-decoration:none;margin-right:auto}
+.cx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.2rem 1.3rem;border:1px solid var(--cx-acc);border-radius:0;background:none;color:var(--cx-ink);font:inherit;text-decoration:none;cursor:pointer;box-shadow:none}
+.cx-btn:hover,.cx-btn[aria-pressed=true]{background:var(--cx-acc);color:var(--cx-on-acc)}
+.cx-btn.quiet{border-color:var(--cx-rule-strong)}
+.cx-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cx-verso{background:var(--cx-verso);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2.4rem 2.6rem 2rem}
+.cx-verso img{display:block;max-height:calc(100vh - 9rem);width:auto;max-width:100%;height:auto}
+.cx-verso figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.cx-verso figcaption{font-style:italic;color:var(--cx-muted);font-size:var(--cx-small);line-height:1.4;margin-top:.8rem;max-width:26rem;text-align:center}
+.cx-recto{padding:3.2rem 3.6rem 3rem;max-width:44rem}
+.cx-colophon{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--cx-rule);font-size:var(--cx-small);color:var(--cx-muted)}
+.cx-colophon a{color:var(--cx-ink)}
+:focus-visible{outline:3px solid var(--cx-acc);outline-offset:3px}
+
+@media (max-width:860px){
+  .cx-top{padding:.5rem 1.1rem}
+  .cx-spread{grid-template-columns:minmax(0,1fr)}
+  .cx-verso{position:static;height:auto;padding:1.6rem 1.1rem 1.4rem}
+  .cx-verso img{max-height:56vh}
+  .cx-recto{padding:2rem 1.1rem 2.4rem}
+}

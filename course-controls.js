@@ -18,7 +18,7 @@
     .studium-options [aria-selected=true]{font-weight:bold}
     .studium-options [data-active],.studium-options [role=option]:hover{background:color-mix(in srgb,currentColor 13%,transparent);outline:1px solid currentColor;outline-offset:-1px}
     .studium-options [aria-disabled=true]{opacity:.55;cursor:default}
-    .studium-options [role=presentation]{font-size:.85em;font-style:italic}
+    .studium-options [role=presentation]{font-size:max(18px, .85em);font-style:italic}
   `;
   document.head.append(style);
   let current, list, rows, active, prefix='',lastTyped=0;
@@ -49,7 +49,7 @@
     close();current=select;list=document.createElement('div');list.id='studium-open-options';list.className='studium-options';
     list.tabIndex=-1;list.setAttribute('role','listbox');list.setAttribute('popover','manual');
     list.setAttribute('aria-label',select.getAttribute('aria-label')||select.labels?.[0]?.firstChild?.textContent.trim()||select.name||'Options');
-    const font=getComputedStyle(select);list.style.fontFamily=font.fontFamily;list.style.fontSize=Math.max(17,parseFloat(font.fontSize))+'px';
+    const font=getComputedStyle(select);list.style.fontFamily=font.fontFamily;list.style.fontSize=Math.max(18,parseFloat(font.fontSize))+'px';
     rows=[];active=-1;let group=null;
     for(const opt of select.options){
       if(opt.parentElement!==group){

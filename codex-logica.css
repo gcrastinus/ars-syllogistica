@@ -1,0 +1,478 @@
+/* The Codex for Ars Logica (Dec 2026).
+   Loaded after the page's own styles and after recite-tablet.css. codex.css (beside this file) holds the shared tokens,
+   fonts, header bar and spread; this file maps the course's own variables onto those tokens and lays the screens out as
+   an open book. Every rule is a presentation change: no ID, class, data key or storage key is renamed.
+   Light and dark follow the course's own Dark Mode setting (localStorage arsDark), mirrored onto <html data-mode>. */
+
+/* The course's standard face is Libre Caslon; these names now point at the Caslon files kept in codex-fonts/, so the
+   standard face, the Recitation Tablet's fixed face and the Codex face are the same type, with nothing fetched. */
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/normal.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Display";src:url(codex-fonts/display.woff2) format("woff2");font-display:swap}
+
+/* ---------- 1. The course's variables, mapped onto the Codex tokens (light and dark alike) ---------- */
+html[data-app] body, html[data-app] body.dark{
+  --paper:var(--cx-bg); --paper2:var(--cx-verso); --card:var(--cx-bg);
+  --ink:var(--cx-ink); --ink-soft:var(--cx-muted);
+  --line:var(--cx-rule-strong); --frame:var(--cx-rule-strong);
+  --wine:var(--cx-bad); --sage:var(--cx-ok);
+  --accent:var(--cx-acc); --orn:var(--cx-acc); --gold:var(--cx-acc); --gold-soft:var(--cx-rule-strong);
+  --hover:color-mix(in srgb, var(--cx-acc) 12%, var(--cx-bg));
+  --panel:var(--cx-verso); --panel2:var(--cx-verso);
+  --track:color-mix(in srgb, var(--cx-ink) 14%, var(--cx-bg));
+  --good-text:var(--cx-ok); --bad-text:var(--cx-bad); --sel-text:var(--cx-on-acc);
+  --venn-line:var(--cx-ink); --venn-shade:var(--cx-acc); --venn-mark:var(--cx-bad);
+  --glow:var(--cx-bg); --shadow:none;
+  --studium-paper:var(--cx-bg); --studium-ink:var(--cx-ink); --studium-card:var(--cx-verso); --studium-line:var(--cx-rule-strong);
+  --cx-top-h:66px;
+}
+html[data-app] body.dark :is(.feedback.bad,.st-lapsed,.orient-explain.bad,.fb-verdict.bad,.fb-points.lose,.orient-opt.chosen){--wine:var(--cx-bad)}
+
+/* ---------- 2. Ground, type, focus, scroll bars ---------- */
+html[data-app]{font-size:21px; background:var(--cx-bg)}
+html[data-app]:has(body.dark), html[data-app].dark{background:var(--cx-bg)}
+html[data-app] body{background:var(--cx-bg); color:var(--cx-ink); font-size:calc(21px * var(--fk, 1)); line-height:1.6; -webkit-font-smoothing:antialiased}
+html[data-app] body *{border-radius:0 !important; box-shadow:none !important; text-shadow:none !important}
+html[data-app] :focus-visible{outline:3px solid var(--cx-acc) !important; outline-offset:3px !important}
+html[data-app] a{color:var(--cx-ink); text-decoration:underline; text-underline-offset:.22em; text-decoration-thickness:1px; text-decoration-color:var(--cx-muted)}
+html[data-app] a:hover{color:var(--cx-acc); text-decoration-color:var(--cx-acc)}
+@supports not selector(::-webkit-scrollbar){
+  html[data-app], html[data-app]:has(body.dark), html[data-app].dark{scrollbar-color:var(--cx-muted) var(--cx-verso)}
+}
+html[data-app]::-webkit-scrollbar-track, html[data-app] ::-webkit-scrollbar-track{background:var(--cx-verso) !important; border-left:1px solid var(--cx-rule) !important}
+html[data-app]::-webkit-scrollbar-thumb, html[data-app] ::-webkit-scrollbar-thumb{background:var(--cx-muted) !important; border:3px solid var(--cx-verso) !important}
+html[data-app]::-webkit-scrollbar-thumb:hover, html[data-app] ::-webkit-scrollbar-thumb:hover{background:var(--cx-acc) !important}
+html[data-app]::-webkit-scrollbar-corner, html[data-app] ::-webkit-scrollbar-corner{background:var(--cx-verso) !important}
+
+/* No ornaments: the stars, the fleurons, the rule marks and the decorative opening capitals are gone. */
+html[data-app] :is(.orn, .ornament, .mark-row, .complete-orn, .part-ornament, .part-fleuron, .rule, .title-initial){display:none !important}
+html[data-app] header h1 .title-a{display:inline !important}
+html[data-app] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note, .orient-opening > p:first-of-type)::first-letter{
+  float:none !important; font:inherit !important; color:inherit !important; margin:0 !important; padding:0 !important;
+  border:0 !important; background:none !important; line-height:inherit !important;
+}
+html[data-app] .recite-open.is-glow{animation:none !important}
+html[data-app] :is(.set-card, .ans-btn, .orient-opt, .lp-lvl, .sq-corner, .recite-open, .lab-open, .next-btn, .submit-btn):hover{transform:none !important; filter:none !important}
+
+/* ---------- 3. The header bar: Studium Institute, the course's name, then the course's own controls ---------- */
+html[data-app] .cx-top{position:sticky; top:0; z-index:55; min-height:var(--cx-top-h); padding:.45rem 1.6rem; font-size:21px}
+html[data-app] .cx-top .cx-site{font-family:var(--cx-serif); color:var(--cx-ink); text-decoration:none}
+html[data-app] .cx-top .cx-site:hover{color:var(--cx-acc)}
+html[data-app] .cx-top .cx-app{font-family:var(--cx-serif)}
+html[data-app] .cx-ctl{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; justify-content:flex-end; margin-left:auto}
+/* every control that used to float over the page now sits in the bar */
+html[data-app] .cx-ctl :is(.recite-open, .lab-tools, .top-right-controls, #pm-btn){position:static !important; top:auto !important; left:auto !important; right:auto !important}
+html[data-app] .cx-ctl .lab-tools{display:flex; flex-direction:row; gap:.6rem}
+html[data-app] body.off-home .cx-ctl .lab-tools, html[data-app] body.recite-lock .cx-ctl .lab-tools{display:none}
+html[data-app] .cx-ctl :is(.recite-open, .lab-open, #set-btn, #pm-btn){
+  width:48px; height:48px; min-width:48px; min-height:48px; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:transparent; color:var(--cx-ink); border:1px solid var(--cx-rule-strong); cursor:pointer;
+  transition:background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+html[data-app] .cx-ctl :is(.recite-open, .lab-open, #set-btn, #pm-btn):hover,
+html[data-app] .cx-ctl :is(#set-btn, #pm-btn)[aria-expanded="true"]{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important; border-color:var(--cx-acc)}
+html[data-app] .cx-ctl .recite-open .recite-icon{width:34px; height:34px}
+html[data-app] .cx-ctl .recite-icon :is(.tab-wood, .tab-rule, .tab-cord, .tab-script, .tab-stylus){stroke:currentColor !important}
+html[data-app] .cx-ctl .recite-icon :is(.tab-hole, .tab-stylus-end){fill:currentColor !important}
+html[data-app] .cx-ctl .lab-icon{width:30px; height:30px; stroke:currentColor !important}
+html[data-app] .cx-ctl .lab-open::after{
+  left:50%; top:calc(100% + 8px); transform:translateX(-50%); z-index:80;
+  font-family:var(--cx-serif); font-size:18px; color:var(--cx-ink); background:var(--cx-verso); border:1px solid var(--cx-rule-strong);
+}
+html[data-app] .cx-ctl #set-btn{font-family:var(--cx-serif); font-size:28px; line-height:1}
+html[data-app] .cx-ctl .speak-unit{height:48px; background:transparent; border:1px solid var(--cx-rule-strong)}
+html[data-app] .cx-ctl #speak-toggle{min-width:48px; background:transparent; color:var(--cx-ink); font-family:var(--cx-serif)}
+html[data-app] .cx-ctl #speak-toggle.speaking, html[data-app] .cx-ctl #speak-toggle.speaking:hover{background:var(--cx-acc); color:var(--cx-on-acc)}
+html[data-app] .cx-ctl .speak-rate-btn{min-width:48px; background:transparent; color:var(--cx-ink); border-left:1px solid var(--cx-rule-strong) !important}
+html[data-app] .cx-ctl .speak-rate-btn:hover, html[data-app] .cx-ctl #speak-toggle:hover{background:var(--hover)}
+html[data-app] :is(.speak-rate-menu, .set-menu, .pm-menu:not([hidden]), .choice-list, .recite-menu-list, .recite-options-list){
+  background:var(--cx-verso) !important; color:var(--cx-ink); border:1px solid var(--cx-rule-strong) !important;
+}
+html[data-app] .set-menu{top:calc(100% + 8px); font-family:var(--cx-serif) !important}
+html[data-app] :is(.set-menu, .pm-font) button{min-height:48px; font-size:19px}
+html[data-app] :is(.set-menu, .pm-font) .set-head{font-variant:normal; letter-spacing:0; font-style:italic; color:var(--cx-acc)}
+html[data-app] :is(.set-menu, .pm-font) button:hover, html[data-app] :is(.set-menu, .pm-font) [aria-checked="true"]{background:var(--hover)}
+html[data-app] .set-menu .set-sep, html[data-app] .pm-menu > * + *{border-color:var(--cx-rule) !important}
+html[data-app] .pm-item{min-height:48px; font-size:19px}
+html[data-app] .pm-item:hover, html[data-app] .pm-item:focus-visible{background:var(--hover)}
+html[data-app] :is(.pm-glyph, .pm-item .lab-icon){color:var(--cx-acc); stroke:var(--cx-acc)}
+html[data-app] .pm-rates button{min-height:44px; min-width:44px}
+html[data-app] .speak-rate-menu li{min-height:44px; display:flex; align-items:center}
+
+/* The Recitation Tablet's reminder: a band under the bar, so it covers nothing. */
+html[data-app] .recite-callout{
+  position:relative !important; top:auto !important; left:auto !important; right:auto !important;
+  display:block; width:100%; max-width:none; margin:0; text-align:left;
+  padding:.8rem 3.4rem .8rem 1.6rem; font-family:var(--cx-serif); font-size:19px; line-height:1.45;
+  color:var(--cx-ink); background:var(--cx-verso); border:0; border-bottom:1px solid var(--cx-rule) !important;
+  border-left:3px solid var(--cx-acc) !important; cursor:pointer;
+}
+html[data-app] .recite-callout[hidden]{display:none !important}
+html[data-app] .recite-callout-x{top:.6rem; right:1.2rem; font-size:24px; color:var(--cx-muted); opacity:1}
+html[data-app] body.recite-nudge .wrap{padding-top:0 !important}
+
+/* ---------- 4. The page frame ---------- */
+html[data-app] .wrap{max-width:none !important; margin:0; padding:0 !important; text-align:left}
+html[data-app] .screen.active{animation:none}
+html[data-app] [hidden]{display:none !important}
+/* screens that are not a spread keep one column of reading width */
+html[data-app] :is(#scr-credits, #scr-done, #scr-progress).active{max-width:46rem; margin:0 auto; padding:2.6rem 1.6rem 4rem}
+html[data-app] #scr-progress.active{max-width:60rem}
+html[data-app] body:has(#scr-progress.active) .wrap{max-width:none !important}
+
+/* the spread: the verso stays in view under the bar */
+html[data-app] .cx-verso{top:var(--cx-top-h); height:calc(100vh - var(--cx-top-h)); height:calc(100dvh - var(--cx-top-h))}
+html[data-app] .cx-verso img{max-height:calc(100vh - var(--cx-top-h) - 9rem)}
+html[data-app] .cx-verso figcaption{font-size:max(18px, .86rem)}
+
+/* ---------- 5. The contents (home) ---------- */
+html[data-app] .cx-home-recto{text-align:left; max-width:46rem}
+html[data-app] #scr-home header{text-align:left; margin:0}
+html[data-app] #scr-home header h1{font:400 clamp(2.6rem, 5vw, 4rem)/1.04 var(--display); color:var(--cx-ink); text-align:left; margin:0}
+html[data-app] #scr-home .subtitle{font-style:italic; font-size:1.25rem; color:var(--cx-acc); margin:.6rem 0 1.6rem; text-align:left}
+html[data-app] .intro-note{max-width:none; margin:0 0 1.4rem; font-size:1rem; line-height:1.6; color:var(--cx-ink); text-align:left}
+html[data-app] .intro-note .intro-preface{max-width:none; margin:1rem 0 0; padding:0; border:0; background:none; text-align:left; font-size:1rem}
+html[data-app] .intro-note .intro-preface a{color:var(--cx-ink); border:0; text-decoration:underline}
+html[data-app] .intro-note .intro-preface a:hover{color:var(--cx-acc)}
+html[data-app] .course-start, html[data-app] .guided-nav{text-align:left; margin:1.4rem 0 0}
+html[data-app] .mode-note, html[data-app] .recite-due, html[data-app] .next-act-note{text-align:left; margin-left:0; max-width:none; font-size:19px; color:var(--cx-muted)}
+html[data-app] .recite-due-btn{color:var(--cx-acc); border-bottom-color:var(--cx-acc); min-height:44px}
+
+/* parts and acts */
+html[data-app] #scr-home .part{font:italic 400 1rem var(--text); font-variant:normal; letter-spacing:0; text-transform:capitalize; color:var(--cx-acc); margin:3rem 0 0; text-align:left}
+html[data-app] #scr-home :is(.part-heading, .part-head){font:400 1.9rem/1.15 var(--display); color:var(--cx-ink); text-align:left; margin:.2rem 0 .4rem}
+html[data-app] #scr-home #method-title{margin-top:3rem}
+html[data-app] #scr-home .part-divider{text-align:left}
+html[data-app] #scr-home .part-sub{text-align:left; margin:.3rem 0 0; font-size:1rem; color:var(--cx-muted)}
+html[data-app] #scr-home :is(.section-label, .act-label){
+  font:italic 400 1rem/1.4 var(--text); color:var(--cx-muted); text-align:left; margin:1.8rem 0 .4rem;
+}
+html[data-app] #scr-home #actblk-adv > .act-block > .act-label{font-size:1rem; letter-spacing:0; margin-top:1.8rem}
+html[data-app] #scr-home .section-gloss, html[data-app] #actblk-intro > .section-gloss, html[data-app] #actblk-adv > .science-gloss{
+  text-align:left; font-style:normal; color:var(--cx-ink); font-size:max(18px, .95rem); line-height:1.6; max-width:none; margin:.4rem 0 .8rem;
+}
+/* the exercises and studies as ruled rows: a Roman numeral in the accent, then the title and its line */
+html[data-app] #scr-home .sets{display:block; margin:0; width:100%; border-top:1px solid var(--cx-rule)}
+html[data-app] #scr-home .sets > .set-card, html[data-app] #scr-home .sets > .sec-rule{width:100%}
+html[data-app] #scr-home .sets > .sec-rule{margin:0; border:0; height:0; opacity:1}
+html[data-app] #scr-home .set-card{
+  display:grid; grid-template-columns:3.6rem minmax(0,1fr); column-gap:.8rem; align-items:baseline;
+  width:100%; min-height:48px; margin:0; padding:.55rem 0; text-align:left;
+  background:transparent !important; color:var(--cx-ink); border:0; border-bottom:1px solid var(--cx-rule); cursor:pointer;
+}
+html[data-app] #scr-home .set-card:hover{background:transparent !important; color:var(--cx-ink)}
+html[data-app] #scr-home .set-card:hover h3{color:var(--cx-acc)}
+html[data-app] #scr-home .tile-main{display:contents}
+html[data-app] #scr-home .set-card > .tile-main > :not(.set-num){grid-column:2}
+html[data-app] #scr-home .set-card h3{font:400 1rem/1.35 var(--text); font-family:var(--text); color:inherit; margin:0}
+html[data-app] #scr-home .set-card p{font-size:max(18px, .9rem); line-height:1.45; color:var(--cx-muted); opacity:1; margin:.1rem 0 0}
+html[data-app] #scr-home .set-num{
+  grid-column:2; margin:0; font-family:var(--text); font-size:max(18px, .9rem); font-variant:small-caps;
+  text-transform:lowercase; letter-spacing:.03em; color:var(--cx-acc);
+}
+/* exercises: the numeral stands in the left column; the word "Exercise" stays for screen readers */
+html[data-app] #scr-home .exercise-set .set-num{grid-column:1; grid-row:1 / span 3; align-self:baseline; text-align:right; font-size:1rem; font-variant:normal; text-transform:none; letter-spacing:0}
+html[data-app] #scr-home .exercise-set h3{grid-row:1}
+html[data-app] .cx-word{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap}
+/* reviews: the word Review in the left column, in italic */
+html[data-app] #scr-home .review-bar .set-num{grid-column:1; grid-row:1; text-align:right; font-style:italic; font-variant:normal; text-transform:none; letter-spacing:0; font-size:max(18px, .86rem)}
+html[data-app] #scr-home .review-bar.is-done{opacity:1; color:var(--cx-muted)}
+html[data-app] #scr-home .set-flag{grid-column:2; margin:.15rem 0 0; font-variant:normal; letter-spacing:0; font-style:italic; font-size:max(18px, .86rem)}
+html[data-app] #scr-home .set-card.locked{opacity:1; color:var(--cx-muted); cursor:default}
+html[data-app] #scr-home .set-card.locked:hover h3{color:inherit}
+html[data-app] :is(.flag-learning, .st-learning, .flag-passed, .st-passed, .flag-locked, .st-locked){color:var(--cx-muted)}
+html[data-app] :is(.flag-mastered, .st-mastered){color:var(--cx-ok)}
+html[data-app] :is(.flag-due, .st-lapsed){color:var(--cx-bad)}
+
+/* the difficulty row and the daily practice box */
+html[data-app] #diff-section{text-align:left}
+html[data-app] #diff-section .section-label{font:italic 400 1rem var(--text); color:var(--cx-muted); text-align:left; margin:1.8rem 0 .4rem}
+html[data-app] .diff-row{justify-content:flex-start}
+html[data-app] .diff-desc{text-align:left; color:var(--cx-muted)}
+html[data-app] :is(.daily-box, .daily-panel){background:transparent !important; border:0; border-top:1px solid var(--cx-rule); border-bottom:1px solid var(--cx-rule); text-align:left; margin-left:0; max-width:none}
+html[data-app] .daily-flame, html[data-app] .daily-flame.lit{display:none}
+html[data-app] .daily-num{font-family:var(--display); color:var(--cx-ink)}
+html[data-app] .daily-sub, html[data-app] .daily-hint{color:var(--cx-muted)}
+
+/* the colophon: Studium Institute above the copyright line */
+html[data-app] :is(.teacher-note, .si-home, .lic-note, .designer-credit, .font-note){text-align:left; margin-left:0; margin-right:0; max-width:none}
+html[data-app] .teacher-note{margin-top:3.4rem; padding-top:1.2rem; border-top:1px solid var(--cx-rule); font-size:max(18px, .9rem)}
+html[data-app] .teacher-note a, html[data-app] .si-home a{color:var(--cx-ink); text-decoration:underline}
+html[data-app] .si-home{margin-top:1rem; font-variant:normal; letter-spacing:0; font-size:max(18px, .9rem); color:var(--cx-ink)}
+html[data-app] .lic-note, html[data-app] .designer-credit{font-size:max(18px, .86rem); color:var(--cx-muted); line-height:1.5}
+html[data-app] .lic-note a{color:var(--cx-muted)}
+html[data-app] .font-note{color:var(--cx-muted) !important; font-size:max(18px, .86rem); padding:0}
+
+/* ---------- 6. The working screens: the set's title on the verso, the problem on the recto ---------- */
+html[data-app] .screen.cx-work.active{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html[data-app] .cx-exside{
+  align-items:flex-start; justify-content:center; gap:0; overflow-y:auto; text-align:left; padding:2.6rem 3.4rem;
+}
+html[data-app] .cx-exside .quiz-top{display:contents}
+html[data-app] .cx-exside .badge{
+  order:1; margin:0; padding:0; border:0; background:none; font:italic 400 1rem var(--text);
+  font-variant:normal; letter-spacing:0; text-transform:none; color:var(--cx-acc);
+}
+html[data-app] .cx-exside .quiz-title{
+  order:2; flex:none; width:100%; margin:.3rem 0 1.2rem; text-align:left;
+  font:400 clamp(2.2rem, 4vw, 3.2rem)/1.08 var(--display); color:var(--cx-ink);
+}
+html[data-app] .cx-ex-desc{order:3; max-width:28rem; margin:0 0 1rem; color:var(--cx-ink); font-size:1rem; line-height:1.55}
+html[data-app] .cx-ex-desc:empty{display:none}
+html[data-app] .cx-exside .progress-wrap{order:4; width:100%; max-width:28rem; margin:.4rem 0 1.4rem}
+html[data-app] .cx-exside .progress-label{font-style:italic; font-variant:normal; letter-spacing:0; color:var(--cx-muted); font-size:max(18px, .9rem)}
+html[data-app] .progress-track{height:3px; background:var(--cx-rule-strong); border:0}
+html[data-app] .progress-fill{background:var(--cx-acc)}
+html[data-app] .cx-exside .mode-mini{order:5; margin:0 0 1.2rem}
+html[data-app] .cx-exside .back-btn{order:6}
+
+/* Return buttons and other quiet buttons */
+html[data-app] .back-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; padding:.2rem 1.2rem;
+  font-family:var(--text); font-size:max(18px, .95rem); color:var(--cx-ink); background:transparent;
+  border:1px solid var(--cx-rule-strong) !important; cursor:pointer;
+}
+html[data-app] .back-btn:hover{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important; border-color:var(--cx-acc) !important}
+html[data-app] :is(#scr-credits, #scr-progress) .quiz-top{
+  display:flex; flex-direction:column; align-items:flex-start; gap:0; border:0; padding:0; margin:0 0 1.6rem;
+}
+html[data-app] :is(#scr-credits, #scr-progress) .badge{order:1; margin:0; padding:0; border:0; background:none; font:italic 400 1rem var(--text); font-variant:normal; letter-spacing:0; color:var(--cx-acc)}
+html[data-app] :is(#scr-credits, #scr-progress) .quiz-title{order:2; flex:none; text-align:left; margin:.3rem 0 1rem; font:400 clamp(2.2rem, 4vw, 3.2rem)/1.08 var(--display); color:var(--cx-ink)}
+html[data-app] :is(#scr-credits, #scr-progress) .back-btn{order:3}
+
+/* the problem */
+html[data-app] .cx-problem{
+  display:flex; flex-direction:column; justify-content:center; min-height:calc(100vh - var(--cx-top-h));
+  padding:2.6rem 3.6rem 3rem; max-width:46rem; text-align:left;
+}
+html[data-app] .cx-problem .q-card{background:none; border:0; padding:0; width:100%}
+html[data-app] .q-instr{text-align:left; font-style:italic; color:var(--cx-muted); font-size:1rem; margin:0 0 1rem}
+html[data-app] .syllogism{font-size:1.55rem; line-height:1.6; text-align:left; width:auto; margin:1rem 0 1.6rem}
+html[data-app] .syllogism .concl{border-top:1px solid var(--cx-muted); margin-top:.5rem; padding-top:.5rem}
+html[data-app] :is(.syllogism, .chain-wrap) .therefore{color:var(--cx-acc)}
+html[data-app] .chain-wrap .chain-line.concl{border-bottom-color:var(--cx-rule)}
+html[data-app] .prose-arg{text-align:left}
+html[data-app] .answer-row{justify-content:flex-start; gap:.8rem; margin-top:1.4rem}
+
+/* Codex buttons: square, a thin accent line, no fill until hovered, pressed or chosen */
+html[data-app] :is(.ans-btn, .submit-btn, .next-btn, .course-start-btn, .grade-btn, .load-btn, .primary){
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; padding:.2rem 1.3rem;
+  font-family:var(--text); font-size:1rem; font-weight:400; letter-spacing:0; text-transform:none; line-height:1.3;
+  color:var(--cx-ink); background:transparent; border:1px solid var(--cx-acc) !important; cursor:pointer;
+  transition:background-color .2s ease, color .2s ease;
+}
+html[data-app] :is(.ans-btn, .submit-btn, .next-btn, .course-start-btn, .grade-btn, .load-btn, .primary):hover:not(:disabled),
+html[data-app] :is(.ans-btn, .submit-btn, .next-btn)[aria-pressed="true"]{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+html[data-app] :is(.ans-btn, .submit-btn, .next-btn):disabled,
+html[data-app] :is(.ans-btn, .submit-btn, .next-btn):disabled:hover{opacity:1; background:transparent !important; color:var(--cx-muted) !important; border-color:var(--cx-rule-strong) !important; cursor:default}
+html[data-app] :is(.btn-valid, .btn-invalid, .btn-mid, .btn-quad, .btn-quad-last){background:transparent; color:var(--cx-ink)}
+html[data-app] #quad-row .ans-btn, html[data-app] #snd-row .ans-btn{font-size:1rem; text-align:left}
+html[data-app] .next-row{text-align:left; margin-top:1.4rem}
+html[data-app] .next-btn{display:none}
+html[data-app] .next-btn.show{display:inline-flex}
+html[data-app] .type-row{justify-content:flex-start}
+html[data-app] .type-input{
+  min-height:48px; font-family:var(--text); font-size:1rem; color:var(--cx-ink); background:transparent;
+  border:1px solid var(--cx-rule-strong) !important;
+}
+html[data-app] .type-input:focus{border-color:var(--cx-acc) !important}
+html[data-app] .type-input::placeholder{color:var(--cx-muted); opacity:1}
+html[data-app] .input-hint, html[data-app] .kbd-hint{text-align:left; color:var(--cx-muted); font-size:max(18px, .9rem)}
+
+/* feedback: a verdict in italic, the reason below a thin rule */
+html[data-app] :is(.feedback, .orient-explain){font-size:1rem; line-height:1.55; text-align:left; margin-top:1.4rem}
+html[data-app] :is(.orient-explain .verdict, .fb-verdict){font-family:var(--text); font-style:italic; font-size:1rem}
+html[data-app] :is(.fb-why, .fb-standard){border-top:1px solid var(--cx-rule) !important; color:var(--cx-ink)}
+html[data-app] :is(.feedback.good, .orient-explain.good, .fb-verdict.good, .fb-points.gain){color:var(--cx-ok)}
+html[data-app] :is(.feedback.bad, .orient-explain.bad, .fb-verdict.bad, .fb-points.lose){color:var(--cx-bad)}
+html[data-app] .feedback.neutral{color:var(--cx-muted)}
+html[data-app] .feedback :is(.fb-why, .fb-standard, .fb-detail){color:var(--cx-ink)}
+
+/* the level picker */
+html[data-app] .lp-levels{display:block; border-top:1px solid var(--cx-rule)}
+html[data-app] .lp-lvl{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1rem; width:100%; min-height:48px; margin:0; padding:.6rem 0;
+  text-align:left; background:transparent !important; color:var(--cx-ink); font-family:var(--text); font-size:1rem;
+  border:0 !important; border-bottom:1px solid var(--cx-rule) !important; cursor:pointer;
+}
+html[data-app] .lp-lvl:hover:not(.locked) .lp-name{color:var(--cx-acc)}
+html[data-app] .lp-lvl .lp-num{color:var(--cx-acc); min-width:5.4rem}
+html[data-app] .lp-lvl .lp-lock{font-style:italic; color:var(--cx-muted); font-size:max(18px, .9rem); flex-basis:100%; padding-left:6.4rem}
+html[data-app] .lp-lvl.locked{opacity:1; color:var(--cx-muted); cursor:not-allowed}
+
+/* studies: lead-ins, opening texts, check questions */
+html[data-app] .orient-prog{text-align:left; font-style:italic; font-variant:normal; letter-spacing:0; color:var(--cx-muted); font-size:max(18px, .9rem)}
+html[data-app] .orient-text{max-width:none; margin:1rem 0 0; font-size:1rem; line-height:1.6}
+html[data-app] .orient-src{max-width:none; margin:.6rem 0 0; border-top:1px solid var(--cx-rule)}
+html[data-app] .orient-src strong{font-variant:normal; letter-spacing:0; font-style:italic; color:var(--cx-acc)}
+html[data-app] .before{text-align:left; font:400 1.4rem/1.2 var(--display); margin:2.4rem 0 .8rem}
+html[data-app] details.check{width:100%; margin:0; border:1px solid var(--cx-rule-strong) !important; border-left:3px solid var(--cx-acc) !important; background:transparent}
+html[data-app] details.check summary{min-height:48px; font:400 1.1rem var(--display); color:var(--cx-ink)}
+html[data-app] details.check summary:hover{background:var(--hover)}
+html[data-app] details.check[open] summary{border-bottom:1px solid var(--cx-rule)}
+html[data-app] details.check summary .chev{color:var(--cx-acc)}
+html[data-app] .orient-q{font-size:1rem}
+html[data-app] .orient-opts{max-width:none}
+html[data-app] .orient-opt, html[data-app] .opt{
+  min-height:48px; font-family:var(--text); font-size:1rem; color:var(--cx-ink); background:transparent;
+  border:1px solid var(--cx-rule-strong) !important; text-align:left;
+}
+html[data-app] :is(.orient-opt, .opt):hover:not(:disabled){background:var(--hover) !important; border-color:var(--cx-acc) !important}
+html[data-app] .orient-opt.correct{border-color:var(--cx-ok) !important; color:var(--cx-ok); background:transparent; font-weight:400}
+html[data-app] .orient-opt.chosen{opacity:1; border-color:var(--cx-bad) !important; color:var(--cx-bad); background:transparent}
+html[data-app] :is(.deck-restart, .lead-skip-top, .orient-retry-row){justify-content:flex-start; text-align:left}
+html[data-app] .orient-wrong{border-top:1px solid var(--cx-rule)}
+html[data-app] .orient-wrong em{font-variant:normal; letter-spacing:0; font-style:italic; color:var(--cx-acc)}
+html[data-app] .orient-hint{color:var(--cx-muted); font-size:max(18px, .9rem)}
+html[data-app] .orient-nav{justify-content:flex-start; gap:.8rem; margin-top:2rem}
+html[data-app] .orient-nav button{
+  min-height:48px; padding:.2rem 1.3rem; font-family:var(--text); font-size:1rem; color:var(--cx-ink);
+  background:transparent; border:1px solid var(--cx-acc) !important; cursor:pointer;
+}
+html[data-app] .orient-nav button:hover:not(:disabled){background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+html[data-app] .orient-nav button:disabled{color:var(--cx-muted); border-color:var(--cx-rule-strong) !important; opacity:1}
+
+/* help panels (details.help) and the rule tags */
+html[data-app] :is(.help, .instructions){border:0 !important; border-top:1px solid var(--cx-rule) !important; border-bottom:1px solid var(--cx-rule) !important; background:transparent; text-align:left; padding-left:0; padding-right:0}
+html[data-app] .help summary{
+  min-height:48px; display:flex; align-items:center; gap:.6rem; cursor:pointer;
+  font-family:var(--text); font-style:italic; font-variant:normal; letter-spacing:0; color:var(--cx-acc); font-size:1rem; text-align:left;
+}
+html[data-app] :is(.gloss-head, .rule-tag, .disp-block .disp-label, .orient-again, .mistake-head, .lab-read .rhead, .sq-corner .tag, .prog-state, .prog-num, .colophon){
+  font-variant:normal; letter-spacing:0; font-style:italic; color:var(--cx-acc);
+}
+html[data-app] :is(.rule-view, .gloss, .lab-read){border-color:var(--cx-rule-strong) !important; background:transparent}
+
+/* mode buttons (Letters and English, the lab programs, Level and Path) and the difficulty buttons */
+html[data-app] :is(.mode-btn, .diff-btn, .preset-btn, .daily-remind-btn, .prog-mini-btn, .lab-terms .refresh){
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; padding:.2rem 1.1rem;
+  font-family:var(--text); font-size:max(18px, .95rem); color:var(--cx-ink); background:transparent !important;
+  border:1px solid var(--cx-rule-strong) !important; cursor:pointer; text-decoration:none;
+}
+html[data-app] :is(.mode-btn, .diff-btn, .preset-btn, .daily-remind-btn, .prog-mini-btn, .lab-terms .refresh):hover,
+html[data-app] :is(.mode-btn, .diff-btn).sel, html[data-app] :is(.mode-btn, .diff-btn)[aria-pressed="true"]{
+  background:var(--cx-acc) !important; color:var(--cx-on-acc) !important; border-color:var(--cx-acc) !important;
+}
+html[data-app] :is(.mode-row, .mode-mini){justify-content:flex-start}
+
+/* the square of opposition and the Venn workshop */
+html[data-app] .sq-corner{background:var(--cx-bg); border:1px solid var(--cx-rule-strong) !important; min-height:48px}
+html[data-app] .sq-corner:hover{background:var(--hover)}
+html[data-app] .sq-corner.sel{border-color:var(--cx-acc) !important; outline:2px solid var(--cx-acc); outline-offset:0; background:var(--hover)}
+html[data-app] .sq-rel{background:var(--cx-bg); color:var(--cx-muted)}
+html[data-app] :is(.venn-cap, .venn-legend, .venn-key){color:var(--cx-muted)}
+html[data-app] .venn-submit-row{justify-content:flex-start}
+
+/* ---------- 7. The end of a set, the credits, the course page ---------- */
+html[data-app] .complete-card{border:0; padding:0; background:transparent; text-align:left}
+html[data-app] .complete-card h2{font:400 clamp(2.2rem, 4vw, 3.2rem)/1.08 var(--display); color:var(--cx-ink); text-align:left}
+html[data-app] .complete-sub{text-align:left; color:var(--cx-muted)}
+html[data-app] .stats{justify-content:flex-start; gap:2.4rem; border-top:1px solid var(--cx-rule); border-bottom:1px solid var(--cx-rule); padding:1rem 0; margin:1.4rem 0}
+html[data-app] .stat .num{font-family:var(--display); color:var(--cx-ink); font-size:2rem}
+html[data-app] .stat .lbl{font-variant:normal; letter-spacing:0; font-style:italic; color:var(--cx-acc); font-size:max(18px, .9rem)}
+html[data-app] .complete-btns{justify-content:flex-start; gap:.8rem}
+html[data-app] :is(.mistake-item, .prog-row){background:transparent !important; border:0 !important; border-bottom:1px solid var(--cx-rule) !important}
+html[data-app] .mistake-block{text-align:left}
+html[data-app] .prog-row.locked{opacity:1; color:var(--cx-muted)}
+html[data-app] .credits-list{text-align:left}
+html[data-app] .credits-head{font:400 1.6rem/1.2 var(--display); text-align:left; margin:2.4rem 0 .8rem}
+html[data-app] .deck-sub{text-align:left; color:var(--cx-muted)}
+html[data-app] .cr-dot{border:2px solid var(--cx-rule-strong) !important; background:var(--cx-bg) !important}
+html[data-app] .cr-done .cr-dot{border-color:var(--cx-acc) !important; background:var(--cx-acc) !important}
+html[data-app] .cr-now .cr-dot{border-color:var(--cx-acc) !important; background:var(--cx-acc) !important; outline:2px solid var(--cx-acc); outline-offset:3px}
+html[data-app] .cr-lbl{color:var(--cx-muted)}
+html[data-app] .ct-item{min-height:48px; background:transparent !important; color:var(--cx-ink); border:0 !important; border-bottom:1px solid var(--cx-rule) !important; text-align:left}
+html[data-app] .ct-next .ct-chip{color:var(--cx-acc); border-color:var(--cx-acc) !important}
+html[data-app] .ct-later{opacity:1; color:var(--cx-muted)}
+html[data-app] .ct-kind{font-style:italic; color:var(--cx-acc)}
+html[data-app] .ct-chip{border:1px solid var(--cx-rule-strong) !important; background:transparent !important; font-size:max(18px, .86rem)}
+html[data-app] .course-quote{border-color:var(--cx-rule) !important}
+html[data-app] .cc-toggle{min-height:48px; color:var(--cx-ink); background:transparent; border:1px solid var(--cx-rule-strong) !important}
+
+/* ---------- 8. Recitation Tablet, its dialogs, and the course's other dialogs ---------- */
+html[data-app] .recite-overlay{padding-top:calc(var(--cx-top-h) + 12px); background:color-mix(in srgb, var(--cx-bg) 70%, transparent)}
+html[data-app] body.dark .recite-overlay{background:color-mix(in srgb, var(--cx-bg) 78%, transparent)}
+html[data-app] .recite-overlay.is-phone, html[data-app] body.dark .recite-overlay.is-phone{padding-top:max(5px, env(safe-area-inset-top)); background:var(--cx-bg)}
+html[data-app] body.recite-lock.recite-phone .cx-top{display:none}
+html[data-app] :is(.recite-panel, .recite-text, .recite-full){background:var(--cx-verso); color:var(--cx-ink); border:1px solid var(--cx-rule-strong) !important}
+html[data-app] .recite-text{background:var(--cx-bg)}
+html[data-app] .recite-top h2{font-family:var(--cx-display); color:var(--cx-ink)}
+html[data-app] .recite-panel .btn, html[data-app] :is(.recite-ctl-btn, .recite-show-btn, .recite-options-btn, .recite-done, .recite-x, .recite-kind-btn, .recite-opt, .recite-menu-btn){
+  min-height:44px; min-width:44px; font-family:var(--text); color:var(--cx-ink); background:transparent;
+  border:1px solid var(--cx-rule-strong) !important;
+}
+html[data-app] .recite-panel .btn:hover:not(:disabled), html[data-app] :is(.recite-ctl-btn, .recite-show-btn, .recite-options-btn, .recite-done, .recite-x, .recite-kind-btn, .recite-opt, .recite-menu-btn):hover:not(:disabled){
+  background:var(--cx-acc) !important; color:var(--cx-on-acc) !important; border-color:var(--cx-acc) !important;
+}
+html[data-app] .recite-done{border-color:var(--cx-acc) !important; font-weight:400}
+html[data-app] :is(.recite-panel .btn, .recite-kind-btn, .recite-opt, .recite-options-item):disabled{opacity:1; color:var(--cx-muted)}
+html[data-app] .recite-overlay.is-phone :is(.recite-desc summary, .recite-x){width:44px; height:44px; min-width:44px}
+html[data-app] .recite-overlay.is-phone :is(.recite-ctl-btn, .recite-split .recite-show-btn, .recite-split .recite-options-btn, .recite-top > .recite-done){min-height:44px}
+html[data-app] .recite-desc summary{background:transparent; border:1px solid var(--cx-acc) !important}
+html[data-app] .recite-desc summary::before{font-family:var(--text) !important; font-weight:400; color:var(--cx-acc)}
+html[data-app] .recite-desc-body{background:var(--cx-verso); border:1px solid var(--cx-rule-strong) !important}
+html[data-app] :is(.recite-menu-head, .recite-full-h, .recite-deck-h, .recite-opt-section, .recite-kind-note){color:var(--cx-acc); font-style:italic}
+html[data-app] .recite-options-item:hover:not(:disabled){background:var(--hover)}
+html[data-app] .recite-confirm{background:color-mix(in srgb, var(--cx-bg) 72%, transparent)}
+html[data-app] body.dark .recite-confirm{background:color-mix(in srgb, var(--cx-bg) 80%, transparent)}
+html[data-app] .recite-confirm-box{background:var(--cx-verso); color:var(--cx-ink); border:1px solid var(--cx-rule-strong) !important}
+html[data-app] .recite-confirm-btns button{min-height:48px; font-family:var(--text); color:var(--cx-ink); background:transparent; border:1px solid var(--cx-acc) !important; cursor:pointer}
+html[data-app] .recite-confirm-btns button:hover{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+html[data-app] :is(.nav-ask, .tab-lock){background:color-mix(in srgb, var(--cx-bg) 88%, transparent)}
+html[data-app] :is(.nav-ask-card, .tab-lock-card){background:var(--cx-verso); color:var(--cx-ink); border:1px solid var(--cx-rule-strong) !important; font-family:var(--text)}
+html[data-app] :is(.nav-ask-btn, .tab-lock-btn){min-height:48px; font-family:var(--text); color:var(--cx-ink); background:transparent; border:1px solid var(--cx-acc) !important}
+html[data-app] :is(.nav-ask-btn, .tab-lock-btn):hover, html[data-app] :is(.nav-ask-btn, .tab-lock-btn):focus-visible{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+html[data-app] .studium-bg{background:color-mix(in srgb, var(--cx-bg) 80%, transparent) !important}
+html[data-app] .choice-btn{min-height:48px; border:1px solid var(--cx-rule-strong) !important}
+html[data-app] .choice-label{color:var(--cx-acc); font-style:italic; font-family:var(--text)}
+/* the font menu's selects (course-controls.js) and the print-materials screen keep 18px as their floor */
+html[data-app] select{border-radius:0 !important; min-height:44px; font-size:max(18px, 1em); background-color:transparent; color:var(--cx-ink); border:1px solid var(--cx-rule-strong)}
+html[data-app] #pm-root #pm-controls, html[data-app] #pm-root #pm-controls *{font-size:max(18px, 1em)}
+
+/* ---------- 9. Phones and narrow windows ---------- */
+@media (max-width:860px){
+  html[data-app]{font-size:19px}
+  html[data-app] body{font-size:calc(19px * var(--fk, 1)); --cx-top-h:62px}
+  html[data-app] .cx-top{padding:.4rem 1.1rem; font-size:19px}
+  html[data-app] .cx-top .cx-app{display:none}
+  html[data-app] .cx-verso{position:static; top:auto; height:auto}
+  html[data-app] .cx-verso img{max-height:56vh}
+  html[data-app] .cx-home-recto{padding:2rem 1.1rem 2.4rem}
+  html[data-app] .recite-callout{padding:.7rem 3rem .7rem 1.1rem}
+  /* working screens: one column, the title in a short band, then the problem straight away */
+  html[data-app] .screen.cx-work.active{grid-template-columns:minmax(0,1fr)}
+  html[data-app] .cx-exside{flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.4rem 1rem; padding:.9rem 1.1rem 1rem; overflow:visible}
+  html[data-app] .cx-exside .back-btn{order:0}
+  html[data-app] .cx-exside .badge{order:1}
+  html[data-app] .cx-exside .quiz-title{order:2; font-size:1.6rem; margin:.1rem 0 0}
+  html[data-app] .cx-ex-desc{display:none}
+  html[data-app] .cx-exside .progress-wrap{order:3; max-width:none; margin:.2rem 0 0}
+  html[data-app] .cx-exside .mode-mini{order:4; margin:0}
+  html[data-app] .cx-problem{min-height:0; justify-content:flex-start; padding:1.4rem 1.1rem 2.4rem; max-width:none}
+  html[data-app] .syllogism{font-size:1.35rem}
+  html[data-app] :is(#scr-credits, #scr-done, #scr-progress).active{padding:1.8rem 1.1rem 3rem}
+  html[data-app] .lp-lvl .lp-lock{padding-left:0}
+}
+@media (min-width:641px){
+  html[data-app] .cx-ctl #pm-btn{display:none}
+}
+@media (max-width:640px){
+  /* the phone menu opens under the bar */
+  html[data-app] .pm-menu:not([hidden]){top:calc(var(--cx-top-h) + 4px); right:8px}
+  html[data-app] .cx-ctl #pm-btn{display:inline-flex}
+  html[data-app] body.dark .cx-ctl #pm-btn{background:transparent !important; color:var(--cx-ink) !important}
+  html[data-app] body.dark .cx-ctl #pm-btn:hover, html[data-app] body.dark .cx-ctl #pm-btn[aria-expanded="true"]{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+  html[data-app] .cx-ctl #top-right-controls{display:none}
+  html[data-app] body.play-bar .cx-ctl #top-right-controls{display:flex}
+  html[data-app] .cx-ctl{gap:.45rem}
+}
+
+/* ---------- 10. Print stays black on white ---------- */
+@media print{
+  html[data-app], html[data-app] body{background:#fff !important; color:#000 !important}
+  html[data-app] .cx-top, html[data-app] .cx-verso, html[data-app] .recite-callout{display:none !important}
+  html[data-app] .screen.cx-work.active, html[data-app] .cx-spread{display:block !important}
+  html[data-app] .cx-problem, html[data-app] .cx-recto{min-height:0 !important; padding:0 !important; max-width:none !important}
+}

@@ -1,0 +1,132 @@
+/* The Codex (Dec 2026) for the two instructors' pages, the Quiz Maker (teacher-quiz.html) and the Progress Report
+   (progress-report.html). Loaded after each page's own styles. codex.css holds the tokens, fonts and header bar; this file
+   maps the pages' own variables onto those tokens. Light and dark follow the course's Dark Mode setting (arsDark). */
+
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/normal.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(codex-fonts/bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Display";src:url(codex-fonts/display.woff2) format("woff2");font-display:swap}
+
+html[data-app] body, html[data-app] body.dark{
+  --paper:var(--cx-bg); --paper2:var(--cx-bg); --card:var(--cx-bg);
+  --ink:var(--cx-ink); --ink-soft:var(--cx-muted);
+  --line:var(--cx-rule-strong); --frame:var(--cx-rule-strong);
+  --wine:var(--cx-bad); --sage:var(--cx-ok); --good:var(--cx-ok); --bad:var(--cx-bad);
+  --accent:var(--cx-acc); --orn:var(--cx-acc); --gold:var(--cx-acc); --gold-soft:var(--cx-rule-strong);
+  --hover:color-mix(in srgb, var(--cx-acc) 12%, var(--cx-bg));
+  --panel:var(--cx-verso); --panel2:var(--cx-bg); --track:var(--cx-rule-strong);
+  --sel-text:var(--cx-on-acc); --glow:var(--cx-bg); --shadow:none;
+  --display:"Caslon Display", Caslon, Georgia, serif; --text:Caslon, Georgia, serif;
+}
+html[data-app]{font-size:21px; background:var(--cx-bg)}
+html[data-app] body{background:var(--cx-bg) !important; color:var(--cx-ink); font-size:21px; line-height:1.6; -webkit-font-smoothing:antialiased}
+html[data-app] body :not(#paper, #paper *){border-radius:0 !important; box-shadow:none !important}
+html[data-app] :focus-visible{outline:3px solid var(--cx-acc) !important; outline-offset:3px !important}
+html[data-app] :is(.ornament, .orn, .rule, .part-ornament, .part-fleuron){display:none !important}
+
+/* the header bar */
+html[data-app] .cx-top{position:sticky; top:0; z-index:55; font-size:21px; padding:.45rem 1.6rem}
+html[data-app] .cx-top a.cx-app{text-decoration:none}
+html[data-app] .cx-top a.cx-app:hover{text-decoration:underline}
+html[data-app] .cx-ctl{display:flex; align-items:center; gap:.6rem; margin-left:auto}
+html[data-app] .cx-ctl #dark-toggle{
+  position:static; width:48px; height:48px; min-width:48px; padding:0; display:inline-flex; align-items:center; justify-content:center;
+  background:transparent; color:var(--cx-ink); border:1px solid var(--cx-rule-strong); cursor:pointer; font-size:21px; transform:none;
+}
+html[data-app] .cx-ctl #dark-toggle:hover{background:var(--cx-acc); color:var(--cx-on-acc); border-color:var(--cx-acc); transform:none}
+/* the Studium menu (its own styles come from studiuminstitute.org) sits in the bar with the other controls */
+html[data-app] .cx-ctl .dashboard-menu{position:relative !important; top:auto !important; right:auto !important; left:auto !important; margin:0}
+html[data-app] .cx-ctl .dashboard-menu > summary{
+  min-width:48px; min-height:48px; display:flex; align-items:center; justify-content:center;
+  background:transparent !important; color:var(--cx-ink) !important; border:1px solid var(--cx-rule-strong) !important; font-family:var(--cx-serif); font-size:28px;
+}
+html[data-app] .cx-ctl .dashboard-menu > summary:hover, html[data-app] .cx-ctl .dashboard-menu[open] > summary{background:var(--cx-acc) !important; color:var(--cx-on-acc) !important}
+html[data-app] .dashboard-menu-panel{background:var(--cx-verso) !important; color:var(--cx-ink) !important; border:1px solid var(--cx-rule-strong) !important; font-family:var(--cx-serif) !important; font-size:max(18px, .9rem)}
+
+/* the page: one column of reading width, left-aligned */
+html[data-app] :is(#maker, .wrap){max-width:46rem; margin:0 auto; padding:2.6rem 1.6rem 4rem; text-align:left}
+html[data-app] header{text-align:left; margin:0 0 1.6rem}
+html[data-app] header h1{font:400 clamp(2.6rem, 5vw, 4rem)/1.04 var(--display); color:var(--cx-ink); letter-spacing:0; text-align:left}
+html[data-app] :is(.sub, .subtitle){font-style:italic; font-size:1.25rem; color:var(--cx-acc); margin:.6rem 0 0; text-align:left}
+html[data-app] .backlink{display:inline-flex; align-items:center; min-height:48px; padding:.2rem 1.2rem; margin:0 0 1.6rem; color:var(--cx-ink); text-decoration:none; border:1px solid var(--cx-rule-strong); font-size:max(18px, .95rem)}
+html[data-app] .backlink:hover{background:var(--cx-acc); color:var(--cx-on-acc); border-color:var(--cx-acc)}
+
+/* sections as ruled blocks, labels in italic accent */
+html[data-app] .card{background:transparent; border:0 !important; border-top:1px solid var(--cx-rule) !important; padding:1.2rem 0; margin:0; max-width:none}
+html[data-app] :is(.card h2, .section-label, .group-label, .bd th, .setrow .id, .chip){
+  font-family:var(--text); font-weight:400; font-style:italic; font-variant:normal; letter-spacing:0; text-transform:none; color:var(--cx-acc); font-size:1rem;
+}
+html[data-app] .section-label{text-align:left; margin:1.6rem 0 .6rem}
+html[data-app] .part-divider{text-align:left; margin:3rem 0 1rem}
+html[data-app] :is(.part-heading, .part-head){font:400 1.9rem/1.15 var(--display); letter-spacing:0; text-transform:none; text-align:left; color:var(--cx-ink); margin:.2rem 0 .4rem}
+html[data-app] :is(.part-sub, .part-note){text-align:left; margin:.3rem 0 0; max-width:none; color:var(--cx-muted)}
+html[data-app] details:is(.help, .primer){max-width:none; margin:0 0 1rem; background:transparent; border:0 !important; border-top:1px solid var(--cx-rule) !important; border-bottom:1px solid var(--cx-rule) !important; padding:0}
+html[data-app] details:is(.help, .primer) summary{min-height:48px; display:flex; align-items:center; gap:.6rem; font-family:var(--text); font-weight:400; font-style:italic; letter-spacing:0; color:var(--cx-acc); font-size:1rem}
+html[data-app] details.primer summary::before{color:var(--cx-acc)}
+html[data-app] details:is(.help, .primer) p{color:var(--cx-ink); font-size:1rem}
+html[data-app] details.primer .primer-link{color:var(--cx-ink); font-weight:400}
+html[data-app] .field label{color:var(--cx-muted); font-size:max(18px, .9rem)}
+html[data-app] :is(input[type=text], input[type=number], select){min-height:48px; font-size:1rem; color:var(--cx-ink); background-color:transparent; border:1px solid var(--cx-rule-strong) !important}
+html[data-app] ::placeholder{color:var(--cx-muted); opacity:1}
+html[data-app] .setlist{background:transparent; border:1px solid var(--cx-rule-strong) !important; padding:0 .6rem}
+html[data-app] .setrow{border-bottom:1px solid var(--cx-rule); min-height:48px; padding:.5rem .2rem}
+html[data-app] .setrow input{accent-color:var(--cx-acc); width:22px; height:22px}
+html[data-app] .setrow .nm .meta, html[data-app] .row .ti .meta{color:var(--cx-muted); font-size:max(18px, .86rem)}
+
+/* buttons: square, a thin accent line, filled when hovered or chosen; quiet ones take the stronger rule */
+html[data-app] :is(.primary, .load-btn, .grade-btn, .mbtn, .minibtns button, .toggle){
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:48px; padding:.2rem 1.3rem;
+  font-family:var(--text); font-size:1rem; font-weight:400; letter-spacing:0; text-transform:none;
+  color:var(--cx-ink); background:transparent; border:1px solid var(--cx-acc) !important; cursor:pointer; filter:none; transform:none;
+}
+html[data-app] :is(.mbtn, .minibtns button, .toggle){border-color:var(--cx-rule-strong) !important}
+html[data-app] :is(.primary, .load-btn, .grade-btn, .mbtn, .minibtns button, .toggle):hover:not(:disabled),
+html[data-app] .toggle.on, html[data-app] .load-btn.hover{background:var(--cx-acc); color:var(--cx-on-acc); border-color:var(--cx-acc) !important; transform:none; filter:none}
+html[data-app] :is(.primary, .grade-btn):disabled{opacity:1; color:var(--cx-muted); border-color:var(--cx-rule-strong) !important; background:transparent}
+html[data-app] .grade-btn{margin:1.2rem 0}
+html[data-app] .load-row{text-align:left}
+html[data-app] :is(.load-hint, .load-note){text-align:left; margin-left:0; max-width:none}
+html[data-app] .load-hint{color:var(--cx-muted)}
+html[data-app] .makebar{background:var(--cx-bg); border-top:1px solid var(--cx-rule)}
+html[data-app] .status{background:transparent; border:1px solid var(--cx-rule-strong) !important; color:var(--cx-muted)}
+html[data-app] .status.ok{border-color:var(--cx-ok) !important; color:var(--cx-ok)}
+html[data-app] .status.err{border-color:var(--cx-bad) !important; color:var(--cx-bad)}
+
+/* the report */
+html[data-app] :is(.student-name, .student-sub){text-align:left}
+html[data-app] .stat{background:transparent; border:0 !important; border-top:1px solid var(--cx-rule) !important; text-align:left; padding:.6rem 0}
+html[data-app] .stat .lab{color:var(--cx-muted)}
+html[data-app] .row{background:transparent; border:0 !important; border-bottom:1px solid var(--cx-rule) !important; margin:0; padding:.6rem 0}
+html[data-app] .row .rn{color:var(--cx-acc); text-align:right}
+html[data-app] .chip{border:1px solid var(--cx-rule-strong) !important; padding:.1rem .6rem; font-size:max(18px, .86rem)}
+html[data-app] .chip.mastered{color:var(--cx-ok); border-color:var(--cx-ok) !important}
+html[data-app] .chip.lapsed{color:var(--cx-bad); border-color:var(--cx-bad) !important}
+html[data-app] :is(.chip.passed, .chip.learning, .chip.locked, .chip.untouched){color:var(--cx-muted)}
+html[data-app] .agenda{border-bottom:1px solid var(--cx-rule)}
+html[data-app] .caution{max-width:none; margin:2rem 0 .6rem; background:transparent; border:0 !important; border-top:1px solid var(--cx-rule) !important; border-left:3px solid var(--cx-bad) !important; padding:1rem 1.2rem}
+html[data-app] .grade-face{text-align:left}
+html[data-app] .grade-letter{color:var(--cx-acc); letter-spacing:0}
+html[data-app] .bd :is(th, td){border-bottom:1px solid var(--cx-rule)}
+html[data-app] .bar{height:3px; background:var(--cx-rule-strong)}
+html[data-app] .bar > i{background:var(--cx-acc)}
+html[data-app] .note{color:var(--cx-muted)}
+
+/* the quiz sheet is shown on screen at print size; it is enlarged so its smallest type is at least 18px there */
+@media screen{
+  html[data-app] #paper.show{zoom:1.65; max-width:calc(46rem / 1.65); margin:1rem auto 0}
+}
+@media (max-width:860px){
+  html[data-app]{font-size:19px}
+  html[data-app] body{font-size:19px}
+  html[data-app] .cx-top{padding:.4rem 1.1rem; font-size:19px}
+  html[data-app] .cx-top .cx-app{display:none}
+  html[data-app] :is(#maker, .wrap){padding:1.8rem 1.1rem 3rem}
+}
+@media print{
+  html[data-app], html[data-app] body{background:#fff !important; color:#000 !important}
+  html[data-app] .cx-top{display:none !important}
+  html[data-app] #paper.show{zoom:1; max-width:none; margin:0}
+}
+html[data-app] .setlist :is(.part-heading, .part-head){font-size:1.2rem; margin:1rem 0 .3rem}
+html[data-app] .setlist .part-divider{margin:1.2rem 0 .4rem}
+html[data-app] header.cx-top{margin:0; text-align:left}
