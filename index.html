@@ -2,6 +2,19 @@
 <html lang="en" data-app="logica" data-mode="light">
 <head>
 <script>
+/* A link to a page other than the main page (a study, an exercise) keeps every screen hidden until the app has drawn the
+   right one, so the main page does not flash first (T, Dec 13). NAV.start lifts it; load is a fallback. */
+try{
+  var bootH = location.hash;
+  if (bootH && bootH !== '#' && bootH !== '#home'){
+    document.documentElement.classList.add('boot-route');
+    addEventListener('load', function(){ setTimeout(function(){ document.documentElement.classList.remove('boot-route'); }, 0); });
+  }
+}catch(e){}
+</script>
+<style>html.boot-route .screen{display:none !important}</style>
+
+<script>
 window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
   ['welcome','explore'].some(key => new URLSearchParams(location.search).get(key) === '1');
 </script>
@@ -8295,7 +8308,7 @@ if(typeof document!=='undefined'){
   }
   if(NAV){
     NAV.init({render: navRender, fromHash: navFromHash});
-    const go = ()=>{ navStarting = true; try{ NAV.start(); } finally { navStarting = false; } };
+    const go = ()=>{ navStarting = true; try{ NAV.start(); } finally { navStarting = false; document.documentElement.classList.remove('boot-route'); } };
     if(document.readyState==='loading') window.addEventListener('DOMContentLoaded', go); else setTimeout(go, 0);
   }
 
