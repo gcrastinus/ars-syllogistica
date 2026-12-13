@@ -483,7 +483,9 @@ html[data-app] #pm-root #pm-controls, html[data-app] #pm-root #pm-controls *{fon
    page frame, no split; the title large and centered on the first page, then a running head at the top left with the
    page number at the top right. */
 html[data-app] .cx-home .cx-home-recto{padding-bottom:3rem}
-html[data-app] .cx-home-rest{max-width:54rem; margin:0 auto; padding:0 2.6rem 3.4rem; text-align:left}
+/* Round 4 (Timothy, 13 Dec 2026: "just a center column"): the column keeps the measure of the pre-Codex page, 44rem of
+   text, as the study's page frame. */
+html[data-app] .cx-home-rest{max-width:calc(44rem + 5.2rem); margin:0 auto; padding:0 2.6rem 3.4rem; text-align:left}
 html[data-app] .cx-home-rest > #method-title{margin-top:3.4rem}
 
 html[data-app] #scr-orient.screen.cx-work.active{
