@@ -2147,7 +2147,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=codex-2">
+<link rel="stylesheet" href="codex-logica.css?v=codex-3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2440,7 +2440,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
   </div>
 
   <!-- ============ LEVEL PICKER (directed course of study) ============ -->
-  <div class="screen cx-work" id="scr-levelpick">
+  <div class="screen cx-work is-first-page" id="scr-levelpick">
     <div class="cx-verso cx-exside">
     <div class="quiz-top">
       <button class="back-btn" id="lp-back">⟵ Return</button>
@@ -2513,7 +2513,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
   </div>
 
   <!-- ============ STUDY: DIAGRAM WORKSHOP ============ -->
-  <div class="screen cx-work" id="scr-lab1">
+  <div class="screen cx-work is-first-page" id="scr-lab1">
     <div class="cx-verso cx-exside">
     <div class="quiz-top">
       <button class="back-btn" id="lab1-back">⟵ Return</button>
@@ -2596,7 +2596,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
   </div>
 
   <!-- ============ STUDY: SQUARE OF OPPOSITION ============ -->
-  <div class="screen cx-work" id="scr-lab2">
+  <div class="screen cx-work is-first-page" id="scr-lab2">
     <div class="cx-verso cx-exside">
     <div class="quiz-top">
       <button class="back-btn" id="lab2-back">⟵ Return</button>
@@ -5451,6 +5451,7 @@ if(typeof document!=='undefined'){
     state.q = genQ(); state.locked = false;
     state.pendingComplete = false;
     $('btn-next').textContent = 'Next Question ⟶';
+    $('scr-quiz').classList.toggle('is-first-page', state.answered===0);   /* The Codex: the set's title stands large over its first question only */
     updateProgress();
     $('q-instr').textContent = state.q.kind==='venn3'
       ? (state.q.sub==='pair' ? 'Diagram what the two premises together assert.'

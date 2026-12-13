@@ -533,3 +533,75 @@ html[data-app] #scr-orient.is-first-page .cx-recto.cx-problem{margin-top:2rem}
   html[data-app] #scr-orient.screen.cx-work.active{max-width:none !important; padding:0 !important}
   html[data-app] #scr-orient .orient-prog{position:static !important}
 }
+
+/* ---------- 12. The Codex, round 3 (Timothy, 13 Dec 2026): the exercises read as one page, like the decks ----------
+   The exercises (and Today's Review, which shares their screen), the level picker and the two study labs: one centered
+   page frame, no split and no tinted half. The controls (Return, the level, Letters and English) stand in a quiet row
+   above the page. On an exercise's first question the set's title stands large and centered with its description under
+   it and the score at the top right; on every later question the title becomes a small capital running head at the top
+   left, over a thin rule, with the score on the same line at the right. The progress bar is hidden (JS still fills it).
+   The level picker and the labs have no pages, so they keep the first-page form. JS only toggles is-first-page on
+   #scr-quiz; the other three carry it in the markup. */
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).screen.cx-work.active{
+  display:block; position:relative; max-width:44rem; margin:0 auto; padding:1.4rem 2.2rem 4rem;
+}
+/* the labs draw the square and the three-circle diagrams with their buttons in a row, so their page is a little wider */
+html[data-app] :is(#scr-lab1, #scr-lab2).screen.cx-work.active{max-width:50rem}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside{
+  position:static; top:auto; height:auto; overflow:visible; background:transparent; padding:0;
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.4rem 1rem;
+}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside .back-btn{order:0}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside .badge{order:1}
+html[data-app] #scr-quiz .cx-exside .mode-mini{order:2; margin:0 0 0 auto}
+/* a line break after the controls row, and the thin rule under the running head */
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside::before{content:""; order:3; flex:0 0 100%; height:0}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside::after{
+  content:""; order:6; flex:0 0 100%; height:0; border-top:1px solid var(--cx-rule);
+}
+/* later questions: the title as a running head, in small letter-spaced capitals */
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside .quiz-title{
+  order:4; flex:1 1 0; min-width:0; width:auto; align-self:flex-start; margin:.8rem 0 0; padding:0 0 .2rem;
+  font:400 max(18px, .86rem)/1.4 var(--text); text-transform:uppercase; letter-spacing:.1em; text-align:left;
+  color:var(--cx-muted);
+}
+/* the score, at the top right of the page, on the running head's line; only the bar and its word are hidden */
+html[data-app] #scr-quiz .cx-exside .progress-wrap{
+  order:5; flex:0 0 auto; width:auto; max-width:none; align-self:flex-start; margin:.8rem 0 0; padding:0 0 .2rem;
+}
+html[data-app] #scr-quiz .progress-wrap :is(.progress-track, .progress-label > span:first-child){display:none}
+html[data-app] #scr-quiz .cx-exside .progress-label{
+  display:block; margin:0; white-space:nowrap; text-align:right; color:var(--cx-muted);
+  font:400 max(18px, .86rem)/1.4 var(--text); font-style:normal; font-variant:normal; letter-spacing:.06em;
+}
+html[data-app] #scr-quiz:not(.is-first-page) .cx-ex-desc{display:none}
+/* the first page: the title large and centered at the head of the page, the description under it */
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-page .cx-exside::after{display:none}
+html[data-app] #scr-quiz.is-first-page .cx-exside .progress-wrap{order:4; margin-left:auto; padding:0}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-page .cx-exside .quiz-title{
+  order:5; flex:0 0 100%; width:100%; margin:0; padding:2.4rem 0 0; text-align:center; text-transform:none; letter-spacing:0;
+  font:400 clamp(2rem, 1.4rem + 1.6vw, 2.6rem)/1.15 var(--display); color:var(--cx-ink);
+}
+html[data-app] #scr-quiz.is-first-page .cx-exside .quiz-title{padding-top:.8rem}
+html[data-app] #scr-quiz.is-first-page .cx-ex-desc:not(:empty){
+  display:block; order:7; flex:0 0 100%; max-width:none; margin:1.2rem 0 0; text-align:left; font-size:1rem; line-height:1.6;
+}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-recto.cx-problem{
+  display:block; min-height:0; max-width:none; padding:0; margin:1.6rem 0 0;
+}
+html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-page .cx-recto.cx-problem{margin-top:2rem}
+
+@media (max-width:860px){
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).screen.cx-work.active{max-width:none; padding:1rem 1.1rem 3rem}
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-exside .quiz-title{font-size:18px; letter-spacing:.06em}
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-page .cx-exside .quiz-title{
+    padding-top:2rem; font-size:clamp(1.6rem, 1.2rem + 2vw, 2rem); letter-spacing:0;
+  }
+  html[data-app] #scr-quiz.is-first-page .cx-exside .quiz-title{padding-top:.6rem}
+  html[data-app] #scr-quiz .cx-exside .progress-label{font-size:18px; letter-spacing:.03em}
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2) .cx-recto.cx-problem{margin-top:1.2rem}
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).is-first-page .cx-recto.cx-problem{margin-top:1.6rem}
+}
+@media print{
+  html[data-app] :is(#scr-quiz, #scr-levelpick, #scr-lab1, #scr-lab2).screen.cx-work.active{max-width:none !important; padding:0 !important}
+}
