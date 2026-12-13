@@ -876,3 +876,5 @@ html[data-app] #scr-quiz .feedback .venn-cap{max-width:none; text-align:left; fo
   html[data-app] #scr-quiz .cx-qnum{display:none}
   html[data-app] #scr-quiz .cx-qbody{padding-left:0}
 }
+/* Home title page: thin line between the subtitle and the text, as in Grammatica and Rhetorica (T, Dec 13) */
+html[data-app] #scr-home .cx-home-recto header .rule{display:block !important; width:auto; max-width:none; height:0; margin:0 0 1.6rem; border:0; border-top:1px solid var(--cx-rule); background:none}
