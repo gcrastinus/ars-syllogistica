@@ -934,3 +934,15 @@ html[data-app] .study-bar .sb-x:hover, html[data-app] .study-bar .sb-x:focus-vis
   html[data-app] .study-bar .sb-sub{display:none}
 }
 @media print{ html[data-app] .study-bar{display:none !important} }
+
+/* Method deck, card 1 (T, Dec 14): the opening is drawn from the Studium home page. The four steps sit on a hanging indent,
+   each label in the accent colour with its description aligned beside it, as on the home page. The lead line and the list
+   begin below the decorated initial, so the list never wraps around it. */
+html body .method-lead{clear:both}
+html body ul.method-steps{clear:both; list-style:none; margin:.3em 0 1.5em; padding:0 0 0 1.1em; display:grid;
+  grid-template-columns:max-content minmax(0,1fr); column-gap:.9em; row-gap:.5em}
+html body ul.method-steps li{display:grid; grid-template-columns:subgrid; grid-column:1 / -1; align-items:baseline; margin:0; padding:0; list-style:none}
+html body ul.method-steps li::before{content:none; display:none}
+@supports not (grid-template-columns:subgrid){ html body ul.method-steps li{display:contents} }
+html body ul.method-steps .step-label{font-style:italic; color:var(--cx-acc)}
+@media (max-width:500px){ html body ul.method-steps{padding-left:0; column-gap:.7em} }
