@@ -1935,7 +1935,7 @@ function modalSenseNote(){
 const MODAL_GLOSS = {
   sense: 'In the <em>composite sense</em> the mode governs the whole proposition <em>composed</em> of its parts, taken together at once, and asks whether that whole is possible or necessary. &ensp;·&ensp; In the <em>divided sense</em> the mode’s scope is narrowed to the subject alone, and asks whether the thing itself has the power (or necessity), even if not while it is as it now is.',
   equip: '<em>Equipollent</em> means equal in force: the same meaning and truth-value, and the same corner of the square (though the words differ). &ensp;·&ensp; The <em>laws</em> are these: “impossible” = “necessary not” · a NOT <em>before</em> the mode changes the corner (“not possible” = “impossible”; “not necessary” = only “possible not”) · a NOT <em>after</em> the mode negates the content alone.',
-  msq: 'On <em>the modal square</em>, necessary and impossible are contraries, never both true &ensp;·&ensp; possible and possible-not are subcontraries, never both false &ensp;·&ensp; necessary↔possible-not and impossible↔possible are contradictories &ensp;·&ensp; truth descends: necessary ⇒ possible'
+  msq: 'On <em>the modal square</em>, necessary and impossible are contraries, never both true &ensp;·&ensp; possible and possible-not are subcontraries, never both false &ensp;·&ensp; necessary↔︎possible-not and impossible↔︎possible are contradictories &ensp;·&ensp; truth descends: necessary ⇒ possible'
 };
 /* the modal syllogism. Aristotle (Prior Analytics I.9): in the first figure a
    necessary major with an assertoric minor gives a necessary conclusion, and an
