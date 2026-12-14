@@ -18,6 +18,23 @@ try{
 window.studiumCatalogueVisit = !location.pathname.startsWith('/practice/') &&
   ['welcome','explore'].some(key => new URLSearchParams(location.search).get(key) === '1');
 </script>
+<script>
+/* Opened from the Studium dashboard, the course sends this browser's Logica progress to the learner's account, so
+   work done here before enrolling is carried over (T, Dec 14: "Carry it over"). */
+(function () {
+  var opener = window.opener;
+  if (!opener || opener.closed) return;
+  var launch = new URLSearchParams(location.search);
+  var courseID = launch.get("course");
+  if (launch.get("from") !== "studium-portal" || !["logica"].includes(courseID)) return;
+  var portal = launch.get("portal");
+  if (!["https://studiuminstitute.org", "https://portal-preview.studiuminstitute.org"].includes(portal)) return;
+  if (document.referrer && new URL(document.referrer).origin !== portal) return;
+  import(portal + "/portal/companion-bridge.js").then(function (bridge) {
+    bridge.startCompanionBridge({ courseID: courseID, opener: opener });
+  }).catch(function () { /* The course can still be studied offline. */ });
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ars Logica — Learning the Art of Logic</title>
