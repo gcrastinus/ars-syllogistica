@@ -278,19 +278,16 @@ const SETS = [
   {id:18, title:'The Matter and the Form'},
   {id:19, title:'The Enthymeme'},
   {id:20, title:'Dialectic'},
-  {id:21, title:'The Fallacies'}
-];
-/* The Advanced Studies exercises are optional: they are listed below the
-   ladder but count toward no part of the grade, so grades already given stay
-   as they were. */
-const ADV_SETS = [
+  {id:21, title:'The Fallacies'},
+  /* Part Two, Logic as a Science (Timothy, 14 Dec 2026): these five sets count
+     in the grade with the rest, as they do in the course and in the year class. */
   {id:22, title:'Supposition'},
   {id:23, title:'Compound and Exponible Propositions'},
   {id:24, title:'Figures, Moods, and Reduction'},
   {id:25, title:'Compound Arguments'},
   {id:26, title:'Demonstration'}
 ];
-const TITLE = {}; SETS.concat(ADV_SETS).forEach(s=>TITLE[s.id]=s.title);
+const TITLE = {}; SETS.forEach(s=>TITLE[s.id]=s.title);
 const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI'};
 /* The groups, in the order the app itself lists them on the home page. The four
    final sections all open together, once the whole Third Act has been passed. */
@@ -303,8 +300,14 @@ const GROUPS = [
   ['Rhetorica · The Art of Persuasion', [19]],
   ['Sophistica · The Detection of Fallacy', [21]]
 ];
+/* Part Two, in the order of the app's home page */
+const GROUPS2 = [
+  ['Logic as a Science · The First Act', [22]],
+  ['Logic as a Science · The Second Act', [23]],
+  ['Logic as a Science · The Third Act', [24,25,26]]
+];
 const INTERVALS = {1:1,2:3,3:7,4:16,5:35};
-const WINDOW_DAYS = 112;            /* the three-month (16-week) horizon */
+const WINDOW_DAYS = 210;            /* the 30-week horizon of the year course, Parts One and Two (was 112 days, Part One only) */
 
 /* ---------- date helpers (local calendar, YYYY-MM-DD lexicographic) ---------- */
 function pd(s){ const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
@@ -385,15 +388,14 @@ function readFile(f){
 }
 
 /* ================================================================
-   ANALYSIS  — everything time-bound is measured inside the first
-   16 weeks of use; later repetition steps are ignored, as a three-
-   month course intends.
+   ANALYSIS: everything time-bound is measured inside the first
+   30 weeks of use (the year course, Parts One and Two); later
+   repetition steps are ignored.
    ================================================================ */
 function analyze(prog){
   const sets=prog.sets||{};
   /* window = first activity date … +111 days */
   let all=[];
-  /* only the graded exercises start the window; the optional Advanced sets do not */
   SETS.forEach(S=>{ const r=sets[String(S.id)]; ((r && r.history)||[]).forEach(h=>{ if(h && h.date) all.push(h.date); }); });
   all.sort();
   const graded = all.length>0;
@@ -433,7 +435,7 @@ function analyze(prog){
     let m=0, statusKey, statusText;
     if(!seen && !mastered && !passed){ m=0; statusKey='untouched'; statusText='Not attempted'; }
     else if(mastered && !lapsed){
-      const b=Math.min(box||1,4);              /* ignore the last (35-day) ladder step: beyond 16 wks */
+      const b=Math.min(box||1,4);              /* ignore the last (35-day) ladder step */
       m = 0.90 + (b-1)/3*0.10;                  /* Level V mastery: 0.90 (box 1) .. 1.00 (box 4) */
       statusKey='mastered'; statusText='Mastered'+(box>1?(' · box '+box):'');
     }
@@ -471,8 +473,8 @@ function analyze(prog){
      mastering ALL exercises at Level V; effort/consistency/accuracy add only a little) */
   const nSets        = SETS.length;                                     /* full mastery = all exercises at Level V */
   const masteryPts   = clamp(masterySum/nSets, 0, 1) * 65;              /* the grade is chiefly this */
-  const effortPts    = clamp(winAnsTotal/330, 0, 1) * 15;               /* repetition / volume; scaled with the 21 exercises */
-  const freqPts      = (0.5*clamp(winDays.size/28,0,1) + 0.5*clamp(winWeeks.size/13,0,1)) * 10; /* spaced, faithful testing */
+  const effortPts    = clamp(winAnsTotal/410, 0, 1) * 15;               /* repetition / volume; scaled with the 26 exercises (330 for 21) */
+  const freqPts      = (0.5*clamp(winDays.size/52,0,1) + 0.5*clamp(winWeeks.size/24,0,1)) * 10; /* spaced, faithful testing; scaled with the 30 weeks (28 days, 13 weeks for 16) */
   const wacc         = wPossW ? wCorrW/wPossW : 0;                       /* difficulty-weighted accuracy */
   const accPts       = clamp((wacc-0.35)/0.55, 0, 1) * 10;
 
@@ -484,13 +486,7 @@ function analyze(prog){
   const lapsedN   = per.filter(p=>p.lapsed).length;
   const progressN = per.filter(p=>p.seen>0 && !p.mastered && !p.passed).length;
 
-  const adv = ADV_SETS.map(S=>{
-    const rec = sets[String(S.id)] || null;
-    return {id:S.id, title:S.title, seen:(rec && rec.seen) || 0,
-            mastered:!!(rec && rec.masteredOn), passed:!!(rec && rec.passedOn)};
-  });
   return {
-    adv,
     graded, firstDate, lastDate, winStart, winEnd,
     per, attempted, masteredN, passedN, lapsedN, progressN,
     lifeSeen, lifeCorrect, lifeAcc: lifeSeen? lifeCorrect/lifeSeen : 0,
@@ -550,8 +546,7 @@ function renderReport(A){
 
   /* per-exercise ladder */
   h += `<p class="part">part one</p><h2 class="part-heading part-head">Logic as an Art</h2>`;
-  h += `<div class="card"><h2>The Ladder of Exercises</h2>`;
-  GROUPS.forEach(g=>{
+  const ladder = groups => { groups.forEach(g=>{
     h += `<div class="group-label">${g[0]}</div>`;
     g[1].forEach(id=>{
       const p = A.per.find(x=>x.id===id);
@@ -571,24 +566,20 @@ function renderReport(A){
         <div class="ti">${p.title}${meta}</div>
         <div><span class="chip ${p.statusKey}">${p.statusText}</span></div></div>`;
     });
-  });
+  }); };
+  h += `<div class="card"><h2>The Ladder of Exercises</h2>`;
+  ladder(GROUPS);
   h += `</div>`;
 
-  /* the optional Advanced Studies exercises: listed, not graded */
-  if(A.adv.some(p=>p.seen || p.passed || p.mastered)){
-    h += `<div class="part-divider">
-        <p class="part">part two</p>
-        <h2 class="part-heading">Logic as a Science</h2>
-        <p class="part-sub">Perfecting the art, once the elements are in hand</p>
-      </div>
-      <p class="part-note">Optional, and not part of the grade.</p>
-      <div class="card">`;
-    A.adv.forEach(p=>{
-      const st = p.mastered ? 'Mastered' : p.passed ? 'Passed · Level III' : p.seen ? `In progress · ${p.seen} answered` : 'Not attempted';
-      h += `<div class="row"><div class="rn">${ROMAN[p.id]}</div><div class="ti">${p.title}</div><div><span class="chip">${st}</span></div></div>`;
-    });
-    h += `</div>`;
-  }
+  /* Part Two, Logic as a Science: graded with Part One (Timothy, 14 Dec 2026) */
+  h += `<div class="part-divider">
+      <p class="part">part two</p>
+      <h2 class="part-heading">Logic as a Science</h2>
+      <p class="part-sub">The arts of the three acts, treated more fully</p>
+    </div>
+    <div class="card">`;
+  ladder(GROUPS2);
+  h += `</div>`;
 
   /* coming reviews */
   const t=todayStr();
@@ -638,22 +629,25 @@ document.getElementById('grade-btn').addEventListener('click', ()=>{
         exercises are passed), and <strong>mastered ★</strong> only at <strong>Level V</strong>
         (8 of 10 across two days). The whole Third Act must be passed before the four final sections —
         <em>Ad Demonstrationem</em>, <em>Dialectica</em>, <em>Rhetorica</em>, and <em>Sophistica</em> —
-        open together. Nearly two-thirds of the grade is Mastery, and it is full only when
+        open together. Each exercise of Part Two, <em>Logic as a Science</em> (XXII to XXVI), opens when the
+        exercises of the same act in Part One are passed, and <em>Demonstration</em> (XXVI) opens after
+        <em>Ad Demonstrationem</em> (XVIII); the exercises of Part Two count in the grade in the same way as
+        those of Part One. Nearly two-thirds of the grade is Mastery, and it is full only when
         <strong>every one of the ${SETSN} exercises is mastered at Level V</strong>. A Level III pass earns real but partial
         credit: a student who <strong>passes the whole program at Level III</strong> — solid competence, but
         short of mastery — earns roughly a <strong>C</strong>, and cannot rise higher without true Level V
         mastery; bare attempts earn almost nothing, so a student who has mastered little — however diligent —
         lands well down the scale. Practice, faithfulness, and
         accuracy together can add only about a third, and everything measured by time is counted within the
-        student's first <strong>16 weeks</strong> of use (the final long-interval review step is not
-        required, so a three-month course is graded on its own terms). This single number is an aid to your
+        student's first <strong>30 weeks</strong> of use, the length of the year course with both Parts
+        (the final long-interval review step is not required). This single number is an aid to your
         judgment, not a substitute for it.
       </div>
       <div class="note">
         <strong>What this report does not show.</strong> The study sections of this course are deliberately
         untracked and so cannot appear here: the four Introduction decks (<em>What is Logic?</em> and the three
-        acts of the mind) with their Reviews, the Venn Diagram Workshop, and the Square
-        of Opposition. They are taught rather than tested, and they count toward nothing in this grade. A
+        acts of the mind) with their Reviews, the fourteen study decks of Part Two, the Venn Diagram
+        Workshop, and the Square of Opposition. They are taught rather than tested, and they count toward nothing in this grade. A
         student may have worked through all of them without this page showing it, so the number should not be
         read too strictly.
       </div>
