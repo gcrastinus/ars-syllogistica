@@ -8080,7 +8080,7 @@ if(typeof document!=='undefined'){
       window.addEventListener('hashchange', ()=>setTimeout(studyBarShow, 0));
       window.addEventListener('resize', studyBarShow);
     }
-    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study This Course') + ' <span aria-hidden="true">⟶</span>';
+    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study This Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     studyBarShow();
   }
   /* the two-button block in place of Start the course, for anyone not on the directed course; returns the bar's mode */
@@ -8090,11 +8090,11 @@ if(typeof document!=='undefined'){
     const begun = courseBegun();
     host.className = 'course-choice' + (begun ? ' cch-resume' : '');
     host.innerHTML = begun
-      ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course <span aria-hidden="true">⟶</span></button>'
-        + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents <span aria-hidden="true">↓</span></button></div>'
-      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study This Course <span aria-hidden="true">⟶</span></button>'
+      ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
+        + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button></div>'
+      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study This Course&nbsp;<span aria-hidden="true">⟶</span></button>'
         + '<p>Sign in, and the lessons come in order, with exercises judged and reviews brought back when they are due.</p></div>'
-        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore Freely <span aria-hidden="true">↓</span></button>'
+        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore Freely&nbsp;<span aria-hidden="true">↓</span></button>'
         + '<p>Every exercise open, in any order. Nothing is recorded for the course.</p></div>';
     host.hidden = false;
     $('cch-begin').onclick = begun ? resumeCourse : studyThisCourse;
@@ -8103,11 +8103,11 @@ if(typeof document!=='undefined'){
   }
   function courseHomeButton(){
     const b = $('btn-progress'); if(!b) return;
-    b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Start the Course') + ' <span aria-hidden="true">⟶</span>';
+    b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Start the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     if(!$('btn-course-explore')){
       const ex = document.createElement('button');
       ex.type = 'button'; ex.className = 'course-start-btn course-explore-btn'; ex.id = 'btn-course-explore';
-      ex.innerHTML = 'Explore the Full Contents <span aria-hidden="true">↓</span>';
+      ex.innerHTML = 'Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span>';
       ex.onclick = exploreContents;
       $('guided-nav').appendChild(ex);
     }
