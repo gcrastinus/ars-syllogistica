@@ -2161,7 +2161,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=20261214-ini">
+<link rel="stylesheet" href="codex-logica.css?v=20261214-study">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
@@ -2298,6 +2298,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       <div class="guided-nav course-start" id="guided-nav" style="display:none">
         <button class="course-start-btn" type="button" id="btn-progress">Start the course <span aria-hidden="true">⟶</span></button>
       </div>
+      <div class="course-choice" id="course-choice" hidden></div>
       <div class="mode-note" id="storage-notice" data-directions style="display:none"></div>
     </header>
     </div>
@@ -3006,6 +3007,7 @@ if(typeof document!=='undefined'){
     window.scrollTo(0, 0);
     if(typeof reciteScreenChanged==='function') reciteScreenChanged(id);
     if(!rewound) navRecord(id);
+    document.dispatchEvent(new CustomEvent('ars:screen', {detail:id}));
   }
 
   /* ==================== STUDY LABS ==================== */
@@ -8004,19 +8006,123 @@ if(typeof document!=='undefined'){
     courseActive = true;
     renderProgress(); show('scr-progress');
   }
+  /* The way into the directed course (T, Dec 14), as in Ars Grammatica. A visitor not in the course sees Study This
+     Course or Explore Freely at the end of the top part of the home page. Studying needs an account, so on the Studium
+     site the button goes to sign in and enroll there, and the portal then opens the course; elsewhere (a local or
+     preview copy) the course starts here. Exploring records nothing. A learner in the course sees only Resume the
+     Course, with Explore the Full Contents under it. Practice answers alone never count as being in the course. */
+  var STUDY_URL = 'https://studiuminstitute.org/dashboard?enroll=logica&open=1#studies';
+  var STUDY_BAR_KEY = 'arsLogica.studyBar';
+  var courseExploring = false, studyBarMode = null, studyBarObs = null;
+  var studyBarSeen = new Map();
+  function courseBegun(){ const c = courseRec(); return !!(c && c.startedAt); }
+  function choiceOff(){ return /^\/(practice|classwork|worksheets)\//.test(location.pathname); }
+  function openCourseHome(){
+    if(!courseStarted() || !gpProg) courseStart();
+    else { courseActive = true; renderProgress(); show('scr-progress'); }
+  }
+  function studyThisCourse(){
+    const h = location.hostname;
+    if(/(^|\.)studiuminstitute\.org$/.test(h) && !h.startsWith('preview-')){ location.assign(STUDY_URL); return; }
+    resumeCourse();
+  }
+  function resumeCourse(){
+    courseExploring = false;
+    if(gpPath!=='guided') setPath('guided');
+    openCourseHome();
+    courseHomeButton();
+  }
+  function exploreDown(){
+    const t = $('method-title');
+    if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }
+  function exploreContents(){
+    if(gpPath==='guided'){
+      courseExploring = true;
+      courseHomeButton();
+      requestAnimationFrame(exploreDown);
+    } else exploreDown();
+  }
+  /* While a visitor explores, a slim bar under the header keeps Study This Course (or, for a learner exploring the full
+     contents, Resume the Course) in sight. It shows once the home page's title and the buttons under it have scrolled
+     away, never on the course page, and can be closed for the visit. */
+  function studyBarShow(){
+    const bar = $('study-bar'); if(!bar) return;
+    const onHome = $('scr-home').classList.contains('active');
+    const onCourse = $('scr-progress').classList.contains('active');
+    let closed = false; try{ closed = sessionStorage.getItem(STUDY_BAR_KEY)==='closed'; }catch(e){}
+    const seen = el=>!el || studyBarSeen.get(el)!==false;
+    const choice = gpPath==='guided' ? $('guided-nav') : $('course-choice');
+    const on = !!studyBarMode && !closed && !onCourse && !seen(document.querySelector('#scr-home header')) && !(onHome && seen(choice));
+    if(on){
+      const top = $('cx-top');
+      bar.style.top = (top ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0) + 'px';
+    }
+    bar.hidden = !on;
+  }
+  function studyBar(mode){
+    studyBarMode = mode || null;
+    let bar = $('study-bar');
+    if(studyBarMode && !bar){
+      bar = document.createElement('div');
+      bar.id = 'study-bar'; bar.className = 'study-bar'; bar.hidden = true;
+      bar.innerHTML = '<span class="sb-text">Ars Logica <span class="sb-sub">· Directed Course of Study</span></span>'
+        + '<button type="button" class="sb-go"></button>'
+        + '<button type="button" class="sb-x" aria-label="Close this bar">×</button>';
+      document.body.appendChild(bar);
+      bar.querySelector('.sb-go').onclick = ()=>{ if(studyBarMode==='resume') resumeCourse(); else studyThisCourse(); };
+      bar.querySelector('.sb-x').onclick = ()=>{ try{ sessionStorage.setItem(STUDY_BAR_KEY, 'closed'); }catch(e){} bar.hidden = true; };
+      if('IntersectionObserver' in window){
+        studyBarObs = new IntersectionObserver(es=>{ es.forEach(e=>studyBarSeen.set(e.target, e.isIntersecting)); studyBarShow(); }, {rootMargin:'-96px 0px 0px 0px'});
+        [document.querySelector('#scr-home header'), $('guided-nav'), $('course-choice')].forEach(el=>{ if(el) studyBarObs.observe(el); });
+      }
+      document.addEventListener('ars:screen', studyBarShow);
+      window.addEventListener('hashchange', ()=>setTimeout(studyBarShow, 0));
+      window.addEventListener('resize', studyBarShow);
+    }
+    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study This Course') + ' <span aria-hidden="true">⟶</span>';
+    studyBarShow();
+  }
+  /* the two-button block in place of Start the course, for anyone not on the directed course; returns the bar's mode */
+  function courseChoice(){
+    const host = $('course-choice'); if(!host) return null;
+    if(gpPath==='guided' || choiceOff()){ host.hidden = true; host.innerHTML = ''; return null; }
+    const begun = courseBegun();
+    host.className = 'course-choice' + (begun ? ' cch-resume' : '');
+    host.innerHTML = begun
+      ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course <span aria-hidden="true">⟶</span></button>'
+        + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents <span aria-hidden="true">↓</span></button></div>'
+      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study This Course <span aria-hidden="true">⟶</span></button>'
+        + '<p>Sign in, and the lessons come in order, with exercises judged and reviews brought back when they are due.</p></div>'
+        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore Freely <span aria-hidden="true">↓</span></button>'
+        + '<p>Every exercise open, in any order. Nothing is recorded for the course.</p></div>';
+    host.hidden = false;
+    $('cch-begin').onclick = begun ? resumeCourse : studyThisCourse;
+    $('cch-explore').onclick = exploreContents;
+    return begun ? 'resume' : 'study';
+  }
   function courseHomeButton(){
     const b = $('btn-progress'); if(!b) return;
-    b.innerHTML = (courseStarted() ? 'Resume the course' : 'Start the course') + ' <span aria-hidden="true">⟶</span>';
-    document.body.classList.toggle('course-home', gpPath==='guided');
+    b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Start the Course') + ' <span aria-hidden="true">⟶</span>';
+    if(!$('btn-course-explore')){
+      const ex = document.createElement('button');
+      ex.type = 'button'; ex.className = 'course-start-btn course-explore-btn'; ex.id = 'btn-course-explore';
+      ex.innerHTML = 'Explore the Full Contents <span aria-hidden="true">↓</span>';
+      ex.onclick = exploreContents;
+      $('guided-nav').appendChild(ex);
+    }
+    const guided = gpPath==='guided';
+    if(!guided) courseExploring = false;
+    document.body.classList.toggle('course-home', guided && !courseExploring);
+    document.body.classList.toggle('course-exploring', guided && courseExploring);
+    const mode = courseChoice();
+    studyBar(guided ? (courseExploring ? 'resume' : null) : mode);
   }
 
   /* ---------------- wiring & first paint ---------------- */
   $('path-free').onclick = ()=>setPath('practice');
   $('path-guided').onclick = ()=>setPath('guided');
-  $('btn-progress').onclick = ()=>{
-    if(!courseStarted() || !gpProg) courseStart();
-    else { courseActive = true; renderProgress(); show('scr-progress'); }
-  };
+  $('btn-progress').onclick = resumeCourse;
   $('prog-back').onclick = ()=>{ courseActive = false; show('scr-home'); };
   $('cc-toggle').onclick = ()=>{
     const l = $('cc-list'), open = l.hidden;
