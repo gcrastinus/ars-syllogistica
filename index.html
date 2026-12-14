@@ -7995,7 +7995,7 @@ if(typeof document!=='undefined'){
       let ahead = [];
       if(next && (next.it || next.wait)){
         const flat = [].concat(...chunks.map(c=>c.items)), from = flat.indexOf(next.it || next.wait);
-        ahead = (from<0 ? [next.it || next.wait] : flat.slice(from)).filter((it,i)=>!i || ['done','passed','mastered'].indexOf(cItemState(it))<0).slice(0,6);
+        ahead = (from<0 ? [next.it || next.wait] : flat.slice(from)).filter((it,i)=>!i || ['done','passed','mastered'].indexOf(cItemState(it))<0).slice(0,14);
       }
       window.studiumUpNext = ()=>({
         course:'logica',
