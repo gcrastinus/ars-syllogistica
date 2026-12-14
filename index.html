@@ -8393,7 +8393,14 @@ if(typeof document!=='undefined'){
           }
           if(navStarting) startTodaySession(); else navHub();
           break;
-        case 'prog': renderProgress(); show('scr-progress'); break;
+        case 'prog':
+          /* The portal opens the course at #progress (catalog.js). Coming from the Studium site, that is the
+             directed course: begin it, so the home shows Resume the Course afterwards. */
+          if(navStarting && /^https:\/\/(www\.)?studiuminstitute\.org\//.test(document.referrer)){
+            if(gpPath!=='guided') setPath('guided', false);
+            courseStart(); break;
+          }
+          renderProgress(); show('scr-progress'); break;
         case 'lab1': openLab1(); break;
         case 'lab2': openLab2(); break;
         case 'credits': show('scr-credits'); window.scrollTo(0,0); break;
