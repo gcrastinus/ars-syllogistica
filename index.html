@@ -8563,5 +8563,44 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc[open] > summary
 html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!important;right:auto!important;width:min(34em,100%)!important;top:calc(100% + 6px)}
 </style>
 <script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/this-week.js").catch(()=>{});</script>
+<script>
+/* Print and Make a Quiz in the + menu (T, Dec 14, 2026): each opens the Studium dashboard's tool for this course,
+   in a new tab. The dashboard uses the course on the account, or offers to add it to My studies first. */
+(function(){
+  var QUIZ = true;
+  function course(){ return 'logica'; }
+  function url(kind){ return 'https://studiuminstitute.org/dashboard?' + kind + '=1&from=app&course=' + encodeURIComponent(course()); }
+  function add(){
+    var navs = document.querySelectorAll('.si-nav');
+    for(var i = 0; i < navs.length; i++){
+      var nav = navs[i];
+      if(nav.querySelector('.si-tools')) continue;
+      var row = document.createElement('div');
+      row.className = 'si-tools';
+      var kinds = QUIZ ? [['print','Print'],['quiz','Make a Quiz']] : [['print','Print']];
+      kinds.forEach(function(k){
+        var a = document.createElement('a');
+        a.className = 'si-dash si-tool'; a.target = '_blank'; a.rel = 'noopener';
+        a.href = url(k[0]); a.textContent = k[1];
+        a.addEventListener('click', function(){ a.href = url(k[0]); });
+        row.appendChild(a);
+      });
+      nav.appendChild(row);
+    }
+  }
+  var st = document.createElement('style');
+  st.textContent = '.si-nav .si-tools{display:flex;flex-direction:column;border-top:1px solid var(--frame,rgba(127,127,127,.35))}'
+    + '.si-nav .si-tools .si-tool{display:block;flex:none;box-sizing:border-box;min-height:44px;white-space:nowrap}';
+  (document.head || document.documentElement).appendChild(st);
+  add();
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+  var watch = new MutationObserver(function(){
+    if(document.querySelectorAll('.si-nav').length !== document.querySelectorAll('.si-nav .si-tools').length) add();
+  });
+  watch.observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener('load', function(){ setTimeout(function(){ add(); watch.disconnect(); }, 5000); });
+  document.addEventListener('click', add, true);
+})();
+</script>
 </body>
 </html>
