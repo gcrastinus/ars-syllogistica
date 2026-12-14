@@ -1,0 +1,13 @@
+/* Studium top bar on small portrait phones (T, Dec 14 2026). See js studium-bar.js. */
+.cx-site-mark{display:none;width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;color:#8f3f1e}
+.cx-site-mark.is-dark{color:#dba27c}
+html.cx-bar-narrow .cx-bar-on .cx-app,
+html.cx-bar-narrow .cx-bar-on > h1{display:none!important}
+html.cx-bar-narrow .cx-bar-on{flex-wrap:nowrap!important}
+html.cx-bar-narrow .cx-bar-on > *{flex-shrink:0}
+html.cx-bar-narrow .cx-bar-on .cx-site{overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
+html.cx-bar-narrow .cx-bar-on .cx-site-word{white-space:nowrap}
+html.cx-bar-icon .cx-bar-on .cx-site-word{display:none!important}
+html.cx-bar-icon .cx-bar-on .cx-site-mark{display:block}
+html.cx-bar-icon .cx-bar-on .cx-site{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0!important}
+html.cx-bar-wrap .cx-bar-on{flex-wrap:wrap!important}

@@ -957,3 +957,13 @@ html body ul.method-steps li::before{content:none; display:none}
 @supports not (grid-template-columns:subgrid){ html body ul.method-steps li{display:contents} }
 html body ul.method-steps .step-label{font-style:italic; color:var(--cx-acc)}
 @media (max-width:500px){ html body ul.method-steps{padding-left:0; column-gap:.7em} }
+
+/* Phone landscape and narrow screens (T, Dec 14 2026): when the picture can't sit beside the text,
+   it goes on top at full width and the text follows below, as on the Studium home page. */
+@media (max-width:860px), (orientation:landscape) and (max-height:520px){
+  html[data-app] .cx-spread.cx-home{display:block !important; min-height:0}
+  html[data-app] .cx-spread.cx-home > .cx-verso{position:static; top:auto; height:auto; padding:1.1rem .8rem 1.4rem}
+  html[data-app] .cx-spread.cx-home > .cx-verso figure{width:100%; max-width:30rem}
+  html[data-app] .cx-spread.cx-home > .cx-verso img{width:100%; max-width:none; max-height:none; height:auto}
+  html[data-app] .cx-spread.cx-home > .cx-home-recto{margin:0 auto}
+}
