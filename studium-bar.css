@@ -11,3 +11,11 @@ html.cx-bar-icon .cx-bar-on .cx-site-word{display:none!important}
 html.cx-bar-icon .cx-bar-on .cx-site-mark{display:block}
 html.cx-bar-icon .cx-bar-on .cx-site{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0!important}
 html.cx-bar-wrap .cx-bar-on{flex-wrap:wrap!important}
+
+/* the same narrow rule straight from the first paint, before the script runs, so the course name never shows and then vanishes (T, Dec 14) */
+@media (max-width:600px) and (orientation:portrait){
+  .cx-top .cx-app, .cx-top > h1, [data-studium-bar] > h1{display:none!important}
+  .cx-top, [data-studium-bar]{flex-wrap:nowrap}
+  header[data-studium-bar] .astro-site{display:inline-flex}
+}
+html.cx-bar-wrap .cx-top, html.cx-bar-wrap [data-studium-bar]{flex-wrap:wrap!important}
