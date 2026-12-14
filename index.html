@@ -2743,6 +2743,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       <nav class="course-rail" id="course-rail" aria-label="The sections of the course"></nav>
       <div class="course-main">
         <div class="mode-note" id="prog-note" data-directions style="display:none"></div>
+        <div class="course-week" data-studium-week="logica" hidden></div>
         <div id="prog-body"></div>
         <div class="course-summary" id="course-summary"></div>
         <figure class="course-quote" id="course-quote" hidden></figure>
@@ -8546,5 +8547,6 @@ html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-
 html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top :is(.recite-saved,.recite-past,#recite-close){margin:0}
 @media (max-width:800px){html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-saved{order:2}html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top > h2{flex:1 1 100%}html body .recite-overlay:not(.is-compact):not(.is-phone) .recite-panel .recite-top .recite-desc{order:3;flex:1 1 100%;margin:0}}
 </style>
+<script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/this-week.js").catch(()=>{});</script>
 </body>
 </html>
