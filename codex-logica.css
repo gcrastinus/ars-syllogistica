@@ -45,9 +45,12 @@ html[data-app]::-webkit-scrollbar-thumb, html[data-app] ::-webkit-scrollbar-thum
 html[data-app]::-webkit-scrollbar-thumb:hover, html[data-app] ::-webkit-scrollbar-thumb:hover{background:var(--cx-acc) !important}
 html[data-app]::-webkit-scrollbar-corner, html[data-app] ::-webkit-scrollbar-corner{background:var(--cx-verso) !important}
 
-/* No ornaments: the stars, the fleurons, the rule marks and the decorative opening capitals are gone. */
-html[data-app] :is(.orn, .ornament, .mark-row, .complete-orn, .part-ornament, .part-fleuron, .rule, .title-initial){display:none !important}
-html[data-app] header h1 .title-a{display:inline !important}
+/* No ornaments: the stars, the fleurons, the rule marks and the decorative opening capitals are gone, except the title initial below. */
+html[data-app] :is(.orn, .ornament, .mark-row, .complete-orn, .part-ornament, .part-fleuron, .rule){display:none !important}
+/* except the woodcut title initial A (du Bellay, Paris 1549), which stands in place of the plain A in Medieval Gothic, as in Ars Rhetorica */
+html[data-app]:not([data-font="fraktur"]) header h1 .title-initial{display:none !important}
+html[data-app]:not([data-font="fraktur"]) header h1 .title-a{display:inline !important}
+html[data-font="fraktur"] header h1 .title-initial{border-radius:0; box-shadow:none}
 html[data-app] :is(#actblk-intro > .section-gloss, #actblk-adv > .science-gloss, .intro-note, .orient-opening > p:first-of-type)::first-letter{
   float:none !important; font:inherit !important; color:inherit !important; margin:0 !important; padding:0 !important;
   border:0 !important; background:none !important; line-height:inherit !important;
