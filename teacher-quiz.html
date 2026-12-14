@@ -478,6 +478,13 @@ $('genBtn').onclick = ()=>{
 $('printBtn').onclick = ()=>window.print();
 
 buildSetList();
+/* The sets ticked on a Studium course page come ticked here (?pick=exercise:<id>,…; T, Dec 14, 2026). */
+(function(){
+  var pick=new URLSearchParams(location.search).get('pick');if(!pick)return;
+  var ids=pick.split(',').map(function(k){return k.slice(k.indexOf(':')+1);}),first=null;
+  document.querySelectorAll('#setList input[type=checkbox]').forEach(function(c){if(ids.indexOf(String(c.dataset.id))>=0){c.checked=true;first=first||c;}});
+  if(first)setTimeout(function(){first.closest('label').scrollIntoView({block:'center'});},60);
+})();
 syncDiffHint();
 </script>
 </body>

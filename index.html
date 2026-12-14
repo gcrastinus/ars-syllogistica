@@ -2754,6 +2754,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
         <div class="course-summary" id="course-summary"></div>
         <figure class="course-quote" id="course-quote" hidden></figure>
         <div class="course-continue" id="course-continue"></div>
+        <div class="course-print-tools" data-studium-tools="logica" hidden></div>
         <div class="course-contents">
           <button type="button" class="cc-toggle" id="cc-toggle" aria-expanded="false" aria-controls="cc-list">Course contents <span aria-hidden="true">▾</span></button>
           <div class="cc-list" id="cc-list" hidden></div>
@@ -7988,6 +7989,22 @@ if(typeof document!=='undefined'){
     if(next && next.wait && next.it){ /* nothing: the waiting set is named in Due today */ }
     cont.innerHTML = ch;
     if($('cc-btn')) $('cc-btn').onclick = ()=>cLaunch(next.it, false);
+    /* Print and Make a Quiz on the course page (T, Dec 14, 2026): what comes next, for the Studium tick list
+       (studiuminstitute.org/portal/this-week.js draws it in [data-studium-tools]). */
+    {
+      let ahead = [];
+      if(next && (next.it || next.wait)){
+        const flat = [].concat(...chunks.map(c=>c.items)), from = flat.indexOf(next.it || next.wait);
+        ahead = (from<0 ? [next.it || next.wait] : flat.slice(from)).filter((it,i)=>!i || ['done','passed','mastered'].indexOf(cItemState(it))<0).slice(0,6);
+      }
+      window.studiumUpNext = ()=>({
+        course:'logica',
+        items: ahead.map(it=>({key: it.k==='r' ? 'recitation:'+it.d.id : it.k==='d' ? 'unit:'+it.d.id : 'exercise:'+it.s.id,
+          kind: it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise', title: it.k==='r' ? it.part.title : it.k==='d' ? it.d.title : it.s.title})),
+        none:'Every exercise of the course is mastered. Choose what to print from the whole course.'
+      });
+      document.dispatchEvent(new Event('studium-upnext'));
+    }
     /* exercises waiting for another day, named under Due today */
     const waits = SETS.filter(s=>cWaits(s.id));
     const wn = $('course-waits');
