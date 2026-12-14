@@ -907,6 +907,14 @@ html[data-app] #scr-home .course-choice.cch-resume{grid-template-columns:minmax(
 html[data-app] .course-choice .cch-col{display:flex; flex-direction:column; align-items:stretch; gap:.6rem}
 html[data-app] .course-choice p{font-size:.85rem; line-height:1.45; color:var(--cx-muted); margin:0; text-align:left; max-width:none}
 html[data-app] .course-choice .course-start-btn{width:100%; font-size:1.05rem; min-height:52px; padding:.35rem .6rem; white-space:nowrap; text-align:center}
+/* Room inside the two buttons (T, Dec 14: "Study This Course" ran to the button's edges). Each column is at least as
+   wide as its button with a full margin of padding; the notes under the buttons do not widen the columns. When the
+   two columns cannot both fit, they stack, and on the smallest screens the label may wrap. */
+html[data-app] #scr-home .course-choice:not(.cch-resume):not([hidden]){display:flex; flex-wrap:wrap; gap:1.2rem 1.4rem}
+html[data-app] .course-choice:not(.cch-resume) .cch-col{flex:1 1 0; min-width:max-content}
+html[data-app] .course-choice:not(.cch-resume) .cch-col p{width:0; min-width:100%}
+html[data-app] .course-choice:not(.cch-resume) .course-start-btn{padding:.35rem 1.1rem}
+@media (max-width:420px){ html[data-app] .course-choice:not(.cch-resume) .cch-col{min-width:100%} html[data-app] .course-choice .course-start-btn{white-space:normal; text-wrap:balance} }
 html[data-app] .course-choice.cch-resume .course-start-btn,
 html[data-app] #guided-nav .course-start-btn{display:flex; width:auto; min-width:16rem; align-self:flex-start; font-size:1.05rem; min-height:52px; padding:.35rem 1.1rem; white-space:nowrap}
 html[data-app] .course-choice.cch-resume .cch-explore{margin-top:.3rem}
