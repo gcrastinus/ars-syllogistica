@@ -879,8 +879,8 @@ html[data-app] #scr-quiz .feedback .venn-cap{max-width:none; text-align:left; fo
 /* Home title page: thin line between the subtitle and the text, as in Grammatica and Rhetorica (T, Dec 13) */
 html[data-app] #scr-home .cx-home-recto header .rule{display:block !important; width:auto; max-width:none; height:0; margin:0 0 1.6rem; border:0; border-top:1px solid var(--cx-rule); background:none}
 
-/* Decorated initials: the Sforziada (Milan, 1490), after Henry Shaw, Hand Book of Medieval Alphabets and Devices (1853),
-   public domain. The letter stays in the text, so a screen reader reads the word whole: ::first-letter is hidden, and a
+/* Decorated initials: woodcut blocks from Foresti, De claris mulieribus (Ferrara: Laurentius de Rubeis, 1497), after
+   Oscar Jennings, Early Woodcut Initials (London, 1908), p. 190, public domain; each block is printed whole. The letter stays in the text, so a screen reader reads the word whole: ::first-letter is hidden, and a
    floated ::before draws the initial through a mask in the accent colour (one colour, so it reads in light and dark).
    About four lines deep, three on phones; text flows beside it. No animation. */
 html[data-app] p.ini::before{content:""; float:left; height:5.4em; height:calc(3lh + .6em);
@@ -888,8 +888,8 @@ html[data-app] p.ini::before{content:""; float:left; height:5.4em; height:calc(3
   margin:.3em .5em .1em 0; margin-top:calc((1lh - 1em) / 2 + .2em);
   background:var(--cx-acc); -webkit-mask:no-repeat left top / contain; mask:no-repeat left top / contain}
 html[data-app] p.ini:not(#ini-none)::first-letter{font-size:0 !important; color:transparent !important}
-html[data-app] p.ini-M{--ini-r:1.042} html[data-app] p.ini-M::before{-webkit-mask-image:url(assets/initials/sforziada-M.webp); mask-image:url(assets/initials/sforziada-M.webp)}
-html[data-app] p.ini-T{--ini-r:1.003} html[data-app] p.ini-T::before{-webkit-mask-image:url(assets/initials/sforziada-T.webp); mask-image:url(assets/initials/sforziada-T.webp)}
+html[data-app] p.ini-M{--ini-r:1.017} html[data-app] p.ini-M::before{-webkit-mask-image:url(assets/initials/ferrara-M.webp); mask-image:url(assets/initials/ferrara-M.webp)}
+html[data-app] p.ini-T{--ini-r:1.031} html[data-app] p.ini-T::before{-webkit-mask-image:url(assets/initials/ferrara-T.webp); mask-image:url(assets/initials/ferrara-T.webp)}
 @media (max-width:500px){
   html[data-app] p.ini::before{height:4em; height:calc(2lh + .6em); width:calc(4em * var(--ini-r, 1)); width:calc((2lh + .6em) * var(--ini-r, 1))}
 }
