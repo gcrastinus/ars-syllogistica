@@ -1004,3 +1004,10 @@ html body .method-trivium{margin:1.6em 0 0; padding:1.1em 0 0; border-top:1px so
 html body .method-trivium p{margin:0 0 .8em}
 html body .method-trivium a.method-trivium-link{display:inline-flex; align-items:center; min-height:48px; padding:.2rem 1.3rem; box-sizing:border-box; border:1px solid var(--cx-rule-strong); color:var(--cx-ink); text-decoration:none; font-size:1rem}
 html body .method-trivium a.method-trivium-link:hover, html body .method-trivium a.method-trivium-link:focus-visible{background:var(--cx-acc); border-color:var(--cx-acc); color:var(--cx-on-acc)}
+
+/* one faint rule over the footer: the instructors' line and Studium Institute share it (T, 15 Dec 2026) */
+html[data-app] #scr-home .teacher-note + .si-home{border-top:0; padding:0; margin-top:.9rem}
+html[data-app] #scr-home .si-home{padding-left:0; padding-right:0}
+/* before the contents are opened, nothing stands between the opening and the footer */
+body.contents-closed #scr-home .course-choice{border-bottom:0; padding-bottom:0}
+body.contents-closed #scr-home .cx-home-rest > .teacher-note{margin-top:2.4rem}
