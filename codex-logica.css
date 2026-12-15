@@ -1012,3 +1012,12 @@ html[data-app] #scr-home .si-home{padding-left:0; padding-right:0}
 body.contents-closed #scr-home .course-choice{border-bottom:0; padding-bottom:0}
 body.contents-closed #scr-home .cx-home-rest > .teacher-note{margin-top:2.4rem}
 html[data-app] #scr-home .lic-note{padding-left:0; padding-right:0}
+
+/* The Recitation Tablet button is larger than the other buttons in the bar, with the tablet drawn nearly full size inside it
+   (Timothy, 15 Dec 2026: "the recitation tablet, even its button, would be larger than the others ... full size image ... inside the button") */
+html body :is(#recite-open,.recite-open){box-sizing:border-box;width:62px;min-width:62px;height:56px;min-height:56px;padding:2px;flex:none}
+html body :is(#recite-open,.recite-open) .recite-icon{width:50px;height:50px;font-size:inherit;display:block}
+@media (max-width:600px){
+  html body :is(#recite-open,.recite-open){width:54px;min-width:54px;height:50px;min-height:50px}
+  html body :is(#recite-open,.recite-open) .recite-icon{width:44px;height:44px}
+}
