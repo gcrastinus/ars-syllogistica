@@ -1083,3 +1083,5 @@ html body.contents-closed #scr-home .si-home, html body.contents-closed #scr-hom
 /* 31. Each reading, review and exercise in the contents is one hover target: the whole item, title and description,
    turns the slightly lighter shade, as in Ars Rhetorica (T, 15 Dec 2026). Locked items stay as they are. */
 html[data-app] #scr-home .set-card:not(.locked):not(.soon):is(:hover, :focus-visible){background:color-mix(in srgb, var(--cx-acc) 12%, var(--cx-bg)) !important}
+/* 32. "Preface" sits right above "Method", as "Introduction" and "Part One" sit above their titles (T, 15 Dec 2026). */
+html[data-app] #scr-home .cx-home-rest > .part + #method-title{margin-top:.2rem}
