@@ -1034,3 +1034,9 @@ body:not(.contents-closed) #scr-home .cx-home-rest > .teacher-note{border-top:0;
    phone rule dropped the type from 21px to 19px, so the page grew smaller just as he zoomed in. The smaller
    type is for touch screens only; a mouse or trackpad keeps 21px at any width or zoom. */
 @media (max-width:860px) and (hover:hover) and (pointer:fine){html[data-app]{font-size:21px} html[data-app]:not([data-font="fraktur"]) body{font-size:calc(21px * var(--fk, 1))}}
+
+/* The course name in the top bar is a link to the opening page (T, 15 Dec 2026): same look as before, and a little
+   lighter under the pointer, with no underline. */
+html[data-app] body .cx-top a.cx-app, html[data-app] body .cx-top a.cx-app:hover{text-decoration:none; background:none; cursor:pointer}
+html[data-app] body .cx-top a.cx-app{transition:opacity .15s}
+html[data-app] body .cx-top a.cx-app:hover{opacity:.72}

@@ -2182,7 +2182,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=20261215-zoom1">
+<link rel="stylesheet" href="codex-logica.css?v=20261215-name1">
 <link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
 <script defer src="studium-bar.js?v=20261214-fontfast"></script>
 </head>
@@ -2190,7 +2190,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
 <!-- The Codex (Dec 2026): one header bar, the Studium Institute link and the course name at left, the existing controls at right. -->
 <header class="cx-top" id="cx-top">
-<a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><span class="cx-app">Ars Logica</span>
+<a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><a class="cx-app" href="/">Ars Logica</a>
 <div class="cx-ctl">
 <!-- Round 6b (Timothy, 13 Dec 2026): left to right, the Recitation Tablet (always first, the leftmost), the two workshops, read aloud and its speed, then the + menu (always at the far right). On phones the + is the phone menu's button (#pm-btn). -->
 <button type="button" id="recite-open" class="recite-open" title="Recitation Tablet" aria-label="Recitation Tablet">
@@ -8415,6 +8415,17 @@ if(typeof document!=='undefined'){
   function navStudyDeck(id){ return [METHOD_DECK].concat(STUDY_DECKS, ADVANCED_DECKS || []).find(d=>d.id===id) || null; }
   function navSet(id){ return SETS.find(x=>String(x.id)===String(id)) || null; }
   function navHub(){ orientLead = null; rev = null; cancelReview(); show('scr-home'); }
+  /* The course name in the top bar goes back to the opening page (T, 15 Dec 2026): from anywhere, the course page and
+     the steps of the course included. A new tab or window still follows the link. */
+  (function(){
+    const a = document.querySelector('.cx-top a.cx-app');
+    if(!a) return;
+    a.addEventListener('click', e => {
+      if(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      courseActive = false; navHub(); window.scrollTo(0, 0);
+    });
+  })();
   function navOrientAt(card, open){
     const reached = studyDeckFinished(orientStudyId) ? orientDeck.length-1 : (navReached()[navOrientKey()] || 0);
     const i = Math.max(0, Math.min(orientDeck.length-1, Math.min(card || 0, reached)));
