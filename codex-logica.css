@@ -1075,6 +1075,6 @@ html body #scr-home .si-home a{display:inline-flex; align-items:center; min-heig
 html body #scr-home .si-home a:is(:hover, :focus-visible){color:var(--cx-acc); background:none}
 html body #scr-home :is(.lic-note, .license-line){max-width:none; margin:.4rem 0 0; padding:0; text-align:left;
   font-family:var(--text) !important; font-style:normal !important; font-size:max(18px, .88rem) !important; line-height:1.45 !important; color:var(--cx-muted)}
-html body #scr-home :is(.lic-note, .license-line) a{color:var(--cx-ink); border-bottom:0; text-decoration:underline; text-underline-offset:.18em; text-decoration-color:currentColor}
+html body #scr-home :is(.lic-note, .license-line) a{font-style:normal !important; font-weight:400; color:var(--cx-ink); border-bottom:0; text-decoration:underline; text-underline-offset:.18em; text-decoration-color:currentColor}
 html body #scr-home :is(.lic-note, .license-line) a:hover{color:var(--cx-acc)}
 html body.contents-closed #scr-home .si-home, html body.contents-closed #scr-home .teacher-note + .si-home{margin-top:2.4rem; padding-top:1.2rem; border-top:1px solid var(--cx-rule)}
