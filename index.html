@@ -2229,7 +2229,6 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <li role="option" data-rate="0.5" aria-selected="false">0.5×</li>
     <li role="option" data-rate="1" aria-selected="true">1×</li>
     <li role="option" data-rate="1.5" aria-selected="false">1.5×</li>
-    <li role="option" data-rate="2" aria-selected="false">2×</li>
   </ul>
 </div>
 </div>
@@ -2262,7 +2261,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
   <div class="set-group"><button type="button" class="pm-item set-exp" id="pm-speak-btn" aria-expanded="false" aria-controls="pm-speak"><span>Read aloud</span><span class="set-arrow" aria-hidden="true">▾</span></button>
   <div class="set-sub" id="pm-speak" hidden>
   <button type="button" role="menuitem" class="pm-item" id="pm-play"><span class="pm-glyph" aria-hidden="true"><svg class="ctl-ico ctl-play" viewBox="0 0 24 24" width="1.25em" height="1.25em" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="pm-label">Read aloud</span></button>
-  <div class="pm-rates" role="group" aria-label="Reading speed"><span class="pm-rates-label">Speed</span><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1">1×</button><button type="button" data-rate="1.5">1.5×</button><button type="button" data-rate="2">2×</button></div>
+  <div class="pm-rates" role="group" aria-label="Reading speed"><span class="pm-rates-label">Speed</span><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1">1×</button><button type="button" data-rate="1.5">1.5×</button></div>
   </div></div>
   <div class="set-group"><button type="button" class="pm-item set-exp" id="pm-labs-btn" aria-expanded="false" aria-controls="pm-labs"><span>Labs</span><span class="set-arrow" aria-hidden="true">▾</span></button>
   <div class="set-sub" id="pm-labs" hidden>
@@ -6843,7 +6842,7 @@ if(typeof document!=='undefined'){
 
     const rateEl = $('speak-rate');
   if(rateEl){
-    const allowed = [0.5, 1, 1.5, 2];
+    const allowed = [0.5, 1, 1.5];
     function snapRate(r){
       const n = parseFloat(r);
       if (allowed.indexOf(n) >= 0) return n;
