@@ -998,3 +998,9 @@ html[data-app] #scr-progress .course-quote{margin:.4rem auto 1.4rem}
 html[data-app] #scr-progress .cq-text{font-size:max(18px, 1rem); line-height:1.55}
 html[data-app] #scr-progress .cq-by{margin-top:.4rem; font-size:max(18px, .9rem)}
 html[data-app] #scr-home .cx-home-rest > .part:first-child{scroll-margin-top:9rem}
+
+/* the Preface to the Trivium, at the foot of the first card of Method (T, Dec 15) */
+html body .method-trivium{margin:1.6em 0 0; padding:1.1em 0 0; border-top:1px solid var(--cx-rule-strong)}
+html body .method-trivium p{margin:0 0 .8em}
+html body .method-trivium a.method-trivium-link{display:inline-flex; align-items:center; min-height:48px; padding:.2rem 1.3rem; box-sizing:border-box; border:1px solid var(--cx-rule-strong); color:var(--cx-ink); text-decoration:none; font-size:1rem}
+html body .method-trivium a.method-trivium-link:hover, html body .method-trivium a.method-trivium-link:focus-visible{background:var(--cx-acc); border-color:var(--cx-acc); color:var(--cx-on-acc)}
