@@ -7978,19 +7978,9 @@ if(typeof document!=='undefined'){
       const said = fin ? 'finished' : (c===curChunk ? 'current section' : 'not yet reached');
       return `<li class="cr-node ${cls}"><span class="cr-dot" aria-hidden="true"></span><span class="cr-lbl">${cEsc(c.short)}</span><span class="sr-only">, ${said}</span></li>`;
     }).join('') + '</ol>';
-    /* What you have studied so far */
-    const sum = cSummary(chunks, next);
-    $('course-summary').innerHTML =
-      `<button type="button" class="cs-btn" id="cs-btn" aria-expanded="false" aria-controls="cs-more">
-         <span class="cs-title">What you have studied so far</span>
-         <span class="cs-short">${cEsc(sum.short)}</span>
-         <span class="cs-caret" aria-hidden="true">▾</span>
-       </button>
-       <div class="cs-more" id="cs-more" hidden>${sum.long}</div>`;
-    $('cs-btn').onclick = ()=>{
-      const m = $('cs-more'), open = m.hidden;
-      m.hidden = !open; $('cs-btn').setAttribute('aria-expanded', String(open));
-    };
+    /* What you have studied so far: taken out (T, 15 Dec 2026); the progress line, the week box and the marks in the
+       contents already show it. cSummary and course-text.js are kept for Logica's printable sheet and in case it returns. */
+    { const cs = $('course-summary'); if(cs){ cs.innerHTML = ''; cs.style.display = 'none'; } }
     /* quotation */
     const q = cQuote(), qb = $('course-quote');
     if(q){
@@ -8134,13 +8124,14 @@ if(typeof document!=='undefined'){
     const onHome = $('scr-home').classList.contains('active');
     const onCourse = $('scr-progress').classList.contains('active');
     let closed = false; try{ closed = sessionStorage.getItem(STUDY_BAR_KEY)==='closed'; }catch(e){}
-    const seen = el=>!el || studyBarSeen.get(el)!==false;
+    /* Measured on each scroll: the bar shows only once the choice (or Resume the Course) has scrolled up past the
+       header. The observer counted a choice still below the window as gone, so the bar showed at the first scroll. */
+    const top = $('cx-top');
+    const headBottom = top ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0;
     const choice = gpPath==='guided' ? $('guided-nav') : $('course-choice');
-    const on = !!studyBarMode && !closed && onHome && !onCourse && !seen(document.querySelector('#scr-home header')) && !(onHome && seen(choice));
-    if(on){
-      const top = $('cx-top');
-      bar.style.top = (top ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0) + 'px';
-    }
+    const past = !!(choice && choice.offsetParent && choice.getBoundingClientRect().bottom < headBottom + 8);
+    const on = !!studyBarMode && !closed && onHome && !onCourse && past;
+    if(on) bar.style.top = headBottom + 'px';
     bar.hidden = !on;
   }
   function studyBar(mode){
@@ -8162,6 +8153,8 @@ if(typeof document!=='undefined'){
       document.addEventListener('ars:screen', studyBarShow);
       window.addEventListener('hashchange', ()=>setTimeout(studyBarShow, 0));
       window.addEventListener('resize', studyBarShow);
+      let sbTick = 0;
+      window.addEventListener('scroll', ()=>{ if(sbTick) return; sbTick = requestAnimationFrame(()=>{ sbTick = 0; studyBarShow(); }); }, {passive:true});
     }
     if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Begin the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     studyBarShow();
