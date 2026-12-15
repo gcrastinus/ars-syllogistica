@@ -4932,8 +4932,8 @@ const RED_OP = {
   smajpmin:'Convert the major simply and the minor by limitation', smajsmin:'Convert both premises simply'
 };
 function moodLabel(fig, mood){ return `${mood} in the ${FIG_ORD[fig]} figure (${VALID[fig][mood]})`; }
-function syllHtml(fig, mood){
-  const roles = makeTerms('letters', null);
+function syllHtml(fig, mood, mode){
+  const roles = makeTerms(mode||'letters', null);
   const p1 = propText(mood[0], ...premiseTerms(fig, 0, roles));
   const p2 = propText(mood[1], ...premiseTerms(fig, 1, roles));
   const c = propText(mood[2], roles.S, roles.P);
@@ -4947,7 +4947,7 @@ function moodPool(figs, weakened){
 function genFigureNameQ(d){
   const it = advPick('red-fig', moodPool(d<=1 ? [1,2,3] : [1,2,3,4], false), x=>x.fig+x.mood);
   const labs = [1,2,3,4].map(f=> f===4 ? 'The fourth figure (in the later account)' : `The ${FIG_ORD[f]} figure`);
-  return mc4Make({promptRaw:syllHtml(it.fig, it.mood), options:labs, correct:labs[it.fig-1],
+  return mc4Make({promptRaw:syllHtml(it.fig, it.mood, Math.random()<0.5?'words':'letters'), options:labs, correct:labs[it.fig-1],
     why:`The middle term is ${{1:'the subject of the major premise and the predicate of the minor',2:'the predicate of both premises',3:'the subject of both premises',4:'the predicate of the major premise and the subject of the minor'}[it.fig]}.`,
     rules:RED_RULES, mcInstr:'Name the figure.'});
 }
@@ -4959,7 +4959,7 @@ function genMoodNameQ(d){
   const near = others.filter(x=>x.fig===it.fig || x.mood===it.mood);
   const pick = sample(near, Math.min(3, near.length));
   while(pick.length<3){ const x = rand(others); if(pick.indexOf(x)<0) pick.push(x); }
-  return mc4Make({promptRaw:syllHtml(it.fig, it.mood), options:[right].concat(pick.map(x=>moodLabel(x.fig, x.mood))), correct:right,
+  return mc4Make({promptRaw:syllHtml(it.fig, it.mood, d<=3 && Math.random()<0.5?'words':'letters'), options:[right].concat(pick.map(x=>moodLabel(x.fig, x.mood))), correct:right,
     why:`The premises and conclusion are ${it.mood.split('').join(', ')}, and the middle term stands as in the ${FIG_ORD[it.fig]} figure.`,
     rules:RED_RULES, mcInstr:'Name the mood and figure.'});
 }
@@ -4976,10 +4976,13 @@ function genReduceOpQ(d){
   const keys = Object.keys(RED_TABLE).filter(k=> d>=5 || RED_TABLE[k].op[0]!=='c');
   const k = advPick('red-op', keys, x=>x);
   const fig = +k[0], mood = k.slice(1), r = RED_TABLE[k];
-  /* any mood can be reduced to the impossible, so that option is offered only for Baroco and Bocardo */
-  const wrong = sample(Object.keys(RED_OP).filter(o=>o!==r.op && (r.op[0]==='c' || o[0]!=='c')), 3);
+  /* any mood can be reduced to the impossible, but only Baroco and Bocardo are named for it; one such option
+     may stand among the wrong ones for any mood, so that its presence gives nothing away */
+  let wrong = sample(Object.keys(RED_OP).filter(o=>o!==r.op && o[0]!=='c'), 3);
+  if(r.op[0]!=='c' && Math.random()<0.35) wrong[2] = rand(['cmin','cmaj']);
+  if(r.op[0]==='c') wrong[2] = r.op==='cmin' ? 'cmaj' : 'cmin';
   return mc4Make({promptRaw:syllHtml(fig, mood), options:[RED_OP[r.op]].concat(wrong.map(o=>RED_OP[o])), correct:RED_OP[r.op],
-    why:`The letters of ${VALID[fig][mood]} call for this, and the result is a syllogism in ${r.to}.`,
+    why:`The letters of ${VALID[fig][mood]} call for this, and the result is a syllogism in ${r.to}.` + (r.op[0]==='c' ? '' : ' Any mood can be reduced to the impossible, but the name directs it only for Baroco and Bocardo.'),
     rules:RED_RULES, mcInstr:'How does the name of this mood direct that it be reduced to the first figure?'});
 }
 function genMoodReductionQ(d){
@@ -5078,7 +5081,7 @@ const CA_CHAINS = [
   {ind:'Aristotle', t:['philosopher','man','animal','living thing'], not:'stone'},
   {t:['oboe','woodwind','wind instrument','musical instrument'], not:'animal'},
   {t:['robin','songbird','bird','animal'], not:'plant'},
-  {ind:'Rex', t:['lion','cat','mammal','animal','living thing'], not:'mineral'},
+  {ind:'Leo', t:['lion','cat','mammal','animal','living thing'], not:'mineral'},
   {t:['sonnet','poem','literary work','work of art'], not:'animal'}
 ];
 const caA = w => art(w)+' '+w;
@@ -5087,7 +5090,7 @@ function caProp(s, p, ind, neg){
   if(ind) return neg ? `${s} is not ${caA(p)}` : `${s} is ${caA(p)}`;
   return neg ? `No ${s} is ${caA(p)}` : `Every ${s} is ${caA(p)}`;
 }
-const caLow = s => /^(Fido|Bucephalus|Socrates|Aristotle|Rex)\b/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
+const caLow = s => /^(Fido|Bucephalus|Socrates|Aristotle|Leo)\b/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
 /* A chain of premises: terms[0] (or the individual) up to the last, optionally ending in a negative. */
 function caChain(minLen){
   for(let tries=0;tries<20;tries++){ const ch = caChain1(minLen); if((ch.ind?1:0)+ch.terms.length-1+(ch.neg?1:0) >= 3) return ch; }
@@ -5448,16 +5451,114 @@ function genPerseQ(d){
   return mc4Make({prompt:it.t, options:['p1','p2','p4','pa'].map(k=>PERSE_LABEL[k]), correct:PERSE_LABEL[it.k],
     why:PERSE_WHY[it.k], rules:DEMO_RULES, mcInstr:'How is the predicate said of the subject?'});
 }
+/* Generated and added questions for set XXVI (Dec 15 2026). */
+/* Per se and per accidens from the predicables bank: genus and difference are said per se in the
+   first way, the property in the second way, the accident per accidens. */
+const PERSE_SKIP = /has no body|is not sentient|This number is even|has three angles$/;
+const PERSE_GEN = [].concat(
+  PRED_ITEMS.gen.map(x=>({k:'p1', t:x.t, src:'gen'})),
+  PRED_ITEMS.diff.map(x=>({k:'p1', t:x.t, src:'diff'})),
+  PRED_ITEMS.prop.map(x=>({k:'p2', t:x.t, src:'prop'})),
+  PRED_ITEMS.acc.map(x=>({k:'pa', t:x.t, src:'acc'}))
+).filter(x=>!PERSE_SKIP.test(x.t));
+const PERSE_GEN_WHY = {gen:'The predicate is the genus of the subject, a part of its definition, so it is said per se in the first way.',
+  diff:'The predicate is the difference of the subject, a part of its definition, so it is said per se in the first way.',
+  prop:'The predicate is a property of the subject, and the subject enters its definition, so it is said per se in the second way.',
+  acc:'The predicate is an accident: neither term enters the definition of the other, and the subject does not cause it, so it is said per accidens.'};
+const PERSE_MORE = [
+  {tier:3, k:'p4', t:'The ice that was heated melted'}, {tier:3, k:'p4', t:'The bell that was struck rang'},
+  {tier:3, k:'p4', t:'The wood that was set on fire burned'}, {tier:4, k:'p4', t:'The man who was stabbed bled'},
+  {tier:4, k:'p4', t:'The paper that was torn was divided'}, {tier:4, k:'p4', t:'The water that was boiled grew hot'},
+  {tier:3, k:'pa', t:'While the king slept, the moon rose'}, {tier:4, k:'pa', t:'As he sat down, the lamp went out'},
+  {tier:4, k:'pa', t:'The man who was struck by lightning was a baker'}, {tier:3, k:'p2', t:'A number is even or odd'},
+  {tier:2, k:'p1', t:'A square is a quadrilateral'}, {tier:2, k:'p1', t:'A dog is sentient'},
+];
+function genPerseGenQ(d){
+  const usePa = d>=3 ? 1 : 0.8;
+  let pool = PERSE_GEN.concat(PERSE_ITEMS.filter(x=>x.tier<=Math.max(2,d)).map(x=>({k:x.k, t:x.t})))
+                      .concat(PERSE_MORE.filter(x=>x.tier<=d).map(x=>({k:x.k, t:x.t})));
+  if(d<=2) pool = pool.filter(x=>x.k!=='p4');
+  /* keep the accidents from crowding out the rest */
+  const k = rand(d<=2 ? ['p1','p1','p2','pa'] : ['p1','p2','p4','pa']);
+  const sub = pool.filter(x=>x.k===k);
+  const it = advPick('demo-pg', sub, x=>x.t);
+  const why = it.src ? PERSE_GEN_WHY[it.src] : PERSE_WHY[it.k];
+  return mc4Make({prompt:it.t, options:['p1','p2','p4','pa'].map(x=>PERSE_LABEL[x]), correct:PERSE_LABEL[it.k],
+    why, rules:DEMO_RULES, mcInstr:'How is the predicate said of the subject?'});
+}
+/* Twins: the same pair of terms argued through the cause (propter quid) and through the effect (quia). */
+const DEMO_TWINS = [
+  {lvl:1, pq:'Whatever is a sphere lit from one side waxes in a curved line; the moon is a sphere lit from one side by the sun; so the moon waxes in a curved line.',
+   eff:'Whatever waxes in a curved line is a sphere lit from one side; the moon waxes in a curved line; so the moon is a sphere lit from one side by the sun.',
+   cause:'being a sphere lit from one side', effect:'waxing in a curved line'},
+  {lvl:1, pq:'Whatever vibrates sounds; the bell vibrates; so the bell sounds.',
+   eff:'Whatever sounds vibrates; the bell sounds; so the bell vibrates.', cause:'vibrating', effect:'sounding'},
+  {lvl:1, pq:'Whatever is magnetized draws iron to itself; this bar is magnetized; so this bar draws iron to itself.',
+   eff:'Whatever draws iron to itself is magnetized; this bar draws iron to itself; so this bar is magnetized.', cause:'being magnetized', effect:'drawing iron'},
+  {lvl:2, pq:'When the sun is at its highest, a post casts its shortest shadow; the sun is now at its highest; so the post now casts its shortest shadow.',
+   eff:'When a post casts its shortest shadow, the sun is at its highest; the post now casts its shortest shadow; so the sun is now at its highest.', cause:'the height of the sun', effect:'the shortness of the shadow'},
+  {lvl:2, pq:'Water heated to boiling bubbles throughout; this water is heated to boiling; so it bubbles throughout.',
+   eff:'Water that bubbles throughout is heated to boiling; this water bubbles throughout; so it is heated to boiling.', cause:'being heated to boiling', effect:'bubbling throughout'},
+  {lvl:2, pq:'A string stretched tighter, its length and thickness being the same, sounds a higher note; this string has been stretched tighter; so it sounds a higher note.',
+   eff:'A string that sounds a higher note, its length and thickness being the same, has been stretched tighter; this string sounds a higher note; so it has been stretched tighter.', cause:'being stretched tighter', effect:'sounding a higher note'},
+  {lvl:3, pq:'Every triangle with three equal sides has three equal angles; this triangle has three equal sides; so it has three equal angles.',
+   eff:'Every triangle with three equal angles has three equal sides; this triangle has three equal angles; so it has three equal sides.', cause:'the equality of the sides', effect:'the equality of the angles'}
+];
+const DEMO_MORE = [
+  {lvl:2, k:'rem', t:'Whatever is not an animal does not see; a tree is not an animal; so a tree does not see.', why:'Not being an animal is too wide to be the reason, since some animals do not see either; the proper reason is that a tree has no power of sight.'},
+  {lvl:2, k:'rem', t:'Whatever is not a plant does not bear fruit; a lion is not a plant; so a lion does not bear fruit.', why:'Not being a plant is too wide to be the reason, since many plants bear no fruit; the middle term is a remote cause.'},
+  {lvl:3, k:'rem', t:'Whatever is not alive feels no pain; a stone is not alive; so a stone feels no pain.', why:'Not being alive is a remote reason, since plants are alive and feel no pain; the proper reason is that a stone has no senses.'},
+  {lvl:3, k:'rem', t:'Whatever is not a body does not move from place to place; a number is not a body; so a number does not move from place to place.', why:'Not being a body is a reason given at a distance, since many bodies do not move from place to place of themselves; the middle term is wider than the effect.'},
+  {lvl:3, k:'none', t:'Whoever is rich is happy; this merchant is rich; so this merchant is happy.', why:'The major is at best a common opinion, so the argument is probable, not a demonstration.'},
+  {lvl:3, k:'none', t:'Whatever costs much is well made; this cloak cost much; so this cloak is well made.', why:'The major holds only for the most part, so the argument is probable.'},
+  {lvl:4, k:'none', t:'A red sky at evening brings a fair day after it; the sky is red this evening; so tomorrow will be fair.', why:'The major is a sign that holds for the most part, so the argument is probable, not necessary.'},
+  {lvl:4, k:'none', t:'Whoever is silent consents; the bishop was silent; so the bishop consents.', why:'Silence often but not always means consent, so the major is only probable.'},
+  {lvl:4, k:'none', t:'What is new is better than what is old; this method is new; so this method is better.', why:'The major is not even generally true, so the argument is at most probable.'}
+];
+const DEMO_FAULTS_MORE = [
+  {k:'false', t:'Every bird can fly; the ostrich is a bird; so the ostrich can fly.'},
+  {k:'false', t:'Every whale is a fish; the blue whale is a whale; so the blue whale is a fish.'},
+  {k:'probable', t:'Whatever costs much is well made; this cloak cost much; so this cloak is well made.'},
+  {k:'probable', t:'Whoever is silent consents; the bishop was silent; so the bishop consents.'},
+  {k:'notcause', t:'Whatever sounds vibrates; the bell sounds; so the bell vibrates.'},
+  {k:'notcause', t:'Whatever is not alive feels no pain; a stone is not alive; so a stone feels no pain.'}
+];
+const DEMO_ALL_FAULTS = DEMO_FAULTS.concat(DEMO_FAULTS_MORE);
+function demoTwinItem(d){
+  const tw = advPick('demo-tw', DEMO_TWINS.filter(x=>x.lvl<=Math.max(2,d)), x=>x.pq);
+  const asPq = Math.random()<0.5;
+  if(asPq) return {k:'pq', t:tw.pq, why:`The middle term, ${tw.cause}, is the cause, so the argument shows why the conclusion holds.`};
+  return {k:'eff', t:tw.eff, why:`The middle term, ${tw.effect}, is an effect, so the argument shows that the conclusion holds, not why.`};
+}
+function genDemoKindGenQ(d){
+  let it;
+  const r = Math.random();
+  if(d<=1 || r<0.55) it = demoTwinItem(d);
+  else it = advPick('demo-km', DEMO_MORE.filter(x=>x.lvl<=d), x=>x.t);
+  return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:['pq','eff','rem','none'].map(k=>DEMO_KIND[k]), correct:DEMO_KIND[it.k],
+    why:it.why, rules:DEMO_RULES, mcInstr:'What kind of demonstration is this?'});
+}
 function genDemoFaultQ(){
-  const it = advPick('demo-f', DEMO_FAULTS, x=>x.t);
+  const it = advPick('demo-f', DEMO_ALL_FAULTS, x=>x.t);
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:['false','probable','notcause','alien'].map(k=>DEMO_FAULT_LABEL[k]),
     correct:DEMO_FAULT_LABEL[it.k], why:DEMO_FAULT_WHY[it.k], rules:DEMO_RULES, mcInstr:'Why is this not a demonstration of the reasoned fact?'});
 }
+/* Level V: pick the one demonstration of the reasoned fact among four arguments. */
+function genDemoPickQ(){
+  const tw = advPick('demo-pk', DEMO_TWINS, x=>x.pq);
+  const rem = rand(DEMO_MORE.filter(x=>x.k==='rem')), prob = rand(DEMO_MORE.filter(x=>x.k==='none'));
+  const pq = tw.pq;
+  return mc4Make({promptRaw:'', options:[pq, tw.eff, rem.t, prob.t], correct:pq,
+    why:`It proceeds through ${tw.cause}, the proper cause. Its twin argues from the effect, and the others proceed from a remote cause or a probable premise.`,
+    rules:DEMO_RULES, mcInstr:'Which of these is a demonstration of the reasoned fact (propter quid)?'});
+}
 function genDemonstrationQ(d){
   const r = Math.random();
-  if(d<=2) return r<0.55 ? genDemoKindQ(d) : genPerseQ(d);
-  if(d===3) return r<0.45 ? genDemoKindQ(d) : r<0.8 ? genPerseQ(d) : genDemoFaultQ();
-  return r<0.4 ? genDemoKindQ(d) : r<0.7 ? genPerseQ(d) : genDemoFaultQ();
+  if(d<=1) return r<0.45 ? genDemoKindGenQ(d) : r<0.55 ? genDemoKindQ(d) : genPerseGenQ(d);
+  if(d===2) return r<0.4 ? genDemoKindGenQ(d) : r<0.5 ? genDemoKindQ(d) : genPerseGenQ(d);
+  if(d===3) return r<0.3 ? genDemoKindGenQ(d) : r<0.45 ? genDemoKindQ(d) : r<0.8 ? genPerseGenQ(d) : genDemoFaultQ();
+  if(d===4) return r<0.25 ? genDemoKindGenQ(d) : r<0.4 ? genDemoKindQ(d) : r<0.7 ? genPerseGenQ(d) : genDemoFaultQ();
+  return r<0.2 ? genDemoKindGenQ(d) : r<0.35 ? genDemoKindQ(d) : r<0.55 ? genPerseGenQ(d) : r<0.75 ? genDemoFaultQ() : genDemoPickQ();
 }
 
 /* one entry point for the Advanced Studies sets, used by the exercise page
