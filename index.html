@@ -8155,7 +8155,7 @@ if(typeof document!=='undefined'){
       let sbTick = 0;
       window.addEventListener('scroll', ()=>{ if(sbTick) return; sbTick = requestAnimationFrame(()=>{ sbTick = 0; studyBarShow(); }); }, {passive:true});
     }
-    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Begin the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
+    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study or Teach This Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     studyBarShow();
   }
   /* the two-button block in place of Start the course, for anyone not on the directed course; returns the bar's mode */
@@ -8167,7 +8167,7 @@ if(typeof document!=='undefined'){
     host.innerHTML = begun
       ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
         + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button></div>'
-      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Begin the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
+      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study or Teach This Course&nbsp;<span aria-hidden="true">⟶</span></button>'
         + '<p>Sign in, and the lessons come in order, with exercises judged and reviews brought back when they are due.</p></div>'
         + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button>'
         + '<p>Every study and exercise open, in any order. Nothing is recorded for the course.</p></div>';
@@ -8615,6 +8615,7 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc[open] > summary
 html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!important;right:auto!important;width:min(34em,100%)!important;top:calc(100% + 6px)}
 </style>
 <script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/this-week.js?v=20261215-week2").catch(()=>{});</script>
+<script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/signin-box.js?v=1").catch(()=>{});</script>
 <script>
 /* Print and Make a Quiz in the + menu (T, Dec 14, 2026): each opens the Studium dashboard's tool for this course,
    in a new tab. The dashboard uses the course on the account, or offers to add it to My studies first. */
