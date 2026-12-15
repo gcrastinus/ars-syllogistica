@@ -8075,13 +8075,12 @@ if(typeof document!=='undefined'){
   var STUDY_URL = 'https://studiuminstitute.org/dashboard?enroll=logica&open=1#studies';
   var STUDY_BAR_KEY = 'arsLogica.studyBar';
   /* The full contents stay shut under the front page until Explore the Full Contents is pressed (T, 15 Dec 2026),
-     for every visitor, in the course or not. Once opened they stay open in this tab. */
-  var CONTENTS_KEY = 'arsLogica.contentsOpen';
+     for every visitor, in the course or not. Nothing is saved (T, 15 Dec 2026): every visit, a reload included,
+     starts closed; once opened they stay open only while the reader moves about inside the course. */
+  try{ sessionStorage.removeItem('arsLogica.contentsOpen'); }catch(e){}
   var contentsOpen = false;
-  try{ contentsOpen = sessionStorage.getItem(CONTENTS_KEY)==='1'; }catch(e){}
   function setContentsOpen(v){
     contentsOpen = !!v;
-    try{ if(contentsOpen) sessionStorage.setItem(CONTENTS_KEY, '1'); else sessionStorage.removeItem(CONTENTS_KEY); }catch(e){}
     document.body.classList.toggle('contents-closed', !contentsOpen);
     document.querySelectorAll('.cch-explore, #btn-course-explore').forEach(b=>b.setAttribute('aria-expanded', contentsOpen ? 'true' : 'false'));
   }
