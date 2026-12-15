@@ -5005,7 +5005,7 @@ const CARG_ITEMS = [
   {tier:1, k:'arist', t:'Fido is a dog; every dog is a mammal; every mammal is an animal; every animal is a living thing; so Fido is a living thing.'},
   {tier:2, k:'arist', t:'Whoever is prudent is temperate; whoever is temperate is constant; whoever is constant is untroubled; so whoever is prudent is untroubled.'},
   {tier:3, k:'arist', t:'Some birds are songbirds; every songbird has a syrinx; whatever has a syrinx has lungs; so some birds have lungs.'},
-  {tier:4, k:'arist', t:'This stream is loud; what is loud is moving; what is moving is liquid; what is liquid gives way under weight; so this stream gives way under weight.'},
+  {tier:4, k:'arist', t:'This stream is running water; all running water is water; all water is a body; every body occupies a place; so this stream occupies a place.'},
   {tier:2, k:'gocl', t:'Every living thing is a body; every animal is a living thing; every dog is an animal; Fido is a dog; so Fido is a body.'},
   {tier:3, k:'gocl', t:'No substance is a quality; every body is a substance; every stone is a body; so no stone is a quality.'},
   {tier:4, k:'gocl', t:'Whatever is spiritual is incorruptible; whatever understands universals is spiritual; the human soul understands universals; so the human soul is incorruptible.'},
@@ -5043,32 +5043,6 @@ const SOR_LABEL = {
   neg:'Invalid, since a premise before the last is negative',
   concl:'Invalid, since the first premise is particular but the conclusion universal'
 };
-function sortitesItem(){
-  const n = 3 + Math.floor(Math.random()*2);          /* premises */
-  const L = sample(LETTERS, n+1);
-  const fault = rand(['valid','valid','part','neg','concl']);
-  const types = Array(n).fill('A');
-  if(Math.random()<0.5) types[0] = 'I';              /* the first may be particular */
-  if(Math.random()<0.5) types[n-1] = 'E';            /* the last may be negative */
-  if(fault==='part') types[1+Math.floor(Math.random()*(n-1))] = 'I';
-  if(fault==='neg') types[Math.floor(Math.random()*(n-1))] = 'E';
-  const prem = types.map((t,i)=>propText(t, {kind:'L', l:L[i]}, {kind:'L', l:L[i+1]}));
-  const particular = types[0]==='I', negative = types[n-1]==='E';
-  let ct = particular ? (negative?'O':'I') : (negative?'E':'A');
-  if(fault==='concl'){ if(particular) ct = negative?'E':'A'; else { types[0]='I'; prem[0]=propText('I',{kind:'L',l:L[0]},{kind:'L',l:L[1]}); ct = negative?'E':'A'; } }
-  const concl = propText(ct, {kind:'L', l:L[0]}, {kind:'L', l:L[n]});
-  return {fault, html:`<div class="syllogism">${prem.join('.<br>')}.<div class="concl"><span class="therefore">∴</span>${concl}.</div></div>`};
-}
-function genSoritesQ(){
-  const it = sortitesItem();
-  const keys = ['valid','part','neg','concl'];
-  return mc4Make({promptRaw:it.html, options:keys.map(k=>SOR_LABEL[k]), correct:SOR_LABEL[it.fault],
-    why:{valid:'Only the first premise is particular, if any, and only the last is negative, if any, and the conclusion claims no more than they allow.',
-         part:'A particular premise after the first leaves a middle term undistributed.',
-         neg:'A negative premise before the last becomes, directly or through the conclusion it yields, the negative minor of the next link, and the first figure concludes nothing from a negative minor.',
-         concl:'With a particular first premise the conclusion must be particular.'}[it.fault],
-    rules:CARG_RULES, mcInstr:'Is this Aristotelian sorites valid?'});
-}
 function genCargKindQ(d){
   const tiers = d<=1?[1]:d===2?[1,2]:d===3?[1,2,3]:[2,3,4];
   const it = advPick('carg-k', CARG_ITEMS.filter(x=>tiers.indexOf(x.tier)>=0), x=>x.t);
@@ -5082,17 +5056,337 @@ function genCargKindQ(d){
          enth:'A premise is left unstated.'}[it.k],
     rules:CARG_RULES, mcInstr:'What kind of argument is this?'});
 }
-function genDilemmaQ(){
-  const it = advPick('carg-d', DIL_ITEMS, x=>x.t);
+/* Generated questions for set XXV (Dec 15 2026): kinds of argument from term chains,
+   Aristotelian and Goclenian sorites, the letter forms of the dilemma, and a larger
+   bank of real dilemmas written for the exercises (none taken from the cards). */
+const CA_CHAINS = [
+  {ind:'Fido', t:['dog','mammal','animal','living thing','body'], not:'spirit'},
+  {ind:'Bucephalus', t:['horse','mammal','animal','sentient being','living thing'], not:'stone'},
+  {t:['sparrow','bird','animal','living thing'], not:'mineral'},
+  {t:['salmon','fish','vertebrate','animal'], not:'plant'},
+  {t:['oak','tree','plant','living thing','body'], not:'spirit'},
+  {t:['square','rectangle','parallelogram','quadrilateral','plane figure'], not:'solid'},
+  {t:['equilateral triangle','triangle','polygon','plane figure'], not:'solid'},
+  {ind:'Socrates', t:['man','animal','living thing','body','substance'], not:'quality'},
+  {t:['rose','flowering plant','plant','living thing'], not:'animal'},
+  {t:['violin','stringed instrument','musical instrument','instrument','artifact'], not:'living thing'},
+  {t:['bee','insect','animal','living thing'], not:'mineral'},
+  {t:['eagle','bird of prey','bird','animal','living thing'], not:'stone'},
+  {t:['whale','mammal','vertebrate','animal'], not:'plant'},
+  {t:['cube','prism','solid figure','figure'], not:'number'},
+  {t:['multiple of six','multiple of three','whole number','number'], not:'figure'},
+  {ind:'Aristotle', t:['philosopher','man','animal','living thing'], not:'stone'},
+  {t:['oboe','woodwind','wind instrument','musical instrument'], not:'animal'},
+  {t:['robin','songbird','bird','animal'], not:'plant'},
+  {ind:'Rex', t:['lion','cat','mammal','animal','living thing'], not:'mineral'},
+  {t:['sonnet','poem','literary work','work of art'], not:'animal'}
+];
+const caA = w => art(w)+' '+w;
+/* "Every X is a Y" or "Fido is a Y"; neg gives "No X is a Y" or "Fido is not a Y". */
+function caProp(s, p, ind, neg){
+  if(ind) return neg ? `${s} is not ${caA(p)}` : `${s} is ${caA(p)}`;
+  return neg ? `No ${s} is ${caA(p)}` : `Every ${s} is ${caA(p)}`;
+}
+const caLow = s => /^(Fido|Bucephalus|Socrates|Aristotle|Rex)\b/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
+/* A chain of premises: terms[0] (or the individual) up to the last, optionally ending in a negative. */
+function caChain(minLen){
+  for(let tries=0;tries<20;tries++){ const ch = caChain1(minLen); if((ch.ind?1:0)+ch.terms.length-1+(ch.neg?1:0) >= 3) return ch; }
+  return caChain1(minLen+1);
+}
+function caChain1(minLen){
+  const c = rand(CA_CHAINS);
+  const max = c.t.length;
+  const len = Math.max(minLen, Math.min(max, minLen + Math.floor(Math.random()*(max-minLen+1))));
+  const useNot = Math.random()<0.3;
+  /* a negative last premise is safe only when the chain runs to the top term */
+  const start = useNot ? max-len : Math.floor(Math.random()*(max-len+1));
+  const terms = c.t.slice(start, start+len);
+  const useInd = !!c.ind && start===0 && Math.random()<0.4;
+  return {c, terms, ind: useInd ? c.ind : null, neg: useNot ? c.not : null};
+}
+/* Premises in Aristotelian order: subject first. */
+function caArPrem(ch){
+  const out = [];
+  if(ch.ind) out.push(caProp(ch.ind, ch.terms[0], true));
+  for(let i=0;i<ch.terms.length-1;i++) out.push(caProp(ch.terms[i], ch.terms[i+1]));
+  if(ch.neg) out.push(caProp(ch.terms[ch.terms.length-1], ch.neg, false, true));
+  return out;
+}
+function caConcl(ch){
+  const subj = ch.ind || ch.terms[0], ind = !!ch.ind;
+  return ch.neg ? caProp(subj, ch.neg, ind, true) : caProp(subj, ch.terms[ch.terms.length-1], ind);
+}
+function caJoin(prem, concl){
+  return prem.map((p,i)=>i ? caLow(p) : p).join('; ') + '; so ' + caLow(concl) + '.';
+}
+const DISJ_BANK = [
+  {a:'the key is in the drawer', na:'it is not in the drawer', b:'it is in the coat pocket', nb:'it is not in the coat pocket', a2:'it is in the drawer'},
+  {a:'the letter was sent to the wrong house', na:'it was not sent to the wrong house', b:'it was lost on the way', nb:'it was not lost on the way', a2:'it was sent to the wrong house'},
+  {a:'the lamp has no oil', na:'it does not lack oil', b:'its wick is burned out', nb:'its wick is not burned out', a2:'it has no oil'},
+  {a:'the treaty was signed at Ghent', na:'it was not signed at Ghent', b:'it was signed at Paris', nb:'it was not signed at Paris', a2:'it was signed at Ghent'},
+  {a:'the sum was added wrongly', na:'it was not added wrongly', b:'one of the figures was copied wrongly', nb:'none of the figures was copied wrongly', a2:'the sum was added wrongly'},
+  {a:'the horse is lame', na:'it is not lame', b:'it is unwilling', nb:'it is not unwilling', a2:'it is lame'},
+  {a:'the manuscript was copied in Italy', na:'it was not copied in Italy', b:'it was copied in France', nb:'it was not copied in France', a2:'it was copied in Italy'},
+  {a:'the bread was taken by the dog', na:'it was not taken by the dog', b:'it was taken by the boy', nb:'it was not taken by the boy', a2:'it was taken by the dog'},
+  {a:'the clock is slow', na:'it is not slow', b:'the train is early', nb:'the train is not early', a2:'the clock is slow'},
+  {a:'the angle is right', na:'it is not right', b:'it is oblique', nb:'it is not oblique', a2:'it is right'},
+  {a:'the soup was left on the fire too long', na:'it was not left on the fire too long', b:'it was salted twice', nb:'it was not salted twice', a2:'it was left on the fire too long'},
+  {a:'the witness was mistaken', na:'he was not mistaken', b:'he was lying', nb:'he was not lying', a2:'he was mistaken'},
+  {a:'the ship put in at Malta', na:'it did not put in at Malta', b:'it put in at Crete', nb:'it did not put in at Crete', a2:'it put in at Malta'},
+  {a:'the seed was planted too deep', na:'it was not planted too deep', b:'it was eaten by birds', nb:'it was not eaten by birds', a2:'it was planted too deep'},
+  {a:'the poem was written by Horace', na:'it was not written by Horace', b:'it was written by one of his imitators', nb:'it was not written by one of his imitators', a2:'it was written by Horace'},
+  {a:'the fever comes from the wound', na:'it does not come from the wound', b:'it comes from the bad water', nb:'it does not come from the bad water', a2:'it comes from the wound'}
+];
+function caDisjText(){
+  const x = rand(DISJ_BANK);
+  const removeA = Math.random()<0.5;
+  const disj = `Either ${x.a} or ${x.b}.`;
+  return removeA ? `${cap(disj)} But ${x.na}. So ${x.b}.` : `${cap(disj)} But ${x.nb}. So ${x.a2}.`;
+}
+/* One generated argument of the given kind, in English. */
+function caKindText(k){
+  if(k==='disj') return caDisjText();
+  if(k==='arist'){ const ch = caChain(3); return caJoin(caArPrem(ch), caConcl(ch)); }
+  if(k==='gocl'){ const ch = caChain(3); return caJoin(caArPrem(ch).reverse(), caConcl(ch)); }
+  if(k==='poly'){
+    const ch = caChain(3); const pr = caArPrem(ch); const subj = ch.ind || ch.terms[0], ind = !!ch.ind;
+    /* state each intermediate conclusion and use it as the next premise */
+    let s = `${pr[0]}; ${caLow(pr[1])}`;
+    for(let i=2;i<pr.length;i++){
+      const mid = ch.ind ? ch.terms[i-1] : ch.terms[i];
+      s += `; so ${caLow(caProp(subj, mid, ind))}. ${pr[i]}`;
+    }
+    return s + `; so ${caLow(caConcl(ch))}.`;
+  }
+  if(k==='epi'){
+    const c = rand(CA_CHAINS.filter(x=>x.t.length>=4));
+    const st = Math.floor(Math.random()*(c.t.length-3));
+    const [a,b,m,d] = c.t.slice(st, st+4);
+    if(Math.random()<0.5)
+      return `${caProp(b,d)}, since ${caLow(caProp(b,m))} and ${caLow(caProp(m,d))}; ${caLow(caProp(a,b))}; so ${caLow(caProp(a,d))}.`;
+    return `${caProp(m,d)}; ${caLow(caProp(a,m))}, since ${caLow(caProp(a,b))} and ${caLow(caProp(b,m))}; so ${caLow(caProp(a,d))}.`;
+  }
+  if(k==='enth'){
+    const c = rand(CA_CHAINS); const useInd = !!c.ind && Math.random()<0.5;
+    const st = useInd ? 0 : Math.floor(Math.random()*(c.t.length-2));
+    const subj = useInd ? c.ind : c.t[st], mid = useInd ? c.t[0] : c.t[st+1], top = useInd ? c.t[1] : c.t[st+2];
+    const r = Math.random();
+    if(r<0.35) return `${caProp(subj, mid, useInd)}; so ${caLow(caProp(subj, top, useInd))}.`;
+    if(r<0.65) return `${caProp(mid, top)}; so ${caLow(caProp(subj, top, useInd))}.`;
+    return `${caProp(subj, top, useInd)}, since ${caLow(caProp(subj, mid, useInd))}.`;
+  }
+  return null;
+}
+const CARG_KIND_WHY = {epi:'A premise is joined to its own proof.', poly:'Each conclusion is stated and used as a premise of the next.',
+  arist:'The predicate of each premise is the subject of the next, and the intermediate conclusions are unstated.',
+  gocl:'It begins with the premise that contains the predicate of the conclusion and runs toward its subject, with the intermediate conclusions unstated.',
+  dil:'The same conclusion is drawn from each member of a disjunction.', disj:'One member of the disjunction is removed, and the other is concluded.',
+  enth:'A premise is left unstated.'};
+const CARG_NEAR = {epi:['enth','poly'], poly:['arist','epi'], arist:['gocl','poly'], gocl:['arist','poly'], dil:['disj','epi'], disj:['dil','enth'], enth:['epi','disj']};
+function genCargKindGenQ(d){
+  const kinds = d<=1 ? ['arist','poly','epi','enth','disj'] : d===2 ? ['arist','gocl','poly','epi','enth','disj'] : ['arist','gocl','poly','epi','enth','disj','dil'];
+  const k = rand(kinds);
+  let t, key;
+  if(k==='dil'){ const it = advPick('carg-kd', DIL_ALL.filter(x=>x.lvl<=d), x=>x.t); t = it.t; }
+  else { for(let i=0;i<8;i++){ t = caKindText(k); if(!ADV_RECENT['carg-kg'] || ADV_RECENT['carg-kg'].indexOf(t)<0) break; } }
+  const rec = ADV_RECENT['carg-kg'] || (ADV_RECENT['carg-kg'] = []); rec.push(t); if(rec.length>20) rec.shift();
+  const opts = [k].concat(advDistract(k, CARG_NEAR[k], Object.keys(CARG_KIND)));
+  return mc4Make({promptRaw:`<div class="disp-block">${t}</div>`, options:opts.map(x=>CARG_KIND[x]), correct:CARG_KIND[k],
+    why:CARG_KIND_WHY[k], rules:CARG_RULES, mcInstr:'What kind of argument is this?'});
+}
+
+/* ---- Sorites in letters, Aristotelian and Goclenian ---- */
+const GSOR_LABEL = {
+  valid:'Valid, since every link keeps the rules',
+  part:'Invalid, since a premise before the last is particular',
+  neg:'Invalid, since a premise after the first is negative',
+  concl:'Invalid, since the last premise is particular but the conclusion universal'
+};
+/* Aristotelian: premise i joins L[i] to L[i+1]; only the first may be particular, only the last negative.
+   Goclenian: premise i joins L[n-1-i] to L[n-i]; only the first may be negative, only the last particular. */
+function soritesItem2(gocl){
+  const n = 3 + Math.floor(Math.random()*2);
+  const L = sample(LETTERS, n+1);
+  const fault = rand(['valid','part','neg','concl']);
+  const types = Array(n).fill('A');
+  const pIdx = gocl ? n-1 : 0, nIdx = gocl ? 0 : n-1;      /* where a particular, and a negative, may stand */
+  if(Math.random()<0.5) types[pIdx] = 'I';
+  if(Math.random()<0.5) types[nIdx] = types[nIdx]==='I' ? 'O' : 'E';
+  const others = k => [...Array(n).keys()].filter(i=>i!==k);
+  if(fault==='part'){ const i = rand(others(pIdx)); types[i] = (types[i]==='E') ? 'O' : 'I'; }
+  if(fault==='neg'){ const i = rand(others(nIdx)); types[i] = (types[i]==='I') ? 'O' : 'E'; }
+  const particular = isPart(types[pIdx]), negative = types[nIdx]==='E' || types[nIdx]==='O';
+  let ct = particular ? (negative?'O':'I') : (negative?'E':'A');
+  if(fault==='concl'){
+    if(!particular) types[pIdx] = negative ? 'O' : 'I';
+    if(types[pIdx]==='O' && pIdx!==nIdx){ /* O only where a negative may stand */ types[pIdx]='I'; }
+    ct = negative ? 'E' : 'A';
+  }
+  const S = i => ({kind:'L', l:L[i]});
+  const prem = types.map((t,i)=> gocl ? propText(t, S(n-1-i), S(n-i)) : propText(t, S(i), S(i+1)));
+  const concl = propText(ct, S(0), S(n));
+  return {fault, types, ct, n, L, gocl, html:`<div class="syllogism">${prem.join('.<br>')}.<div class="concl"><span class="therefore">∴</span>${concl}.</div></div>`};
+}
+const SOR_WHY = {
+  valid:'Only the first premise is particular, if any, and only the last is negative, if any, and the conclusion claims no more than they allow.',
+  part:'A particular premise after the first leaves a middle term undistributed.',
+  neg:'A negative premise before the last becomes, directly or through the conclusion it yields, the negative minor of the next link, and the first figure concludes nothing from a negative minor.',
+  concl:'With a particular first premise the conclusion must be particular.'};
+const GSOR_WHY = {
+  valid:'Only the first premise is negative, if any, and only the last is particular, if any, and the conclusion claims no more than they allow.',
+  part:'Each premise but the last becomes the major of a later link, or yields its major, and in the first figure the major must be universal.',
+  neg:'Each premise after the first is the minor of a link, and in the first figure the minor must be affirmative.',
+  concl:'With a particular last premise the conclusion must be particular.'};
+function genSoritesQ(d){
+  const gocl = d>=4 && Math.random()<0.5;
+  const it = soritesItem2(gocl);
+  const lab = gocl ? GSOR_LABEL : SOR_LABEL, why = gocl ? GSOR_WHY : SOR_WHY;
+  return mc4Make({promptRaw:it.html, options:['valid','part','neg','concl'].map(k=>lab[k]), correct:lab[it.fault],
+    why:why[it.fault], rules:CARG_RULES, mcInstr: gocl ? 'Is this Goclenian sorites valid?' : 'Is this Aristotelian sorites valid?'});
+}
+
+/* ---- Sorites in English: conclusion, number of syllogisms, first unstated conclusion ---- */
+function genSoritesEnQ(d){
+  const r = Math.random();
+  const gocl = d>=3 && Math.random()<0.5;
+  if(r<0.4){
+    const ch = caChain(3); let pr = caArPrem(ch); if(gocl) pr = pr.slice().reverse();
+    const subj = ch.ind || ch.terms[0], ind = !!ch.ind, top = ch.terms[ch.terms.length-1];
+    const correct = caConcl(ch);
+    let wrong;
+    if(ch.neg) wrong = [caProp(subj, ch.neg, ind), `Every ${ch.neg} is ${caA(ch.terms[0])}`, caProp(subj, top, ind, true)];
+    else wrong = [caProp(subj, top, ind, true), `Every ${top} is ${caA(ch.terms[ch.ind?0:1])}`, ind ? `${ch.ind} is not ${caA(ch.terms[1])}` : `Every ${top} is ${caA(ch.terms[0])}`];
+    return mc4Make({promptRaw:`<div class="disp-block">${pr.map((p,i)=>i?caLow(p):p).join('; ')}.</div>`,
+      options:[correct].concat(wrong).map(s=>s+'.'), correct:correct+'.',
+      why:`The conclusion joins the first subject, ${subj}, to the last predicate, ${ch.neg||top}${ch.neg?', and it is negative because the last link is negative':''}.`,
+      rules:CARG_RULES, mcInstr:'What does this sorites conclude?'});
+  }
+  if(r<0.65){
+    const ch = caChain(3); let pr = caArPrem(ch); if(gocl) pr = pr.slice().reverse();
+    const n = pr.length, W = ['one','two','three','four','five','six','seven'];
+    const opts = [n-2, n-1, n, n+1].filter(x=>x>=1).slice(0,4); while(opts.length<4) opts.push(opts[opts.length-1]+1);
+    return mc4Make({promptRaw:`<div class="disp-block">${caJoin(pr, caConcl(ch))}</div>`,
+      options:opts.map(x=>cap(W[x-1])+(x===1?' syllogism':' syllogisms')), correct:cap(W[n-2])+(n-1===1?' syllogism':' syllogisms'),
+      why:`A sorites of ${W[n-1]} premises contains ${W[n-2]} syllogisms, one fewer than its premises, since each link after the first adds one premise to the conclusion before it.`,
+      rules:CARG_RULES, mcInstr:'How many syllogisms does this sorites contain?'});
+  }
+  /* first unstated conclusion */
+  let ch; do { ch = caChain(3); } while(ch.terms.length + (ch.ind?1:0) + (ch.neg?1:0) < 4);
+  const pr = caArPrem(ch);
+  const nn = pr.length;
+  /* term list in order, with the individual first and the negative term last */
+  const T = (ch.ind?[ch.ind]:[]).concat(ch.terms).concat(ch.neg?[ch.neg]:[]);
+  const mk = (i,j) => { const s=T[i], p=T[j]; const ind = !!ch.ind && i===0; const neg = !!ch.neg && j===T.length-1; return caProp(s, p, ind, neg); };
+  const arFirst = mk(0,2), gcFirst = mk(nn-2, nn), finalC = caConcl(ch);
+  const correct = gocl ? gcFirst : arFirst, other = gocl ? arFirst : gcFirst;
+  const conv = (ch.ind && !gocl) ? `Every ${T[2]} is ${caA(T[1])}` : `Every ${T[gocl?nn:2]} is ${caA(T[gocl?nn-2:0])}`;
+  const opts = [correct, other, finalC, conv];
+  if(new Set(opts).size<4) return genSoritesEnQ(d);
+  const shown = gocl ? pr.slice().reverse() : pr;
+  return mc4Make({promptRaw:`<div class="disp-block">${caJoin(shown, finalC)}</div>`, options:opts.map(s=>s+'.'), correct:correct+'.',
+    why: gocl ? 'In the Goclenian order the first two premises give the first unstated conclusion: the subject of the second premise is joined to the predicate of the first.'
+              : 'In the Aristotelian order the first two premises give the first unstated conclusion: the subject of the first premise is joined to the predicate of the second.',
+    rules:CARG_RULES, mcInstr:'What is the first conclusion this sorites leaves unstated?'});
+}
+
+/* ---- The forms of the dilemma, in letters ---- */
+const DFORM_LABEL = {sc:'A simple constructive dilemma', cc:'A complex constructive dilemma', sd:'A simple destructive dilemma', cd:'A complex destructive dilemma'};
+const DCONC_LABEL = {con:'It concludes, since it posits the antecedents', des:'It concludes, since it removes the consequents',
+  ac:'It does not conclude, since it posits the consequents', da:'It does not conclude, since it removes the antecedents'};
+function dlText(form){
+  const [p,q,r,s] = sample(['p','q','r','s','t','u'],4).map(x=>`<i>${x}</i>`);
+  const nt = x => `not ${x}`;
+  let cond, disj, concl;
+  if(form==='sc'){ cond=[`If ${p}, then ${r}`,`if ${q}, then ${r}`]; disj=`Either ${p} or ${q}`; concl=`${r}`; }
+  if(form==='cc'){ cond=[`If ${p}, then ${r}`,`if ${q}, then ${s}`]; disj=`Either ${p} or ${q}`; concl=`either ${r} or ${s}`; }
+  if(form==='sd'){ cond=[`If ${p}, then ${q}`,`if ${p}, then ${r}`]; disj=`Either ${nt(q)} or ${nt(r)}`; concl=`${nt(p)}`; }
+  if(form==='cd'){ cond=[`If ${p}, then ${r}`,`if ${q}, then ${s}`]; disj=`Either ${nt(r)} or ${nt(s)}`; concl=`either ${nt(p)} or ${nt(q)}`; }
+  if(form==='ac'){ cond=[`If ${p}, then ${r}`,`if ${q}, then ${s}`]; disj=`Either ${r} or ${s}`; concl=`either ${p} or ${q}`; }
+  if(form==='da'){ cond=[`If ${p}, then ${r}`,`if ${q}, then ${s}`]; disj=`Either ${nt(p)} or ${nt(q)}`; concl=`either ${nt(r)} or ${nt(s)}`; }
+  const first = Math.random()<0.5;
+  const body = first ? `${cond[0]}; ${cond[1]}. ${disj}.` : `${disj}. ${cap(cond[0])}; ${cond[1]}.`;
+  return `<div class="disp-block">${body} So ${concl}.</div>`;
+}
+const DFORM_WHY = {sc:'Different antecedents lead to one consequent, and the disjunction posits the antecedents, so one simple conclusion follows.',
+  cc:'Different antecedents lead to different consequents, and the disjunction posits the antecedents, so the conclusion is itself a disjunction.',
+  sd:'One antecedent leads to two consequents, and the disjunction removes the consequents, so the one antecedent is removed.',
+  cd:'Different antecedents lead to different consequents, and the disjunction removes the consequents, so the conclusion removes one antecedent or the other.'};
+const DCONC_WHY = {con:'Positing the antecedent posits the consequent, so whichever member is true, its consequent follows.',
+  des:'Removing the consequent removes the antecedent, so whichever consequent is false, its antecedent is false.',
+  ac:'Positing a consequent does not posit its antecedent, since the consequent may be true for another reason.',
+  da:'Removing an antecedent does not remove its consequent, since the consequent may follow from something else.'};
+function genDilFormQ(d){
+  if(d<=3 || Math.random()<0.4){
+    const f = rand(['sc','cc','sd','cd']);
+    return mc4Make({promptRaw:dlText(f), options:['sc','cc','sd','cd'].map(k=>DFORM_LABEL[k]), correct:DFORM_LABEL[f],
+      why:DFORM_WHY[f], rules:CARG_RULES+' A constructive dilemma posits the antecedents; a destructive dilemma removes the consequents.', mcInstr:'Which form of dilemma is this?'});
+  }
+  const f = rand(['sc','cc','sd','cd','ac','da']);
+  const k = (f==='sc'||f==='cc') ? 'con' : (f==='sd'||f==='cd') ? 'des' : f;
+  return mc4Make({promptRaw:dlText(f), options:['con','des','ac','da'].map(x=>DCONC_LABEL[x]), correct:DCONC_LABEL[k],
+    why:DCONC_WHY[k], rules:CARG_RULES+' A constructive dilemma posits the antecedents; a destructive dilemma removes the consequents.', mcInstr:'Does this dilemma conclude?'});
+}
+
+/* ---- Real dilemmas written for the exercises ---- */
+const DIL_NEW = [
+  {k:'incomplete', t:'Either the meeting will be on Monday or on Friday. If it is on Monday, I cannot come, since I teach all day; if it is on Friday, I cannot come, since I am traveling. So I cannot come to the meeting.', why:'The meeting may be held on another day, so the disjunction leaves something out.'},
+  {k:'incomplete', t:'Every stranger at the gate is either a friend or an enemy. If he is a friend, he will gladly wait while we learn his name; if he is an enemy, he must be kept waiting until we learn it. So every stranger must wait at the gate.', why:'A stranger may be neither friend nor enemy, such as a merchant passing through, so the disjunction is incomplete.'},
+  {k:'incomplete', t:'Every guest either loves music or hates it. If he loves it, he will stay to the end of the concert; if he hates it, he will leave before it begins. So no guest will leave in the middle of the concert.', why:'Many guests neither love nor hate music, and they may leave when they tire of it, so the disjunction leaves out a third case.'},
+  {k:'incomplete', t:'The harvest will be either the best in ten years or the worst. If it is the best, grain will be cheap and not worth storing; if it is the worst, there will be no grain to store. So we need not build a granary.', why:'Most harvests are neither the best nor the worst, so the disjunction is incomplete.'},
+  {k:'incomplete', t:'This grammar is written for beginners in Greek. Every reader of it either is a master of Greek or knows no Greek at all. If he is a master, he does not need it; if he knows none, he cannot read its Greek examples. So the grammar helps no one.', why:'The beginners for whom it was written are neither masters nor wholly ignorant, so the disjunction leaves them out.'},
+  {k:'incomplete', t:'Every act is either commanded by the law or forbidden by it. If it is commanded, we must do it; if it is forbidden, we must not do it. So the law alone settles everything we do.', why:'Many acts are neither commanded nor forbidden by the law but are left free, so the disjunction is incomplete.'},
+  {k:'incomplete', t:'Every number is either positive or negative. If it is positive, its square is positive; if it is negative, its square is positive. So the square of every number is positive.', why:'Zero is neither positive nor negative, and its square is not positive, so the disjunction leaves out a case.'},
+  {k:'incomplete', t:'Every triangle is either right-angled or obtuse-angled. If it is right-angled, its greatest angle is a right angle; if it is obtuse-angled, its greatest angle is greater than a right angle. So the greatest angle of every triangle is at least a right angle.', why:'An acute-angled triangle is neither, so the disjunction is incomplete.'},
+  {k:'incomplete', t:'Either we cross the river at the ford or we turn back. If we cross at the ford, the current will carry away the cart; if we turn back, we lose a day. So we must lose either the cart or a day.', why:'There may be another way across, such as a bridge or a ferry, so the disjunction is not shown to be complete.'},
+  {k:'nofollow', t:'Either a man knows what he is looking for or he does not. If he knows it, he need not look for it; if he does not know it, he will not recognize it when he finds it. So no one can look for knowledge.', why:'A man may know a thing in part or in general and look for what he does not yet know of it, so neither consequence follows. This is Meno’s puzzle in Plato.'},
+  {k:'nofollow', t:'Either a law is obeyed or it is not. If it is obeyed, it is unnecessary, since men already do what it commands; if it is not obeyed, it is useless. So every law is unnecessary or useless.', why:'Men often do what the law commands because the law commands it, so the first consequence does not follow.'},
+  {k:'nofollow', t:'Either you are fated to recover from this illness or you are not. If you are, you will recover whether you call the doctor or not; if you are not, you will not recover even if you call him. So it is useless to call the doctor.', why:'The disjunction is complete, but the consequences do not follow: if recovery comes, it may come through the doctor’s care. Cicero calls this the idle argument.'},
+  {k:'nofollow', t:'Either this essay is longer than ten pages or it is not. If it is longer, no one will read it; if it is not, it can say nothing of value. So the essay is worthless.', why:'Long essays are read and short ones say much, so neither consequence follows.'},
+  {k:'nofollow', t:'Either the gift cost a great deal or it did not. If it cost a great deal, the giver wants something from me; if it did not, he thinks little of me. So I should refuse the gift.', why:'A costly gift may be given freely, and a modest one may be given with great regard, so the consequences do not follow.'},
+  {k:'nofollow', t:'Either the examination will be easy or it will not. If it is easy, there is no need to study; if it is not easy, study will not help. So there is no need to study.', why:'Study helps with a hard examination, so the second consequence does not follow.'},
+  {k:'nofollow', t:'Either the pupil already understands the proof or he does not. If he understands it, explaining it again is useless; if he does not, explaining it again will only confuse him. So a master should never explain a proof twice.', why:'A second explanation often brings understanding, so the second consequence does not follow.'},
+  {k:'nofollow', t:'Either the sick man recovers or he does not. If he recovers, he did not need the doctor; if he does not, the doctor did not help him. So no sick man profits from a doctor.', why:'A man who recovers may have recovered because of the doctor, so the first consequence does not follow.'},
+  {k:'retort', t:'Protagoras agreed to teach Euathlus law for a fee to be paid when Euathlus won his first case. When no fee came, Protagoras sued him and argued: “Either you win this case or you lose it. If you win it, you must pay me by our agreement; if you lose it, you must pay me by the court’s judgment. So you must pay me.”', why:'Euathlus retorted: “If I win, I need not pay by the court’s judgment; if I lose, I need not pay by our agreement. So I need not pay.”'},
+  {k:'retort', t:'If I study tonight, I will know the material for the examination; if I rest tonight, I will be fresh for it. I must either study or rest. So either way I will do well.', why:'It is retorted: if I study, I will be tired; if I rest, I will not know the material. So either way I will do badly.'},
+  {k:'retort', t:'Either it will rain this summer or it will not. If it rains, the grass will grow well; if it does not, the hay will dry well. So either way the farmer gains.', why:'It is retorted: if it rains, the hay will rot; if it does not, the grass will wither. So either way the farmer loses.'},
+  {k:'retort', t:'Either the city raises the tax or it does not. If it raises it, the treasury will fill; if it does not, the merchants will prosper. So either way the city gains.', why:'It is retorted: if it raises the tax, the merchants will suffer; if it does not, the treasury will stay empty. So either way the city loses.'},
+  {k:'retort', t:'Either I lend my brother the money or I do not. If I lend it, he will be grateful; if I do not, he will learn to manage on his own. So either way it is good for him.', why:'It is retorted: if I lend it, he will learn nothing; if I do not, he will resent it. So either way it is bad for him.'},
+  {k:'retort', t:'Either we sell the house this year or we keep it. If we sell it, we escape a year of repairs; if we keep it, we keep a home we love. So either way we are better off.', why:'It is retorted: if we sell it, we lose a home we love; if we keep it, we face a year of repairs. So either way we are worse off.'},
+  {k:'retort', t:'Either the king punishes the rebels or he pardons them. If he punishes them, he shows his strength; if he pardons them, he shows his mercy. So either way he wins honor.', why:'It is retorted: if he punishes them, he will be called cruel; if he pardons them, he will be called weak. So either way he loses honor.'},
+  {k:'retort', t:'Either the boy goes to school in the city or he stays on the farm. If he goes, he will learn his letters; if he stays, he will learn the farmer’s work. So either way he will be better off.', why:'It is retorted: if he goes, he will not learn the farmer’s work; if he stays, he will not learn his letters. So either way he will be worse off.'},
+  {k:'sound', t:'The accused swore that he was in Capua on the night of the crime, and a witness swore that he saw him in Rome that night. Either the accused was in Rome that night or he was not. If he was, the accused swore falsely; if he was not, the witness swore falsely. So someone in this court has sworn falsely.', why:'The disjunction is between contradictories, so it is complete, and each consequence follows from what was sworn.'},
+  {k:'sound', t:'The grain was sold as a full bushel but weighed less on the miller’s scale. Either the miller’s scale is true or it is not. If it is true, the merchant gave short measure; if it is not, the miller keeps a false scale. So either the merchant or the miller deals falsely.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
+  {k:'sound', t:'Every whole number is either even or odd. If it is even, its square is even; if it is odd, its square is odd. So every whole number has a square that is even or odd as the number itself is.', why:'Every whole number is even or odd, and each consequence follows, so the dilemma holds.'},
+  {k:'sound', t:'Every number greater than one is either prime or composite. If it is prime, it is measured by a prime, namely itself; if it is composite, it is measured by some prime that measures one of its parts. So every number greater than one is measured by some prime.', why:'The disjunction is complete for numbers greater than one, and each consequence follows (Euclid, Elements VII, 31 and 32).'},
+  {k:'sound', t:'Either the patient takes the medicine or he does not. If he takes it, he must keep to his bed for a week while it works; if he does not, he must keep to his bed for a week with the fever. So he must keep to his bed for a week.', why:'The disjunction is between contradictories, each consequence is granted, and no opposite conclusion can be drawn from them.'},
+  {k:'sound', t:'The orders were to hold the outpost, and the captain withdrew from it. Either the orders reached the outpost or they did not. If they reached it, the captain disobeyed them; if they did not, the messenger failed in his duty. So either the captain or the messenger failed in his duty.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
+  {k:'sound', t:'Every man who hears the law either keeps it or breaks it. If he keeps it, he owes his obedience to the lawgiver; if he breaks it, he owes the penalty. So every man who hears the law owes the lawgiver something.', why:'Keeping and breaking the law are contradictories for one who hears it, and each consequence follows, so the dilemma holds.'},
+  {k:'sound', t:'Either the ship sails tonight or it does not. If it sails, it will be at sea when the storm comes, since the crossing takes three days and the storm is two days away; if it does not sail, the cargo will miss the market. So the merchant must accept either danger or loss.', why:'The disjunction is complete, each consequence follows from the facts given, and the conclusion is the only one they allow.'}
+];
+const DIL_ALL = DIL_ITEMS.map(x=>Object.assign({lvl:4, old:true}, x)).concat(DIL_NEW.map(x=>Object.assign({lvl:3}, x)));
+const DIL_ANS = {
+  incomplete:'Escape between the horns, showing a case the disjunction leaves out',
+  nofollow:'Take it by the horns, denying that a consequence follows',
+  retort:'Retort it, drawing the opposite conclusion from its members',
+  sound:'Grant it, since it cannot be answered in any of these ways'
+};
+function genDilemmaQ(d){
+  const pool = DIL_ALL.filter(x=>x.lvl<=d);
+  const it = advPick('carg-d', pool, x=>x.t);
   const keys = ['incomplete','nofollow','retort','sound'];
+  if(d>=5 && Math.random()<0.5)
+    return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_ANS[k]), correct:DIL_ANS[it.k],
+      why:it.why, rules:CARG_RULES, mcInstr:'How should this dilemma be answered?'});
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_LABEL[k]), correct:DIL_LABEL[it.k],
     why:it.why, rules:CARG_RULES, mcInstr:'Does this dilemma hold?'});
 }
 function genCompoundArgQ(d){
   const r = Math.random();
-  if(d<=2) return genCargKindQ(d);
-  if(d===3) return r<0.6 ? genCargKindQ(d) : genSoritesQ();
-  return r<0.35 ? genCargKindQ(d) : r<0.65 ? genDilemmaQ() : genSoritesQ();
+  if(d<=1) return r<0.8 ? genCargKindGenQ(d) : genCargKindQ(d);
+  if(d===2) return r<0.55 ? genCargKindGenQ(d) : r<0.7 ? genCargKindQ(d) : genSoritesEnQ(d);
+  if(d===3) return r<0.3 ? genCargKindGenQ(d) : r<0.4 ? genCargKindQ(d) : r<0.6 ? genSoritesQ(d) : r<0.75 ? genSoritesEnQ(d) : r<0.88 ? genDilFormQ(d) : genDilemmaQ(d);
+  if(d===4) return r<0.2 ? genCargKindGenQ(d) : r<0.42 ? genSoritesQ(d) : r<0.54 ? genSoritesEnQ(d) : r<0.68 ? genDilFormQ(d) : genDilemmaQ(d);
+  return r<0.12 ? genCargKindGenQ(d) : r<0.34 ? genSoritesQ(d) : r<0.44 ? genSoritesEnQ(d) : r<0.58 ? genDilFormQ(d) : genDilemmaQ(d);
 }
 
 /* ---------------- XXVI. DEMONSTRATION (St. Thomas, Expositio Posteriorum I, lect. 4, 10, 23–25) ---------------- */
