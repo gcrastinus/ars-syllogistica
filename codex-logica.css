@@ -1079,3 +1079,7 @@ html body #scr-home :is(.lic-note, .license-line){max-width:none; margin:.4rem 0
 html body #scr-home :is(.lic-note, .license-line) a{font-style:normal !important; font-weight:400; color:var(--cx-ink); border-bottom:0; text-decoration:underline; text-underline-offset:.18em; text-decoration-color:currentColor}
 html body #scr-home :is(.lic-note, .license-line) a:hover{color:var(--cx-acc)}
 html body.contents-closed #scr-home .si-home, html body.contents-closed #scr-home .teacher-note + .si-home{margin-top:2.4rem; padding-top:1.2rem; border-top:1px solid var(--cx-rule)}
+
+/* 31. Each reading, review and exercise in the contents is one hover target: the whole item, title and description,
+   turns the slightly lighter shade, as in Ars Rhetorica (T, 15 Dec 2026). Locked items stay as they are. */
+html[data-app] #scr-home .set-card:not(.locked):not(.soon):is(:hover, :focus-visible){background:color-mix(in srgb, var(--cx-acc) 12%, var(--cx-bg)) !important}
