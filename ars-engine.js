@@ -4316,7 +4316,7 @@ const SUPP_ITEMS = [
   {tier:1, k:'dist', s:'<strong>Every metal</strong> conducts heat', why:'We may descend by “and”: this metal conducts heat, and that one, and that other one.'},
   {tier:2, k:'dist', s:'<strong>Every creature</strong> is finite', why:'The subject of a universal affirmative stands for each of its individuals.'},
   {tier:2, k:'dist', s:'<strong>No circle</strong> is square', why:'The subject of E is distributive: this circle is not square, and that one, and that other one.'},
-  {tier:3, k:'dist', s:'<strong>Man</strong> is rational', why:'With no sign of quantity, a predicate that belongs by essence makes the subject universal.'},
+  {tier:3, k:'dist', s:'<strong>Man</strong> is mortal', why:'With no sign of quantity, a predicate that belongs to every man by nature makes the subject universal.'},
   {tier:3, k:'dist', s:'No man is a <strong>stone</strong>', why:'The predicate of a negative is taken universally: no man is this stone, and no man is that one.'},
   {tier:3, k:'dist', s:'Some man is not a <strong>musician</strong>', why:'The predicate of O is distributive: that man is excluded from every musician.'},
   {tier:4, k:'conf', s:'Every man is an <strong>animal</strong>', why:'We cannot say “every man is this animal, or every man is that animal,” only “every man is this animal or that one,” so the predicate is merely confused.'},
@@ -4327,7 +4327,7 @@ const SUPP_ITEMS = [
   {tier:4, k:'coll', s:'<strong>The apostles</strong> were twelve', why:'No apostle was twelve; the apostles are taken together as one subject.'},
   {tier:4, k:'coll', s:'<strong>The Romans</strong> were an imperial people', why:'No Roman was a people; the Romans are taken together.'},
   {tier:5, k:'coll', s:'<strong>The stones</strong> of this wall weigh a hundred tons', why:'No single stone weighs a hundred tons; the stones are taken together.'},
-  {tier:5, k:'coll', s:'<strong>The twelve tribes</strong> made up one people', why:'No tribe was a people of twelve tribes; the tribes are taken together.'},
+  {tier:5, k:'coll', s:'<strong>The twelve tribes</strong> made up one people', why:'No one tribe made up the people; the tribes together did.'},
   {tier:4, k:'impr', s:'<strong>The Lion of Judah</strong> has conquered', why:'The term stands for Christ, not for a lion, by a figure of speech.'},
   {tier:4, k:'impr', s:'This man is a <strong>tiger</strong>', why:'The predicate is transferred by a figure; the man is fierce, not a tiger.'},
   {tier:5, k:'impr', s:'<strong>The crown</strong> has spoken', why:'The crown stands for the king who wears it, which is a figure of speech.'},
@@ -4390,8 +4390,8 @@ function genSuppIdentifyQ(d){
     opts = [correctKey].concat(['mat','simp','pers','impr'].filter(k=>k!==correctKey).slice(0,3));
   } else {
     const near = {mat:['simp','impr'], simp:['mat','dist'], sing:['det','dist'], det:['dist','conf','sing'],
-                  dist:['det','conf','coll'], conf:['det','dist'], coll:['dist','conf'], impr:['mat','sing']}[it.k];
-    const pool2 = d<=3 ? ['mat','simp','sing','det','dist'] : SUPP_FINE;
+                  dist:['det','conf','coll'], conf:['det','dist'], coll:['dist','conf'], impr:['mat','det']}[it.k];
+    const pool2 = (d<=3 ? ['mat','simp','sing','det','dist'] : SUPP_FINE).filter(k=>it.k!=='impr' || k!=='sing');
     opts = [it.k].concat(advDistract(it.k, near.filter(k=>pool2.indexOf(k)>=0), pool2));
   }
   return mc4Make({prompt:it.s, options:opts.map(k=>SUPP_LABEL[k]), correct:SUPP_LABEL[correctKey],
@@ -4530,7 +4530,8 @@ const SUPP_OTHER = {mat:'It is not simple, since the predicate is true of the wo
   impr:'It is not material, since the term does not stand for the word; it stands for something else by a figure.'};
 function sgDistractors(it, d){
   if(d<=1) return ['mat','simp','pers','impr'].filter(k=>k!==it.k);
-  const pool2 = d===2 ? ['mat','simp','sing','det','dist','impr'] : d===3 ? ['mat','simp','sing','det','dist','conf'] : SUPP_FINE;
+  /* a figure of speech often names one individual, so Singular is never offered beside Improper */
+  const pool2 = (d===2 ? ['mat','simp','sing','det','dist','impr'] : d===3 ? ['mat','simp','sing','det','dist','conf'] : SUPP_FINE).filter(k=>it.k!=='impr' || k!=='sing');
   const near = {mat:['simp','impr'], simp:['mat','dist'], sing:['det','dist'], det:['dist','conf','sing'],
                 dist:['det','conf','coll'], conf:['det','dist'], coll:['dist','conf'], impr:['mat','det']}[it.k];
   return advDistract(it.k, near.filter(k=>pool2.indexOf(k)>=0), pool2);
@@ -4625,10 +4626,10 @@ const COMP_TRUE = {
   exc:  'When the others have it and the excepted one lacks it'
 };
 const COMP_RESOLVE = {
-  excl:  'Two: that the subject has it, and that nothing else does',
-  exc:   'Three: that the rest have it, that the one excepted is one of them, and that it lacks it',
-  redup: 'Two: that the subject has the feature, and that the feature is the reason',
-  simp:  'One: it is a simple categorical proposition'
+  excl:  'That the subject has it, and that nothing else does',
+  exc:   'That the rest have it, that the one excepted is one of them, and that it lacks it',
+  redup: 'That the subject has the feature, and that the feature is the reason',
+  simp:  'Into nothing further: it is a simple categorical proposition'
 };
 const COMP_ITEMS = [
   {tier:1, k:'cop',  s:'The sun had set and the lamps were lit', p:'the sun had set', q:'the lamps were lit', np:'the sun had not set', nq:'the lamps were not lit'},
@@ -4639,7 +4640,7 @@ const COMP_ITEMS = [
   {tier:3, k:'cop',  s:'Socrates was wise and Alcibiades was rash', p:'Socrates was wise', q:'Alcibiades was rash', np:'Socrates was not wise', nq:'Alcibiades was not rash'},
   {tier:2, k:'simp', s:'Peter and Paul are friends', why:'Being friends is said of the two together, so the proposition has one joined subject and is simple.'},
   {tier:3, k:'simp', s:'Oil and water do not mix', why:'Not mixing is said of the two together; it cannot be divided into a statement about each.'},
-  {tier:3, k:'simp', s:'The bread and the wine were brought together', why:'Being brought together is said of the two as one subject, so the proposition is simple.'},
+  {tier:3, k:'simp', s:'The water and the wine were mixed', why:'Being mixed is said of the two together as one subject, so the proposition is simple.'},
   {tier:1, k:'disj', strict:true, s:'Either the number is odd or it is even', why:'The parts cannot be true together or false together, so this is a strict disjunctive.'},
   {tier:1, k:'disj', s:'Either the letter was lost or it was never sent', p:'the letter was lost', q:'it was never sent', np:'the letter was not lost', nq:'it was sent'},
   {tier:2, k:'disj', s:'Either we leave at dawn or we miss the tide', p:'we leave at dawn', q:'we miss the tide', np:'we do not leave at dawn', nq:'we do not miss the tide'},
@@ -5026,18 +5027,19 @@ const DIL_LABEL = {
   incomplete:'It fails: the disjunction is incomplete (escape between the horns)',
   nofollow:'It fails: a consequence does not follow (take it by the horns)',
   retort:'It fails: it can be retorted, since its conclusion is not the only one',
-  sound:'It holds: the disjunction is complete and each consequence follows'
+  sound:'It holds: the disjunction is complete and each consequence follows',
+  supposition:'It holds only on a supposition he can remove'
 };
 const DIL_ITEMS = [
   {k:'incomplete', t:'Either you agree with me or you are a fool. If you agree, you must vote my way; if you are a fool, your vote should not count. So your vote must go my way or not count.', why:'One may disagree without being a fool, so the disjunction is incomplete.'},
   {k:'incomplete', t:'Every student either loves the subject or is forced to study it. If he loves it, rules are unnecessary; if he is forced, rules are useless. So rules are useless or unnecessary.', why:'Some students are indifferent and may be moved by rules, so the disjunction leaves out a third case.'},
   {k:'incomplete', t:'Every philosopher holds either that ideas are innate or that all knowledge is sensation. Either way he falls into error. So every philosopher errs.', why:'The Aristotelian tradition holds neither view, so the disjunction is incomplete.'},
   {k:'nofollow', t:'The books either agree with the Koran or they do not. If they agree, they are superfluous; if not, they are harmful. So they should be burned.', why:'A book that agrees with another is not thereby superfluous, so the first consequence does not follow.'},
-  {k:'nofollow', t:'Either the medicine is strong or it is weak. If strong, it will harm the patient; if weak, it will do nothing. So the medicine is useless.', why:'A strong medicine need not harm the patient when the dose is right, so a consequence does not follow.'},
+  {k:'nofollow', t:'Either the medicine is given at full strength or it is not. If it is given at full strength, it will kill the patient; if it is not, it will do nothing. So the medicine is useless.', why:'A medicine at full strength need not kill the patient when the dose is right, and a weaker dose may still help, so the consequences do not follow.'},
   {k:'retort', t:'Either you will govern honestly or dishonestly. If honestly, you will please God; if dishonestly, you will please men. Either way it is to your advantage.', why:'It is retorted: honestly, you will displease men; dishonestly, God. The members support the opposite conclusion as well.'},
   {k:'retort', t:'If you marry a beautiful woman, you will be jealous; if a plain one, you will be bored. You must marry one or the other, or not at all. So do not marry.', why:'It is retorted: a beautiful wife will delight you, and a plain one will give you no cause for jealousy.'},
   {k:'sound', t:'Either the man was guilty or innocent. If guilty, the decree forbidding a search for him is unjust; if innocent, his punishment is unjust. Either way the decree is unjust.', why:'This is Tertullian’s dilemma: the disjunction is complete and each consequence follows.'},
-  {k:'incomplete', t:'Either this man will obey his badly formed conscience or he will not. If he obeys it, he acts against the eternal law; if not, against his conscience. Either way he does wrong.', why:'He can lay aside his error and form his conscience rightly, so he is not caught between the two (ST I-II q.19 a.6 ad 3).'},
+  {k:'supposition', t:'Either this man will obey his badly formed conscience or he will not. If he obeys it, he acts against the eternal law; if not, against his conscience. Either way he does wrong.', why:'Obeying and not obeying are contradictories, so the disjunction is complete, and each consequence follows. But he is caught only on the supposition that he keeps his error, which he can and should lay aside (ST I-II q.19 a.6 ad 3).'},
   {k:'sound', t:'Either we must philosophize or we must not. If we must, then we must philosophize; if we must not, we must still philosophize in order to show that we must not. So in either case we must philosophize.', why:'This is the dilemma of Aristotle’s Protrepticus: the disjunction is complete, since it is between a thing and its contradictory, and each consequence follows.'}
 ];
 const SOR_LABEL = {
@@ -5376,8 +5378,8 @@ const DIL_ANS = {
 function genDilemmaQ(d){
   const pool = DIL_ALL.filter(x=>x.lvl<=d);
   const it = advPick('carg-d', pool, x=>x.t);
-  const keys = ['incomplete','nofollow','retort','sound'];
-  if(d>=5 && Math.random()<0.5)
+  const keys = it.k==='supposition' ? ['supposition','incomplete','nofollow','sound'] : ['incomplete','nofollow','retort','sound'];
+  if(d>=5 && it.k!=='supposition' && Math.random()<0.5)
     return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_ANS[k]), correct:DIL_ANS[it.k],
       why:it.why, rules:CARG_RULES, mcInstr:'How should this dilemma be answered?'});
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_LABEL[k]), correct:DIL_LABEL[it.k],
@@ -5400,9 +5402,9 @@ const DEMO_ITEMS = [
   {tier:1, k:'eff', t:'Whatever does not twinkle is near; the planets do not twinkle; so the planets are near.', why:'Not twinkling is the effect of nearness, so this shows only that the planets are near.'},
   {tier:1, k:'eff', t:'Wherever there is smoke there is fire; there is smoke in the valley; so there is fire in the valley.', why:'Smoke is an effect of fire, so the argument shows the fact, not the reason.'},
   {tier:2, k:'pq', t:'Every body screened from its source of light loses its light; the moon is screened by the earth from the sun; so the moon loses its light.', why:'The screening is the cause of the eclipse, so this gives the reason.'},
-  {tier:2, k:'eff', t:'Whatever casts a round shadow in every position is a sphere; the earth casts a round shadow on the moon; so the earth is a sphere.', why:'The round shadow follows from the earth’s shape, so it shows that, not why.'},
+  {tier:2, k:'eff', t:'Whatever casts a round shadow in every eclipse of the moon is a sphere; the earth casts a round shadow on the moon in every eclipse; so the earth is a sphere.', why:'The round shadow follows from the earth’s shape, so it shows that, not why.'},
   {tier:2, k:'rem', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.', why:'Not being an animal is too wide to be the reason: many animals do not breathe in this way. Aristotle notes that the middle term is placed outside, as the predicate of both premises.'},
-  {tier:3, k:'pq', t:'Every figure whose exterior angle equals the two opposite interior angles has angles equal to two right angles; every triangle is such a figure; so every triangle has angles equal to two right angles.', why:'The middle term, that the exterior angle equals the two opposite interior angles, is the proper cause of the property, so this shows why every triangle has it.'},
+  {tier:3, k:'pq', t:'Whatever figure has angles equal to the angles about one point on one side of a straight line has angles equal to two right angles; every triangle has angles equal to the angles about its vertex on one side of the line drawn through it parallel to its base; so every triangle has angles equal to two right angles.', why:'The middle term, the angles about one point on one side of a straight line, is the proper cause of the property, as Aristotle shows (Metaphysics IX.9), so this shows why every triangle has it.'},
   {tier:3, k:'rem', t:'Whatever is not an animal does not fly; a stone is not an animal; so a stone does not fly.', why:'Not being an animal is not the reason a stone does not fly, since most animals do not fly either; the middle is too wide.'},
   {tier:3, k:'rem', t:'Whoever has no vines has no flute players; the Scythians have no vines; so the Scythians have no flute players.', why:'This is Anacharsis’ explanation, which Aristotle cites: lacking vines takes away wine and the feasts where flutes are played, so it is a cause only at a distance, not the proper and proximate cause.'},
   {tier:3, k:'eff', t:'Every woman who has milk has given birth; this woman has milk; so she has given birth.', why:'Having milk is a sign and effect of having given birth, so this shows the fact.'},
@@ -5418,7 +5420,7 @@ const PERSE_ITEMS = [
   {tier:2, k:'p1', t:'A circle is a plane figure'}, {tier:3, k:'p1', t:'Man is rational'},
   {tier:1, k:'p2', t:'A number is odd or even'}, {tier:2, k:'p2', t:'A nose is snub'}, {tier:2, k:'p2', t:'A line is straight or curved'},
   {tier:3, k:'p2', t:'Man is capable of laughter'}, {tier:3, k:'p2', t:'A number is prime or composite'},
-  {tier:3, k:'p4', t:'The man who was beheaded died'}, {tier:4, k:'p4', t:'What is heated becomes warm'}, {tier:4, k:'p4', t:'The glass that was struck shattered'},
+  {tier:3, k:'p4', t:'The man who was beheaded died'}, {tier:4, k:'p4', t:'What is struck by lightning is burned'}, {tier:4, k:'p4', t:'The glass that was struck shattered'},
   {tier:1, k:'pa', t:'The animal is musical'}, {tier:2, k:'pa', t:'The man is white'}, {tier:3, k:'pa', t:'While he walked, it thundered'},
   {tier:4, k:'pa', t:'The builder is a flute player'}
 ];
@@ -5468,7 +5470,7 @@ const PERSE_GEN_WHY = {gen:'The predicate is the genus of the subject, a part of
 const PERSE_MORE = [
   {tier:3, k:'p4', t:'The ice that was heated melted'}, {tier:3, k:'p4', t:'The bell that was struck rang'},
   {tier:3, k:'p4', t:'The wood that was set on fire burned'}, {tier:4, k:'p4', t:'The man who was stabbed bled'},
-  {tier:4, k:'p4', t:'The paper that was torn was divided'}, {tier:4, k:'p4', t:'The water that was boiled grew hot'},
+  {tier:4, k:'p4', t:'The paper that was torn was divided'}, {tier:4, k:'p4', t:'The tree that was struck by lightning was split'},
   {tier:3, k:'pa', t:'While the king slept, the moon rose'}, {tier:4, k:'pa', t:'As he sat down, the lamp went out'},
   {tier:4, k:'pa', t:'The man who was struck by lightning was a baker'}, {tier:3, k:'p2', t:'A number is even or odd'},
   {tier:2, k:'p1', t:'A square is a quadrilateral'}, {tier:2, k:'p1', t:'A dog is sentient'},
