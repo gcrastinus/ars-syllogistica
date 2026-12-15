@@ -1021,3 +1021,11 @@ html body :is(#recite-open,.recite-open) .recite-icon{width:50px!important;heigh
   html body :is(#recite-open,.recite-open){width:54px!important;min-width:54px!important;height:50px!important;min-height:50px!important}
   html body :is(#recite-open,.recite-open) .recite-icon{width:44px!important;height:44px!important}
 }
+
+/* Logica leftovers (T, 15 Dec 2026: "Yes to all four"):
+   the level line ("Level III · +12 / −14") beside Return in an exercise is taken away */
+html[data-app] #quiz-badge{display:none !important}
+/* no small line ("Logic as a Science") over the titles of the Part Two studies */
+html[data-app] #scr-home #actblk-adv .study-tile .set-num{display:none !important}
+/* with the contents open, the last tile's line is the one line above the footer */
+body:not(.contents-closed) #scr-home .cx-home-rest > .teacher-note{border-top:0; margin-top:2.4rem; padding-top:0}
