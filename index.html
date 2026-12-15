@@ -2863,6 +2863,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <script src="nav.js?v=recite-sections-1"></script>
 <script src="ars-engine.js?v=20261215-gen5"></script>
 <script src="ars-advanced.js?v=20261215-reductio"></script>
+<script src="ars-reviews.js?v=20261215-rev1"></script>
 <script src="course-text.js?v=20261202cs"></script>
 <script src="course-quotes.js?v=20261202cs"></script>
 <script>
@@ -5150,7 +5151,42 @@ if(typeof document!=='undefined'){
     s.revSeen = s.revSeen || {};
     s.revSeen[id] = val;
   }
+  /* Since 15 Dec 2026 (Timothy): a deck with its own review questions
+     (ars-reviews.js) gives them in three rounds, one new question on each
+     card, the next round each time; the cards' Study Check questions are not
+     reused. The round last given is kept with the study record and in the
+     browser. A missed question is asked again once at the end, and the score
+     counts first answers. A deck without its own questions keeps the older
+     draw from its cards. */
+  const REV_ROUND_KEY = 'ars-logica-review-round';
+  function reviewRounds(id){
+    const R = window.ARS_REVIEWS && window.ARS_REVIEWS[id];
+    return (Array.isArray(R) && R.length && R.every(r=>Array.isArray(r) && r.length)) ? R : null;
+  }
+  function nextReviewRound(id, n){
+    let last = -1;
+    const rec = reviewRecord(id);
+    if(rec && typeof rec.r==='number') last = rec.r;
+    try{
+      const m = JSON.parse(localStorage.getItem(REV_ROUND_KEY) || 'null');
+      if(last < 0 && m && typeof m[id]==='number') last = m[id];
+    }catch(e){}
+    const r = ((last|0) + 1 + n) % n;
+    reviewRecord(id, {r});
+    try{
+      const m = JSON.parse(localStorage.getItem(REV_ROUND_KEY) || 'null') || {};
+      m[id] = r; localStorage.setItem(REV_ROUND_KEY, JSON.stringify(m));
+    }catch(e){}
+    if(gpPath==='guided' && gpTracking()) try{ gpSave(); }catch(e){}
+    return r;
+  }
   function buildReview(deck, id){
+    const R = reviewRounds(id);
+    if(R){
+      const r = nextReviewRound(id, R.length);
+      return R[r].slice().sort((a,b)=>a.c-b.c).map(q=>orientShuffleOpts(
+        {prompt:q.prompt, options:q.options, correct:q.correct, explain:q.explain, wrong:q.wrong}));
+    }
     const forms = deck.map(f=>orientAllQs(f).length);
     const res = reviewPick(forms, reviewRecord(id));
     reviewRecord(id, res.rec);
@@ -5159,7 +5195,8 @@ if(typeof document!=='undefined'){
   }
   function openReview(d){
     orientLead = null; orientDeck = null;
-    rev = {d, items:buildReview(d.deck, d.id), i:0, score:0};
+    const items = buildReview(d.deck, d.id);
+    rev = {d, items, first:items.length, i:0, score:0, again:0, againRight:0};
     $('orient-title').textContent = 'Review · '+d.title;
     $('orient-badge').textContent = 'Review';
     show('scr-orient'); renderReview();
@@ -5171,7 +5208,13 @@ if(typeof document!=='undefined'){
     $('scr-orient').classList.toggle('is-first-page', rev.i===0);
     if(rev.i >= rev.items.length){
       setStudyFlag('rev', rev.d.id);
-      body.innerHTML = `<div class="orient-text rev-result"><p><strong>${rev.score} of ${rev.items.length}</strong> answered correctly.</p></div>`
+      let h = `<p><strong>${rev.score} of ${rev.first}</strong> answered correctly the first time.</p>`;
+      if(rev.again){
+        const q = rev.again===1 ? 'The question that was missed was' : `The ${rev.again} questions that were missed were`;
+        h += `<p>${q} asked again at the end, and ${rev.againRight} of ${rev.again} ${rev.againRight===1?'was':'were'} then answered correctly.</p>`;
+      }
+      if(reviewRounds(rev.d.id)) h += `<p>The next review of this deck asks a different set of questions.</p>`;
+      body.innerHTML = `<div class="orient-text rev-result">${h}</div>`
         + `<div class="orient-prog">Review complete</div>`;
       setOrientNav(`<button class="submit-btn" type="button" id="rev-again">Review again ⟶</button>`
         + `<button class="back-btn" type="button" id="rev-study">Study the deck</button>`
@@ -5182,15 +5225,23 @@ if(typeof document!=='undefined'){
       return;
     }
     const q = rev.items[rev.i];
-    body.innerHTML = orientQuestionHTML(q) + `<div class="orient-prog">Question ${rev.i+1} of ${rev.items.length}</div>`;
+    const prog = rev.i < rev.first
+      ? `Question ${rev.i+1} of ${rev.first}`
+      : `Asked again: ${rev.i-rev.first+1} of ${rev.items.length-rev.first}`;
+    body.innerHTML = orientQuestionHTML(q) + `<div class="orient-prog">${prog}</div>`;
     setOrientNav('');
     orientBindOpts(answerReview);
   }
   function answerReview(pick){
     const q = rev.items[rev.i];
-    if(orientShowAnswer(q, pick)) rev.score++;
+    const ok = orientShowAnswer(q, pick);
+    if(rev.i < rev.first){
+      if(ok) rev.score++;
+      else { rev.items.push(orientShuffleOpts(q)); rev.again++; }
+    } else if(ok) rev.againRight++;
     const last = rev.i === rev.items.length-1;
-    setOrientNav(`<button class="submit-btn" type="button" id="rev-next">${last ? 'See the result ⟶' : 'Next question ⟶'}</button>`);
+    const nextAgain = !last && rev.i+1 >= rev.first && rev.i < rev.first;
+    setOrientNav(`<button class="submit-btn" type="button" id="rev-next">${last ? 'See the result ⟶' : nextAgain ? 'Ask the missed questions again ⟶' : 'Next question ⟶'}</button>`);
     $('rev-next').onclick = ()=>{
       rev.i++; renderReview();
       const top = $('scr-orient'); if(top && top.scrollIntoView) top.scrollIntoView({behavior:'smooth', block:'start'});
