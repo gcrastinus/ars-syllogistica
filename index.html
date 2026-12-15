@@ -2182,7 +2182,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=20261214-phonebar">
+<link rel="stylesheet" href="codex-logica.css?v=20261215-book">
 <link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
 <script defer src="studium-bar.js?v=20261214-fontfast"></script>
 </head>
@@ -2293,7 +2293,16 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
         <strong>Logic is the art that directs the act of reason itself, so that we may proceed in order, with ease, and without error.</strong>
         Grammar asks whether what is expressed has been formed well, and rhetoric asks whether the audience is persuaded to see the truth that has been expressed. Logic asks about terms and about propositions and about reasoning from conclusion to premises.
         This course follows the three acts of the mind: to grasp what a thing is, to judge that something is or is not true, and to reason from what we know to what we do not yet know.
-      <div class="intro-preface"><a href="https://studiuminstitute.org/trivium/">Preface to the Trivium</a></div>
+      </div>
+      <div class="course-outline">
+        <h2 class="outline-head">What the Course Covers</h2>
+        <ul>
+          <li>What logic is, and how its parts are ordered</li>
+          <li>Grasping what a thing is: the predicables, the categories, division, and definition</li>
+          <li>Judging: the proposition and how one proposition is related to another</li>
+          <li>Reasoning: the syllogism, and how to tell a valid argument from an invalid one</li>
+          <li>Demonstration, dialectic, persuasion, and the fallacies, and then logic as a science</li>
+        </ul>
       </div>
     <div hidden inert class="retired-settings"><h2 class="course-settings-title">Course settings</h2>
       <hr class="choice-rule">
@@ -2319,7 +2328,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
         <button class="mode-btn" type="button" id="path-guided" aria-pressed="false" tabindex="-1">Directed course of study</button>
       </div>
       <div class="guided-nav course-start" id="guided-nav" style="display:none">
-        <button class="course-start-btn" type="button" id="btn-progress">Start the course <span aria-hidden="true">⟶</span></button>
+        <button class="course-start-btn" type="button" id="btn-progress">Begin the Course <span aria-hidden="true">⟶</span></button>
       </div>
       <div class="course-choice" id="course-choice" hidden></div>
       <div class="mode-note" id="storage-notice" data-directions style="display:none"></div>
@@ -2329,8 +2338,10 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 
     <!-- The Codex, round 2 (Dec 2026): from Method on, the contents leave the picture behind and stand in one wider column in the middle of the page. -->
     <div class="cx-home-rest">
+    <p class="part">preface</p>
     <h2 class="part-heading part-head" id="method-title">Method</h2>
     <div class="sets" id="sets-method" role="group" aria-labelledby="method-title"></div>
+    <p class="trivium-preface"><a href="https://studiuminstitute.org/trivium/">Preface to the Trivium</a></p>
 
     <div id="recite-due" class="recite-due" hidden></div>
 
@@ -2356,20 +2367,22 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 
     <details class="help" id="guided-help" data-directions style="max-width:700px; display:none; text-align:left">
       <summary style="text-align:left">Using the directed course of study</summary>
-      <p><strong>First, start the course.</strong> <strong>Start the course</strong> opens the course page. The course saves answers as you work. Use <em>Export</em> on the course page to keep a copy of the record.</p>
+      <p><strong>First, begin the course.</strong> <strong>Begin the Course</strong> opens the course page. The course saves answers as you work. Use <em>Export</em> on the course page to keep a copy of the record.</p>
       <p><strong>Opening the acts.</strong> The path unfolds by the <strong>acts of the mind</strong>. All four exercises of the <strong>First Act</strong> (the Predicables, the Categories, Division, and Definition) are open from the start; work them in any order. Only <strong>Division and Definition</strong> must be passed to open the <strong>Second Act</strong>; when those two are passed, the Second Act appears. (The Predicables and the Categories are not required to open the path, so they can be studied at leisure and deepened along the way.) When all of the Second Act is passed, the <strong>Third Act</strong> (the syllogism) appears; and when all of its exercises are passed, the final sections, <em>Ad Demonstrationem</em>, <em>Dialectica</em>, <em>Rhetorica</em>, and <em>Sophistica</em>, open together. In <strong>Logic as a Science</strong>, the studies of each act open when that act’s exercises are passed: the First Act’s with all four of its exercises, the Second Act’s with all three, and the Third Act’s with its reasoning (VIII–XVII); the Demonstration exercise and study open with <em>Ad Demonstrationem</em>, and the study of the fallacies with <em>Sophistica</em>. To <em>pass</em> an exercise is to show competence: <strong>9 of your last 10 answers at Level III or above</strong> correct, across <strong>two different days</strong>. The course page names the next study or exercise and any reviews due, with a button that opens them.</p>
       <p><strong>Mastery.</strong> Passing an exercise opens the next part of the path; mastery is the highest standing, and it is earned only at <strong>Level V</strong>. An exercise is <strong>mastered ★</strong> once at least <strong>8 of your last 10 Level V answers</strong> are correct across two different days. Work at the lower levels can bring an exercise to a pass, but mastery is earned only at Level V. Mastering an exercise earns the ★ and enrolls it in spaced review.</p>
       <p><strong>Review.</strong> A mastered exercise returns on a widening schedule, after <strong>1, 3, 7, 16, then 35 days</strong> across five boxes. A due review asks <strong>three questions</strong>: answer all correctly to move to the longer interval; miss one and the exercise lapses back to daily review. The reviews are <strong>staged</strong>: a freshly mastered exercise is reviewed gently (Level III), rising to Level IV and then back to the full Master level (Level V) only as it proves durable over the weeks. The course page gathers everything due into <em>Today’s Review</em>, interleaved.</p>
     </details>
 
-    <p class="part">part one</p>
-    <h2 class="part-heading part-head" id="part-art">Logic as an Art</h2>
-
     <div class="act-block" id="actblk-intro">
-      <div class="section-label">Introduction · The Art of Reasoning</div>
+      <p class="part">introduction</p>
+      <h2 class="part-heading part-head" id="intro-title">The Art of Reasoning</h2>
       <div class="section-gloss">Logic is the art of reasoning well. This study sets out what logic is and what its parts are. A study of each of the three acts of the mind (simple apprehension, judgment, and reasoning) opens the section of exercises that perfects it.</div>
       <div class="sets" id="sets-intro"></div>
     </div>
+
+    <p class="part">part one</p>
+    <h2 class="part-heading part-head" id="part-art">Logic as an Art</h2>
+
 
     <div id="diff-section">
       <div class="section-label">Difficulty</div>
@@ -2378,43 +2391,43 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     </div>
 
     <div class="act-block" id="actblk-a1">
-      <div class="act-label">The First Act of the Mind · Simple Apprehension</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section One</span> <span class="sec-title">The First Act of the Mind: Simple Apprehension</span></div>
       <div class="section-gloss">The first act of the mind, which comes before all judging or reasoning, is simply to grasp what a thing is. Here we learn the five <strong>predicables</strong> (the ways a universal is said of a subject) and the ten <strong>categories</strong> into which all that can be said of a thing falls; then we learn to <strong>divide</strong> a whole into its kinds and to <strong>define</strong> what a thing essentially is. These are the arts by which a concept is made clear and distinct, and everything that follows depends on them.</div>
       <div class="sets" id="sets-a1"></div>
     </div>
 
     <div class="act-block" id="actblk-a2">
-      <div class="act-label">The Second Act of the Mind · Judgment</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Two</span> <span class="sec-title">The Second Act of the Mind: Judgment</span></div>
       <div class="section-gloss">The second act of the mind joins or separates concepts in order to affirm or deny, and what it forms is the <strong>proposition</strong>. We picture propositions on Venn diagrams, relate one proposition to another by <strong>opposition</strong>, <strong>equipollence</strong>, and <strong>conversion</strong>, and qualify them by the <strong>modes</strong> of necessity and possibility.</div>
       <div class="sets" id="sets-a2"></div>
     </div>
 
     <div class="act-block" id="actblk-a3">
-      <div class="act-label">The Third Act of the Mind · Reasoning</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Three</span> <span class="sec-title">The Third Act of the Mind: Reasoning</span></div>
       <div class="section-gloss">The third act of the mind reasons from things already known to things unknown, and its form is the <strong>syllogism</strong>. An argument is <strong>valid</strong> when its conclusion must be true if its premises are, whatever they are about; it is <strong>invalid</strong> when the premises could be true and the conclusion still false. That single test is applied here to arguments of every kind (categorical, conjunctive and disjunctive, conditional, modal, and stated in ordinary speech), and in categorical and modal arguments the conclusion follows the weaker part in quantity and quality.</div>
       <div class="sets" id="sets-a3"></div>
     </div>
 
     <div class="act-block" id="actblk-a4">
-      <div class="section-label">Ad Demonstrationem · Approaching Science</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Four</span> <span class="sec-title"><em>Ad Demonstrationem</em>: Approaching Science</span></div>
       <div class="section-gloss">When valid form is joined to true matter, the argument is sound; when its premises are also necessary, first, and causal, it becomes <strong>science</strong>, that is, sure knowledge of why a thing must be so. This exercise weighs an argument in form and in matter at once. It does not yet present complete demonstrations, but it prepares the mind for those later and higher proofs.</div>
       <div class="sets" id="sets-a4"></div>
     </div>
 
     <div class="act-block" id="actblk-a6">
-      <div class="section-label">Dialectica · Reasoning from What Is Granted</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Five</span> <span class="sec-title"><em>Dialectica</em>: Reasoning from What Is Granted</span></div>
       <div class="section-gloss">Where we cannot demonstrate, we still need not guess, because <strong>dialectic</strong> reasons from what is <em>probable</em> (what seems so to everyone, or to most, or to the wise) and reaches an opinion held for good reasons. Here we learn the <strong>topics</strong> an argument may be drawn from, what standing a premise has before we offer it, and the four ways the schools answered an objection.</div>
       <div class="sets" id="sets-a6"></div>
     </div>
 
     <div class="act-block" id="actblk-a5">
-      <div class="section-label">Rhetorica · The Art of Persuasion</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Six</span> <span class="sec-title"><em>Rhetorica</em>: The Art of Persuasion</span></div>
       <div class="section-gloss">Here the reasoning of the third act is carried into rhetoric, the art of persuasion. Rhetoric is useful, Aristotle holds, because the true and the just are by nature stronger than their opposites (<em>Rhetoric</em> I.1). The <strong>enthymeme</strong> is the orator’s syllogism, in which a premise is left unsaid and is supplied by the audience. Here we learn to state the unsaid premise and to examine it.</div>
       <div class="sets" id="sets-a5"></div>
     </div>
 
     <div class="act-block" id="actblk-a7">
-      <div class="section-label">Sophistica · The Detection of Fallacy</div>
+      <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Seven</span> <span class="sec-title"><em>Sophistica</em>: The Detection of Fallacy</span></div>
       <div class="section-gloss">A <strong>fallacy</strong> is an argument that looks sound and is not. <em>De fallaciis</em>, a treatise attributed to St. Thomas, holds that each fallacy has <em>two</em> causes: what makes it look sound, and what makes it fail. Six fallacies come from the words and seven from outside them. We study them in order to detect them, first in our own arguments and then in the arguments of others.</div>
       <div class="sets" id="sets-a7"></div>
     </div>
@@ -2428,15 +2441,15 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
       <div class="section-gloss science-gloss">Logic is also a speculative science, because its end is to know. As a science it has its own object, which is second intentions, that is, the relations that things have only as they are known, such as being a genus, a species, a subject, or a predicate. The art gives the rules for reasoning well, and the science shows why those rules hold, because it considers how our concepts are ordered to one another in definition, in the proposition, and in argument.</div>
       <div class="section-gloss">Each act of the mind opens with its study and is trained by its exercises; these studies and exercises carry the same arts further. They take up what the earlier studies only name: the tree of Porphyry and the kinds of property, supposition, the modal and compound propositions, the figures and their reduction, induction, demonstration, and the modes of the fallacies.</div>
       <div class="act-block" id="actblk-v1">
-        <div class="act-label">Logic as a Science · The First Act</div>
+        <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section One</span> <span class="sec-title">The First Act of the Mind</span></div>
         <div class="sets" id="sets-v1"></div>
       </div>
       <div class="act-block" id="actblk-v2">
-        <div class="act-label">Logic as a Science · The Second Act</div>
+        <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Two</span> <span class="sec-title">The Second Act of the Mind</span></div>
         <div class="sets" id="sets-v2"></div>
       </div>
       <div class="act-block" id="actblk-v3">
-        <div class="act-label">Logic as a Science · The Third Act</div>
+        <div class="act-label sec-head" role="heading" aria-level="3"><span class="sec-kicker">Section Three</span> <span class="sec-title">The Third Act of the Mind</span></div>
         <div class="sets" id="sets-v3"></div>
       </div>
     </div>
@@ -2488,7 +2501,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="quiz-top">
       <button class="back-btn" id="lp-back">⟵ Return</button>
       <div class="quiz-title" id="lp-title"></div>
-      <div class="badge">Choose a Level</div>
+      <div class="badge badge-word">Choose a Level</div>
     </div>
     </div>
     <div class="cx-recto cx-problem">
@@ -2568,7 +2581,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="quiz-top">
       <button class="back-btn" id="lab1-back">⟵ Return</button>
       <div class="quiz-title">The Venn Diagram Workshop</div>
-      <div class="badge">Study</div>
+      <div class="badge badge-word">Study</div>
     </div>
     </div>
     <div class="cx-recto cx-problem">
@@ -2651,7 +2664,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="quiz-top">
       <button class="back-btn" id="lab2-back">⟵ Return</button>
       <div class="quiz-title">The Square of Opposition</div>
-      <div class="badge">Study</div>
+      <div class="badge badge-word">Study</div>
     </div>
     </div>
     <div class="cx-recto cx-problem">
@@ -2700,7 +2713,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="quiz-top">
       <button class="back-btn" id="orient-back">⟵ Return</button>
       <div class="quiz-title" id="orient-title">What is Logic?</div>
-      <div class="badge" id="orient-badge">Study</div>
+      <div class="badge badge-word" id="orient-badge">Study</div>
       <!-- Round 5 (Timothy, 13 Dec 2026): "Start this section over" stands at the right end of the Return row, shown only when an unfinished study is resumed. -->
       <button class="back-btn deck-restart-btn" type="button" id="orient-restart" hidden>Start this section over</button>
     </div>
@@ -2743,7 +2756,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
     <div class="quiz-top">
       <button class="back-btn" id="prog-back">⟵ Return</button>
       <div class="quiz-title">Directed course of study</div>
-      <div class="badge">Course of study</div>
+      <div class="badge badge-word">Course of study</div>
     </div>
     <div class="course-layout" id="course-page">
       <nav class="course-rail" id="course-rail" aria-label="The sections of the course"></nav>
@@ -4727,6 +4740,25 @@ if(typeof document!=='undefined'){
     });
   }
   placeSectionReviews();
+  /* Each section in one order (T, 15 Dec 2026): the studies, then Review with the section's reviews, then Exercises
+     with its exercises, each group under its own label. The word Review on each review row is kept for screen readers only. */
+  (function labelSections(){
+    const label = t=>{ const d = document.createElement('div'); d.className = 'blk-label'; d.setAttribute('role','heading'); d.setAttribute('aria-level','4'); d.textContent = t; return d; };
+    document.querySelectorAll('#scr-home .sets').forEach(box=>{
+      if(box.id==='sets-method') return;
+      const kids = Array.from(box.children);
+      const studies = kids.filter(k=>k.classList.contains('study-tile'));
+      const reviews = kids.filter(k=>k.classList.contains('review-bar'));
+      const exercises = kids.filter(k=>k.classList.contains('set-card') && !k.classList.contains('study-tile') && !k.classList.contains('review-bar'));
+      kids.filter(k=>k.classList.contains('sec-rule')).forEach(k=>k.remove());
+      studies.forEach(k=>box.appendChild(k));
+      if(reviews.length){
+        box.appendChild(label('Review'));
+        reviews.forEach(k=>{ const n = k.querySelector('.set-num'); if(n){ n.className = 'cx-word'; n.textContent = 'Review: '; } box.appendChild(k); });
+      }
+      if(exercises.length){ box.appendChild(label('Exercises')); exercises.forEach(k=>box.appendChild(k)); }
+    });
+  })();
 
   /* Which lead-ins have been finished or skipped, and which reviews finished.
      In the Guided Path with tracking on, these are kept in the progress object
@@ -8048,13 +8080,24 @@ if(typeof document!=='undefined'){
     renderProgress(); show('scr-progress');
   }
   /* The way into the directed course (T, Dec 14), as in Ars Grammatica. A visitor not in the course sees Study This
-     Course or Explore Freely at the end of the top part of the home page. Studying needs an account, so on the Studium
+     Course or Explore the Full Contents at the end of the top part of the home page. Studying needs an account, so on the Studium
      site the button goes to sign in and enroll there, and the portal then opens the course; elsewhere (a local or
      preview copy) the course starts here. Exploring records nothing. A learner in the course sees only Resume the
      Course, with Explore the Full Contents under it. Practice answers alone never count as being in the course. */
   var STUDY_URL = 'https://studiuminstitute.org/dashboard?enroll=logica&open=1#studies';
   var STUDY_BAR_KEY = 'arsLogica.studyBar';
-  var courseExploring = false, studyBarMode = null, studyBarObs = null;
+  /* The full contents stay shut under the front page until Explore the Full Contents is pressed (T, 15 Dec 2026),
+     for every visitor, in the course or not. Once opened they stay open in this tab. */
+  var CONTENTS_KEY = 'arsLogica.contentsOpen';
+  var contentsOpen = false;
+  try{ contentsOpen = sessionStorage.getItem(CONTENTS_KEY)==='1'; }catch(e){}
+  function setContentsOpen(v){
+    contentsOpen = !!v;
+    try{ if(contentsOpen) sessionStorage.setItem(CONTENTS_KEY, '1'); else sessionStorage.removeItem(CONTENTS_KEY); }catch(e){}
+    document.body.classList.toggle('contents-closed', !contentsOpen);
+    document.querySelectorAll('.cch-explore, #btn-course-explore').forEach(b=>b.setAttribute('aria-expanded', contentsOpen ? 'true' : 'false'));
+  }
+  var courseExploring = contentsOpen, studyBarMode = null, studyBarObs = null;
   var studyBarSeen = new Map();
   function courseBegun(){ const c = courseRec(); return !!(c && c.startedAt); }
   function choiceOff(){ return /^\/(practice|classwork|worksheets)\//.test(location.pathname); }
@@ -8068,7 +8111,7 @@ if(typeof document!=='undefined'){
     resumeCourse();
   }
   function resumeCourse(){
-    courseExploring = false;
+    courseExploring = false; setContentsOpen(false);
     if(gpPath!=='guided') setPath('guided');
     openCourseHome();
     courseHomeButton();
@@ -8078,13 +8121,14 @@ if(typeof document!=='undefined'){
     if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
   }
   function exploreContents(){
+    setContentsOpen(true);
     if(gpPath==='guided'){
       courseExploring = true;
       courseHomeButton();
       requestAnimationFrame(exploreDown);
-    } else exploreDown();
+    } else requestAnimationFrame(exploreDown);
   }
-  /* While a visitor explores, a slim bar under the header keeps Study This Course (or, for a learner exploring the full
+  /* While a visitor explores, a slim bar under the header keeps Begin the Course (or, for a learner exploring the full
      contents, Resume the Course) in sight. It shows once the home page's title and the buttons under it have scrolled
      away, never on the course page, and can be closed for the visit. */
   function studyBarShow(){
@@ -8094,7 +8138,7 @@ if(typeof document!=='undefined'){
     let closed = false; try{ closed = sessionStorage.getItem(STUDY_BAR_KEY)==='closed'; }catch(e){}
     const seen = el=>!el || studyBarSeen.get(el)!==false;
     const choice = gpPath==='guided' ? $('guided-nav') : $('course-choice');
-    const on = !!studyBarMode && !closed && !onCourse && !seen(document.querySelector('#scr-home header')) && !(onHome && seen(choice));
+    const on = !!studyBarMode && !closed && onHome && !onCourse && !seen(document.querySelector('#scr-home header')) && !(onHome && seen(choice));
     if(on){
       const top = $('cx-top');
       bar.style.top = (top ? Math.max(0, Math.round(top.getBoundingClientRect().bottom)) : 0) + 'px';
@@ -8121,7 +8165,7 @@ if(typeof document!=='undefined'){
       window.addEventListener('hashchange', ()=>setTimeout(studyBarShow, 0));
       window.addEventListener('resize', studyBarShow);
     }
-    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study This Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
+    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Begin the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     studyBarShow();
   }
   /* the two-button block in place of Start the course, for anyone not on the directed course; returns the bar's mode */
@@ -8133,10 +8177,10 @@ if(typeof document!=='undefined'){
     host.innerHTML = begun
       ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
         + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button></div>'
-      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study This Course&nbsp;<span aria-hidden="true">⟶</span></button>'
+      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Begin the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
         + '<p>Sign in, and the lessons come in order, with exercises judged and reviews brought back when they are due.</p></div>'
-        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore Freely&nbsp;<span aria-hidden="true">↓</span></button>'
-        + '<p>Every exercise open, in any order. Nothing is recorded for the course.</p></div>';
+        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button>'
+        + '<p>Every study and exercise open, in any order. Nothing is recorded for the course.</p></div>';
     host.hidden = false;
     $('cch-begin').onclick = begun ? resumeCourse : studyThisCourse;
     $('cch-explore').onclick = exploreContents;
@@ -8144,7 +8188,7 @@ if(typeof document!=='undefined'){
   }
   function courseHomeButton(){
     const b = $('btn-progress'); if(!b) return;
-    b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Start the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
+    b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Begin the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
     if(!$('btn-course-explore')){
       const ex = document.createElement('button');
       ex.type = 'button'; ex.className = 'course-start-btn course-explore-btn'; ex.id = 'btn-course-explore';
@@ -8154,6 +8198,7 @@ if(typeof document!=='undefined'){
     }
     const guided = gpPath==='guided';
     if(!guided) courseExploring = false;
+    setContentsOpen(contentsOpen);
     document.body.classList.toggle('course-home', guided && !courseExploring);
     document.body.classList.toggle('course-exploring', guided && courseExploring);
     const mode = courseChoice();
