@@ -4384,14 +4384,14 @@ function genSuppIdentifyQ(d){
   const pool = SUPP_ITEMS.filter(x=>tiers.indexOf(x.tier)>=0 && keys.indexOf(x.k)>=0);
   const it = advPick('supp', pool, x=>x.s);
   let correctKey = it.k, opts;
-  if(d<=2){
+  if(d<=1){
     const coarse = k=> (k==='mat'||k==='simp') ? k : 'pers';
     correctKey = coarse(it.k);
     opts = [correctKey].concat(['mat','simp','pers','impr'].filter(k=>k!==correctKey).slice(0,3));
   } else {
     const near = {mat:['simp','impr'], simp:['mat','dist'], sing:['det','dist'], det:['dist','conf','sing'],
                   dist:['det','conf','coll'], conf:['det','dist'], coll:['dist','conf'], impr:['mat','sing']}[it.k];
-    const pool2 = d===3 ? ['mat','simp','sing','det','dist'] : SUPP_FINE;
+    const pool2 = d<=3 ? ['mat','simp','sing','det','dist'] : SUPP_FINE;
     opts = [it.k].concat(advDistract(it.k, near.filter(k=>pool2.indexOf(k)>=0), pool2));
   }
   return mc4Make({prompt:it.s, options:opts.map(k=>SUPP_LABEL[k]), correct:SUPP_LABEL[correctKey],
@@ -4411,10 +4411,203 @@ function genSuppExistQ(){
     correct:SUPP_EXIST_LABEL[it.k], why:SUPP_EXIST_WHY[it.k], rules:SUPP_RULES,
     mcInstr:'Is the proposition true or false?'});
 }
+/* Generated supposition items (Dec 2026). The key follows from the form of the
+   proposition: a word named as a word has material supposition; a term with a
+   second intention (species, genus, said of many) has simple supposition; in
+   A, E, I, O the quantity and quality fix the mode of personal supposition
+   (Maritain, Formal Logic, pp. 64 to 70). The curated SUPP_ITEMS stay in the
+   mix for collective, merely confused and improper terms that no rule produces. */
+const SG_NUMW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/* word, syllables, part of speech */
+const SG_WORDS = [
+  ['horse',1,'noun'], ['river',2,'noun'], ['courage',2,'noun'], ['justice',2,'noun'], ['mountain',2,'noun'],
+  ['elephant',3,'noun'], ['table',2,'noun'], ['lion',2,'noun'], ['king',1,'noun'], ['tree',1,'noun'], ['apple',2,'noun'],
+  ['eagle',2,'noun'], ['triangle',3,'noun'], ['animal',3,'noun'], ['city',2,'noun'], ['wisdom',2,'noun'],
+  ['run',1,'verb'], ['sing',1,'verb'], ['write',1,'verb'], ['remember',3,'verb'], ['build',1,'verb'], ['carry',2,'verb'],
+  ['wise',1,'adjective'], ['beautiful',3,'adjective'], ['green',1,'adjective'], ['heavy',2,'adjective'], ['ancient',2,'adjective'],
+  ['quickly',2,'adverb'], ['often',2,'adverb'], ['slowly',2,'adverb'],
+  ['under',2,'preposition'], ['between',2,'preposition'], ['and',1,'conjunction'], ['because',2,'conjunction']
+];
+/* species, genus, the article for the species, a name or phrase for one individual, a property of the genus */
+const SG_KINDS = [
+  {s:'man', adj:['tall','old','tired','wise'], g:'animal', one:'Socrates', gp:'is mortal'},
+  {s:'horse', adj:['swift','old','tired','white'], g:'animal', one:'Bucephalus', gp:'is mortal'},
+  {s:'dog', adj:['old','hungry','asleep','loyal'], g:'animal', one:'Fido', gp:'is mortal'},
+  {s:'lion', adj:['hungry','asleep','old','fierce'], g:'animal', one:'the lion in the zoo', gp:'is mortal'},
+  {s:'oak', adj:['tall','old','bare','green'], g:'tree', one:'the oak by the gate', gp:'has roots'},
+  {s:'pine', adj:['tall','old','green','straight'], g:'tree', one:'the pine on the hill', gp:'has roots'},
+  {s:'eagle', adj:['swift','hungry','old','asleep'], g:'bird', one:'the eagle on the cliff', gp:'has feathers'},
+  {s:'sparrow', adj:['hungry','small','brown','asleep'], g:'bird', one:'the sparrow on the sill', gp:'has feathers'},
+  {s:'gold', adj:['bright','heavy'], g:'metal', one:'this ring of gold', gp:'conducts heat', mass:true},
+  {s:'copper', adj:['bright','heavy'], g:'metal', one:'this copper wire', gp:'conducts heat', mass:true},
+  {s:'triangle', adj:['small','large','isosceles','red'], g:'figure', one:'the triangle on the board', gp:'is bounded by lines'},
+  {s:'square', adj:['small','large','red','blue'], g:'figure', one:'the square on the board', gp:'is bounded by lines'},
+  {s:'rose', adj:['red','white','fragrant','wilted'], g:'plant', one:'the rose in the vase', gp:'takes in nourishment'},
+  {s:'salmon', adj:['large','silver','fresh','swift'], g:'fish', one:'the salmon in the net', gp:'has gills'}
+];
+const SG_OTHER_G = {animal:['plant','stone','metal'], tree:['animal','stone'], bird:['fish','plant'], metal:['plant','animal'],
+  figure:['number','color'], plant:['animal','stone'], fish:['bird','plant']};
+const SG_PEOPLE = ['sailor','baker','farmer','poet','musician','painter','teacher','soldier','shepherd','weaver','scribe','astronomer','carpenter','merchant'];
+const SG_ACC = ['is walking','is asleep','is in the garden','is speaking','is seated','is reading','was in Athens'];
+const SG_FIG = [
+  ['This soldier is a <strong>lion</strong>', 'The term is transferred by a figure; the soldier is brave, not a lion.'],
+  ['That merchant is a <strong>fox</strong>', 'The term is used by a figure, of a man thought cunning.'],
+  ['The old miser is a <strong>vulture</strong>', 'The term is used by a figure, of a man who preys on others.'],
+  ['His brother is a <strong>rock</strong> in a crisis', 'The term is used by a figure, of a man who is steady.'],
+  ['<strong>The White House</strong> has announced a new law', 'The term stands for the president and his officers, not for the building, by a figure.'],
+  ['<strong>The pen</strong> is mightier than the sword', 'The pen stands for writing and those who write, by a figure.'],
+  ['<strong>The bench</strong> has given its ruling', 'The bench stands for the judges who sit on it, by a figure.'],
+  ['That child is a little <strong>angel</strong>', 'The term is used by a figure, of a child who is good, not of a spirit.']
+];
+const sgA = w => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+const sgAB = w => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + '<strong>' + w + '</strong>';
+const sgKind = () => rand(SG_KINDS.filter(k=>!k.mass));
+function sgMat(){
+  const w = rand(SG_WORDS), W = cap(w[0]);
+  const t = rand(['letters','syllables','part','first']);
+  if(t==='letters') return {k:'mat', s:`<strong>${W}</strong> has ${SG_NUMW[w[0].length]} letters`, why:`The word “${w[0]}” has ${SG_NUMW[w[0].length]} letters; the term stands for the word itself, so its supposition is material.`};
+  if(t==='syllables') return {k:'mat', s:`<strong>${W}</strong> has ${SG_NUMW[w[1]]} syllable${w[1]>1?'s':''}`, why:`What has ${SG_NUMW[w[1]]} syllable${w[1]>1?'s':''} is the spoken word, so the term stands for itself.`};
+  if(t==='part') return {k:'mat', s:`<strong>${W}</strong> is ${sgA(w[2])}`, why:`It is the word “${w[0]}” that is ${sgA(w[2])}, so the term stands for the word itself.`};
+  return {k:'mat', s:`<strong>${W}</strong> begins with the letter “${w[0][0]}”`, why:`Only the word begins with a letter, so the term stands for the word itself.`};
+}
+function sgSimp(){
+  const k = rand(SG_KINDS), S = cap(k.s), G = cap(k.g);
+  const t = rand(['spec','gen','specof','many','gmany']);
+  if(t==='spec') return {k:'simp', s:`<strong>${S}</strong> is a species`, why:`No single ${k.s} is a species; the term stands for the nature as known, of which “species” is said.`};
+  if(t==='specof') return {k:'simp', s:`<strong>${S}</strong> is a species of ${k.g}`, why:`Being a species of ${k.g} belongs to the nature as known, not to any one ${k.s}.`};
+  if(t==='gen') return {k:'simp', s:`<strong>${G}</strong> is a genus`, why:`No single ${k.g} is a genus; the term stands for the nature as known.`};
+  if(t==='many') return {k:'simp', s:`<strong>${S}</strong> is said of many individuals`, why:`To be said of many belongs to the nature as known; no single ${k.s} is said of anything.`};
+  return {k:'simp', s:`<strong>${G}</strong> is said of many species`, why:`Only the nature as known is said of many species; no single ${k.g} is.`};
+}
+function sgSing(){
+  if(Math.random()<0.5){ const n = rand(NAMES);
+    return {k:'sing', s:`<strong>${n}</strong> ${rand(SG_ACC)}`, why:'A proper name stands for one individual, which is singular supposition.'}; }
+  const k = sgKind();
+  return {k:'sing', s:`<strong>This ${k.s}</strong> is ${rand(k.adj)}`, why:'A common term with “this” stands for one individual, so its supposition is singular.'};
+}
+/* A, E, I, O with the subject or the predicate marked */
+function sgAEIO(d){
+  const form = rand(['A','E','I','O']), pred = d>=3 && Math.random()<0.5;
+  if(form==='A'){
+    const k = sgKind();
+    if(!pred) return {k:'dist', s:`<strong>Every ${k.s}</strong> is ${sgA(k.g)}`, why:`The subject of a universal affirmative stands for each of its individuals: this ${k.s} is ${sgA(k.g)}, and that ${k.s}, and that other ${k.s}.`, other:{det:`It is not determinate, since the proposition is about every ${k.s}, not one or another.`}};
+    return {k:'conf', s:`Every ${k.s} is ${sgAB(k.g)}`, why:`We may say “every ${k.s} is this ${k.g} or that ${k.g},” but not “every ${k.s} is this ${k.g}, or every ${k.s} is that ${k.g},” so the predicate of the affirmative is merely confused.`, other:{det:`It is not determinate, since no one ${k.g} makes it true for every ${k.s}.`, dist:`It is not distributive, since not every ${k.g} is said of each ${k.s}.`}};
+  }
+  if(form==='E'){
+    const k = sgKind(), o = rand(SG_OTHER_G[k.g]);
+    if(!pred) return {k:'dist', s:`<strong>No ${k.s}</strong> is ${sgA(o)}`, why:`The subject of a universal negative stands for each of its individuals: this ${k.s} is not ${sgA(o)}, and that one, and that other one.`, other:{det:'It is not determinate, since the denial covers every one of them.'}};
+    return {k:'dist', s:`No ${k.s} is ${sgAB(o)}`, why:`The predicate of a negative is taken universally: no ${k.s} is this ${o}, and no ${k.s} is that ${o}.`, other:{conf:'It is not merely confused, since the denial reaches each one of them.'}};
+  }
+  const pp = sample(SG_PEOPLE, 2);
+  if(form==='I'){
+    if(!pred) return {k:'det', s:`<strong>Some ${pp[0]}</strong> is ${sgA(pp[1])}`, why:`We may descend by “or”: this ${pp[0]}, or that one, or that other one, is ${sgA(pp[1])}.`, other:{dist:'It is not distributive, since one of them is enough to make it true.'}};
+    return {k:'det', s:`Some ${pp[0]} is ${sgAB(pp[1])}`, why:`The predicate of a particular affirmative is determinate: some ${pp[0]} is this ${pp[1]}, or that ${pp[1]}, or that other one.`, other:{conf:`It is not merely confused, since we may descend to “some ${pp[0]} is this ${pp[1]}, or some ${pp[0]} is that one.”`}};
+  }
+  if(!pred) return {k:'det', s:`<strong>Some ${pp[0]}</strong> is not ${sgA(pp[1])}`, why:`The subject of a particular stands for one or another: this ${pp[0]}, or that one, is not ${sgA(pp[1])}.`, other:{dist:'It is not distributive, since one of them is enough to make it true.'}};
+  return {k:'dist', s:`Some ${pp[0]} is not ${sgAB(pp[1])}`, why:`The predicate of a negative is taken universally: that ${pp[0]} is not this ${pp[1]}, and not that one, and not any other.`, other:{det:`It is not determinate, since the ${pp[0]} is excluded from every ${pp[1]}, not from one or another.`}};
+}
+function sgFig(){ const f = rand(SG_FIG); return {k:'impr', s:f[0], why:f[1]}; }
+function sgPersCoarse(){
+  const r = Math.random();
+  if(r<0.4) return sgSing();
+  const k = sgKind();
+  if(r<0.7) return {k:'pers', s:`<strong>Every ${k.s}</strong> ${k.gp}`, why:`The term stands for the individual ${plural(k.s)}, each of which ${k.gp.replace(/^is /,'is ').replace(/^has /,'has ')}, so the supposition is personal.`};
+  return {k:'pers', s:`<strong>Some ${k.s}</strong> is ${rand(k.adj)}`, why:`The term stands for individual ${plural(k.s)}, so the supposition is personal.`};
+}
+/* the item for one question at a level, or null to use the curated bank */
+function sgItem(d){
+  const r = Math.random();
+  if(d<=1){ if(r<0.3) return sgMat(); if(r<0.6) return sgSimp(); if(r<0.9) return sgPersCoarse(); return sgFig(); }
+  if(r<0.15) return sgMat();
+  if(r<0.3) return sgSimp();
+  if(r<0.45) return sgSing();
+  if(d>=4 && r<0.52) return sgFig();
+  return sgAEIO(d);
+}
+const SUPP_OTHER = {mat:'It is not simple, since the predicate is true of the word, not of the nature.',
+  simp:'It is not personal, since no individual has the predicate; only the nature as known does.',
+  sing:'It is not determinate, since the term picks out this one individual, not one or another.',
+  impr:'It is not material, since the term does not stand for the word; it stands for something else by a figure.'};
+function sgDistractors(it, d){
+  if(d<=1) return ['mat','simp','pers','impr'].filter(k=>k!==it.k);
+  const pool2 = d===2 ? ['mat','simp','sing','det','dist','impr'] : d===3 ? ['mat','simp','sing','det','dist','conf'] : SUPP_FINE;
+  const near = {mat:['simp','impr'], simp:['mat','dist'], sing:['det','dist'], det:['dist','conf','sing'],
+                dist:['det','conf','coll'], conf:['det','dist'], coll:['dist','conf'], impr:['mat','det']}[it.k];
+  return advDistract(it.k, near.filter(k=>pool2.indexOf(k)>=0), pool2);
+}
+const SUPP_LABEL_PERS = 'Personal, since it stands for individual things';
+function genSuppGenQ(d){
+  const it = sgItem(d);
+  if(d<=1 && ['sing','det','dist','conf','coll'].indexOf(it.k)>=0){ it.k = 'pers'; it.other = null; }
+  const wrong = sgDistractors(it, d);
+  const label = k => k==='pers' ? SUPP_LABEL_PERS : SUPP_LABEL[k];
+  let why = it.why;
+  const gl = (it.other && wrong.map(k=>it.other[k]).filter(Boolean)[0]) || SUPP_OTHER[it.k];
+  if(gl && d>=2) why += ' ' + gl;
+  return mc4Make({prompt:it.s, options:[it.k].concat(wrong).map(label), correct:label(it.k),
+    why:why, rules:SUPP_RULES, mcInstr:'What supposition does the marked term have?'});
+}
+/* empty subjects: the key follows from quality and from whether the predicate belongs by essence */
+const SG_EMPTY = [
+  ['There are no unicorns.', 'unicorn', 'unicorns'], ['There are no dragons.', 'dragon', 'dragons'], ['There are no phoenixes.', 'phoenix', 'phoenixes'],
+  ['There are no centaurs.', 'centaur', 'centaurs'], ['There are no griffins.', 'griffin', 'griffins'], ['Nobody lives in the old mill now.', 'person in the old mill', 'people in the old mill'],
+  ['The orchard has no trees left.', 'tree in the orchard', 'trees in the orchard'], ['The stable is empty.', 'horse in the stable', 'horses in the stable']
+];
+const SG_EMPTY_PRED = ['white','asleep','dangerous','hungry','old','swift'];
+const SG_NAT = [
+  ['No triangle is drawn on this page.', 'triangle', 'has three angles'], ['No circle is drawn on this page.', 'circle', 'has all its radii equal'],
+  ['No square is being drawn now.', 'square', 'has four equal sides'], ['No eclipse of the sun is happening now.', 'eclipse of the sun', 'is caused by the moon'],
+  ['No rainbow is in the sky now.', 'rainbow', 'is caused by light in drops of water'], ['No even number is written on the board.', 'even number', 'is divisible by two']
+];
+const SUPP_EXIST_LABEL_EXTRA = {fimag:'True, since what we imagine has a being in the mind'};
+function genSuppExistGenQ(){
+  let fact, prop, k;
+  if(Math.random()<0.3){
+    const n = rand(SG_NAT); fact = n[0]; prop = `Every ${n[1]} ${n[2]}`; k = 'tnat';
+  } else {
+    const e = rand(SG_EMPTY), a = rand(SG_EMPTY_PRED), form = rand(['A','E','I','O']);
+    fact = e[0];
+    prop = form==='A' ? `Every ${e[1]} is ${a}` : form==='E' ? `No ${e[1]} is ${a}` : form==='I' ? `Some ${e[1]} is ${a}` : `Some ${e[1]} is not ${a}`;
+    k = (form==='A'||form==='I') ? 'fempty' : 'tneg';
+  }
+  const lab = Object.assign({}, SUPP_EXIST_LABEL, SUPP_EXIST_LABEL_EXTRA);
+  const others = sample(['fempty','tneg','tnat','fneg','fimag'].filter(x=>x!==k), 3);
+  return mc4Make({promptRaw:`${fact} Is “${prop}” true or false?`, options:[k].concat(others).map(x=>lab[x]),
+    correct:lab[k], why:SUPP_EXIST_WHY[k], rules:SUPP_RULES, mcInstr:'Is the proposition true or false?'});
+}
+/* arguments in which a term changes its supposition, against valid arguments whose terms keep theirs */
+function sgBadArg(){
+  const k = sgKind(), one = k.one, One = cap(one);
+  const t = rand(['spec','gen','many','mat']);
+  if(t==='spec') return {t:`${cap(k.s)} is a species; ${one} is ${sgA(k.s)}; so ${one} is a species.`, why:`“${cap(k.s)}” stands for the nature as known in the first premise and for individual ${plural(k.s)} in the second.`};
+  if(t==='gen') return {t:`${cap(k.g)} is a genus; ${one} is ${sgA(k.g)}; so ${one} is a genus.`, why:`“${cap(k.g)}” stands for the nature as known in the first premise and for individuals in the second.`};
+  if(t==='many') return {t:`${cap(k.s)} is said of many individuals; ${one} is ${sgA(k.s)}; so ${one} is said of many individuals.`, why:`“${cap(k.s)}” stands for the nature as known in the first premise and for individuals in the second.`};
+  return {t:`“${cap(k.s)}” has ${SG_NUMW[k.s.length]} letters; every ${k.s} is ${sgA(k.g)}; so some ${k.g} has ${SG_NUMW[k.s.length]} letters.`, why:`“${cap(k.s)}” stands for the word in the first premise and for the animal or thing in the second.`};
+}
+function sgGoodArg(used){
+  const k = sgKind(), t = rand(['bar','name','mat','simp'].filter(x=>used.indexOf(x)<0));
+  used.push(t);
+  if(t==='bar') return `Every ${k.g} ${k.gp}; every ${k.s} is ${sgA(k.g)}; so every ${k.s} ${k.gp}.`;
+  if(t==='name') return `Every ${k.s} is ${sgA(k.g)}; ${k.one} is ${sgA(k.s)}; so ${k.one} is ${sgA(k.g)}.`;
+  if(t==='mat') return `“${cap(k.s)}” is a noun; every noun is a word; so “${cap(k.s)}” is a word.`;
+  return `${cap(k.s)} is a species; every species is said of many; so ${k.s} is said of many.`;
+}
+function genSuppArgGenQ(){
+  const bad = Math.random()<0.7 ? sgBadArg() : advPick('supp-arg', SUPP_ARGS_BAD, x=>x.t);
+  const good = [], used = [];
+  for(let i=0; i<20 && good.length<3; i++){ const g = (Math.random()<0.6 && used.length<4) ? sgGoodArg(used) : rand(SUPP_ARGS_GOOD); if(good.indexOf(g)<0) good.push(g); }
+  return mc4Make({promptRaw:'', options:[bad.t].concat(good), correct:bad.t,
+    why:bad.why + ' A valid inference needs each term to stand for the same things throughout.',
+    rules:SUPP_RULES, mcInstr:'Which argument fails because a term changes its supposition?'});
+}
 function genSuppositionQ(d){
   const r = Math.random();
-  if(d>=5 && r<0.2) return genSuppArgQ();
-  if(d>=4 && r<0.4) return genSuppExistQ();
+  if(d>=5 && r<0.18) return genSuppArgGenQ();
+  if(d>=4 && r<0.36) return Math.random()<0.6 ? genSuppExistGenQ() : genSuppExistQ();
+  /* the generated items carry most of each level; the curated bank adds the
+     collective, merely confused and improper terms (from Level II, since at
+     Level I its options were mixed) */
+  if(d<=1 || Math.random()<0.6) return genSuppGenQ(d);
   return genSuppIdentifyQ(d);
 }
 
