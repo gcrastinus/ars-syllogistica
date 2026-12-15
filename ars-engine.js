@@ -4612,7 +4612,7 @@ function genSuppositionQ(d){
 }
 
 /* ---------------- XXIII. COMPOUND AND EXPONIBLE PROPOSITIONS (Maritain, pp. 99–110, 135) ---------------- */
-const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb; an “or” that joins two terms in one predicate, as in “Every animal is either rational or irrational,” leaves the proposition simple. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
+const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb; an “or” that joins two terms in one predicate, as in “Every animal is either rational or irrational,” leaves the proposition simple. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true, and the strict disjunctive (“but not both”) when exactly one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
 const COMP_KIND = {cop:'Copulative', disj:'Disjunctive', conj:'Conjunctive', cond:'Conditional', caus:'Causal',
   excl:'Exclusive', exc:'Exceptive', redup:'Reduplicative', simp:'Simple (categorical)'};
 const COMP_TRUE = {
@@ -4670,6 +4670,17 @@ const COMP_ITEMS = [
   {tier:4, k:'exc',  s:'Every month except February has at least thirty days', why:'The other months have thirty days or more, February is a month, and it has fewer.'},
   {tier:4, k:'exc',  s:'Every door except the front door was locked', why:'The other doors were locked, the front door is a door, and it was not locked.'},
   {tier:5, k:'exc',  s:'All the windows except one were broken', why:'The other windows were broken, the one excepted is a window, and it was not broken.'},
+  {tier:3, k:'cop',  s:'Peter and John went up to the temple', why:'Each went up, so the joined subject hides a copulative: Peter went up to the temple and John went up to the temple.'},
+  {tier:3, k:'cop',  s:'Plato and Aristotle were Greeks', why:'Each was a Greek, so the proposition divides into two: Plato was a Greek and Aristotle was a Greek.'},
+  {tier:3, k:'cop',  s:'The sun and the moon rise in the east', why:'Each rises in the east, so the joined subject hides a copulative.'},
+  {tier:4, k:'cop',  s:'Cicero and Caesar were Romans', why:'Each was a Roman, so the proposition divides into two and is copulative.'},
+  {tier:4, k:'cop',  s:'Salt and pepper stood on the table', why:'Each stood on the table, so the proposition divides into two and is copulative.'},
+  {tier:3, k:'simp', s:'Two and three make five', why:'Making five is said of two and three together; neither makes five alone, so the proposition is simple.'},
+  {tier:3, k:'simp', s:'Rome and Carthage were at war', why:'Being at war is said of the two together, so the proposition has one joined subject and is simple.'},
+  {tier:4, k:'simp', s:'The bricks and the mortar make a wall', why:'Making a wall is said of the two together; neither makes a wall alone.'},
+  {tier:4, k:'simp', s:'James and his brother are alike', why:'Being alike is a relation said of the two together, so the proposition is simple.'},
+  {tier:5, k:'simp', s:'Athens and Sparta fought a long war', why:'Fighting a war with each other is said of the two together, so the proposition is simple.'},
+  {tier:4, k:'simp', s:'Every number is either even or odd', why:'The “or” joins two terms in one predicate, not two propositions, so the proposition is categorical with a disjunct predicate.'},
   {tier:4, k:'redup', s:'The judge, as judge, must be impartial', why:'“As judge” names the office that is the reason for the duty.'},
   {tier:4, k:'redup', s:'Fire, as hot, warms what is near it', why:'“As hot” names the feature by reason of which fire warms.'},
   {tier:5, k:'redup', s:'The teacher, as teacher, seeks the learning of the student', why:'“As teacher” names the reason for the aim.'},
@@ -4734,14 +4745,173 @@ function genCompResolveQ(d){
   return mc4Make({prompt:it.s, options:opts.map(k=>COMP_RESOLVE[k]), correct:COMP_RESOLVE[it.k],
     why:(it.why || COMP_KIND_WHY[it.k]), rules:COMP_RULES, mcInstr:'Into what does this proposition resolve?'});
 }
+/* Generated compound propositions (Dec 2026). Two plain facts, each with its
+   contradictory and its truth, are joined by rule; the truth of the whole and its
+   contradictory are computed from the parts (Maritain, Formal Logic, pp. 99 to 110). */
+const CG_FACTS = [
+  ['Rome is in Italy','Rome is not in Italy',true], ['Paris is in France','Paris is not in France',true],
+  ['the sun rises in the east','the sun does not rise in the east',true], ['a triangle has three sides','a triangle does not have three sides',true],
+  ['seven is a prime number','seven is not a prime number',true], ['whales breathe air','whales do not breathe air',true],
+  ['bees make honey','bees do not make honey',true], ['Euclid wrote the Elements','Euclid did not write the Elements',true],
+  ['Virgil wrote the Aeneid','Virgil did not write the Aeneid',true], ['ten is an even number','ten is not an even number',true],
+  ['the moon shines by reflected light','the moon does not shine by reflected light',true], ['oaks grow from acorns','oaks do not grow from acorns',true],
+  ['ice floats on water','ice does not float on water',true], ['a square has four sides','a square does not have four sides',true],
+  ['Madrid is in Italy','Madrid is not in Italy',false], ['nine is a prime number','nine is not a prime number',false],
+  ['the sun rises in the west','the sun does not rise in the west',false], ['a square has five sides','a square does not have five sides',false],
+  ['snow is black','snow is not black',false], ['spiders have six legs','spiders do not have six legs',false],
+  ['Cicero wrote the Iliad','Cicero did not write the Iliad',false], ['lead floats on water','lead does not float on water',false],
+  ['eleven is an even number','eleven is not an even number',false], ['the Thames flows through Rome','the Thames does not flow through Rome',false],
+  ['horses have wings','horses do not have wings',false], ['a circle has corners','a circle does not have corners',false]
+];
+const CG_COND = [
+  ['a figure is a square','it has four sides','it does not have four sides'], ['a number is divisible by six','it is divisible by three','it is not divisible by three'],
+  ['the moon is full','it is opposite the sun','it is not opposite the sun'], ['water is heated enough','it boils','it does not boil'],
+  ['a man is a father','he has a child','he has no child'], ['a metal is heated','it expands','it does not expand'],
+  ['a number is even','it is divisible by two','it is not divisible by two'], ['a triangle is equilateral','its angles are equal','its angles are not all equal'],
+  ['the wind is from the north','the air turns cold','the air does not turn cold'], ['a man is a priest','he is baptized','he is not baptized'],
+  ['the lamp is lit','the room is not dark','the room is dark'], ['the sun has set','the day is over','the day is not over']
+];
+const CG_TV = {
+  tEach:'True, since each of its parts is true', tOne:'True, since at least one part is true', tExactly:'True, since exactly one part is true',
+  tNotBoth:'True, since the parts are not both true', fOne:'False, since one of its parts is false', fBoth:'False, since both of its parts are false',
+  fBothTrue:'False, since both of its parts are true'
+};
+/* kind and the truth of the parts give the key and three options that are each wrong in fact or in rule */
+const CG_TRUTH = {
+  'cop:TT':['tEach','fOne','fBoth','fBothTrue'], 'cop:TF':['fOne','tOne','tExactly','fBoth'],
+  'disj:TF':['tOne','fOne','tEach','fBoth'], 'disj:TT':['tOne','fBothTrue','fOne','fBoth'], 'disj:FF':['fBoth','tOne','tNotBoth','tEach'],
+  'strict:TT':['fBothTrue','tOne','tEach','fBoth'], 'strict:TF':['tExactly','fOne','fBoth','tEach'],
+  'conj:TT':['fBothTrue','tNotBoth','tOne','fBoth'], 'conj:TF':['tNotBoth','fOne','fBoth','tEach'], 'conj:FF':['tNotBoth','fBoth','tEach','fBothTrue']
+};
+const CG_TRUTH_WHY = {
+  cop:'A copulative is true only when each of its parts is true.', disj:'A disjunctive in the broad sense is true when at least one part is true, and false only when both are false.',
+  strict:'A strict disjunctive (“but not both”) is true when exactly one part is true.', conj:'A conjunctive denies only that the parts are true together, so it is true unless both are true.'
+};
+function cgPair(){
+  const a = sample(CG_FACTS, 2);
+  return a;
+}
+function cgSentence(k, a, b){
+  if(k==='cop') return `${cap(a[0])}, and ${b[0]}`;
+  if(k==='disj') return `Either ${a[0]}, or ${b[0]}`;
+  if(k==='strict') return `Either ${a[0]} or ${b[0]}, but not both`;
+  return `It is not true both that ${a[0]} and that ${b[0]}`;
+}
+function genCompTruthGenQ(d){
+  const kinds = d<=1 ? ['cop'] : ['cop','disj','strict','conj'];
+  for(let t=0; t<40; t++){
+    const k = rand(kinds), pr = cgPair(), a = pr[0], b = pr[1];
+    const tv = (a[2]&&b[2]) ? 'TT' : (!a[2]&&!b[2]) ? 'FF' : 'TF';
+    const row = CG_TRUTH[k+':'+tv];
+    if(!row) continue;
+    const parts = `“${cap(a[0])}” is ${a[2]?'true':'false'}, and “${cap(b[0])}” is ${b[2]?'true':'false'}.`;
+    return mc4Make({promptRaw:`“${cgSentence(k,a,b)}.” Is this proposition true or false?`, options:row.map(x=>CG_TV[x]), correct:CG_TV[row[0]],
+      why:`${parts} ${CG_TRUTH_WHY[k]}`, rules:COMP_RULES, mcInstr:'Is this proposition true or false?'});
+  }
+  return genCompTruthQ(d);
+}
+function genCompKindGenQ(d){
+  const k = rand(['cop','disj','conj','cond']);
+  let s;
+  if(k==='cond'){ const c = rand(CG_COND); s = `If ${c[0]}, ${c[1]}`; }
+  else { const pr = cgPair(); s = cgSentence(k==='conj' ? 'conj' : k, pr[0], pr[1]); }
+  const kinds = compKindsFor(d);
+  const near = {cop:['simp','disj','caus'], disj:['conj','cop'], conj:['disj','cop'], cond:['caus','disj']}[k];
+  const opts = [k].concat(advDistract(k, near.filter(x=>kinds.indexOf(x)>=0), kinds));
+  return mc4Make({prompt:s, options:opts.map(x=>COMP_KIND[x]), correct:COMP_KIND[k],
+    why:COMP_KIND_WHY[k], rules:COMP_RULES, mcInstr:'What kind of proposition is this?'});
+}
+function genCompContraGenQ(){
+  const k = rand(['cop','disj','cond']);
+  let s, right, wrong, why;
+  if(k==='cond'){
+    const c = rand(CG_COND);
+    s = `If ${c[0]}, ${c[1]}`;
+    right = `It is not the case that if ${c[0]}, ${c[1]}`;
+    wrong = [`If ${c[0]}, ${c[2]}`, `It is not the case that if ${c[0]}, ${c[2]}`, Math.random()<0.5 ? `It is not the case that ${c[0]}` : `${cap(c[0])}, and ${c[1]}`];
+    why = `The contradictory of a conditional denies the sequence, not its parts. “If ${c[0]}, ${c[2]}” asserts a sequence of its own, and the two conditionals can be false together, so it is not the contradictory.`;
+  } else {
+    const pr = cgPair(), a = pr[0], b = pr[1];
+    s = cgSentence(k, a, b);
+    const deny1 = `It is not the case that ${a[0]}`;
+    if(k==='cop'){
+      right = `${cap(a[1])}, or ${b[1]}`;
+      wrong = [`${cap(a[1])}, and ${b[1]}`, `Either ${a[0]}, or ${b[0]}`, Math.random()<0.5 ? deny1 : `If ${a[0]}, ${b[1]}`];
+      why = 'The copulative is false if either part is false, so its contradictory is a disjunctive of the contradictories of its parts. Denying both parts says more than the contradictory needs, and so it is a contrary.';
+    } else {
+      right = `${cap(a[1])}, and ${b[1]}`;
+      wrong = [`${cap(a[1])}, or ${b[1]}`, Math.random()<0.5 ? `${cap(a[0])}, and ${b[0]}` : `${cap(a[1])}, and ${b[0]}`, Math.random()<0.5 ? deny1 : `If ${a[1]}, ${b[1]}`];
+      why = 'A disjunctive in the broad sense is false only when both parts are false, so its contradictory is a copulative of the contradictories of its parts.';
+    }
+  }
+  return mc4Make({prompt:s, options:[right].concat(wrong), correct:right, why, rules:COMP_RULES, mcInstr:'Which is its contradictory?'});
+}
+/* exponibles judged against a yard of animals whose features everyone knows */
+const CG_YARD = {
+  dog:['barks','has fur','has four legs'], cat:['purrs','has fur','has four legs'], horse:['neighs','has a mane','has four legs'],
+  cow:['chews the cud','has horns','has four legs'], goose:['has feathers','swims','lays eggs','has two legs'],
+  duck:['has feathers','swims','lays eggs','has two legs'], hen:['has feathers','lays eggs','has two legs']
+};
+const CG_YARD_PRED = ['barks','has fur','has four legs','purrs','neighs','has a mane','chews the cud','has horns','has feathers','swims','lays eggs','has two legs'];
+const CG_EXCL = {ok:'True, since it has the feature and nothing else in the yard does', other:'False, since something else in the yard has it too',
+  lacks:'False, since it does not have the feature', loose:'True, since it has the feature, whatever the others have'};
+const CG_EXC = {ok:'True, since the others have it, and the one excepted is in the yard and lacks it', other:'False, since one of the others lacks it',
+  has:'False, since the one excepted has it too', absent:'False, since the one excepted is not in the yard'};
+const cgList = xs => xs.slice(0,-1).map(x=>'a '+x).join(', ') + ', and a ' + xs[xs.length-1];
+function genCompExponGenQ(){
+  const names = Object.keys(CG_YARD);
+  for(let t=0; t<200; t++){
+    const yard = sample(names, 4), intro = `In the yard are ${cgList(yard)}.`;
+    const has = (x,p) => CG_YARD[x].indexOf(p)>=0;
+    if(Math.random()<0.5){
+      const x = rand(yard), p = rand(CG_YARD_PRED);
+      const xh = has(x,p), others = yard.filter(y=>y!==x && has(y,p)).length;
+      const key = xh && !others ? 'ok' : xh && others ? 'other' : !xh && !others ? 'lacks' : null;
+      if(!key) continue;
+      if(key==='lacks' && Math.random()<0.5) continue;
+      const why = `“Only the ${x} ${p}” resolves into two propositions: the ${x} ${p}, and nothing else in the yard does. ` +
+        (key==='ok' ? 'Both are true.' : key==='other' ? 'The second is false.' : 'The first is false.');
+      return mc4Make({promptRaw:`${intro} Is “Only the ${x} ${p}” true or false?`, options:['ok','other','lacks','loose'].map(k=>CG_EXCL[k]),
+        correct:CG_EXCL[key], why, rules:COMP_RULES, mcInstr:'Is this exclusive proposition true or false?'});
+    }
+    const p = rand(CG_YARD_PRED);
+    const absent = Math.random()<0.2;
+    const x = absent ? rand(names.filter(n=>yard.indexOf(n)<0)) : rand(yard);
+    const rest = yard.filter(y=>y!==x), allRest = rest.every(y=>has(y,p)), xh = has(x,p);
+    let key;
+    if(absent){ if(!allRest || xh) continue; key = 'absent'; }
+    else if(allRest && !xh) key = 'ok';
+    else if(allRest && xh) key = 'has';
+    else if(!xh && rest.filter(y=>!has(y,p)).length===1) key = 'other';
+    else continue;
+    const why = `“Every animal in the yard except the ${x} ${p}” resolves into three propositions: the others ${p.replace(/^has /,'have ').replace(/^(\w+)s\b/,'$1')}, the ${x} is in the yard, and the ${x} does not. ` +
+      ({ok:'All three are true.', other:'The first is false.', has:'The third is false.', absent:'The second is false.'})[key];
+    return mc4Make({promptRaw:`${intro} Is “Every animal in the yard except the ${x} ${p}” true or false?`, options:['ok','other','has','absent'].map(k=>CG_EXC[k]),
+      correct:CG_EXC[key], why, rules:COMP_RULES, mcInstr:'Is this exceptive proposition true or false?'});
+  }
+  return genCompResolveQ(5);
+}
+function genCompResolveGenQ(){
+  const names = Object.keys(CG_YARD), x = rand(names), p = rand(CG_YARD[x]);
+  const k = rand(['excl','exc','simp']);
+  const s = k==='excl' ? `Only the ${x} ${p}` : k==='exc' ? `Every animal in the yard except the ${x} ${p}` : `The ${x} ${p}`;
+  const opts = ['excl','exc','simp','redup'];
+  return mc4Make({prompt:s, options:opts.map(k2=>COMP_RESOLVE[k2]), correct:COMP_RESOLVE[k],
+    why:COMP_KIND_WHY[k], rules:COMP_RULES, mcInstr:'Into what does this proposition resolve?'});
+}
 function genCompoundPropQ(d){
   const r = Math.random();
-  if(d<=2) return genCompClassifyQ(d);
-  if(d===3) return r<0.6 ? genCompClassifyQ(d) : genCompTruthQ(d);
-  if(r<0.3) return genCompClassifyQ(d);
-  if(r<0.5) return genCompTruthQ(d);
-  if(r<0.75) return genCompContraQ();
-  return genCompResolveQ(d);
+  /* Level I: kinds of the open compounds and the truth of a copulative; II adds the truth
+     of disjunctives and conjunctives; III the rule for each kind, the hidden copulatives,
+     and contradictories; IV and V the exponibles judged against a yard of animals. */
+  if(d<=1) return r<0.3 ? genCompKindGenQ(d) : r<0.5 ? genCompClassifyQ(d) : genCompTruthGenQ(d);
+  if(d===2) return r<0.2 ? genCompKindGenQ(d) : r<0.45 ? genCompClassifyQ(d) : genCompTruthGenQ(d);
+  if(d===3) return r<0.3 ? genCompClassifyQ(d) : r<0.45 ? genCompTruthQ(d) : r<0.7 ? genCompTruthGenQ(d) : genCompContraGenQ();
+  if(r<0.22) return genCompClassifyQ(d);
+  if(r<0.34) return genCompTruthGenQ(d);
+  if(r<0.48) return Math.random()<0.75 ? genCompContraGenQ() : genCompContraQ();
+  if(r<0.8) return genCompExponGenQ();
+  return Math.random()<0.6 ? genCompResolveGenQ() : genCompResolveQ(d);
 }
 
 /* ---------------- XXIV. FIGURES, MOODS, AND REDUCTION (Maritain, pp. 185–205) ---------------- */
