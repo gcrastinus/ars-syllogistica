@@ -1011,3 +1011,4 @@ html[data-app] #scr-home .si-home{padding-left:0; padding-right:0}
 /* before the contents are opened, nothing stands between the opening and the footer */
 body.contents-closed #scr-home .course-choice{border-bottom:0; padding-bottom:0}
 body.contents-closed #scr-home .cx-home-rest > .teacher-note{margin-top:2.4rem}
+html[data-app] #scr-home .lic-note{padding-left:0; padding-right:0}
