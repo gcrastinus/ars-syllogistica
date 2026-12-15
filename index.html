@@ -8423,7 +8423,7 @@ if(typeof document!=='undefined'){
     a.addEventListener('click', e => {
       if(e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      courseActive = false; navHub(); window.scrollTo(0, 0);
+      courseActive = false; setContentsOpen(false); courseExploring = false; navHub(); window.scrollTo(0, 0);
     });
   })();
   function navOrientAt(card, open){
