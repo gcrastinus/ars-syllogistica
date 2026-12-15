@@ -1096,7 +1096,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "We suppose an opponent who grants the premises but denies the conclusion; we take the contradictory of the conclusion, put it in place of the premise marked by the c, and draw a conclusion in Barbara that contradicts the other premise, which the opponent had granted.",
+      "html": "We suppose an opponent who grants the premises but denies the conclusion; we take the contradictory of the conclusion, put it in place of the premise marked by the c, and draw a conclusion in Barbara that contradicts the premise set aside, which the opponent had granted.",
       "card": 5,
       "from": [
         14
