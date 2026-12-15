@@ -36,9 +36,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Direct knowledge reaches the thing; the concept is that by which it is known, and it becomes an object only when the mind turns back on it.`,
         `The concept, its relations, and the word are known afterward, by reflection or by convention; what is known first is the thing.`),
       Q(`Why does the tradition call “being a species” a second intention?`,
-        [`It belongs to a nature only as the nature is known`,`It is learned after the first intention of a teacher`,`It is the second of the five predicables in order`,`It belongs to things as their second kind of matter`], 0,
+        [`It belongs to a nature only as the nature is known`,`It is the concept by which the thing is first known`,`It is a relation that the thing has outside the mind`,`It is known before the thing whose species it is`], 0,
         `Being a species, a genus, or a predicate is a relation the nature has in the mind, which reflection finds after the thing is known.`,
-        `The word “second” refers to the order of knowing: the mind first knows the thing and then turns back to what it knows.`),
+        `The concept by which a thing is first known belongs to direct knowledge; being a species is not in the thing outside the mind, and it is found by reflection, after the thing is known.`),
       Q(`Which of these exists outside the mind?`,
         [`This oak growing on the hill`,`The genus to which oaks belong`,`The species “oak” as said of many`,`The relation of predicate to subject`], 0,
         `Outside the mind there are individual things; genus, species, and predicate belong to a nature only as it is known.`,
@@ -50,9 +50,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The genus joined to its difference gives the species at the next step, as in Porphyry’s tree of substance.`,
         `A circle and a rectangle have other differences, and a line is not a plane figure at all.`),
       Q(`What divides each step of the tree of Porphyry?`,
-        [`A pair of opposed differences`,`A pair of accidents`,`A property and an accident`,`Two individuals of the species`], 0,
+        [`A pair of opposed differences`,`A pair of opposed accidents`,`A pair of opposed properties`,`A property and its absence`], 0,
         `Each genus is divided by a pair of differences such as corporeal and incorporeal, or animate and inanimate.`,
-        `Accidents and properties do not constitute species, and individuals come only at the foot of the tree.`),
+        `Accidents and properties do not constitute species, since a property follows from a species already constituted; only a difference joined to the genus gives the species at the next step.`),
       Q(`Reading the tree of Porphyry upward from man, what do we find?`,
         [`The genera and differences of his definition`,`The list of his proper accidents`,`The individuals who share his nature`,`The ten categories in their order`], 0,
         `Each step adds a difference to a genus, and so reading upward gives the successive genera and differences in the definition of man.`,
@@ -68,9 +68,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A definition by genus and difference requires a higher genus, and the supreme genus has none.`,
         `The supreme genus has many species below it and is said of many; what it lacks is a genus above.`),
       Q(`Why is the individual neither a genus nor a species?`,
-        [`It is not said of many`,`It has no accidents`,`It lies outside the categories`,`It has no definition in words`], 0,
+        [`It is not said of many`,`It has no accidents`,`It lies outside the categories`,`It has no genus above it`], 0,
         `Genus and species are said of many, and the individual is not said of anything else.`,
-        `The individual has accidents and falls in a category as the subject of predication; it is not a predicate of many.`)
+        `The individual has accidents, has a species and genera above it, and falls in a category as the subject of predication; what it lacks is being a predicate of many.`)
     ]},
     3:{ qs:[
       Q(`“Having lungs belongs to every horse, but not to horses alone.” In which sense is having lungs a property of the horse?`,
@@ -124,15 +124,15 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Aristotle counts the difference with the genus, since both belong to the essence without converting with the subject.`,
         `The difference belongs to the essence, so it cannot be a property or an accident, and alone it is not the whole definition.`),
       Q(`Why does Porphyry’s list include the species, which Aristotle’s does not?`,
-        [`Porphyry asks how a universal stands to what is under it`,`Porphyry corrected an error in Aristotle’s list`,`Aristotle denied that species exist in things`,`Aristotle wrote before the species was named`], 0,
+        [`Porphyry asks how a universal stands to what is under it`,`Porphyry corrected an error in Aristotle’s list`,`Aristotle denied that species exist in things`,`Aristotle counted the species with the genus`], 0,
         `The two lists answer different questions, and the species appears only when we ask how a universal relates to its inferiors.`,
-        `The lists do not contradict each other; Aristotle’s answers how a predicate stands to a subject in argument.`)
+        `The lists do not contradict each other; Aristotle’s answers how a predicate stands to a subject in argument, and what he counts with the genus is the difference, not the species.`)
     ]},
     7:{ qs:[
       Q(`“Only individual things exist, and ‘mammal’ is a name for a group of them.” Which position is this?`,
-        [`Nominalism`,`Moderate realism`,`Absolute realism`,`The view of St. Thomas`], 0,
+        [`Nominalism`,`Moderate realism`,`Absolute realism`,`Conceptualism`], 0,
         `Nominalism holds that only individuals exist and that general words name groups, with nothing common in the things.`,
-        `Both kinds of realism hold that a nature is really common in some way, and St. Thomas is a moderate realist.`),
+        `Both kinds of realism hold that a nature is really common in some way; conceptualism grants a universal concept in the mind, whereas this view speaks only of a name for a group.`),
       Q(`On the view of St. Thomas, where is the nature universal?`,
         [`In the mind that abstracts it`,`In a separate world of forms`,`In each individual thing`,`Only in the word that names it`], 0,
         `The nature is in individuals as individual and becomes universal in the mind, which abstracts it.`,
@@ -184,13 +184,13 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Each is called medical by its relation to one first thing, the art of medicine, which is analogy by attribution.`,
         `The things differ in nature, so the name is not univocal; and its uses are related, so it is not purely equivocal or merely figurative.`),
       Q(`Calling a ship’s prow its “nose” is an analogy of what kind?`,
-        [`Metaphor, since the likeness of relations is figurative`,`Attribution, since the prow causes the nose`,`Proper proportionality, as when “being” is said of all`,`None, since the name is said univocally`], 0,
+        [`Metaphor, since the likeness of relations is figurative`,`Attribution, since “nose” is said first of a face`,`Proper proportionality, as when “being” is said of all`,`None, since the name is said univocally`], 0,
         `The prow stands to the ship somewhat as a nose to a face, but only figuratively, which is metaphor.`,
-        `The prow neither causes nor signifies a nose, and the likeness is not a proper sharing of one notion.`),
+        `The prow is not called a nose because it causes or signifies a nose, as food is called healthy from health in the animal, and the likeness is not a proper sharing of one notion.`),
       Q(`Why is “good” called analogous rather than univocal?`,
-        [`It is said of each thing according to its own end`,`It is said of every thing in exactly one sense`,`Its uses have no relation to one another`,`It is said only of men and of nothing else`], 0,
+        [`It is said of each thing according to its own end`,`It is said of every thing in exactly one sense`,`Its uses have no relation to one another`,`It is said of the knife only by relation to the man`], 0,
         `A good knife and a good man are each good as they fulfill their own ends, so the name is said by proper proportionality.`,
-        `A univocal name keeps one definition, and an equivocal name has unrelated senses; “good” does neither.`)
+        `A univocal name keeps one definition, and an equivocal name has unrelated senses; and the knife is good in its own manner, not only by relation to a man, as food is healthy only by relation to the animal.`)
     ]},
     2:{ qs:[
       Q(`Where does “horse” fall in Aristotle’s fourfold division?`,
@@ -216,17 +216,17 @@ root.arsAdvancedDecks = function(Q, SRC){
         `An artifact as such is a shape given to some material by the maker, and so it is not one natural kind.`,
         `The table’s material is a substance with quantity and quality; what is outside the categories is the artifact as such.`),
       Q(`“One” is said of one man, one color, and one day. Why is it in no single category?`,
-        [`It is said of every category, each in its own way`,`It is a complex expression of two natures`,`It is the name of an artifact`,`It is a singular and not a universal`], 0,
+        [`It is said of every category, each in its own way`,`It is a complex expression of two natures`,`It is a part of a nature, like a difference`,`It is a singular and not a universal`], 0,
         `A name said of all the categories, each in its own way, is analogous, and a category requires a univocal name.`,
-        `“One” is a simple expression, not an artifact, and it is said of many; it fails the condition of univocity.`)
+        `“One” is a simple expression, not a part or principle of some nature, and it is said of many; it fails the condition of univocity.`)
     ]},
     4:{ qs:[
       Q(`How does logic consider the categories?`,
-        [`As the highest kinds of predicates`,`As the causes of all things that are`,`As the ten parts of every substance`,`As ten words of the Greek language`], 0,
+        [`As the highest kinds of predicates`,`As the causes of all things that are`,`As the ten parts of every substance`,`As the modes of being of things`], 0,
         `Metaphysics studies the categories as modes of being; logic studies them as the highest genera under which predicates are ordered.`,
-        `The categories are not causes, parts of a substance, or mere words; logic orders predicates under them.`),
+        `The categories are not causes or parts of a substance, and to study them as modes of being belongs to metaphysics; logic orders predicates under them.`),
       Q(`Why is being not a genus?`,
-        [`Every difference that would divide it is itself a being`,`Being is said of only one category`,`Being has no species under it at all`,`Being is a name for the individual only`], 0,
+        [`Every difference that would divide it is a being`,`Being is said of one category only, substance`,`Being has no species or lower kinds under it`,`Being is only a name for individual things`], 0,
         `A genus is divided by differences outside its nature, and nothing lies outside being.`,
         `Being is said of all the categories, analogously; the difficulty is that no difference lies outside it.`),
       Q(`Why is knowing a thing’s category useful for defining it?`,
@@ -258,9 +258,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The being of the one implies the other but not the reverse, which is Aristotle’s second sense of prior, as one is prior to two.`,
         `The point is not age, honor, or the order of a speech, but that the implication runs only one way.`),
       Q(`Why are the greater and the less simultaneous by nature?`,
-        [`Each implies the other and neither causes the other`,`They came into being at the same moment`,`They are species of the same genus`,`The one is the cause of the other’s being`], 0,
+        [`Each implies the other and neither causes the other`,`They came into being at the same moment`,`The one is the genus of the other`,`The one is the cause of the other’s being`], 0,
         `If there is a greater there is a less, and conversely, and neither is the cause of the other’s being.`,
-        `Simultaneity in time is a different sense, and if one caused the other it would be prior.`)
+        `Simultaneity in time is a different sense, and a genus or a cause would be prior to what depends on it, not simultaneous with it.`)
     ]},
     7:{ qs:[
       Q(`A puppy grows into a large dog. Which kind of motion is this?`,
@@ -271,10 +271,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`Alteration`,`Increase`,`Generation`,`Destruction`], 0,
         `Becoming warm is a change in quality, which is alteration.`,
         `Nothing grows, comes to be, or perishes; only a quality changes.`),
-      Q(`“The soldier has a helmet on.” In which category is this “having”?`,
-        [`Having`,`Quality`,`Quantity`,`Relation`], 0,
-        `What is worn or carried on the body is the category of having.`,
-        `A helmet worn on the head is neither a quality nor a quantity of the soldier, nor a reference to another; it is what he has on.`)
+      Q(`“The soldier has a helmet on,” “The soldier has courage,” and “The soldier has a house.” Which of these falls under the category of having?`,
+        [`Only the helmet he has on`,`Only the courage he has`,`Only the house he has`,`All three, since each uses “has”`], 0,
+        `Only what is worn or carried on the body is the category of having; courage is a quality, and owning a house is a more remote sense of “to have.”`,
+        `The same verb is used for all three, but courage falls under quality, and a house is a possession, not something on the body.`)
     ]}
   };
   /* ---- First Act: Definition and Division in Depth ---- */
@@ -318,20 +318,20 @@ root.arsAdvancedDecks = function(Q, SRC){
         `As in Plato’s angler, the definition collects the genus and each difference that led to the species.`,
         `The members set aside belong to other species, and the definition needs the genus as well as the last difference.`),
       Q(`In a division aimed at a definition, what is done with each step’s chosen member?`,
-        [`It is divided again, staying within the first genus`,`It is compared with the members set aside earlier`,`It is replaced by a property that signals it`,`It is moved to a different category for clarity`], 0,
+        [`It is divided again, staying within the first genus`,`It is compared with the members set aside earlier`,`It is replaced by a property that signals it`,`It is set aside, and the other member is divided`], 0,
         `Each member kept is divided again, so that one genus is narrowed step by step toward the species.`,
-        `The division narrows one genus; it does not leave the genus or exchange the member for a property.`),
+        `The division narrows one genus by dividing the member it keeps; it does not set that member aside, return to earlier members, or exchange the member for a property.`),
       Q(`The art of building is divided into the building of houses and the building of ships. To which category is the difference “of ships” reduced?`,
         [`To quality, the category of the art it divides`,`To substance, since ships are substances`,`To relation, since it refers the art to its object`,`To no category, since a difference stands outside every category`], 0,
         `A difference is reduced to the category of the genus it divides; “of ships” marks a kind of art, which is specified by its object.`,
         `Ships are substances, but the difference marks off a kind of building, an art; it is not the ship itself, nor a mere relation, and it is placed in the art’s category by reduction.`)
     ]},
     2:{ qs:[
-      Q(`Vehicles are divided at once into gasoline cars and electric cars. Which requirement does this break?`,
-        [`Order, since a step is skipped and much is left out`,`Completeness, since it reaches a lowest species`,`The essence, since it divides by a difference`,`None of them, since the division has two members`], 0,
-        `Skipping from vehicle to kinds of car leaves bicycles, ships, and wagons under neither member.`,
-        `A division with two members can still skip a step, and here the members do not exhaust the whole.`),
-      Q(`Why does John of St. Thomas prefer two members where the species are not immediate and equal?`,
+      Q(`Animal is divided at once into the eagle and the sparrow. Which requirement does this break?`,
+        [`Order, since steps are skipped and much is left out`,`The essence, since it divides by accidents`,`Exclusion, since a bird can be both`,`None, since a division may have two members`], 0,
+        `Going from animal straight to two kinds of bird skips the division into the flying, the walking, and the swimming, and it leaves fish, horses, and every other animal under neither member.`,
+        `The members are kinds of animal, not accidents, and nothing is both an eagle and a sparrow; a division with two members can still skip a step.`),
+      Q(`Why should a division have two members where the species are not immediate and equal?`,
         [`So that each step is ordered and nothing is skipped`,`Because every genus has exactly two species`,`Because three or more members always overlap one another`,`So that the division ends more quickly`], 0,
         `Dividing into two, and then dividing again, keeps the order of the genera and leaves nothing out.`,
         `Some genera have several equal species, which may be divided into all of them at once; the rule concerns order.`),
@@ -342,13 +342,13 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     3:{ qs:[
       Q(`A square is a plane figure with four sides, with equal sides, and with right angles; each mark is shared with other plane figures, but together they fit the square alone. What are these marks?`,
-        [`Signs leading toward the difference`,`The specific difference itself`,`Three separate properties`,`Three accidents with no use`], 0,
+        [`Signs leading toward the difference`,`The specific difference itself`,`Three separate properties`,`Three accidents of the square`], 0,
         `Characteristics that each overflow the species but together belong to it alone are signs of the difference.`,
-        `None of them is proper alone, so none is a property; and together they are useful, though not yet the difference.`),
+        `None of them is proper alone, so none is a property; each belongs to every square, so none is an accident; and together they are signs, not yet the difference.`),
       Q(`Why do we gather common characteristics instead of using the property at once?`,
-        [`A property is known to be proper only after the species is known`,`A property never belongs to every single member of the species`,`A property belongs to the essence and so is too obvious`,`A property cannot be expressed in words`], 0,
+        [`A property is known to be proper only after the species is known`,`A property never belongs to every single member of the species`,`A property belongs to more than one species`,`A property is only an accident of the species`], 0,
         `To know that a feature is proper to a species, we must already know the species, so we begin from common signs.`,
-        `A property belongs to every member and follows from the essence; the difficulty is that it presupposes the species.`),
+        `A property belongs to every member, to that species alone, and follows from the essence, so it is no accident; the difficulty is that it presupposes the species.`),
       Q(`When we gather signs of a difference, what must each one do?`,
         [`Stay within the genus while belonging to more than the species`,`Belong to the species alone, to every member of it, and always`,`Go beyond the genus into other categories`,`Belong to only some members of the species`], 0,
         `Each sign overflows the species but not the genus; together they fit the species alone.`,
@@ -360,9 +360,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `In definition by likeness, if the common features of the groups share nothing further, the name covers two kinds.`,
         `The method does not conclude that the thing is indefinable or that one group is false; it finds two species.`),
       Q(`Why must the likeness be taken in the same sense throughout?`,
-        [`Things alike only by metaphor do not share an essence`,`A metaphor is always a false statement about the things it names`,`Each group must have the same number of members`,`The groups must be drawn from the same century`], 0,
+        [`Things alike only by metaphor do not share an essence`,`A metaphor is always a false statement about the things it names`,`Each group must have the same number of members`,`The groups must share every feature, not only one`], 0,
         `If one group is so called properly and the other figuratively, nothing common will be found.`,
-        `The rule concerns the sense of the likeness, not the number or the date of the cases.`),
+        `A metaphor need not be false, the groups may differ in size, and they need share only the feature that the name signifies; the rule concerns the sense in which that likeness is taken.`),
       Q(`What is an advantage of definition by likeness?`,
         [`It begins from single cases, which are easier for us to grasp`,`It begins from the supreme genus, which is easiest to know`,`It avoids comparing any individuals at all`,`It requires no further inquiry after one example`], 0,
         `It proceeds from individuals, which are easier for us, and compares small groups before forming a general notion.`,
@@ -378,9 +378,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `An accident exists only in a subject, so its subject enters its definition from outside its own genus.`,
         `“Head” is not the genus of baldness but its subject; baldness is an accident, a privation in a subject.`),
       Q(`Why can Socrates not be defined?`,
-        [`A definition states what is common, and he is an individual`,`He is a highest genus, with no genus above him`,`He lived too long ago for us to know his essence`,`His name is equivocal and has several senses`], 0,
+        [`A definition states what is common, and he is an individual`,`He is a highest genus, with no genus above him`,`He is a lowest species, with no species below`,`His name is equivocal and has several senses`], 0,
         `A definition states what is common to many, and the individual is reached by the senses and named.`,
-        `Socrates is the opposite of a highest genus; and age or equivocation is not the reason.`)
+        `Socrates stands below the lowest species and is neither a species nor a genus, and equivocation is not the reason; he is not common to many.`)
     ]},
     6:{ qs:[
       Q(`“A hammer is a tool made by a smith for driving nails.” Which causes does this name?`,
@@ -392,9 +392,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The end explains why the thing is shaped and made as it is.`,
         `In things made for a purpose, the matter, the maker, and the shape are all chosen for the sake of the end.`),
       Q(`Why is a definition through causes a full definition?`,
-        [`To define a thing is to say what makes it what it is`,`Every thing has exactly four parts`,`Causes are always easier to observe than their effects`,`A definition must be as long as possible`], 0,
+        [`To define a thing is to say what makes it what it is`,`Every definition must name all four causes`,`The causes are the parts that compose the thing`,`Causes are always easier to observe than their effects`], 0,
         `Defining declares what makes a thing what it is, and that is to give its causes.`,
-        `The causes are not parts, they are often harder to observe than effects, and brevity is a rule of definition.`)
+        `Not every definition names all four causes, the causes are not simply the parts of a thing, and they are often harder to observe than their effects.`)
     ]},
     7:{ qs:[
       Q(`“Thunder is a noise in the clouds caused by fire being quenched.” What role can this definition play in a demonstration?`,
@@ -402,9 +402,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A definition that gives the cause can serve as the middle term of a demonstration of the effect.`,
         `This definition names the cause, not only the effect, and it is real, not merely nominal.`),
       Q(`Which definition is the most perfect?`,
-        [`The one that states the cause`,`The one that states the effect`,`The one that gives the name’s origin`,`The one with the most words`], 0,
+        [`The one that states the cause`,`The one that states the effect`,`The one that gives the name’s meaning`,`The one that gathers common signs`], 0,
         `The definition through the cause says what the thing is and why it is so.`,
-        `The definition through the effect states only that something happens, and the origin of a name is nominal.`),
+        `The definition through the effect states only that something happens, the meaning of a name is a nominal definition, and gathered signs lead toward the difference without yet stating it.`),
       Q(`Which kind of definition is not demonstrated at all?`,
         [`The definition of the first principles`,`The definition that states the effect`,`The definition that states the cause`,`The definition that gathers signs`], 0,
         `The definitions of first principles are understood directly, not proved.`,
@@ -438,9 +438,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A term keeps its meaning by itself, but what it stands for depends on the proposition in which it is used.`,
         `It is supposition, not signification, that changes with the predicate, and both belong to spoken and written terms.`),
       Q(`Which part of a proposition chiefly decides what its subject stands for?`,
-        [`The predicate`,`The copula alone`,`The first word`,`The speaker’s intention`], 0,
+        [`The predicate`,`The copula alone`,`The subject itself`,`The speaker’s intention`], 0,
         `The tradition says the subject stands for what the predicate allows, as “species” makes “man” stand for the nature.`,
-        `The copula fixes the time, but it is chiefly the predicate that decides the kind of supposition.`),
+        `The subject keeps the same signification in every proposition, and the copula fixes the time; it is chiefly the predicate that decides the kind of supposition.`),
       Q(`Does a term have supposition when it is said by itself, outside any proposition?`,
         [`No, it has signification, but supposition only in a proposition`,`Yes, it has the same supposition everywhere it is used`,`Yes, but only when it is a proper name`,`No, a term has neither meaning nor supposition alone`], 0,
         `Signification belongs to a term by itself; supposition belongs to it only as part of a proposition.`,
@@ -515,10 +515,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`Both its terms have the same mode, distributive`,`Its subject is determinate and its predicate distributive`,`It is negative, and every negative converts`,`Its terms are both singular`], 0,
         `When both terms have the same mode of supposition, exchanging them changes nothing.`,
         `O is negative and does not convert simply; what matters is that E’s two terms share one mode.`),
-      Q(`What did the medieval logicians call what modern books call a distributed term?`,
-        [`Confused and distributive supposition`,`Merely confused supposition`,`Simple supposition`,`Material supposition`], 0,
-        `“Distributed” names one mode, confused and distributive supposition. Common supposition is determinate or confused, and confused supposition is distributive or merely confused.`,
-        `Merely confused supposition, like determinate, is undistributed, since we cannot descend to each singular by “and”; simple and material supposition are other kinds.`)
+      Q(`In “Every whale is a mammal,” the predicate has merely confused supposition. Is it distributed in the modern sense?`,
+        [`No, since merely confused is not distributive`,`Yes, since all confused supposition is distributed`,`Yes, since it is the predicate of a universal`,`No, since a predicate is never distributed`], 0,
+        `“Distributed” names one mode, confused and distributive supposition. Confused supposition is distributive or merely confused, and merely confused supposition, like determinate, is undistributed.`,
+        `Not all confused supposition is distributive; a universal affirmative distributes its subject, not its predicate; and the predicate of a negative is always distributed.`)
     ]},
     6:{ qs:[
       Q(`There are no dragons. Is “Some dragon is green” true or false?`,
@@ -530,9 +530,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A negative proposition can be true when its subject stands for nothing, which is why negatives carry no existential import.`,
         `Only affirmatives are made false by an empty subject.`),
       Q(`In “Every circle has a center,” what supposition does “circle” have?`,
-        [`Natural, since the predicate belongs by essence`,`Accidental, since some circles are drawn badly`,`Material, since “circle” is a word`,`Collective, since the circles are taken together`], 0,
+        [`Natural, since the predicate belongs by essence`,`Accidental, since the copula signifies existence now`,`Material, since “circle” is a word`,`Collective, since the circles are taken together`], 0,
         `The predicate belongs to the subject by its essence, and the copula abstracts from time, which is natural supposition.`,
-        `Accidental supposition is for predicates that belong by accident, and the term here stands for circles, each one.`)
+        `In accidental supposition the predicate belongs by accident and the copula signifies actual existence; here the predicate belongs by essence, and the term stands for circles, each one, not for the word or for circles taken together.`)
     ]},
     7:{ qs:[
       Q(`“Bread is a word; I ate bread; so I ate a word.” What has gone wrong?`,
@@ -540,9 +540,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `In the first premise the term stands for the word, in the second for the food, so the middle term stands for different things.`,
         `There is no negative premise and nothing collective; the term changes from the word to the thing.`),
       Q(`“Rose is a species of flower; this flower is a rose; so this flower is a species of flower.” What has gone wrong?`,
-        [`The middle term shifts from the nature to an individual`,`The conclusion is true, so nothing has gone wrong`,`Both premises are affirmative, which is not allowed in this figure`,`The argument has two particular premises`], 0,
+        [`The middle term shifts from the nature to an individual`,`The minor premise is a singular proposition`,`Both premises are affirmative, which is not allowed in this figure`,`The argument has two particular premises`], 0,
         `In the first premise “rose” stands for the nature and in the second for individual roses, so the middle term stands for different things.`,
-        `The conclusion is false and the premises are true, and two affirmatives may conclude; the fault is the change in what the middle term stands for.`),
+        `Two affirmatives may conclude, a singular minor is allowed in the first figure, and the major premise is not particular; the fault is the change in what the middle term stands for.`),
       Q(`What remedy do the disputations use against a change of supposition?`,
         [`To distinguish what each term stands for`,`To deny every premise of the argument`,`To grant the argument and narrow the thesis`,`To convert each premise simply`], 0,
         `The respondent distinguishes the senses in which the term is taken, granting one and denying the other.`,
@@ -582,9 +582,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `“Some S is P” says partially what “Every S is P” says, so the two are not opposed.`,
         `Subalterns share the same terms and quality and can both be true; nothing is denied.`),
       Q(`“Every planet is inhabited” and “No planet is inhabited” are both false. What does this show?`,
-        [`Contraries can both be false`,`Contradictories can both be false`,`Subcontraries can both be false`,`The square fails for planets`], 0,
+        [`Contraries can both be false`,`Contradictories can both be false`,`Subcontraries can both be false`,`These two are not opposed at all`], 0,
         `Contraries share something, the universal subject, and so they can both be false.`,
-        `Contradictories cannot both be false, and these two are universals of opposite quality, which is contrariety.`)
+        `Contradictories and subcontraries cannot both be false, and these two are universals of opposite quality, which is contrariety, a real though weaker opposition.`)
     ]},
     1:{ qs:[
       Q(`What opposition holds between “Plato is a poet” and “Plato is not a poet”?`,
@@ -610,7 +610,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Where the predicate may or may not belong, subcontraries are usually both true.`,
         `Subcontraries cannot both be false, and in contingent matter they are usually both true.`),
       Q(`When may we conclude from the truth of one subcontrary to the falsity of the other?`,
-        [`Only in necessary or impossible matter`,`In every matter whatever`,`Only in contingent matter`,`Only when both are singular`], 0,
+        [`Only in necessary or impossible matter`,`In any matter, by the form alone`,`Only in contingent matter`,`Only when both subjects are singular`], 0,
         `Only where the predicate belongs by essence, or is excluded by it, can two subcontraries not both be true.`,
         `By form alone subcontraries can both be true, so the conclusion depends on necessary or impossible matter.`)
     ]},
@@ -620,13 +620,13 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A proposition about a contingent future is not yet determinately true or false.`,
         `It is a proposition, and its truth is not fixed yet; nothing makes it necessarily false.`),
       Q(`Which proposition is necessarily true now?`,
-        [`Either the ship will sail tomorrow or it will not`,`The ship will sail tomorrow`,`The ship will not sail tomorrow`,`The ship can neither sail nor stay`], 0,
+        [`Either the ship will sail tomorrow or it will not`,`The ship will sail tomorrow`,`The ship will not sail tomorrow`,`The ship will sail tomorrow and will also not sail`], 0,
         `The disjunction of the two contradictories is necessary; which part is true is not yet determined.`,
-        `Neither part of the disjunction is yet determinately true, and the last option is impossible.`),
+        `Neither part of the disjunction is yet determinately true, and a ship that both sails and does not sail tomorrow is impossible.`),
       Q(`Why is “The sun will rise tomorrow” not a future contingent in this sense?`,
-        [`It follows from causes already at work`,`It is about the past and not the future`,`It is a negative proposition`,`It is about a substance, not an accident`], 0,
+        [`It follows from causes already at work`,`It is a disjunction of two contradictories`,`It is a negative proposition`,`It is about a substance, not an accident`], 0,
         `What follows from causes already at work is determined now, unlike what depends on choice or chance.`,
-        `The proposition is affirmative and about the future; what matters is that its causes are already acting.`)
+        `The proposition is a simple affirmative about the future, not a disjunction, and its subject does not decide the matter; what matters is that its causes are already acting.`)
     ]},
     4:{ qs:[
       Q(`Why does “No fish is a mammal” convert simply?`,
@@ -644,7 +644,7 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     5:{ qs:[
       Q(`On Buridan’s account, what further condition does the contraposition of an A proposition require?`,
-        [`That its terms stand for things that actually exist`,`That its subject be a singular term`,`That its predicate be distributed`,`That it be in necessary matter`], 0,
+        [`That its terms stand for things that actually exist`,`That its subject be a singular term`,`That its predicate be distributed in the original`,`That it be stated in necessary matter`], 0,
         `An affirmative whose subject stands for nothing is false, so the contrapositive holds only when its terms stand for existing things.`,
         `On Buridan’s account the condition concerns existence, not the subject’s singularity or the predicate’s distribution; the Thomists add that in necessary matter the terms may stand for possible things.`),
       Q(`“No unicorn is a horse” is true. What of “Every unicorn is a non-horse”?`,
@@ -694,7 +694,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Without existential import, the universals A and E can both be true when the subject stands for nothing, and the particulars I and O can both be false, so subalternation, contrariety, and subcontrariety fail, and only contradiction remains.`,
         `Contradiction remains. The other three relations fail when the subject can stand for nothing.`),
       Q(`What is the tradition’s first answer to the modern reading?`,
-        [`The formula represents the universal without saying what it means`,`The modern formula is simply invalid`,`Universals should be read as particulars`,`Existential import belongs to the negatives`], 0,
+        [`The formula does not say what the universal means`,`The formula is invalid and must be rejected`,`Universals should be read as particulars`,`Existential import belongs to the negatives`], 0,
         `“All men are mortal” attributes mortality to man as such; the formula only reports that nothing is a man without being mortal.`,
         `The tradition does not call the formula invalid, and it places existence in the affirmatives, not in the negatives.`)
     ]}
@@ -727,10 +727,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`Necessity and possibility only`,`All four modes`,`Necessity alone`,`Impossibility and contingency only`], 0,
         `In the <em>Prior Analytics</em> he treats the syllogism only with necessity and possibility, taking possibility mostly as what can be and can also not be; <em>On Interpretation</em> 12–13 treats all four modes.`,
         `All four modes are treated in <em>On Interpretation</em>, chapters 12 and 13; the account of the syllogism in the <em>Prior Analytics</em> treats only necessity and possibility.`),
-      Q(`What is a proposition with no mode of the copula called?`,
-        [`Simply attributive`,`Contingent`,`Composite`,`Problematic`], 0,
-        `It simply says that the predicate is in the subject, and so it is called simply attributive.`,
-        `“Contingent” names a mode, “composite” a sense of a modal, and “problematic” is Kant’s term for a judgment.`)
+      Q(`Which of these is simply attributive (<em>de inesse</em>)?`,
+        [`Every triangle has three angles`,`Every triangle necessarily has three angles`,`A triangle can be drawn in sand`,`A triangle cannot have four angles`], 0,
+        `It has no mode of the copula, though its matter is necessary; it says only that the predicate is in the subject.`,
+        `“Necessarily,” “can,” and “cannot” modify the copula, the way the predicate belongs to the subject, and so they make the other three modal.`)
     ]},
     1:{ qs:[
       Q(`Is “It is possible that he does not breathe” affirmative or negative?`,
@@ -766,23 +766,23 @@ root.arsAdvancedDecks = function(Q, SRC){
         `“Ique modum”: I denies the mode only.`,
         `A denies nothing, E denies the dictum, and U denies both.`),
       Q(`What rule do the words Purpurea, Iliace, Amabimus, and Edentuli record?`,
-        [`A negation before the mode moves to the contradictory corner`,`A negation after the mode leaves the proposition unchanged`,`Every modal with two negations is negative`,`The possible and the necessary always agree`], 0,
+        [`A negation before the mode moves to the contradictory corner`,`A negation after the mode leaves the proposition unchanged`,`A negation before the mode denies only the dictum`,`Each word lists four forms that contradict each other`], 0,
         `The words gather equipollent forms, and they rest on where the negation falls.`,
-        `A negation after the mode denies the dictum, which changes the proposition, and two negations make the modal affirmative.`),
-      Q(`Which vowel marks a modal in which both the mode and the dictum are negative?`,
-        [`U`,`A`,`E`,`I`], 0,
-        `“Sed U totum”: U denies both the mode and the dictum.`,
-        `A affirms both, E denies the dictum, and I denies the mode.`)
+        `A negation before the mode denies the mode itself, and a negation after the mode denies only the dictum, which changes the proposition; the four forms in each word are equipollent, not opposed.`),
+      Q(`By the rule the memory words record, “It is not possible that it is not” is equipollent to which?`,
+        [`It is necessary that it is`,`It is possible that it is`,`It is impossible that it is`,`It is not necessary that it is`], 0,
+        `Purpurea gathers “not possible that not,” “impossible that not,” and “necessary that it is” as equipollent; what cannot fail to be must be.`,
+        `“Possible that it is” does not exclude its not being, “impossible that it is” makes the opposite claim, and “not necessary that it is” denies what is here affirmed.`)
     ]},
     4:{ qs:[
       Q(`“Whatever is seen is necessarily seen.” How is this true?`,
-        [`Of what is said, as the statement “What is seen is seen”`,`Of the thing, as each thing seen being necessary`,`In neither way, since seeing is contingent`,`Of the thing, but not of what is said`], 0,
+        [`Of what is said, as the statement “What is seen is seen”`,`Of the thing, as each thing seen being necessary`,`In neither way, since seeing is contingent`,`In both ways, since what is seen is seen`], 0,
         `The whole statement cannot be false, which is the reading of what is said; the things seen are not necessary in themselves.`,
         `Read of the thing, it would make each thing seen necessary, which is false; it is true of what is said.`),
       Q(`How does St. Thomas answer the objection that God’s knowledge makes all things necessary?`,
-        [`The statement is true of what is said and false of the thing`,`God does not know contingent things at all`,`God’s knowledge is only probable`,`Contingent things become necessary once they are known by God`], 0,
+        [`The statement is true of what is said and false of the thing`,`God does not know contingent things at all`,`The statement is false of what is said and true of the thing`,`Contingent things become necessary once they are known by God`], 0,
         `“Everything known by God is necessarily so” is true of what is said and false of the thing; God knows contingent things as contingent.`,
-        `St. Thomas affirms that God knows contingent things, certainly, without making them necessary.`),
+        `St. Thomas affirms that God knows contingent things as contingent; what is necessary is the truth of the whole statement, not each thing known.`),
       Q(`When a modal is read as said of the thing, what is the mode said of?`,
         [`The thing the subject stands for`,`The whole proposition`,`The word that names the subject`,`The mind of the speaker`], 0,
         `Read of the thing, the mode is said of the thing; read of what is said, of the whole statement.`,
@@ -794,7 +794,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `What must be certainly can be, so it is possible in the sense of not impossible.`,
         `In the strict sense the possible can also not be, which the necessary cannot.`),
       Q(`From “It is contingent that the bell rings,” what follows?`,
-        [`It can ring, and it can also not ring`,`It must ring, and it cannot fail to ring`,`It cannot ring`,`It rings now`], 0,
+        [`It can ring, and it can also not ring`,`It must ring, and it cannot fail to ring`,`It cannot ring at any time`,`It rings now, since it can ring`], 0,
         `The contingent in the strict sense can be and can also not be.`,
         `The contingent is neither necessary nor impossible, and it says nothing about what happens now.`),
       Q(`From “It is necessary that a square has four sides,” what does not follow?`,
@@ -808,9 +808,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Kant spoke of the act of judging, whereas Aristotle spoke of the relation judged.`,
         `The way the predicate belongs is Aristotle’s sense; quantity and the number of terms are other matters.`),
       Q(`Why is a simple assertion not modal, on the tradition’s view?`,
-        [`Nothing in it modifies the copula`,`It is always uncertain`,`It is always about the future`,`It has no predicate`], 0,
+        [`Nothing in it modifies the copula`,`It is always uncertain`,`Its predicate belongs only contingently`,`Its mode concerns the act of judging`], 0,
         `A modal proposition requires a mode of the copula, and a simple assertion has none.`,
-        `A simple assertion can be certain, can be about the past, and has a predicate.`),
+        `A simple assertion can be certain and can state a necessary truth, as “Man is rational” does; and the tradition takes the mode from the relation judged, not from the act of judging, which is Kant’s sense.`),
       Q(`“Every circle is necessarily round” converts to which proposition?`,
         [`Something round is necessarily a circle`,`Something round is possibly a circle`,`Everything round is necessarily a circle`,`Something round is a circle, with no mode`], 0,
         `A necessary proposition converts as its plain form does and keeps its mode, so A converts by limitation.`,
@@ -848,15 +848,15 @@ root.arsAdvancedDecks = function(Q, SRC){
         `It looks simple, but “only” makes it equivalent to two propositions.`,
         `No connecting word joins two propositions, but “only” hides a second one.`),
       Q(`How does a compound proposition differ from a simple one?`,
-        [`It joins propositions, not terms, by a word other than the verb`,`It has more than one adjective in its predicate`,`It always has a universal subject and also a particular predicate`,`It is always longer than a simple proposition`], 0,
+        [`It joins propositions, not terms, by a word other than the verb`,`It has more than one adjective in its predicate`,`It joins two terms by the copula “is”`,`It states no truth beyond the truths of its parts`], 0,
         `A simple proposition joins two terms by “is”; a compound joins propositions by “and,” “or,” “if,” and the like.`,
-        `Adjectives, quantity, and length do not make a proposition compound.`)
+        `Joining two terms by “is” makes a simple proposition; a compound states a new truth of its own; and adjectives in the predicate do not make a proposition compound.`)
     ]},
     1:{ qs:[
       Q(`“The sun is a star and the moon is a planet.” Is this true?`,
-        [`No, since one part is false`,`Yes, since one part is true`,`Yes, since both terms are bodies`,`It cannot be decided`], 0,
+        [`No, since one part is false`,`Yes, since one part is true`,`No, since both parts are false`,`It cannot be decided`], 0,
         `A copulative is false when any part is false, and the moon is not a planet.`,
-        `One true part is not enough for a copulative; every part must be true.`),
+        `One true part is not enough for a copulative, and the sun is in fact a star; the whole is false because its second part is false.`),
       Q(`“Peter and John are cousins.” What kind of proposition is this?`,
         [`Simple, with one joined subject`,`Copulative, meaning Peter is a cousin and John is a cousin`,`Disjunctive`,`Conditional`], 0,
         `Being cousins is said of the two together, so the proposition has one subject and is simple.`,
@@ -900,7 +900,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A causal proposition asserts both parts and the causal link between them.`,
         `Unlike a conditional, a causal proposition requires the truth of both its parts.`),
       Q(`“He is honest, therefore he will be trusted.” What kind of proposition is this?`,
-        [`Rational, in fact a short argument`,`Causal`,`Conditional`,`Copulative`], 0,
+        [`Rational, in fact a short argument`,`Causal, since it gives a cause`,`Conditional, since it states a sequence`,`Copulative, since it joins two parts`], 0,
         `A rational proposition, joined by “therefore,” is an enthymeme.`,
         `It draws a conclusion; a causal proposition would say “because.”`),
       Q(`“The man whom I met is a doctor.” Into what may this relative proposition be resolved?`,
@@ -938,17 +938,17 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     7:{ qs:[
       Q(`“The doctor, as doctor, aims at health.” Which feature does “as doctor” name?`,
-        [`The very nature by which the predicate belongs`,`A feature with no bearing on the predicate`,`The place where the doctor works`,`A figure of speech for the doctor`], 0,
+        [`The very nature by which the predicate belongs`,`A feature with no bearing on the predicate`,`A different feature of the subject, as its reason`,`Only the respect in which he is considered`], 0,
         `The doctor aims at health by the very art that makes him a doctor.`,
-        `“As doctor” gives the reason for the predicate; it is neither irrelevant nor a figure.`),
+        `“As doctor” repeats the subject’s own nature, not a different feature; and it gives the reason for the predicate, not merely the respect in which he is considered, as the specificative “as” does.`),
       Q(`“Man, as animal, can be nourished.” What does “as animal” supply?`,
-        [`The feature by reason of which the predicate belongs`,`The whole definition of man`,`A restriction of the subject to some men only, not all`,`The cause of man’s rationality`], 0,
+        [`The feature by reason of which the predicate belongs`,`The whole definition of man`,`A restriction of the subject to some men only, not all`,`Only the respect in which man is considered`], 0,
         `In the strict reduplicative, “as” names the feature that is the reason for the predicate.`,
-        `Animal is not the whole definition, and it does not restrict the subject to some men.`),
+        `Animal is not the whole definition, and it does not restrict the subject to some men; it gives a reason for the predicate, not merely a respect, as the specificative “as” does.`),
       Q(`Why must “The enemy, as enemy, is to be resisted” not be read as a simple proposition?`,
-        [`As men, enemies are still to be loved`,`Enemies are not to be resisted at all`,`It is a conditional in disguise`,`It has no subject`], 0,
+        [`As men, enemies are still to be loved`,`Enemies are not to be resisted at all`,`It is a conditional in disguise`,`It is specificative and gives no reason`], 0,
         `The reduplication limits the predicate to the enemy as enemy; read simply, it would say too much.`,
-        `The proposition is true as reduplicative; read simply, it would forget that the enemy is also a man.`)
+        `The proposition is true as reduplicative, and “as enemy” gives the reason for resisting; read simply, it would forget that the enemy is also a man.`)
     ]}
   };
   /* ---- Third Act: Figures and Moods ---- */
@@ -998,7 +998,7 @@ root.arsAdvancedDecks = function(Q, SRC){
       Q(`What principle governs the first figure directly?`,
         [`What is said of every member of a class is said of whatever falls under it`,`Two things that share a single instance agree with each other at least in part`,`What an attribute is denied of lies outside its class`,`Whatever is true of a part is true of the whole`], 0,
         `This principle, what is said of every member is said of each one under it, is seen directly in the first figure.`,
-        `The second and third options give the principles of the third and second figures; the last is not a rule of the syllogism.`)
+        `Agreement through a shared instance is the principle of the third figure, and exclusion from a class is that of the second; what is true of a part is not a rule of the syllogism.`)
     ]},
     2:{ qs:[
       Q(`Why must one premise be negative in the second figure?`,
@@ -1058,23 +1058,23 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     6:{ qs:[
       Q(`On Maritain’s account, what is the essence of the syllogism?`,
-        [`Two terms identified with one third term`,`A descent from the more universal to the less`,`A rule written in symbols`,`A conclusion more universal than the premises`], 0,
+        [`Two terms identified with one third term`,`A descent from the more universal to the less`,`A middle term wider than both extremes`,`A conclusion more universal than the premises`], 0,
         `The two extremes are identified with the same middle, and so with each other.`,
-        `The descent from more to less universal is a property of the logical relations, not the essence.`),
+        `The descent from more to less universal is a property of the logical relations, not the essence; the middle need not be wider than the extremes, since the terms can be convertible; and no conclusion is more universal than its premises.`),
       Q(`“Every equilateral triangle is equiangular; every triangle with three equal sides is equilateral; so every triangle with three equal sides is equiangular.” What does this show?`,
         [`A conclusion can be as universal as its major`,`A syllogism must descend to a smaller class`,`Convertible terms make a syllogism invalid`,`The conclusion is always less universal`], 0,
         `Its terms are convertible, and the conclusion is as universal as the major, as Maritain argues.`,
         `The syllogism is valid in Barbara, though it does not descend to a smaller class.`),
       Q(`Which syllogisms did Aristotle and the scholastics take as the model of demonstration?`,
-        [`Those whose middle term is the definition of the subject`,`Those with particular conclusions`,`Those in the third figure`,`Those with singular premises`], 0,
+        [`Those whose middle defines the subject`,`Those with particular conclusions`,`Those in the second or third figure`,`Those whose middle is a singular term`], 0,
         `A middle term that defines the subject shows why the property belongs to it.`,
-        `Particular conclusions, the third figure, and singular premises do not state a universal property.`)
+        `Particular conclusions, the second and third figures, and a singular middle term do not state that a property belongs to a whole species.`)
     ]},
     7:{ qs:[
       Q(`Why is the first figure the most suited to science?`,
-        [`Only it concludes universally and affirmatively`,`Only it uses three terms`,`Only it has negative conclusions`,`Only it admits singular premises`], 0,
+        [`Only it concludes universally and affirmatively`,`Only it concludes universally and negatively`,`Only it concludes particularly and affirmatively`,`Only it admits a singular minor premise`], 0,
         `Science shows that a property belongs to every member of a species, which needs a universal affirmative conclusion.`,
-        `Every figure uses three terms, and the second figure is the one whose conclusions are all negative.`),
+        `The second figure also concludes universally and negatively, the third also concludes particularly and affirmatively, and a singular premise is not peculiar to the first figure; only the first gives a universal affirmative.`),
       Q(`Why can the third figure not demonstrate a property of a whole species?`,
         [`Its conclusions are all particular`,`Its conclusions are all negative`,`It has no middle term`,`It concludes indirectly`], 0,
         `A property of a whole species needs a universal conclusion, and the third figure gives only particular ones.`,
@@ -1127,10 +1127,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`Convert that proposition by limitation`,`Convert that proposition simply`,`Transpose the premises`,`Reduce the mood to the impossible`], 0,
         `P marks conversion by limitation, s simple conversion, m transposition, and c the impossible.`,
         `Each letter marks one operation; p is conversion by limitation.`),
-      Q(`What does the letter m in a mood’s name mean?`,
-        [`Transpose the premises`,`Convert the major simply`,`Convert the minor by limitation`,`Deny the conclusion`], 0,
-        `M (for <em>mutari</em>) means that the premises change places.`,
-        `Conversion is marked by s and p, and the impossible by c.`)
+      Q(`Which letter in “Camestres” directs that the premises change places?`,
+        [`m`,`c`,`s`,`t`], 0,
+        `M (for <em>mutari</em>) means that the premises are transposed.`,
+        `The initial c names Celarent as the perfect mood (only a c within a name means the impossible), each s calls for simple conversion, and t marks nothing.`)
     ]},
     2:{ qs:[
       Q(`EAE in the second figure (Cesare): “No fish is a mammal; every whale is a mammal; so no whale is a fish.” How is it reduced?`,
@@ -1142,9 +1142,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The s after the second and third vowels marks the minor and the conclusion.`,
         `In “Camestres” the s’s follow the E of the minor and the E of the conclusion.`),
       Q(`After a direct reduction of Camestres, why is the conclusion converted again?`,
-        [`To recover the original conclusion`,`To make the syllogism valid, which it was not before`,`To change its quality`,`To add a fourth term`], 0,
+        [`To recover the original conclusion`,`To make the syllogism valid, which it was not before`,`To change its quality`,`To make the conclusion particular`], 0,
         `The reduced syllogism concludes the converse; converting it gives back the original conclusion.`,
-        `The reduced syllogism is already valid, and simple conversion of E changes neither quality nor terms.`)
+        `The reduced syllogism is already valid, and simple conversion of an E changes neither its quality nor its quantity.`)
     ]},
     3:{ qs:[
       Q(`AAI in the third figure (Darapti): “Every square is a rectangle; every square is a rhombus; so some rhombus is a rectangle.” How is it reduced?`,
@@ -1155,10 +1155,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`An A proposition does not convert simply`,`An I proposition does not convert at all`,`The minor is negative`,`The minor is singular`], 0,
         `A universal affirmative converts only by limitation, since its predicate is not distributed.`,
         `Darapti’s minor is an A, affirmative and universal; I converts simply.`),
-      Q(`Felapton goes to which perfect mood?`,
-        [`Ferio`,`Celarent`,`Darii`,`Barbara`], 0,
-        `Its name begins with F, so it goes to Ferio.`,
-        `The initial letter decides: F goes to Ferio.`)
+      Q(`Felapton: “No metal is alive; every metal is a mineral; so some mineral is not alive.” What does the minor become in the reduction?`,
+        [`Some mineral is a metal`,`Every mineral is a metal`,`No mineral is a metal`,`Some mineral is not a metal`], 0,
+        `The p after the second vowel calls for converting the minor by limitation, so “Every metal is a mineral” becomes “Some mineral is a metal,” and the syllogism is in Ferio.`,
+        `“Every mineral is a metal” would distribute a term that the original left undistributed, and the other two change the quality.`)
     ]},
     4:{ qs:[
       Q(`Why can Baroco and Bocardo not be reduced directly?`,
@@ -1170,23 +1170,23 @@ root.arsAdvancedDecks = function(Q, SRC){
         `In “Bocardo” the c follows the O of the major, so the contradictory of the conclusion replaces the major.`,
         `In Baroco the c follows the minor; in Bocardo it follows the major.`),
       Q(`In a reduction to the impossible, what does the new conclusion contradict?`,
-        [`The premise that was kept and granted`,`The contradictory just assumed`,`The original conclusion`,`The middle term`], 0,
-        `The conclusion drawn in Barbara contradicts the premise that the opponent granted and that was not replaced.`,
-        `The assumed contradictory is a premise of the new syllogism; what it leads to contradicts the other granted premise.`)
+        [`The granted premise that was set aside`,`The premise kept in the new syllogism`,`The contradictory just assumed`,`The original conclusion`], 0,
+        `The contradictory of the conclusion takes the place of the premise marked by the c, and the conclusion drawn in Barbara contradicts that premise, which the opponent had granted: in Baroco, “Every talker is tiresome” contradicts the minor “Some talker is not tiresome.”`,
+        `The kept premise and the assumed contradictory are the premises of the new syllogism, so its conclusion cannot contradict them; it contradicts the granted premise that was set aside.`)
     ]},
     5:{ qs:[
       Q(`How is a syllogism in Celantes reduced?`,
-        [`By giving the first premise its proper role as the major`,`By converting both premises by limitation and keeping the conclusion`,`By reducing it to the impossible`,`By adding a third premise`], 0,
+        [`By giving the first premise its proper role as the major`,`By converting both premises by limitation and keeping the conclusion`,`By reducing it to the impossible`,`By converting its minor by limitation`], 0,
         `Restoring the first premise as the major and reading the conclusion directly gives a first-figure mood.`,
-        `Celantes needs no third premise, and reduction to the impossible is kept for the moods that cannot be reduced directly.`),
+        `Celantes has no p, its premises are not converted, and reduction to the impossible is kept for the moods that cannot be reduced directly.`),
       Q(`Why does reading the indirect conclusion directly work, on Maritain’s account?`,
         [`It already was the direct conclusion with its terms turned around`,`The indirect conclusion is always false and so must be replaced by another`,`The direct conclusion is weaker`,`The terms have changed their meaning`], 0,
         `The indirect conclusion states the direct one with the grammatical predicate as subject.`,
         `The two conclusions say the same thing; nothing is false, weaker, or changed in meaning.`),
-      Q(`In the later account, AAI of the fourth figure (Bramantip) goes to which perfect mood?`,
-        [`Barbara`,`Celarent`,`Darii`,`Ferio`], 0,
-        `Its name begins with B, so it goes to Barbara, by transposing the premises and converting the conclusion by limitation.`,
-        `The initial B decides the perfect mood.`)
+      Q(`In the later account, how is AAI of the fourth figure (Bramantip) reduced to Barbara?`,
+        [`Transpose the premises; convert the conclusion by limitation`,`Convert both premises simply and keep the conclusion`,`Transpose the premises; convert the conclusion simply`,`Reduce it to the impossible through its c`], 0,
+        `Transposed, the premises give a universal conclusion in Barbara, and converting that A by limitation gives back the original I conclusion.`,
+        `An A converts only by limitation, so neither the premises nor the Barbara conclusion may be converted simply; and the initial B sends the mood to Barbara by direct reduction.`)
     ]},
     6:{ qs:[
       Q(`Does an imperfect mood borrow its validity from the first figure?`,
@@ -1198,9 +1198,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The second figure suits refutation and the third the counterexample, which reduction would hide.`,
         `The first figure is the clearest and can conclude negatively; the point is that other figures have their uses.`),
       Q(`On Maritain’s reading, what does the evidence of an imperfect mood depend on?`,
-        [`A principle more particular than that of the first figure`,`A further premise that has been left unstated by the arguer`,`The truth of its conclusion`,`The authority of Aristotle`], 0,
+        [`A principle more particular than that of the first figure`,`A further premise that has been left unstated by the arguer`,`The truth of its conclusion`,`The principle of the first figure alone`], 0,
         `Each imperfect figure applies the general principle through a more particular one.`,
-        `Nothing is left unstated, and validity does not depend on the conclusion’s truth or on authority.`)
+        `Nothing is left unstated, validity does not depend on the conclusion’s truth, and the imperfect mood concludes by its own form, not by borrowing the first figure’s principle.`)
     ]}
   };
   /* ---- Third Act: The Modal Syllogism in Depth ---- */
@@ -1229,9 +1229,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `In the first figure a necessary major with a plain minor gives a necessary conclusion, here with a minor true by the nature of its terms.`,
         `By Aristotle’s rule the plain minor does not weaken the conclusion here; the necessity comes from the major.`),
       Q(`In such a syllogism, what does the plain minor premise contribute?`,
-        [`That the minor term falls under the middle term`,`The necessity of the conclusion`,`The quality of the conclusion`,`A second middle term`], 0,
+        [`That the minor term falls under the middle`,`The necessity of the conclusion`,`The quality of the conclusion`,`How firmly the predicate belongs to the middle`], 0,
         `The minor places the subject under the middle; the major supplies how the predicate belongs.`,
-        `The necessity comes from the major, and there is only one middle term.`),
+        `The major states how the predicate belongs to everything under the middle, and so it supplies both the necessity and the quality of the conclusion.`),
       Q(`On which principle does Aristotle’s first-figure rule rest?`,
         [`What is necessary of all under the middle is necessary of what falls under it`,`The conclusion always follows the weaker premise in every respect`,`A necessary premise of any kind makes every conclusion necessary, in every figure alike`,`A plain premise can never appear in a necessary syllogism`], 0,
         `The principle of the first figure, applied to necessity, gives the rule.`,
@@ -1239,13 +1239,13 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     1:{ qs:[
       Q(`“Every swimmer is in fact wet; every fish is necessarily a swimmer; so every fish is ____.” In what mode does the conclusion follow?`,
-        [`Wet, as a plain assertion`,`Necessarily wet`,`Contingently wet`,`Nothing follows`], 0,
+        [`Wet, as a plain assertion`,`Necessarily wet`,`Contingently wet`,`Nothing follows from these premises`], 0,
         `A plain major with a necessary minor gives only a plain conclusion.`,
         `The major says only that the predicate belongs, not that it must; a necessary minor cannot add that.`),
       Q(`Why can a necessary minor not make the conclusion necessary?`,
-        [`It cannot make the predicate belong to the middle more firmly`,`A necessary minor is always false`,`The minor never contains the middle term`,`Necessity cannot appear in a minor premise of the first figure at all`], 0,
+        [`It cannot make the predicate belong to the middle more firmly`,`A necessary minor makes the syllogism invalid`,`The minor never contains the middle term`,`Necessity cannot appear in a minor premise of the first figure at all`], 0,
         `How the predicate belongs to what falls under the middle depends on how it belongs to the middle, which the major states.`,
-        `The minor does contain the middle term and can be necessary; it simply cannot strengthen the major.`),
+        `The syllogism is valid, and the minor does contain the middle term and can be necessary; it simply cannot strengthen the major.`),
       Q(`In Aristotle’s example, which proposition is necessary?`,
         [`Every man is an animal`,`Every animal is moving`,`Every man is moving`,`No animal is moving`], 0,
         `Man is necessarily an animal, but neither animal nor man moves necessarily.`,
@@ -1261,7 +1261,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The conclusion follows necessarily, though it need not be necessary by itself.`,
         `Necessity of the consequence does not make the conclusion necessary in itself.`),
       Q(`What does a modal syllogism ask about its conclusion?`,
-        [`Whether the conclusion is itself necessary or contingent`,`Whether the conclusion follows at all`,`Whether the conclusion is singular`,`Whether the premises are probable`], 0,
+        [`What mode the conclusion itself has`,`Whether the conclusion follows at all`,`Whether the conclusion is singular`,`Whether the premises are probable`], 0,
         `A modal syllogism concerns the necessity of the consequent, not of the consequence.`,
         `Whether it follows is the question of validity; the modal question is about the conclusion’s own mode.`)
     ]},
@@ -1302,10 +1302,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`First figure, plain major, contingent minor, negative`,`First figure, two necessary premises`,`Third figure, two plain premises`,`Second figure, necessary major, plain minor`], 0,
         `With a contingent minor in the first figure the negative syllogisms conclude only that the predicate does not belong necessarily (I.15).`,
         `Two necessary premises give a necessary conclusion, and plain premises a plain one.`),
-      Q(`Which says less, “It need not rain” or “It can rain and can also not rain”?`,
-        [`“It need not rain”`,`“It can rain and can also not rain”`,`They say the same`,`Neither says anything`], 0,
-        `“Need not” denies necessity only; the contingent also asserts that it can rain.`,
-        `The two-sided statement adds the possibility of raining.`)
+      Q(`Which of these follows from “It can rain and can also not rain”?`,
+        [`It need not rain`,`It must rain`,`It cannot rain`,`It will rain`], 0,
+        `What can also not be need not be, so the two-sided possible includes the one-sided; the converse does not hold, since “need not” says less.`,
+        `The two-sided possible denies both necessity and impossibility, so “must” and “cannot” are false, and it says nothing about what will in fact happen.`)
     ]},
     6:{ qs:[
       Q(`What has the theory of the modal syllogism been called?`,
@@ -1366,20 +1366,20 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`It leaves the intermediate conclusions unstated`,`It uses only negative premises`,`It has no middle terms`,`It always has a particular conclusion and a negative premise`], 0,
         `A polysyllogism states each conclusion; a sorites states only the last.`,
         `A sorites has several middle terms and may conclude universally or affirmatively.`),
-      Q(`Where does the name “sorites” come from?`,
-        [`From the paradox of the heap, which Cicero called most captious`,`From a Greek logician who first used the form`,`From the links of a chain that binds a prisoner`,`From a Latin word for a series of steps`], 0,
-        `“Sorites” comes from the Greek word for a heap, after the paradox of the heap, which Cicero called the most captious kind of argument.`,
-        `No logician bore the name, and the word means a heap, not a chain or a series.`)
+      Q(`Why is a sorites more open to a hidden defect than a polysyllogism?`,
+        [`Its intermediate conclusions are left unstated`,`It can never conclude universally`,`It must have more premises than a polysyllogism`,`It does not state its final conclusion`], 0,
+        `A polysyllogism states each conclusion, whereas a sorites states only the last, so a defect in any one link is easily hidden among the others; and the sorites is valid only if every syllogism in it is valid.`,
+        `A sorites may conclude universally, need not have more premises, and does state its final conclusion; the danger lies in the conclusions it leaves unstated.`)
     ]},
     2:{ qs:[
       Q(`In an Aristotelian sorites, which premise may be particular?`,
         [`Only the first`,`Only the last`,`Any premise`,`None of them`], 0,
         `A particular premise elsewhere would leave a middle term undistributed.`,
         `In the Goclenian form it is the last premise that may be particular.`),
-      Q(`In a Goclenian sorites, which premise may be negative?`,
-        [`Only the first`,`Only the last`,`Any premise`,`None of them`], 0,
-        `The first Goclenian premise contains the predicate of the conclusion, so only it may be negative.`,
-        `In the Aristotelian form it is the last premise that may be negative.`),
+      Q(`“No reptile is warm-blooded; every snake is a reptile; every cobra is a snake; so no cobra is warm-blooded.” In this Goclenian sorites, is the negative premise rightly placed?`,
+        [`Yes, since only the first may be negative`,`No, since only the last may be negative`,`No, since no premise may be negative`,`Yes, since any premise may be negative`], 0,
+        `The first Goclenian premise contains the predicate of the conclusion, so only it may be negative; a negative premise elsewhere would distribute the major term in the conclusion and not in its premise.`,
+        `Only the last may be negative in the Aristotelian form, not in the Goclenian; a sorites may have one negative premise, but not in any place whatever.`),
       Q(`“Every mammal breathes; every dog is a mammal; every terrier is a dog; so every terrier breathes.” What form is this?`,
         [`A Goclenian sorites`,`An Aristotelian sorites`,`A dilemma`,`A polysyllogism`], 0,
         `It begins with the premise that contains the predicate of the conclusion, which is the Goclenian order.`,
@@ -1409,19 +1409,19 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The second rule requires each consequence to follow from its member.`,
         `The first concerns the completeness of the disjunction, and the third the uniqueness of the conclusion.`),
       Q(`Why does the dilemma attributed to the caliph Omar fail?`,
-        [`Agreement with the Koran does not make a book superfluous`,`The disjunction leaves out a third possibility for the books`,`It can be retorted against the caliph`,`It has no conclusion`], 0,
+        [`Agreement with the Koran does not make a book superfluous`,`The disjunction leaves out a third possibility for the books`,`It can be retorted against the caliph`,`Its conclusion is not the only one possible`], 0,
         `The consequence “if they agree, they are superfluous” does not follow, so the second rule is broken.`,
-        `Every book either agrees or does not, so the disjunction is complete.`)
+        `Every book either agrees or does not, so the disjunction is complete; the fault lies in a consequence, not in the uniqueness of the conclusion.`)
     ]},
     5:{ qs:[
       Q(`What is it to retort an argument?`,
-        [`To draw the opposite conclusion from its own premises`,`To deny that its disjunction is complete and leaves nothing out`,`To repeat it more forcefully`,`To grant its conclusion`], 0,
+        [`To draw the opposite conclusion from its own premises`,`To deny that its disjunction is complete and leaves nothing out`,`To deny that a consequence follows from its member`,`To grant its conclusion`], 0,
         `Retorting turns the members of the argument toward the opposite conclusion.`,
-        `Denying completeness is escaping between the horns.`),
+        `Denying completeness is escaping between the horns, and denying a consequence is taking the dilemma by the horns; neither draws the opposite conclusion.`),
       Q(`“If you study, you will tire yourself; if you do not, you will fail; so you will suffer.” What retort is possible?`,
-        [`If you study, you will pass; if not, you will rest; so you gain`,`You could neither study nor fail to study, so the disjunction fails`,`Studying does not tire anyone`,`You will both study and not study`], 0,
+        [`If you study, you will pass; if not, you will rest; so you gain`,`You could neither study nor fail to study, so the disjunction fails`,`Studying need not tire anyone, so the first consequence fails`,`If you study, you tire; if not, you fail; so you suffer`], 0,
         `The retort draws the opposite conclusion from the same members.`,
-        `The second option denies an exhaustive disjunction, the third takes a horn, and the last is impossible.`),
+        `Saying that one could neither study nor not study denies a disjunction that is complete; denying that study tires takes the dilemma by the horns; and the last only repeats the original conclusion.`),
       Q(`Which rule does a dilemma that can be retorted fail?`,
         [`The third, since its conclusion is not the only one`,`The first, since its disjunction is incomplete`,`The second, since a consequence does not follow`,`None, since retorting is only rhetoric`], 0,
         `If the members support an opposite conclusion equally, the stated conclusion is not the only one.`,
@@ -1429,7 +1429,7 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     6:{ qs:[
       Q(`“Either the lamp is broken or the power is out; the lamp is not broken; so the power is out.” What is this?`,
-        [`A disjunctive syllogism`,`A dilemma`,`A sorites`,`An epicheirema`], 0,
+        [`A disjunctive syllogism`,`A conditional dilemma`,`A Goclenian sorites`,`An epicheirema`], 0,
         `One member is removed and the other concluded, which is a disjunctive syllogism.`,
         `In a dilemma the same conclusion would follow from both members.`),
       Q(`How is a disjunctive syllogism answered?`,
@@ -1451,9 +1451,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The middle is “B” in one premise and “older than B” in the other.`,
         `The premises are affirmative, and singular terms are allowed; the problem is the middle term.`),
       Q(`What makes the argument about “older than” valid?`,
-        [`Adding the premise that what is older than one older than C is older than C`,`Converting both premises simply, so that the terms change their places in each`,`Adding a second conclusion`,`Reading the terms as material`], 0,
+        [`Adding the premise that what is older than one older than C is older than C`,`Converting both premises simply, so that the terms change their places in each`,`Making B the subject of both premises`,`Treating “older than B” as a singular term`], 0,
         `With that premise stated, the middle term is the same in both premises.`,
-        `Conversion would not fix the middle term, and nothing material is meant.`)
+        `Converting the premises or moving B into the subject does not make “B” and “older than B” one term, and a singular term does not help; only the hidden premise joins them.`)
     ]}
   };
   /* ---- Third Act: Induction and Example ---- */
@@ -1478,10 +1478,10 @@ root.arsAdvancedDecks = function(Q, SRC){
   ];
   const ADV_IND_EXTRA = {
     0:{ qs:[
-      Q(`From what does induction proceed?`,
-        [`From singulars known through the senses`,`From first principles known through themselves`,`From probable opinions held by the wise`,`From definitions stated by authority`], 0,
+      Q(`“Each fire we have touched was hot; so fire is hot.” From what does this reasoning proceed?`,
+        [`From singulars known through the senses`,`From first principles known through themselves`,`From one universal truth to another`,`From definitions stated by authority`], 0,
         `Induction rises from singulars to the universal; the syllogism proceeds from universals.`,
-        `First principles are the starting point of the syllogism; opinion and authority belong to dialectic.`),
+        `Moving from first principles, or from one universal truth to another, is the way of the syllogism, and authority is not the starting point here; the premise reports fires that were touched.`),
       Q(`On Maritain’s account, how does induction differ from the syllogism?`,
         [`It rises from the senses to the intelligible`,`It stays on the plane of the intelligible`,`It is a weaker form of the syllogism`,`It uses four terms instead of three`], 0,
         `The syllogism moves within the intelligible; induction rises to it from experience.`,
@@ -1500,10 +1500,10 @@ root.arsAdvancedDecks = function(Q, SRC){
         [`The individuals to the universal they share`,`The predicate to the universal under which the cases fall`,`The predicate to the individuals`,`Two universals to each other`], 0,
         `The second premise joins the enumerated cases to the nature they share.`,
         `The first premise joins the predicate to the cases, and the conclusion joins it to the universal.`),
-      Q(`What does the first premise of an induction join?`,
-        [`A predicate to a series of individuals`,`Two universals to each other by means of a middle term`,`An individual to its species`,`A cause to its effect`], 0,
-        `It says that the predicate belongs to this case, and this, and this.`,
-        `No middle term is used, and the joining of cases to their species is the second premise.`)
+      Q(`“This magnet attracts iron, and this, and this; and these are magnets.” What conclusion does the induction draw?`,
+        [`Every magnet attracts iron`,`These magnets attract iron`,`Some magnet attracts iron`,`Whatever attracts iron is a magnet`], 0,
+        `The conclusion joins the predicate to the universal that the enumerated cases share.`,
+        `Restating the cases or concluding about some magnet does not rise to the universal, and the induction does not show that only magnets attract iron.`)
     ]},
     2:{ qs:[
       Q(`“This rose has thorns, and this, and this; so every rose has thorns.” What does the conclusion claim?`,
@@ -1511,13 +1511,13 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Induction concludes about the nature found in each case, not about a collection.`,
         `A mere summary would say nothing new, and a claim about all roses together would be a fallacy.`),
       Q(`“This brick weighs a pound, and this one, and this one; so the wall weighs a pound.” What is wrong?`,
-        [`It passes from members to the collection taken together`,`The enumeration is complete`,`It concludes about the nature rather than about the bricks`,`It has a middle term`], 0,
+        [`It passes from members to the collection taken together`,`The enumeration of bricks is too small`,`It concludes about the nature rather than about the bricks`,`It has a middle term`], 0,
         `What holds of each brick need not hold of the wall as a whole; this reads induction as about a collection.`,
-        `Induction properly passes to the nature in each case, not to the group taken together.`),
+        `Even every brick enumerated would not give the weight of the wall; induction properly passes to the nature in each case, not to the group taken together, and this argument does neither.`),
       Q(`Why should an induction be stated with “every” rather than “all”?`,
-        [`“Every” signifies the nature in each case, not a collection`,`“All” is not correct English`,`“Every” makes the induction complete, whatever has been enumerated`,`“All” makes the conclusion particular`], 0,
+        [`“Every” signifies the nature in each case, not a collection`,`“Every” lists the cases observed one by one`,`“Every” makes the induction complete, whatever has been enumerated`,`“All” makes the conclusion particular`], 0,
         `Maritain prefers “every,” since “all” first suggests a collection of individuals.`,
-        `Both are good English; the point is what each word signifies first.`)
+        `Neither word lists the cases, completes the enumeration, or makes the conclusion particular; the point is that “every” signifies the nature in each case.`)
     ]},
     3:{ qs:[
       Q(`“Copper, iron, and gold conduct heat; so every metal conducts heat.” What kind of induction is this?`,
@@ -1535,9 +1535,9 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     4:{ qs:[
       Q(`“This swan is white, and that one, and that one; so every swan is white.” What would make this induction defective?`,
-        [`An enumeration too small to represent swans`,`An enumeration that is complete`,`Stating its conclusion with the word “every”`,`Having a predicate in it`], 0,
+        [`An enumeration too small to represent swans`,`An enumeration that is complete`,`Stating its conclusion with the word “every”`,`A middle term joining swan and white`], 0,
         `The enumeration must be sufficient; otherwise the inference is not formal.`,
-        `A complete enumeration would be sufficient, and “every” is the right word.`),
+        `A complete enumeration would be sufficient, “every” is the right word, and a middle term would make the argument a syllogism, not a defective induction.`),
       Q(`“Some student failed the first test, some failed the second, and so on; so some student failed every test.” Why does this not follow?`,
         [`A different student may have failed each test`,`The enumeration of the tests is not sufficient`,`The conclusion is universal`,`It has a middle term`], 0,
         `We may not make a particular term universal by ascent: each premise is about one student or another.`,
@@ -1557,15 +1557,15 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Albert held that induction is opposed to the syllogism properly so called.`,
         `Albert denied that induction is a kind of syllogism or the reverse.`),
       Q(`How does a syllogism prove that a subject and predicate agree?`,
-        [`Both agree with a third term`,`By listing the cases in which they are found together`,`By a resemblance between two cases`,`By the authority of the wise`], 0,
+        [`By the agreement of both with a third term`,`By listing the cases in which they are found together`,`By a resemblance between two cases`,`By converting one premise into the other`], 0,
         `The syllogism joins the extremes through the middle term.`,
-        `Listing the cases is the way of induction, and resemblance that of the example.`)
+        `Listing the cases is the way of induction, and resemblance that of the example; conversion only restates a premise.`)
     ]},
     6:{ qs:[
       Q(`“This plan worked in our city, so it will work in yours.” What kind of reasoning is this?`,
-        [`Reasoning by resemblance, the example`,`Complete induction`,`A syllogism in Barbara`,`An expository syllogism`], 0,
-        `It passes from one case to another like it, without rising to a universal.`,
-        `It neither enumerates all cases nor uses a middle term.`),
+        [`Reasoning by resemblance`,`Complete induction`,`Incomplete induction`,`A syllogism in Barbara`], 0,
+        `It passes from one case to another like it, without rising to a universal; this is what Aristotle calls the example.`,
+        `It does not enumerate cases, and it concludes about one other city rather than about every city, as an induction would; nor does it use a middle term.`),
       Q(`What kind of knowledge does reasoning by resemblance give?`,
         [`Probable knowledge, useful in discovery`,`Certain knowledge, as in demonstration`,`No knowledge at all`,`Knowledge of first principles`], 0,
         `The resemblance may be accidental, so the conclusion is only probable.`,
@@ -1622,9 +1622,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Every chain of proof must end in premises not proved through a middle.`,
         `Mediate premises are not false; but they must resolve into immediate ones.`),
       Q(`A valid argument from true premises fails to give the cause. What is it?`,
-        [`Sound, but not a demonstration of the reasoned fact`,`Invalid, since it has no cause in its middle term at all`,`A fallacy of the consequent`,`A demonstration in the full sense`], 0,
+        [`Sound, but not a demonstration of the reasoned fact`,`Unsound, since its premises are not causes`,`A demonstration, since it is valid and true`,`Invalid, since its middle term is no cause`], 0,
         `Soundness is not enough for demonstration; the premises must also be causes.`,
-        `The argument is valid and sound; what it lacks is the cause.`)
+        `Soundness needs only validity and true premises, so the argument is valid and sound; a demonstration needs premises that are also causes of the conclusion.`)
     ]},
     1:{ qs:[
       Q(`“A circle is a figure.” In which way is this said per se?`,
@@ -1646,7 +1646,7 @@ root.arsAdvancedDecks = function(Q, SRC){
         `In the fourth way the subject is the cause of what is predicated.`,
         `Death is not in man’s definition; the beheading is the cause.`),
       Q(`“While she was reading, the bell rang.” How is this said?`,
-        [`Per accidens, since the reading did not cause the ringing`,`Per se in the fourth way`,`Per se in the first way`,`Per se in the third way`], 0,
+        [`Per accidens, since reading did not cause it`,`Per se in the fourth way, since reading caused it`,`Per se in the first way, by definition`,`Per se in the third way, as existing by itself`], 0,
         `What merely happens along with something is per accidens.`,
         `The reading is not the cause of the ringing.`),
       Q(`What does the third way of being per se concern?`,
@@ -1664,29 +1664,29 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The middle term, nearness, is the cause, so this shows why.`,
         `Not twinkling is here the conclusion’s predicate.`),
       Q(`Why can a demonstration of the fact proceed through an effect?`,
-        [`The effect is often better known to us than the cause`,`The effect is the cause of the cause`,`The effect is always prior by nature`,`The effect is more certain in itself`], 0,
+        [`The effect is often better known to us`,`The effect is the cause of the cause`,`The effect is always prior by nature`,`The effect is more certain in itself`], 0,
         `Effects are often more evident to the senses, though causes are prior by nature.`,
         `The cause is prior and better known by nature; the effect is better known to us.`)
     ]},
     4:{ qs:[
       Q(`“Whatever is not a living thing does not grow; a stone is not a living thing; so a stone does not grow.” Is the middle term the proximate cause?`,
-        [`Yes, since not living explains not growing`,`No, it is a remote cause`,`No, it is an effect`,`No, it is an accident`], 0,
+        [`Yes, since not living explains not growing`,`No, since it is only a remote cause`,`No, since it is an effect of not growing`,`No, since it is an accident of stones`], 0,
         `Growth belongs to living things as such, so not living is the proper reason.`,
         `Here the middle term is the proper reason, not a remote cause, an effect, or an accident.`),
       Q(`Why does “a wall is not an animal” not explain why it does not breathe?`,
-        [`Then being an animal would explain breathing, which it does not`,`Walls are animals in a figurative sense, and so do breathe in a way`,`The premise is false`,`Breathing has no cause`], 0,
+        [`Being an animal would then explain breathing`,`The middle term is an effect of not breathing`,`The premise “no wall is an animal” is false`,`The second figure cannot conclude negatively`], 0,
         `If a negation is the cause of a negation, the affirmation must be the cause of the affirmation.`,
-        `The premise is true; the middle term is too wide to be the proper cause.`),
+        `The premise is true, the second figure concludes only negatively, and not being an animal is no effect of not breathing; the middle term is too wide to be the proper cause.`),
       Q(`What must the middle term of a demonstration of the reasoned fact do?`,
-        [`Be the proximate cause, converting with the effect`,`Be wider than the major term`,`Be an effect better known to us`,`Be a probable opinion`], 0,
+        [`Be the cause that converts with the effect`,`Be wider than the effect, as a genus is`,`Be an effect that is better known to us`,`Be a principle common to many sciences`], 0,
         `The proper cause converts with the effect and explains it.`,
-        `A wider middle is a remote cause, and an effect gives only the fact.`)
+        `A wider middle is a remote cause, an effect gives only the fact, and a common principle does not give the reason proper to a science.`)
     ]},
     5:{ qs:[
       Q(`Why is Bryson’s argument not a demonstration?`,
-        [`It proceeds from a principle common to all quantity`,`Its premises are false`,`It is invalid`,`It uses the second figure`], 0,
+        [`It proceeds from a principle common to all quantity`,`Its premises are false, though they seem true`,`It is invalid in form, though persuasive`,`Its middle term is an effect, not a cause`], 0,
         `The principle is true of quantity in general and says nothing of circles and squares as such.`,
-        `The argument may be valid with true premises; it fails to give the proper reason.`),
+        `The principle is true, the argument may be valid, and its middle is not an effect; it fails because it does not give the reason proper to geometry.`),
       Q(`A proof in geometry uses only principles of arithmetic. What has gone wrong?`,
         [`It does not proceed from the principles proper to its science`,`It has four terms`,`It reasons from effects instead of from causes, which is not allowed`,`It concludes negatively`], 0,
         `Each science demonstrates from principles proper to its own subject.`,
@@ -1698,9 +1698,9 @@ root.arsAdvancedDecks = function(Q, SRC){
     ]},
     6:{ qs:[
       Q(`Why is the first figure the most scientific?`,
-        [`Only it concludes universally and affirmatively`,`Only it has three terms`,`Only it uses necessary premises`,`Only it avoids definitions`], 0,
+        [`Only it concludes universally and affirmatively`,`Only its premises can be necessary truths`,`Only it can have a definition as its middle`,`Only it concludes particularly and negatively`], 0,
         `Science seeks “every S is P” through its cause, which only the first figure concludes.`,
-        `All figures have three terms and may use necessary premises.`),
+        `Necessary premises and a definition as middle term are possible in the other figures too, and particular negatives are concluded in the second and third; only the first concludes a universal affirmative.`),
       Q(`What is usually the middle term of a demonstration of the reasoned fact?`,
         [`A definition`,`An accident`,`A probable opinion`,`A singular term`], 0,
         `The definition explains why the property belongs.`,
@@ -1720,9 +1720,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `The physician knows the fact; the geometer knows the reason.`,
         `Medicine knows only that it is so.`),
       Q(`How does St. Thomas count theology a science?`,
-        [`As subalternated to the knowledge of God and the blessed`,`As a science that proves all of its own principles by reason`,`As a branch of geometry`,`As a dialectical art only`], 0,
+        [`As subalternated to the knowledge of God and the blessed`,`As a science that proves all of its own principles by reason`,`As subalternated to metaphysics`,`As a dialectical art only`], 0,
         `It receives its principles by faith from a higher knowledge (Summa theologiae I, q. 1, a. 2).`,
-        `Theology does not prove its own first principles.`)
+        `Theology does not prove its own first principles, the higher knowledge it depends on is that of God and the blessed, not metaphysics, and it is counted a science, not only a dialectical art.`)
     ]}
   };
   /* ---- Third Act: The Fallacies in Depth ---- */
@@ -1856,9 +1856,9 @@ root.arsAdvancedDecks = function(Q, SRC){
         `Two questions are put in one form, so that one answer is given to both.`,
         `The phrase is clear; the problem is that it asks two things at once.`),
       Q(`When is a proposition one rather than several?`,
-        [`When one is said of one, or the several things said make one by nature`,`When it has a single verb`,`When it is short`,`When it is affirmative`], 0,
+        [`When one is said of one, or the many make one by nature`,`When it has a single verb, whatever its subject`,`When its subject is a single word, not a phrase`,`When the several things said are all true of it`], 0,
         `“Rational mortal animal” makes one by nature; “white man” does not.`,
-        `Grammar and length do not decide unity; the things said do.`)
+        `A single verb, a one-word subject, or the truth of each predicate does not decide unity; what decides it is whether the things said make one by nature.`)
     ]},
     8:{ qs:[
       Q(`Why does De fallaciis reduce every fallacy to ignorance of the refutation?`,
@@ -1866,11 +1866,11 @@ root.arsAdvancedDecks = function(Q, SRC){
         `A refutation is a syllogism of contradiction, and each fallacy omits something it needs.`,
         `Some fallacies are outside the words, and some have true premises.`),
       Q(`“This liquid is sweet to the healthy and bitter to the sick; so it is sweet and not sweet.” What has gone wrong?`,
-        [`The contradiction is not in relation to the same`,`The terms are equivocal`,`The premise is begged`,`The consequence is reversed`], 0,
+        [`The contradiction is not in relation to the same`,`“Sweet” is equivocal between two meanings`,`The premise begs the very conclusion`,`The consequence is taken to run both ways`], 0,
         `A real contradiction must deny the same thing, in the same respect, in relation to the same.`,
-        `The fault is the missing condition of the contradiction, which is missing the point.`),
+        `“Sweet” keeps one meaning, nothing is begged, and no conditional is reversed; the missing condition of the contradiction makes this missing the point.`),
       Q(`What does the study of fallacies study, on this account?`,
-        [`What a real refutation needs, from the side of its failures`,`The tricks of debate for winning`,`The history of mistaken opinions`,`The psychology of persuasion`], 0,
+        [`What a refutation requires, seen through its failures`,`The tricks by which debates are won`,`The history of opinions later found false`,`The causes that make speech persuasive`], 0,
         `Each fallacy shows a condition of a true syllogism or contradiction by failing it.`,
         `The study is logical, not a collection of tricks, opinions, or motives.`)
     ]}

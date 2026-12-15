@@ -2862,7 +2862,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 
 <script src="nav.js?v=recite-sections-1"></script>
 <script src="ars-engine.js?v=20261214-arrow"></script>
-<script src="ars-advanced.js?v=20261212d3"></script>
+<script src="ars-advanced.js?v=20261215-checks"></script>
 <script src="course-text.js?v=20261202cs"></script>
 <script src="course-quotes.js?v=20261202cs"></script>
 <script>
@@ -3177,24 +3177,24 @@ if(typeof document!=='undefined'){
 
   const INTRO_LOGIC_EXTRA = {
     0:{ qs:[
-      Q(`What is logic?`,
-        [`The art of reasoning well`,`The study of language and its correct use`,`The science of number and quantity`,`The rules of debate in a law court`], 0,
-        `Logic is the art of reasoning well. Because reason is man’s defining faculty, the art that directs reason bears on every human act that is well directed.`,
-        `The correct use of language belongs to grammar, number and quantity to mathematics, and debate to dialectic and rhetoric, which are only parts of logic.`),
+      Q(`Why does logic bear on the work of a doctor, a judge, and a geometer alike?`,
+        [`Because each of them reasons, and logic is the art of reasoning well`,`Because each of them writes arguments in symbols, which logic studies`,`Because each of them counts and measures, and logic is the science of number`,`Because each of them speaks, and logic is the art of correct speech`], 0,
+        `Logic is the art of reasoning well. Because reason directs every human act so far as it is well directed, the art that directs reason bears on every work in which we reason, whatever its subject.`,
+        `Arguments in symbols are only one part of what logic directs; number and quantity belong to mathematics; and correct speech belongs to grammar.`),
       Q(`True or false: logic is only the study of formal arguments written in symbols.`,
         [`True`,`False`], 1,
         `Logic directs every use of reason to reach truth: demonstration, probable argument, rhetoric, the proposing of explanations, and the guarding against error. It also governs how we define and classify.`,
         `Symbolic and formal argument is one part of logic, but the art also directs probable argument, persuasion, explanation, definition, and classification.`),
-      Q(`According to St. Thomas, what does logic direct?`,
-        [`The very act of reason, so that we proceed in order, with ease, and without error`,`The movements of the body, so that we act with grace, ease, and skill in every craft`,`The feelings, so that we are moved rightly`,`The use of numbers, so that we calculate correctly`], 0,
-        `In the proem to his commentary on the <em>Posterior Analytics</em>, St. Thomas calls logic the art that directs the act of reason itself.`,
-        `The body, the feelings, and calculation have their own arts or virtues; logic is the art whose proper matter is the act of reason.`)
+      Q(`St. Thomas calls logic the art that directs the very act of reason. Which of these faults does logic, so understood, correct?`,
+        [`Reasoning that proceeds out of order and falls into error`,`Speech that breaks the rules of grammar`,`The choice of a lesser good over a greater one`,`A feeling of anger beyond what its cause deserves`], 0,
+        `In the proem to his commentary on the <em>Posterior Analytics</em>, St. Thomas says that logic directs the act of reason so that we proceed in it in order, with ease, and without error. A disordered or mistaken argument is a fault in that act.`,
+        `Faults of speech belong to grammar, a bad choice to the will and its virtues, and a disordered feeling to the passions and their virtues; the proper matter of logic is the act of reason.`)
     ]},
     1:{ qs:[
-      Q(`Is logic an art or a science?`,
-        [`Both: an art, because it gives rules for reasoning, and a speculative science, because its end is to know`,`An art only, since it is a skill for reasoning well`,`A science only, since it is a body of knowledge`,`Neither, since logic is a language`], 0,
-        `Logic gives rules for reasoning, so it is an art; and its end is also to know, so it is a speculative science.`,
-        `The second and third answers each leave out half of what logic is. Logic is carried out in language, but it is not itself a language.`),
+      Q(`Logic gives rules for reasoning, and its end is also to know. What does the tradition conclude about it?`,
+        [`It is both an art and a speculative science`,`It is an art, and therefore it is not a science`,`It is a science, and therefore it gives no rules`,`It is neither, since it only describes how people think`], 0,
+        `Because logic gives rules for reasoning, it is an art; because its end is to know, it is a speculative science. Medicine is likewise both an art and a body of certain knowledge.`,
+        `Being an art does not keep logic from being a science, nor the reverse, as the comparison with medicine shows; and logic does not merely describe how people happen to think, since it gives rules for reasoning well.`),
       Q(`What is the object of logic as a science?`,
         [`Second intentions, the relations things have only as they are known`,`Material bodies and their motions, as they are known through the senses alone`,`Quantity, both continuous and discrete`,`Being as being`], 0,
         `Logic studies relations such as genus, species, subject, and predicate, which belong to things only as they are known. These are second intentions.`,
@@ -3206,55 +3206,55 @@ if(typeof document!=='undefined'){
     ]},
     2:{ qs:[
       Q(`What is the goal of rationality?`,
-        [`The discovery of truth, and the guidance of action by the truths discovered`,`Thinking for its own sake, which is the highest activity of the human mind`,`Winning arguments`,`Expressing our feelings`], 0,
+        [`The discovery of truth, and action guided by it`,`Thinking, which is the highest act of the mind`,`Persuading others of what we already hold`,`Forming clear images in the imagination`], 0,
         `Reason aims at knowing the truth and at acting according to it, and thought serves that end.`,
-        `Thinking is a means and not the end; an argument can be won with a falsehood; and expressing feelings is not the end of reason.`),
-      Q(`According to St. Thomas, what is thinking, properly speaking?`,
-        [`The movement of the mind as it deliberates, before it has arrived at the full vision of the truth`,`The possession of a truth once it has been seen`,`The same thing as sensation`,`The act of the will in choosing a good`], 0,
-        `St. Thomas defines thinking in this way in <em>Summa theologiae</em> II-II, q. 2, a. 1.`,
-        `Possessing the truth is knowledge, which thinking aims at; sensation is not thought; and choosing is an act of the will.`),
+        `Thinking is a means and not the end; persuasion can serve a falsehood as well as the truth; and images belong to the imagination, not to reason.`),
+      Q(`A student is still weighing whether a claim is true and has not yet seen the answer. On St. Thomas’s account, what is the student doing?`,
+        [`Thinking, in the proper sense of the word`,`Contemplating a truth already possessed`,`Sensing, since the evidence is before the student`,`Choosing, since the student must decide`], 0,
+        `St. Thomas says that thinking, properly speaking, is the movement of the mind as it deliberates, while it has not yet arrived at the full vision of the truth (<em>Summa theologiae</em> II-II, q. 2, a. 1). The student is still deliberating.`,
+        `Contemplation rests in a truth already seen, which the student has not yet reached; the senses supply evidence but do not deliberate; and choosing is an act of the will.`),
       Q(`Why does the tradition not call logic “the art of thinking”?`,
-        [`Because thought exists for the sake of discovering truth, so the art of reasoning is ordered to knowing`,`Because logic has nothing to do with thought`,`Because thinking needs no art at all`,`Because only the senses can reach truth`], 0,
-        `Thought is subordinate to the discovery of truth. Logic does govern thought, but it governs it as the art of reasoning toward knowledge.`,
-        `Logic does govern thought; thought does need an art; and it is the intellect, not the senses alone, that knows truth.`)
+        [`Because thought is ordered to knowing truth and is not an end in itself`,`Because logic governs speech, and thought is silent`,`Because thinking is a natural power that needs no art`,`Because logic studies only arguments already completed`], 0,
+        `Thought exists for the sake of discovering truth, so it is not the fundamental human capacity. Logic does govern thought, but it governs it as the art of reasoning toward knowledge.`,
+        `Logic governs reasoning, which is expressed in words but is an act of the mind; thought does need an art if it is to proceed well; and logic governs the whole process of reasoning, from principles to conclusions, not only finished arguments.`)
     ]},
     3:{ qs:[
-      Q(`What does the name <em>Organon</em> mean?`,
-        [`Instrument`,`Law`,`Book of wisdom`,`Science of being`], 0,
-        `The Greek <em>organon</em> means “instrument.” The name says that logic is a tool for coming to know.`,
-        `The name does not mean a law, a book of wisdom, or the science of being; it names a tool.`),
+      Q(`Why are Aristotle’s logical writings called the <em>Organon</em>, that is, the “instrument”?`,
+        [`Because logic is studied chiefly as a tool for coming to know`,`Because logic is the highest science, which the others serve`,`Because the books were written as manuals for public debate`,`Because logic studies words, which are the instruments of speech`], 0,
+        `The Greek <em>organon</em> means “instrument,” and the name says that logic is studied chiefly as a tool for coming to know, which can be used in every inquiry.`,
+        `Logic serves the other sciences rather than being served by them; public debate is the matter of only some of the books; and logic considers words only as they express the acts of the mind.`),
       Q(`Which book of the <em>Organon</em> treats probable argument?`,
         [`The <em>Topics</em>`,`The <em>Categories</em>`,`The <em>Prior Analytics</em>`,`The <em>De interpretatione</em>`], 0,
         `The <em>Topics</em> treats dialectic, the art of arguing from what is probable.`,
         `The <em>Categories</em> treats terms, the <em>Prior Analytics</em> the form of reasoning, and the <em>De interpretatione</em> propositions.`),
-      Q(`Which two works did Avicenna and St. Thomas count among Aristotle’s logical works, beside the <em>Organon</em>?`,
-        [`The <em>Rhetoric</em> and the <em>Poetics</em>`,`The <em>Physics</em> and the <em>Metaphysics</em>`,`The <em>Ethics</em> and the <em>Politics</em>`,`The <em>De anima</em> and the <em>History of Animals</em>`], 0,
-        `Both count the <em>Rhetoric</em> and the <em>Poetics</em> as parts of logic, since each directs an act of reason that falls short of certainty.`,
-        `The other works belong to natural philosophy, first philosophy, and moral philosophy.`)
+      Q(`Why do Avicenna and St. Thomas count the <em>Rhetoric</em> and the <em>Poetics</em> among Aristotle’s logical works?`,
+        [`Because each directs an act of reason that falls short of certainty`,`Because each was written as a part of the <em>Topics</em>`,`Because each teaches the correct speech that logic requires`,`Because each reaches certain knowledge by a different route`], 0,
+        `Persuasion and storytelling are uses of reason too, though they fall short of certainty; and because logic directs every act of reason, it includes the arts that direct these.`,
+        `The two works are separate books, not parts of the <em>Topics</em>; correct speech belongs to grammar; and neither work claims certainty, which belongs to demonstration.`)
     ]},
     4:{ qs:[
       Q(`What does demonstration produce?`,
-        [`Science, that is, certain knowledge through the proper cause`,`Probable opinion`,`The persuasion of an audience`,`A plausible story`], 0,
+        [`Science, that is, certain knowledge through causes`,`Opinion that is probable, well supported but not proved`,`Persuasion of an audience that is in doubt`,`A plausible story that fits what is known`], 0,
         `Demonstration is the highest part of logic, because it produces certain knowledge through causes.`,
         `Probable opinion belongs to dialectic, persuasion to rhetoric, and the plausible story to poetics.`),
-      Q(`What does a demonstration of the fact (<em>quia</em>) show?`,
-        [`<em>That</em> something is so, often by reasoning from an effect or a sign`,`<em>Why</em> something is so, through its proper and immediate cause and its definition`,`What is probably so`,`What would persuade an audience`], 0,
-        `Demonstration of the fact gives certain knowledge that something is the case, even before we know the cause that explains it.`,
-        `Knowing why belongs to demonstration of the reasoned fact; the probable belongs to dialectic; and persuasion belongs to rhetoric.`),
+      Q(`The planets do not twinkle, and what does not twinkle is near; so the planets are near. What kind of demonstration is this?`,
+        [`A demonstration of the fact (<em>quia</em>), from an effect`,`A demonstration of the reasoned fact (<em>propter quid</em>), through the cause`,`A dialectical argument from what is probable`,`An induction from many singular cases`], 0,
+        `Not twinkling is an effect of nearness, not its cause. Reasoning from the effect shows <em>that</em> the planets are near, but not <em>why</em>; so it is a demonstration of the fact.`,
+        `Reasoning from nearness to not twinkling would go through the cause and give the reasoned fact; the argument is certain, not merely probable; and it reasons from a universal premise, not from a list of cases.`),
       Q(`Why does demonstration of the reasoned fact (<em>propter quid</em>) give the highest kind of knowledge?`,
-        [`Because we know a thing best when we know both what it is and why it is as it is`,`Because it is the easiest kind of knowledge to obtain, even for those just beginning`,`Because it persuades the largest audience`,`Because it needs no premises`], 0,
-        `Knowing the cause is knowing the reason why, and that is the most complete knowledge we can have of a thing.`,
-        `It is the hardest kind of knowledge to obtain; it does not aim at persuasion; and like every demonstration it proceeds from premises.`)
+        [`Because it shows both what the thing is and why it is so`,`Because it is the easiest kind of knowledge to reach`,`Because it rests on the agreement of the learned`,`Because it reasons from an effect that is better known to us`], 0,
+        `We think we know a thing best when we know both what it is and why it is as it is, and demonstration of the reasoned fact proceeds through the proper cause, which gives the reason why.`,
+        `It is the hardest kind of knowledge to reach, not the easiest; the agreement of the learned belongs to dialectic; and reasoning from an effect gives only demonstration of the fact.`)
     ]},
     5:{ qs:[
       Q(`What does dialectic concern?`,
-        [`What is probable, that is, supported but not yet proved`,`What is certain and demonstrated from necessary first principles`,`What is known to be false`,`What is merely imagined`], 0,
-        `Dialectic is the use of reason to discover what is probably true where we have not yet found demonstrative proof.`,
-        `Certainty belongs to demonstration; what is known to be false has already been refuted; and dialectic works from evidence, not from imagination.`),
+        [`What is probable, supported by evidence but not proved`,`What is certain, demonstrated from necessary principles`,`What is only possible, proposed by a story or image`,`What favors neither side, so that persuasion must decide`], 0,
+        `Dialectic is the use of reason to discover what is probably true where we have not yet found demonstrative proof. It weighs what we know and the opinions of those who know the matter.`,
+        `Certainty belongs to demonstration; a story or image that proposes what is possible belongs to poetics; and where the evidence favors each view about equally, rhetoric comes into use.`),
       Q(`When does rhetoric come into use?`,
-        [`When the evidence favors one view about as much as the other`,`When we have already found a demonstration of the proper cause`,`Only in law courts and assemblies`,`Only when we wish to deceive`], 0,
-        `Rhetoric seeks a reason to prefer one view when direct evidence does not settle the question. Aristotle began with public speaking, but the art is used in teaching, among friends and family, and in business.`,
-        `Where there is a demonstration, persuasion is not needed; rhetoric is not confined to public speaking; and its proper use is to persuade others of what is true.`),
+        [`When the evidence favors each view about equally`,`When a demonstration of the cause has already been found`,`Only when we speak in law courts and assemblies`,`When a likeness or story is all that inclines the mind`], 0,
+        `Rhetoric seeks a reason to prefer one view when the evidence does not settle the question. Aristotle’s <em>Rhetoric</em> concerns chiefly law courts and assemblies, but the art is used in teaching, among friends and family, and in business.`,
+        `Where there is a demonstration, persuasion is not needed; rhetoric is not confined to public speaking; and a likeness that inclines the mind below even probable evidence belongs to poetics.`),
       Q(`A doctor cannot tell for certain which disease a patient has, but judges that one disease is the most likely cause. Which part of logic is the doctor using?`,
         [`Dialectic`,`Demonstration`,`Poetics`,`The study of fallacies`], 0,
         `The doctor weighs what is known and the opinions of experts and reaches what is most likely, though it is not proved. That is dialectic.`,
@@ -3262,73 +3262,73 @@ if(typeof document!=='undefined'){
     ]},
     6:{ qs:[
       Q(`On St. Thomas’s account, how does poetics move the mind?`,
-        [`By a likeness, a story or image that makes a thing seem attractive or repugnant`,`By proof from necessary causes`,`By weighing the opinions of the wise`,`By counting the votes on each side`], 0,
+        [`By a likeness, such as a story or an image`,`By proof through the proper and necessary cause`,`By weighing the opinions of those who know the matter`,`By a reason to prefer one of two equally supported views`], 0,
         `Below even probable evidence, a fitting representation can still incline the mind, as a picture of something disgusting makes food repugnant. St. Thomas says that the end of poetics is to lead to virtue by such a representation.`,
-        `Proof belongs to demonstration and weighing opinions to dialectic; counting votes belongs to no part of logic.`),
+        `Proof through the cause belongs to demonstration, weighing opinions to dialectic, and finding a reason to prefer one of two equal views to rhetoric.`),
       Q(`Why do we study the fallacies?`,
-        [`To recognize and avoid them, and to answer those who use them`,`To use them to win arguments`,`Because they are a kind of demonstration that reaches certain conclusions`,`Because poetry requires them`], 0,
-        `Aristotle studies typical errors so that we may avoid them, and so that we may refute the sophists, who used them to confuse and manipulate others.`,
-        `The art studies errors in order to guard against them; a fallacy is the opposite of a demonstration; and poetry has no need of bad reasoning.`),
+        [`To recognize the typical errors in reasoning and avoid them`,`To learn arguments that win even when they are false`,`Because a fallacy is a kind of probable argument`,`Because every error in reasoning is an error of grammar`], 0,
+        `Reasoning can fail, and Aristotle studies its typical errors so that we may avoid them, and so that we may refute the sophists, who used them to confuse and manipulate others.`,
+        `The art studies errors in order to guard against them, not to use them; a fallacy only seems to reason well, whereas a probable argument gives real though incomplete support; and many fallacies are errors of form or of matter, not of grammar.`),
       Q(`“If it rained, the ground is wet; the ground is wet; so it rained.” What kind of error is this?`,
-        [`An error in the form of the reasoning`,`A false premise`,`A word used in two senses within one argument`,`No error at all`], 0,
+        [`An error in the form of the reasoning`,`A false premise about rain and wet ground`,`A word used in two senses within one argument`,`A conclusion drawn from too few cases`], 0,
         `Both premises may be true and the conclusion false, since the ground could be wet for another reason. The fault is in the form, because the argument affirms the consequent.`,
-        `Neither premise need be false, and no word is used in two senses; the conclusion simply does not follow.`)
+        `Neither premise need be false, no word is used in two senses, and the argument does not reason from cases; the conclusion simply does not follow.`)
     ]},
     7:{ qs:[
       Q(`Which of these says the same thing as “the argument is valid”?`,
-        [`It is impossible for the premises to be true and the conclusion false`,`The premises and the conclusion are all in fact true of the things themselves`,`The conclusion is true, so the premises must be true`,`The argument sounds convincing when spoken aloud`], 0,
+        [`It is impossible for the premises to be true and the conclusion false`,`The premises and the conclusion are all in fact true of the things themselves`,`The conclusion is true, so the premises must be true`,`The premises give the cause of the conclusion`], 0,
         `To say that the conclusion must be true if the premises are is to say that it is impossible for the premises to be true and the conclusion false. Whether the premises are in fact true is a question about the matter of the argument.`,
-        `True premises do not make an argument valid, a true conclusion says nothing about the premises, and sounding convincing is no test at all.`),
+        `True premises do not make an argument valid; a true conclusion says nothing about the premises; and premises that give the cause are what demonstration requires, which is more than validity.`),
       Q(`What does formal logic chiefly consider?`,
         [`The arrangement of the terms, whatever they stand for`,`Whether the premises are in fact true`,`How a particular science reasons about its own subject matter`,`How a speaker moves an audience`], 0,
         `Formal logic studies the arrangement of terms in reasoning, apart from what the terms stand for. That is why a valid form is valid in any matter.`,
         `The truth of premises and the reasoning proper to each science belong to material logic, and moving an audience belongs to rhetoric.`),
-      Q(`To which study does demonstration belong?`,
-        [`To the study of the matter of reasoning, since its premises must be true, necessary, and causal`,`To the study of form alone`,`To rhetoric`,`To grammar`], 0,
-        `A demonstration needs more than a valid form. So St. Thomas assigns demonstration to the <em>Posterior Analytics</em>, which studies the matter of reasoning, whereas the <em>Prior Analytics</em> studies its form.`,
-        `Formal logic judges only the arrangement of terms; rhetoric persuades; and grammar concerns correct speech.`)
+      Q(`A valid argument can still fall short of a demonstration. To which study, then, does St. Thomas assign demonstration?`,
+        [`To the study of matter, in the <em>Posterior Analytics</em>`,`To the study of form, in the <em>Prior Analytics</em>`,`To the study of probable argument, in the <em>Topics</em>`,`To the study of terms and what is said of things, in the <em>Categories</em>`], 0,
+        `A demonstration needs more than a valid form, since its premises must be true, necessary, and causal. So St. Thomas assigns demonstration to the <em>Posterior Analytics</em>, which studies the matter of reasoning, whereas the <em>Prior Analytics</em> studies its form.`,
+        `The <em>Prior Analytics</em> judges only the arrangement of the terms; the <em>Topics</em> treats what is probable, not what is demonstrated; and the <em>Categories</em> treats terms, not reasoning.`)
     ]},
     8:{ qs:[
       Q(`As an inquiry matures, in what order are the parts of logic often used, from least certain to most certain?`,
         [`Poetics, rhetoric, dialectic, demonstration`,`Demonstration, dialectic, rhetoric, poetics`,`Rhetoric, poetics, demonstration, dialectic`,`Dialectic, demonstration, poetics, rhetoric`], 0,
         `We propose possible accounts (poetics), find reasons to prefer one (rhetoric), reach what is probable (dialectic), and at last demonstrate.`,
         `Certainty comes last, not first; to reverse the order would be to demonstrate before there is anything to demonstrate.`),
-      Q(`Which part of logic yields the most certainty?`,
-        [`Demonstration`,`Dialectic`,`Rhetoric`,`Poetics`], 0,
-        `Demonstration proves through the cause, and its conclusion cannot be otherwise.`,
-        `Dialectic reaches the probable, rhetoric gives only a suspicion, and poetics proposes what is possible; each falls short of proof.`),
-      Q(`Do the parts of logic compete with one another?`,
-        [`No, since they often mark the stages by which one inquiry matures`,`Yes, since only demonstration is worth having`,`Yes, since each belongs to a different subject`,`No, since they are four different names for one and the same thing`], 0,
-        `The parts are used in every branch of knowledge, and within one inquiry they often follow one another, from possible accounts to demonstration.`,
-        `Most inquiries never reach demonstration and are not therefore worthless; the parts apply within one and the same subject; and they are plainly distinct.`)
+      Q(`An inquiry has reached an explanation that makes sense of much of the evidence, but it has not proved it. To which part of logic does this stage correspond?`,
+        [`Dialectic`,`Rhetoric`,`Poetics`,`Demonstration`], 0,
+        `A probable explanation that accounts for much of the evidence, without proving what the truth is, is the work of dialectic.`,
+        `Rhetoric only finds a reason to prefer one account, poetics only proposes possible accounts, and demonstration would prove what the answer must be.`),
+      Q(`At the start of an inquiry little is known, and several possible accounts are proposed to make sense of it. To which part of logic does this stage correspond?`,
+        [`Poetics`,`Rhetoric`,`Dialectic`,`Demonstration`], 0,
+        `Proposing possible accounts of something we barely understand, to see which fits best, belongs to poetics.`,
+        `Rhetoric comes when we find a reason to prefer one account, dialectic when one account becomes probable, and demonstration when it is proved.`)
     ]},
     9:{ qs:[
       Q(`Why do Aristotle and St. Thomas usually begin an inquiry with its history?`,
-        [`To bring its terms and principles to light, and to show how they were discovered`,`Out of courtesy to earlier writers`,`Because the past is always right and must be followed`,`To make the book longer`], 0,
-        `Seeing how a distinction was arrived at is a large part of understanding it, so the history of a discipline belongs to the discipline itself.`,
-        `Courtesy and length are no reasons, and both writers often disagree with their predecessors.`),
+        [`To see how its terms and principles were discovered`,`Because earlier writers must be followed in everything`,`Because the history of a subject is the whole of it`,`To keep a record of opinions for later reference`], 0,
+        `The history of a discipline brings its terms, distinctions, and principles to light and shows how they were discovered; seeing how a distinction was arrived at is a large part of understanding it.`,
+        `Both writers often disagree with their predecessors; the history is the beginning of the study, not the whole of it; and they review earlier opinions in order to understand the subject, not merely to record them.`),
       Q(`What did the Stoics develop?`,
         [`A logic of propositions, which studies what follows from given propositions`,`The first full account of scientific demonstration through causes and definitions`,`The ten categories`,`Modern mathematical logic`], 0,
         `The Stoics studied argument and inference in general, for example “if A, then B; A; therefore B.” Aristotle’s logic, by contrast, is a logic of terms aimed chiefly at demonstration.`,
         `Demonstration and the categories are Aristotle’s, and mathematical logic is modern.`),
       Q(`From the classical point of view, what is modern mathematical logic?`,
-        [`The formal and material logic of mathematics`,`The whole of logic, which shows Aristotle’s logic to be mistaken`,`A part of rhetoric`,`The same thing as grammar`], 0,
+        [`The formal and material logic of mathematics`,`The whole of logic, which shows Aristotle’s logic to be mistaken`,`The Stoic logic of propositions under a new name`,`A logic of probable argument, applied to numbers`], 0,
         `Modern mathematical logic was designed for modern pure and applied mathematics. It applies widely because every discipline has quantitative aspects, but it is the logic of mathematics, not logic in general.`,
-        `On the classical view it is one logic among the logics of the disciplines; it is not persuasion; and it is not grammar.`)
+        `On the classical view it is one logic among the logics of the disciplines, not the whole of logic; it is a modern logic, not the Stoic one; and as the logic of mathematics it aims at proof, not at the probable.`)
     ]},
     10:{ qs:[
-      Q(`Grasping what a thing is belongs to which act of the mind?`,
-        [`The first (simple apprehension)`,`The second (judgment), which composes and divides`,`The third (reasoning)`,`None of these`], 0,
+      Q(`A child learns what a whale is, without yet saying anything about whales. Which act of the mind is this?`,
+        [`The first (simple apprehension)`,`The second (judgment)`,`The third (reasoning)`,`No act of the mind, only of the senses`], 0,
         `Simple apprehension is the grasp of what a thing is, before anything is affirmed or denied of it.`,
-        `Judgment affirms or denies, and reasoning moves from one proposition to another.`),
+        `Judgment would affirm or deny something of whales, and reasoning would move from one proposition to another; and grasping what a thing is belongs to the intellect, though the senses supply its materials.`),
       Q(`“No stone is alive.” Which act of the mind forms this?`,
-        [`The second (judgment)`,`The first (simple apprehension)`,`The third (reasoning)`,`None of these`], 0,
+        [`The second (judgment)`,`The first (simple apprehension)`,`The third (reasoning)`,`None, since it denies rather than affirms`], 0,
         `Two concepts have been separated and the separation is asserted. That is judgment, and it can be true or false.`,
-        `The first act only grasps “stone” and “alive”; the third would move from this to something further.`),
+        `The first act only grasps “stone” and “alive”; the third would move from this to something further; and denying is as much an act of judgment as affirming.`),
       Q(`According to St. Thomas, what does the third act of the mind produce?`,
-        [`The syllogism, or argument`,`The definition`,`The proposition`,`The category`], 0,
+        [`The syllogism, or argument`,`The definition`,`The proposition`,`The concept`], 0,
         `St. Thomas names the definition, the proposition, and the syllogism or argument as the products of the three acts in order.`,
-        `The definition belongs to the first act and the proposition to the second; the categories are kinds of things that can be said, not a product of reasoning.`)
+        `The definition belongs to the first act and the proposition to the second; and the concept is formed in the first act, before anything is asserted or inferred.`)
     ]}
   };
 
@@ -3357,9 +3357,9 @@ if(typeof document!=='undefined'){
   const FIRST_ACT_EXTRA = {
     0:{ qs:[
       Q(`What does simple apprehension do?`,
-        [`It grasps what a thing is, without affirming or denying anything about it`,`It affirms one thing of another`,`It draws a conclusion from premises`,`It persuades an audience`], 0,
-        `Simple apprehension is the first act of the mind, the bare grasp of what a thing is.`,
-        `Affirming belongs to judgment, concluding to reasoning, and persuading to rhetoric.`),
+        [`It grasps what a thing is, asserting nothing`,`It affirms or denies one thing of another`,`It moves from what is known to what is not yet known`,`It forms an image of one particular thing`], 0,
+        `Simple apprehension is the first act of the mind, the grasp of what a thing is, without affirming or denying anything about it.`,
+        `Affirming and denying belong to judgment, and moving to what is not yet known belongs to reasoning; an image of one particular thing belongs to the imagination, whereas the first act grasps what the thing is.`),
       Q(`True or false: the act of thinking “snow,” by itself, is either true or false.`,
         [`True`,`False`], 1,
         `Simple apprehension asserts nothing, so it is not yet true or false. Truth and falsity first appear when we affirm or deny, as in “snow is white.”`,
@@ -3371,17 +3371,17 @@ if(typeof document!=='undefined'){
     ]},
     1:{ qs:[
       Q(`A footprint in the sand makes us think of the one who walked there, and it is a sign. Which definition of a sign covers every kind of sign?`,
-        [`That which represents something other than itself to a cognitive power`,`A thing which, besides the impression it makes on the senses, brings something else to mind`,`The union of a concept and a sound-image, that is, of a signified and a signifier`], 0,
+        [`That which represents something other than itself to a cognitive power`,`A thing which, besides the impression it makes on the senses, brings something else to mind`,`The union of a concept and a sound-image, that is, of a signified and a signifier`,`A mark or sound that a community has agreed to use for a thing`], 0,
         `This is John of St. Thomas’s definition. It covers the footprint, and it also covers our concepts, which represent things to the mind without first being sensed.`,
-        `“A thing which, besides the impression it makes on the senses, brings something else to mind” is close to St. Augustine’s definition in On Christian Doctrine II.1. It fits the footprint, but it leaves out concepts, which are signs that make no impression on the senses; John of St. Thomas corrects it for this reason. “The union of a concept and a sound-image” is Ferdinand de Saussure’s account of the linguistic sign. It describes only the signs of language, so it does not fit the footprint at all.`),
+        `“A thing which, besides the impression it makes on the senses, brings something else to mind” is close to St. Augustine’s definition in On Christian Doctrine II.1. It fits the footprint, but it leaves out concepts, which are signs that make no impression on the senses; John of St. Thomas corrects it for this reason. “The union of a concept and a sound-image” is Ferdinand de Saussure’s account of the linguistic sign. It describes only the signs of language, so it does not fit the footprint at all. “A mark or sound that a community has agreed to use” describes only conventional signs, and no one agreed that a footprint should signify a walker.`),
       Q(`Smoke is a sign of fire. What kind of sign is it?`,
-        [`A natural sign, since it is caused by what it signifies`,`A conventional sign, since people agreed on it`,`A formal sign, since it represents without first being known`,`No sign at all`], 0,
+        [`A natural sign, since it is caused by what it signifies`,`A conventional sign, since people agreed on it`,`A formal sign, since it represents without first being known`,`A customary sign, since we are used to it`], 0,
         `Smoke signifies fire from the nature of the thing, since fire causes it, and no agreement is needed. By the other division it is an instrumental sign, since we must see the smoke before it leads us to the fire.`,
-        `No one agreed that smoke should mean fire; and smoke must itself be seen first, so it is not a formal sign.`),
+        `No one agreed that smoke should mean fire, and it would signify fire even to someone who had never seen it before; and smoke must itself be seen first, so it is not a formal sign.`),
       Q(`An arrow painted on a post tells drivers that the road bends. What kind of sign is it?`,
-        [`A conventional sign`,`A natural sign, like smoke`,`A formal sign`,`No sign at all`], 0,
+        [`A conventional sign`,`A natural sign, like smoke`,`A formal sign`,`A customary sign, learned by use`], 0,
         `The arrow has its meaning by the agreement of a community, so it is conventional; and it must be seen first, so it is instrumental.`,
-        `The arrow is not caused by the bend in the road, so it is not natural; and it is known before it leads us further, so it is not formal.`),
+        `The arrow is not caused by the bend in the road, so it is not natural; it is known before it leads us further, so it is not formal; and its meaning was set by agreement, not formed by habit alone.`),
       Q(`A napkin laid on the table tells the household that a meal is coming. By the cause of its signifying, what kind of sign is it?`,
         [`A customary sign`,`A natural sign`,`A conventional sign`,`A formal sign`], 0,
         `The napkin signifies by use and habit, not by its nature or by a community’s agreement, so it is a customary sign.`,
@@ -3393,17 +3393,17 @@ if(typeof document!=='undefined'){
         `A concept does not first have to be known as a thing in its own right; it simply makes its object present to the mind.`,
         `A concept is not a piece of language, it is not conventional, and words express concepts, not the reverse.`),
       Q(`“Cat” in English and “billee” in Hindi both refer to cats. What do they share?`,
-        [`The same concept, though the sounds differ`,`Nothing, since each language has its own concepts`,`The same sound, written differently`,`The same grammar`], 0,
-        `Words differ from language to language, but concepts of the same thing are the same for everyone.`,
-        `The sounds and the grammars differ, but the concept they express is one.`),
+        [`The same concept, though the sounds differ`,`Nothing, since each language has its own concepts`,`The same sound, written differently`,`A natural likeness between the two sounds`], 0,
+        `Words differ from language to language, but concepts of the same thing are the same for everyone, because a concept is distinguished by the thing it represents.`,
+        `The sounds differ and signify by convention, not by any likeness to each other or to cats; but the concept they express is one.`),
       Q(`Which of these is an instrumental sign?`,
         [`A spoken word`,`A concept`,`Both a spoken word and a concept`,`Neither a spoken word nor a concept`], 0,
         `A spoken word must first be heard before it leads the mind to what it signifies. A concept represents through itself, so it is a formal sign.`,
         `The concept is the formal sign; only the word is instrumental.`),
       Q(`The concept is a formal sign. By the cause of its signifying, what kind of sign is it?`,
-        [`A natural sign`,`A conventional sign`,`A customary sign`,`No sign at all`], 0,
+        [`A natural sign`,`A conventional sign`,`A customary sign`,`An instrumental sign`], 0,
         `A concept represents its object from its own nature, not by agreement or custom; formal and natural belong to two different divisions, and the concept is both.`,
-        `No one agreed that the concept of a cat should represent cats, and no custom makes it do so.`)
+        `No one agreed that the concept of a cat should represent cats, and no custom makes it do so; and instrumental belongs to the other division, by the way a sign signifies, where the concept is formal.`)
     ]},
     3:{ qs:[
       Q(`According to St. Thomas, what does a word signify immediately?`,
@@ -3411,19 +3411,19 @@ if(typeof document!=='undefined'){
         `Words signify concepts immediately, and things only by means of the concepts.`,
         `The word reaches the thing only through the concept; and it signifies something other than itself.`),
       Q(`Why do words not signify things immediately?`,
-        [`Because what exists outside the mind is singular, whereas a word such as “man” signifies a nature grasped by the mind`,`Because words have no meaning`,`Because things cannot be known`,`Because concepts are made of words`], 0,
+        [`Because outside the mind things are singular, but “man” signifies a nature`,`Because words are conventional, and a convention can never reach a thing itself`,`Because a thing must be named before it can be conceived`,`Because a word signifies only the sound that expresses it`], 0,
         `A common word signifies a nature that exists as universal only in the mind’s concept, so the word reaches the thing through the concept.`,
-        `Words do have meaning, things can be known, and concepts are not made of words.`),
-      Q(`Is logic concerned with the correct use of words?`,
-        [`No; that belongs to grammar, and logic considers words as they express the acts of the mind in reasoning`,`Yes; logic is the art of correct speech`,`No; logic has nothing to do with words`,`Yes; logic and grammar are the same art`], 0,
-        `Reasoning is carried out in words, so logic considers words, but only in so far as they express the acts of the mind.`,
-        `Correct speech is grammar’s work; logic does concern words; and logic and grammar are different arts.`)
+        `Words do reach things, though by means of concepts; we form concepts to represent things, and words then signify the concepts, not the reverse; and a sign signifies something other than itself.`),
+      Q(`A student corrects the agreement of subject and verb in a sentence. Is this the work of logic?`,
+        [`No; correct use of words belongs to grammar`,`Yes; logic is the art of correct speech`,`Yes; every work with words belongs to logic`,`No; logic has nothing to do with words`], 0,
+        `Correct speech is the business of grammar. Logic considers words only in so far as reasoning is carried out by means of words that express the acts of the mind.`,
+        `Logic is the art of reasoning well, not of correct speech; it considers words only as they express the acts of the mind; but it does concern words, since reasoning is carried out in them.`)
     ]},
     4:{ qs:[
       Q(`Why is a concept called a “term”?`,
-        [`Because it can be one of the ends of a proposition, its subject or its predicate`,`Because it lasts for a fixed term of time`,`Because it is a technical word`,`Because it ends a syllogism`], 0,
+        [`Because it can be one end of a proposition`,`Because it is a technical word of logic`,`Because it ends a syllogism as its conclusion`,`Because it marks the limit of a definition`], 0,
         `The Latin <em>terminus</em> means an end or boundary. In “A is B,” the terms A and B are the two ends that the copula joins.`,
-        `The name has nothing to do with time or with technical vocabulary, and the syllogism ends in a proposition, not a term.`),
+        `The name has nothing to do with technical vocabulary or with the limits of a definition, and a syllogism ends in a proposition, not in a term.`),
       Q(`In “Snow is white,” which words express the terms?`,
         [`“Snow” and “white”`,`“Is” alone`,`“Snow is,” the subject with its copula`,`“White” alone`], 0,
         `The subject “snow” and the predicate “white” are the terms. The copula “is” joins them; it is not a term itself.`,
@@ -3446,28 +3446,28 @@ if(typeof document!=='undefined'){
         `“Man,” “white,” and “Socrates” each signify something by themselves and can be a subject or a predicate.`)
     ]},
     5:{ qs:[
-      Q(`What is abstraction?`,
-        [`Drawing out what a thing is from experience, leaving aside what belongs only to this or that individual`,`Forgetting what we once knew`,`Imagining something that does not exist`,`Counting the individuals of a kind`], 0,
-        `By abstraction the intellect draws out the nature from our experience of individuals and forms a universal concept.`,
-        `Abstraction is not forgetting, inventing, or counting; it is grasping what is common to many.`),
+      Q(`From the experience of many men, the mind draws out what it is to be a man, leaving aside each one’s weight and place. What is this act called?`,
+        [`Abstraction`,`Imagination`,`Judgment`,`Division`], 0,
+        `By abstraction the intellect draws out the nature from our experience of individuals and forms a universal concept, one that can be said of many.`,
+        `The imagination keeps an image of one particular man, with his color and size; judgment affirms or denies; and division distributes a whole into its parts.`),
       Q(`Which of these is a universal concept?`,
         [`“Man”`,`“Socrates”`,`“This man here”`,`“The tallest man in Athens”`], 0,
         `“Man” can be said of many, of Socrates, of Plato, and of every other man.`,
         `The other three each pick out one individual.`),
       Q(`What do the senses supply when we come to know?`,
-        [`The materials from which the intellect abstracts the concept`,`The concept itself, already complete and universal before any abstraction`,`Nothing at all`,`Only errors`], 0,
+        [`The materials from which the intellect abstracts the concept`,`The universal concept, already complete`,`A definition of the thing by genus and difference`,`Nothing, since the intellect forms concepts without them`], 0,
         `Knowledge begins in the senses, but the concept is the work of the intellect, which abstracts it from what the senses supply.`,
-        `The senses do not form concepts, but they do supply the materials, and they are not a source of error alone.`)
+        `The senses and the imagination represent only particulars, so they do not form universal concepts or definitions; but the intellect does depend on them for its materials.`)
     ]},
     6:{ qs:[
       Q(`What is the comprehension of a concept?`,
-        [`The notes, or characteristics, that make it up`,`The individuals or kinds of which it can be said`,`The number of letters in its word`,`How well we understand it`], 0,
+        [`The notes, or characteristics, that make it up`,`The individuals or kinds of which it can be said`,`The genus under which it falls`,`How well we understand it`], 0,
         `The comprehension of “man” includes substance, living body, sentient, and rational.`,
-        `The individuals make up its extension; the word and our degree of understanding are another matter.`),
-      Q(`What is the extension of a concept?`,
-        [`The individuals or kinds of which it can be said`,`Its notes or characteristics, taken all together`,`How long it lasts in the mind`,`Its place in a sentence`], 0,
-        `The extension of “animal” is all sentient beings, of whatever kind.`,
-        `The notes make up its comprehension; time and place in a sentence have nothing to do with extension.`),
+        `The individuals make up its extension; the genus is only one of its notes; and the term names what the concept contains, not how well we understand it.`),
+      Q(`“Animal” can be said of men, of horses, and of every other sentient being. What does this range give?`,
+        [`The extension of “animal”`,`The comprehension of “animal”`,`The definition of “animal”`,`The difference of “animal”`], 0,
+        `The extension of a concept is the range of individuals, or of kinds, of which it can be said.`,
+        `Comprehension is the set of notes that make up the concept, a definition says what it is, and a difference marks off a species; none of these is the range of things it is said of.`),
       Q(`Compare “animal” with “man.” Which is true?`,
         [`“Animal” has greater extension and less comprehension`,`“Animal” has greater extension and greater comprehension`,`“Animal” has less extension and less comprehension`,`The two have the same extension`], 0,
         `“Animal” lacks the note “rational,” so it has less comprehension, and for that reason it can be said of more things, so it has greater extension.`,
@@ -3483,9 +3483,9 @@ if(typeof document!=='undefined'){
         `Body and soul are the parts of man’s essence, so this division is essential.`,
         `Body and soul are not species of man, so the division is not logical.`),
       Q(`How many categories did Aristotle name, and which comes first?`,
-        [`Ten, and substance comes first`,`Five, and genus comes first`,`Ten, and quality comes first`,`Three, and judgment comes first`], 0,
+        [`Ten, and substance comes first`,`Five, and genus comes first`,`Ten, and quality comes first`,`Nine, and quantity comes first`], 0,
         `The ten categories are substance and the nine kinds of accident. Substance comes first because the others exist in substance.`,
-        `Five is the number of the predicables, and three the number of the acts of the mind.`)
+        `Five is the number of the predicables; quality is one of the accidents, which depend on substance; and the nine are the accidents alone, without substance.`)
     ]}
   };
 
@@ -3548,10 +3548,10 @@ if(typeof document!=='undefined'){
         [`Universal`,`Particular`,`Affirmative`,`Negative`], 0,
         `It speaks of every stone, so it is universal. (Its quality is negative.)`,
         `Quantity is universal or particular; affirmative and negative are qualities.`),
-      Q(`How is “Socrates is wise” treated in the syllogism?`,
-        [`As universal, since it speaks of the whole of its subject`,`As particular, since Socrates is only one man among very many`,`As neither true nor false`,`As a question`], 0,
-        `A singular proposition speaks of the whole of its subject, so it is treated as universal.`,
-        `Being about one man does not make it particular in quantity; it is a proposition, true or false.`)
+      Q(`How is “Plato is wise” treated in the syllogism?`,
+        [`As universal`,`As particular`,`As indefinite`,`As judged by its matter`], 0,
+        `A singular proposition has one individual as its subject and speaks of the whole of that subject, so it is treated as universal.`,
+        `Being about one man does not make it particular, since it speaks of the whole of Plato; and only a proposition with a common subject and no sign of quantity, such as “Man is wise,” is indefinite and judged by its matter.`)
     ]},
     3:{ qs:[
       Q(`Which form is “No S are P”?`,
@@ -3562,16 +3562,16 @@ if(typeof document!=='undefined'){
         [`O`,`E`,`I`,`A`], 0,
         `O is the particular negative.`,
         `E denies of every S, I affirms of some, and A affirms of every.`),
-      Q(`Where do the names A, E, I, O come from?`,
-        [`From the vowels of <em>affirmo</em> (A, I) and <em>nego</em> (E, O)`,`From the first letters of four philosophers`,`From the Greek alphabet`,`From the order of the categories`], 0,
-        `The affirmatives take the first two vowels of <em>affirmo</em>, “I affirm,” and the negatives the vowels of <em>nego</em>, “I deny.”`,
-        `The letters are the vowels of two Latin verbs.`)
+      Q(`“Some metals are not heavy.” Which letter names its form, and from which Latin word is the letter taken?`,
+        [`O, from <em>nego</em>`,`O, from <em>affirmo</em>`,`I, from <em>affirmo</em>`,`E, from <em>nego</em>`], 0,
+        `The proposition is particular and negative, so it is O; and the negatives take their letters from the vowels of <em>nego</em>, “I deny.”`,
+        `The affirmatives A and I take the vowels of <em>affirmo</em>, “I affirm”; and E, though it comes from <em>nego</em>, is the universal negative, whereas this proposition speaks only of some metals.`)
     ]},
     4:{ qs:[
-      Q(`According to Aristotle, which of these is true?`,
-        [`To say of what is that it is`,`To say of what is that it is not`,`To say of what is not that it is`,`To say nothing at all`], 0,
-        `To say of what is that it is, and of what is not that it is not, is true (<em>Metaphysics</em> IV.7).`,
-        `The second and third are Aristotle’s examples of falsehood; and saying nothing asserts nothing, so it is neither true nor false.`),
+      Q(`On Aristotle’s account, when does a speaker speak truly?`,
+        [`When the speaker says of what is that it is`,`When the speaker says what most people believe`,`When the speaker says sincerely what is in mind`,`When the speaker says of what is not that it is`], 0,
+        `To say of what is that it is, and of what is not that it is not, is true (<em>Metaphysics</em> IV.7). Truth depends on whether the thing is as it is said to be.`,
+        `To say of what is not that it is, is Aristotle’s example of falsehood; and what most people believe, or what a speaker sincerely holds, may still say of what is not that it is.`),
       Q(`Where is truth properly found?`,
         [`In the judgment of the intellect`,`In the proposition alone, apart from the judgment`,`In a single concept, before anything is asserted`,`In the sound of the voice that pronounces the words`], 0,
         `Truth is properly in the judgment of the intellect. The proposition signifies that judgment, and so the proposition is true only in a secondary sense.`,
@@ -3611,17 +3611,17 @@ if(typeof document!=='undefined'){
     ]},
     7:{ qs:[
       Q(`In a Venn diagram, what does shading a region mean?`,
-        [`That the region is empty`,`That the region is full`,`That we are unsure about the region`,`That the region is the conclusion`], 0,
+        [`That the region is empty`,`That something is in the region`,`That we are unsure about the region`,`That the region is full`], 0,
         `Shading declares a region empty; an × marks a region (for I, that something is there).`,
-        `The diagram never marks fullness or doubt, and no region is a conclusion.`),
+        `That something is there is shown by an ×, not by shading; and the diagram never marks doubt or fullness.`),
       Q(`What is the converse of “No S are P”?`,
         [`“No P are S”`,`“All P are S”`,`“Some S are P”`,`“No S are non-P”`], 0,
         `Conversion exchanges subject and predicate, and an E proposition converts without change of quantity.`,
         `The other answers change the quality or add a negation to a term.`),
       Q(`What does a modal proposition say?`,
-        [`How the predicate belongs to the subject: necessarily, impossibly, or possibly`,`Only that the predicate belongs to the subject`,`What a word means`,`Whether an argument is valid`], 0,
-        `A plain proposition says that something is; a modal proposition says how it is.`,
-        `A plain proposition says only that it belongs; meaning belongs to definition; validity belongs to reasoning.`)
+        [`How the predicate belongs to the subject`,`Only that the predicate belongs to the subject`,`What the name of the subject means`,`Whether an argument is valid`], 0,
+        `A plain proposition says that the predicate belongs; a modal proposition says how it belongs: necessarily, impossibly, possibly, or contingently.`,
+        `A plain proposition says only that the predicate belongs; the meaning of a name belongs to definition; and validity belongs to reasoning, not to a single proposition.`)
     ]}
   };
 
@@ -3650,9 +3650,9 @@ if(typeof document!=='undefined'){
         `Reasoning, the third act of the mind, draws knowledge from something already known.`,
         `Grasping what a thing is belongs to the first act, and affirming to the second; repetition draws nothing new.`),
       Q(`In reasoning, once the premises are granted, the conclusion…`,
-        [`must of necessity be granted`,`may be granted or not, as we please`,`must be proved by a new experiment`,`is always false`], 0,
-        `That is what it is for a conclusion to follow from premises.`,
-        `A conclusion that need not be granted does not follow, and no new experiment is needed once the premises are granted.`),
+        [`must of necessity be granted`,`may be granted or not, as we please`,`must be proved by a new experiment`,`is made probable but not certain`], 0,
+        `Reasoning is a discourse in which, once certain things have been granted, something else must of necessity be granted. That is what it is for a conclusion to follow from premises.`,
+        `A conclusion that need not be granted does not follow; no new experiment is needed once the premises are granted; and if the premises are granted, the conclusion that follows from them is necessary, not merely probable.`),
       Q(`From “No C is A” and “Some B is A,” what follows?`,
         [`“Some B is not C”`,`“All B is C”`,`“No B is A”`,`“Some C is B”`], 0,
         `Some B is A, and nothing that is C is A; so those B cannot be C.`,
@@ -3663,14 +3663,14 @@ if(typeof document!=='undefined'){
         [`Reasoning in general`,`Only the first figure`,`A speech in a law court`,`A definition`], 0,
         `The Greek word meant what “reasoning” means in English; only later did it come to mean a set form of argument.`,
         `The narrow sense is a set form with three terms, and a speech or a definition is not reasoning as such.`),
-      Q(`How many terms does a categorical syllogism have?`,
+      Q(`“Every man is mortal; Socrates is a man; therefore Socrates is mortal.” How many distinct terms does this syllogism relate?`,
         [`Three`,`Two`,`Four`,`Six`], 0,
-        `The major, the minor, and the middle term.`,
-        `Two terms give only one proposition, and a fourth term would break the link between the premises.`),
+        `It relates “man,” “mortal,” and “Socrates,” and each of them appears twice across the three propositions.`,
+        `Six counts each appearance of a term, not each distinct term; two terms alone give only one proposition; and a fourth term would break the link between the premises.`),
       Q(`Why can two terms alone give no reasoning?`,
-        [`Because two terms make only one proposition, and reasoning relates two terms through a third`,`Because two is an even number`,`Because the copula needs three words`,`Because every proposition has three terms`], 0,
-        `With two terms we can form a single judgment; to infer, we need a third term related to both.`,
-        `The number is not a matter of arithmetic, and every simple proposition has two terms, not three.`)
+        [`Two terms make one proposition, not a chain of reasoning`,`Two terms cannot both be universal in one proposition`,`Every proposition already has three terms, counting the copula`,`Two terms can only be affirmed of each other, never denied`], 0,
+        `With two terms we can form a single judgment; to infer, we need a third term related to both across two propositions.`,
+        `Two terms may both be universal, as in “No stone is alive”; the copula joins the terms but is not itself a term; and two terms can be denied of each other as well as affirmed.`)
     ]},
     2:{ qs:[
       Q(`In “Every man is mortal; Socrates is a man; therefore Socrates is mortal,” which is the major term?`,
@@ -3682,15 +3682,15 @@ if(typeof document!=='undefined'){
         `“Man” appears in both premises and never in the conclusion.`,
         `“Mortal” and “Socrates” are the extremes, and “is” is the copula.`),
       Q(`Which premise is the major premise?`,
-        [`The one that relates the middle term to the predicate of the conclusion`,`Whichever premise is longer`,`Whichever premise is stated second`,`The one that relates the middle term to the subject of the conclusion itself`], 0,
+        [`The one that relates the middle term to the predicate of the conclusion`,`Whichever premise is stated first`,`Whichever premise is universal`,`The one that relates the middle term to the subject of the conclusion itself`], 0,
         `The major premise contains the major term, the predicate of the conclusion.`,
-        `The last answer describes the minor premise; length and order of statement do not decide it.`)
+        `The last answer describes the minor premise; and neither the order in which the premises are stated nor their quantity decides which is the major.`)
     ]},
     3:{ qs:[
       Q(`Why is the middle term so important in a demonstration?`,
-        [`Because it can reveal the cause of the relation between the terms of the conclusion`,`Because it is always the longest term`,`Because it appears in the conclusion`,`Because it must be a proper name`], 0,
-        `The middle term gives the reason why the predicate belongs to the subject, and that reason is the cause.`,
-        `The middle term never appears in the conclusion, and its length and kind do not matter.`),
+        [`It can show the cause of the conclusion`,`It appears in the conclusion and decides its truth`,`It is the term with the greatest extension of the three`,`It makes the argument valid whatever the premises say`], 0,
+        `The middle term gives the reason why the predicate belongs to the subject, and in a demonstration that reason is the cause.`,
+        `The middle term never appears in the conclusion; it need not be the widest of the three terms; and validity depends on the arrangement of all three terms, not on the middle term alone.`),
       Q(`“Whatever subsists without matter is incorruptible; the human soul subsists without matter; therefore the human soul is incorruptible.” What is the middle term?`,
         [`“Subsisting without matter”`,`“Incorruptible”`,`“The human soul”`,`“Whatever”`], 0,
         `It appears in both premises and gives the reason why the soul is incorruptible.`,
@@ -3706,9 +3706,9 @@ if(typeof document!=='undefined'){
         `Validity depends on form alone; soundness requires true premises as well.`,
         `A false premise rules out soundness, and so it rules out demonstration too.`),
       Q(`What does a demonstration require beyond a sound argument?`,
-        [`Premises that are necessary, better known than the conclusion, and causal`,`A longer chain of premises, each of them probable, leading up to the conclusion`,`An audience that agrees`,`Nothing further`], 0,
-        `Demonstration proceeds from true and necessary premises that give the cause of the conclusion.`,
-        `Length and agreement are not conditions of demonstration, and soundness alone is not enough.`),
+        [`Premises that are necessary, better known than the conclusion, and causal`,`A longer chain of premises, each of them probable, leading up to the conclusion`,`Premises that most people accept`,`Nothing further, since soundness is enough`], 0,
+        `Demonstration proceeds from true and necessary premises, better known than the conclusion, that give the cause of the conclusion.`,
+        `A chain of probable premises and general agreement belong to dialectic, not to demonstration; and soundness alone is not enough, since a sound argument need not give the cause.`),
       Q(`True or false: every valid argument is sound.`,
         [`True`,`False`], 1,
         `A valid argument may have false premises; then it is valid but not sound.`,
@@ -3724,19 +3724,19 @@ if(typeof document!=='undefined'){
         `It proceeds from singular cases to a universal conclusion.`,
         `It has no middle term linking two premises, no “if,” and no word used in two senses.`),
       Q(`What does a proof by induction show?`,
-        [`<em>That</em> something is so, though not yet <em>why</em>`,`<em>Why</em> something is so, through its proper cause`,`Only what is probable`,`Nothing at all`], 0,
+        [`<em>That</em> something is so, though not yet <em>why</em>`,`<em>Why</em> something is so, through its proper cause`,`Only what is probable`,`What is certain by its form alone`], 0,
         `An induction gives knowledge of the fact, that something is so; a syllogism whose middle term gives the cause can show why.`,
-        `Knowing why requires the cause as middle term; a sufficient induction gives more than probability.`)
+        `Knowing why requires the cause as middle term; a sufficient induction gives more than probability; and induction rests on the singulars given in experience, not on form alone.`)
     ]},
     6:{ qs:[
       Q(`What is a chain of syllogisms?`,
-        [`A series in which the conclusion of one syllogism becomes a premise of the next`,`A syllogism with four terms`,`An argument with a premise left unsaid`,`A list of fallacies`], 0,
+        [`A series in which the conclusion of one syllogism becomes a premise of the next`,`A syllogism with four terms`,`An argument with a premise left unsaid`,`A syllogism whose middle term gives the cause`], 0,
         `Each link concludes something that the next link uses as a premise.`,
-        `A syllogism with four terms is faulty, and an argument with a premise left unsaid is an enthymeme.`),
+        `A syllogism with four terms is faulty; an argument with a premise left unsaid is an enthymeme; and a middle term that gives the cause belongs to demonstration, which may have one link or many.`),
       Q(`What is an enthymeme?`,
-        [`An argument with one premise left unsaid`,`An argument from two contingent premises`,`A chain of syllogisms`,`A definition by causes`], 0,
+        [`An argument with one premise left unsaid`,`An argument from two contingent premises`,`A chain of syllogisms`,`An argument from one case to another like it`], 0,
         `The orator often leaves a premise for the audience to supply.`,
-        `The other answers describe other things, or nothing the course treats under that name.`),
+        `Contingent premises belong to the modal syllogism, a chain links several syllogisms, and an argument from one case to another like it is the example.`),
       Q(`What is a fallacy?`,
         [`An argument that seems sound and is not`,`Any argument with a false conclusion`,`An argument from probable premises`,`An argument with one premise left unsaid`], 0,
         `A fallacy has an appearance of soundness that hides its failure.`,
@@ -3960,10 +3960,10 @@ if(typeof document!=='undefined'){
         Q(`Is “animal” a genus or a species?`, [`Both, since it is a genus in relation to man and a species in relation to living body`,`A genus only, never a species`,`A species only, never a genus`,`Neither, since it is an individual`], 0,
           `In the tree of Porphyry a kind in the middle is a genus to what lies below it and a species to what lies above it.`,
           `Only the highest genus is never a species, only the lowest kind is never a genus, and an individual is neither.`),
-        Q(`In “Man is a species,” what does “man” stand for?`, [`The nature as known, not any man`,`Each particular man`,`The word “man” itself, as spoken or written`,`Nothing at all`], 0,
+        Q(`In “Man is a species,” what does “man” stand for?`, [`The nature as known, not any man`,`Each particular man`,`The word “man” itself, as spoken or written`,`All men taken together as one group`], 0,
           `No man is a species, so the term stands for the nature as known; its supposition here is simple.`,
-          `If it stood for particular men the sentence would be false; and it is not about the word, as “‘Man’ has three letters” would be.`),
-        Q(`How do the predicables differ from the categories?`, [`The predicables are relations natures have only as known (second intentions); the categories sort what things are (first intentions)`,`The categories are relations in the mind; the predicables are things outside it`,`They are two names for the same ten kinds`,`The predicables are mere names, with no basis in things`], 0,
+          `If it stood for particular men, whether each one or all together, the sentence would be false, since no man and no group of men is a species; and it is not about the word, as “‘Man’ has three letters” would be.`),
+        Q(`How do the predicables differ from the categories?`, [`Predicables are second intentions; the categories sort first intentions`,`The categories are relations in the mind; the predicables are things outside it`,`They are two names for the same ten kinds`,`The predicables are mere names, with no basis in things`], 0,
           `Genus, species, and the rest are relations a nature has because it is known, though grounded in what things are; the categories sort the things themselves as we first know them.`,
           `The order is the reverse of the second option; there are five predicables and ten categories; and the predicables are grounded in things, not mere names.`)
       ]}
@@ -3995,9 +3995,9 @@ if(typeof document!=='undefined'){
         Q(`To which category does knowledge, taken as a lasting state of the soul, belong?`, [`Quality`,`Having`,`Substance`,`Action`], 0,
           `Knowledge and virtue are habits in the sense of a lasting quality, the first species of quality.`,
           `The category of having concerns what a thing has on it, such as shoes or armor; knowledge is neither a substance nor something done to another.`),
-        Q(`How does posture differ from where?`, [`Where is the place; posture is the arrangement of the parts in that place`,`They are the same category under two names`,`Posture places the thing in time`,`Posture is what a thing has on it`], 0,
-          `A man may stay in the same place and sit, stand, or lie; so posture and where differ.`,
-          `Placing in time is when, and what a thing has on it is having.`),
+        Q(`A man stands in the marketplace and then sits down without moving from the spot. Under which category does the change fall?`, [`Posture`,`Where`,`Action`,`Having`], 0,
+          `Where is the place itself, and posture is the arrangement of the parts in that place. The place has stayed the same, and the arrangement of his body has changed.`,
+          `He is still in the marketplace, so where has not changed; the posture taken up (“he sits”) is not an action going on; and having concerns what a thing has on it, such as shoes or armor.`),
         Q(`Which category has for its whole being a bearing toward another?`, [`Relation`,`Quality`,`Substance`,`Where`], 0,
           `A relative such as double cannot be understood without half, nor a master without a servant.`,
           `Quality and substance are understood in themselves, and where places a thing without referring it to another.`)
@@ -4043,28 +4043,28 @@ if(typeof document!=='undefined'){
         Q(`Which rule does “A triangle is a figure” break?`, [`It is too broad`,`It is too narrow`,`It is circular`,`It is a metaphor`], 0,
           `It gives only the genus, and so it covers squares and circles as well as triangles.`,
           `It leaves out no triangle, does not contain the word “triangle,” and is literal.`),
-        Q(`Why may the defined term not appear in its own definition?`, [`Because nothing is made clearer by itself`,`Because a definition must be a single word`,`Because only a division may repeat a term`,`Because it would make the definition too brief`], 0,
-          `A definition must be clearer than the thing defined, and a thing is not clarified by itself.`,
-          `A definition is a phrase, not a single word, and the fault is circularity, not brevity.`),
-        Q(`Which rule does “Man is a rational animal able to laugh” break?`, [`It should be brief, giving only the nearest genus and the difference`,`It is too narrow`,`It is circular`,`It is negative`], 0,
-          `“Rational animal” already says what man is, so the property adds wasted words.`,
-          `It still fits every man and only men, it does not contain “man,” and it is positive.`)
+        Q(`What is wrong with “A triangle is a triangular figure”?`, [`It is circular, since it uses the term it defines`,`It is too broad, since squares are figures too`,`It is a metaphor, since “triangular” is figurative`,`It is negative, since it says what a triangle is not`], 0,
+          `A definition must be clearer than the thing defined, and nothing is made clearer by itself; “triangular” repeats the term being defined.`,
+          `“Triangular figure” fits triangles alone, so it is not too broad; “triangular” is meant literally; and the definition is positive.`),
+        Q(`Which rule does “Man is a rational animal able to laugh” break?`, [`It is not brief, since “able to laugh” adds wasted words`,`It is too narrow, since some men are not laughing`,`It is circular, since “rational” already means a man`,`It is too broad, since other animals are able to laugh`], 0,
+          `“Rational animal” already gives the nearest genus and the difference, which say what man is, so the property adds wasted words.`,
+          `The power to laugh belongs to every man, even one who is not laughing, and to man alone, so the definition is neither too narrow nor too broad; and it does not contain the term “man.”`)
       ]}
     },
     6:{
       0:{ qs:[
-        Q(`If “All S are P” is true, what of “Some S are not P”?`, [`False`,`True`,`Undetermined`], 0,
+        Q(`If “All S are P” is true, what of “Some S are not P”?`, [`False`,`True`,`Undetermined`,`Neither true nor false`], 0,
           `They are contradictories, which always take opposite truth values.`,
-          `Contradictories can be neither both true nor both false, so nothing is left undetermined.`),
-        Q(`If “All S are P” is false, what of “No S are P”?`, [`Undetermined`,`It must be true`,`It must be false`], 0,
+          `Contradictories can be neither both true nor both false, so nothing is left undetermined; and a proposition is always either true or false.`),
+        Q(`If “All S are P” is false, what of “No S are P”?`, [`Undetermined`,`It must be true`,`It must be false`,`It is neither true nor false`], 0,
           `They are contraries, which cannot both be true but can both be false; so the falsity of one settles nothing about the other.`,
-          `Treating contraries as contradictories is the usual error: “All men are just” and “No men are just” are both false.`),
-        Q(`If “Some S are P” is true, what of “All S are P”?`, [`Undetermined`,`It must be true`,`It must be false`], 0,
+          `Treating contraries as contradictories is the usual error: “All men are just” and “No men are just” are both false. Undetermined means only that we cannot tell which; the proposition is still true or false.`),
+        Q(`If “Some S are P” is true, what of “All S are P”?`, [`Undetermined`,`It must be true`,`It must be false`,`It is neither true nor false`], 0,
           `In subalternation truth descends from the universal to the particular, but it does not ascend.`,
-          `A true particular leaves its universal open: some men are wise, but that does not show that all are, or that not all are.`),
-        Q(`Where is the negative placed when contradictories are made equipollent?`, [`Before one of them`,`After the subject only`,`Both before the proposition and after the subject`,`It cannot be placed there`], 0,
+          `A true particular leaves its universal open: some men are wise, but that does not show that all are, or that not all are. The universal is still true or false; we only cannot tell which.`),
+        Q(`Where is the negative placed when contradictories are made equipollent?`, [`Before one of them`,`After the subject only`,`Both before the proposition and after the subject`,`After the predicate of each`], 0,
           `A negative before one contradictory makes the two equipollent, as “Not every man argues” has the same meaning as “Some man does not argue.”`,
-          `A negative after the subject serves the contraries, and a negative both before and after serves the subalterns.`),
+          `A negative after the subject serves the contraries, and a negative both before and after serves the subalterns; no rule of equipollence places the negative after the predicate.`),
         Q(`Which pair has no equipollent by these placements?`, [`The subcontraries`,`The contradictories`,`The contraries`,`The subalterns`], 0,
           `Subcontraries have no equipollent. A negative before a particular makes a universal, and a negative after a particular affirmative only makes that particular negative.`,
           `Contradictories, contraries, and subalterns are the three pairs named in the verse.`)
@@ -4097,12 +4097,12 @@ if(typeof document!=='undefined'){
           `“Possible” and “It is possible” give the mode; “Peter” is only the subject of the dictum.`)
       ]},
       1:{ qs:[
-        Q(`If “It is necessary that s is P” is false, what of “It is impossible that s is P”?`, [`Undetermined`,`It must be true`,`It must be false`], 0,
+        Q(`If “It is necessary that s is P” is false, what of “It is impossible that s is P”?`, [`Undetermined`,`It must be true`,`It must be false`,`It is neither true nor false`], 0,
           `Necessary and impossible are contraries; both are false of whatever is contingent, so the falsity of one settles nothing.`,
-          `The contradictory of “necessary” is “possible not,” not “impossible.”`),
-        Q(`If “It is necessary that s is P” is true, what of “It is possible that s is P”?`, [`True`,`False`,`Undetermined`], 0,
+          `The contradictory of “necessary” is “possible not,” not “impossible”; and the modal proposition is still true or false, though we cannot tell which.`),
+        Q(`If “It is necessary that s is P” is true, what of “It is possible that s is P”?`, [`True`,`False`,`Undetermined`,`Neither true nor false`], 0,
           `From the necessary to the possible the inference holds, so truth descends.`,
-          `What must be so can be so; only the step from possible to necessary fails.`),
+          `What must be so can be so, so the possible is settled as true; only the step from possible to necessary fails.`),
         Q(`“The man who is seated can walk.” In which sense is it true?`, [`In the divided sense only`,`In the composite sense only`,`In both senses`,`In neither sense`], 0,
           `Sitting and walking cannot be joined at once, so it is false in the composite sense; but the seated man keeps the power to walk, so it is true in the divided sense.`,
           `The composite reading joins sitting and walking at once, which is impossible; and the power to walk is not taken away by sitting.`)
@@ -4110,9 +4110,9 @@ if(typeof document!=='undefined'){
     },
     5:{
       0:{ qs:[
-        Q(`In a Venn diagram, to shade a region is to say that…`, [`The region is empty`,`The region is full`,`The region is left undecided`,`The region is the conclusion`], 0,
+        Q(`In a Venn diagram, to shade a region is to say that…`, [`The region is empty`,`Something is in the region`,`The region is left undecided`,`The region is full`], 0,
           `Shading declares a region empty. An × declares that at least one thing is there, and a region left plain is left open.`,
-          `Fullness would need an ×; a plain region is left open on purpose; and no region is a conclusion.`),
+          `That something is there is shown by an ×, not by shading; a region left undecided is left plain; and the diagram never declares a region full.`),
         Q(`An × placed in the overlap of S and P asserts…`, [`Some S are P`,`All S are P`,`No S are P`,`Some S are not P`], 0,
           `An × in the overlap says that at least one thing is both S and P, which is the form I.`,
           `All S are P is drawn by shading S outside P; No S are P shades the overlap; and Some S are not P places the × in S outside P.`),
@@ -4167,9 +4167,9 @@ if(typeof document!=='undefined'){
           `Shading or marking the conclusion separately would add what the premises have not said.`)
       ]},
       1:{ qs:[
-        Q(`In Darapti (“All M are P; all M are S; so some S are P”), why is a ⊗ needed?`, [`The conclusion is particular, no premise is, and the existence comes from an affirmative premise`,`Because the premises are negative`,`Because the middle term is undistributed`,`It is not needed`], 0,
-          `“All M are …” asserts that some M exists, and the ⊗ goes in the only unshaded cell of M.`,
-          `Darapti’s premises are affirmative and valid; without the ⊗ the diagram would not show “Some S are P.”`),
+        Q(`In Darapti (“All M are P; all M are S; so some S are P”), why is a ⊗ needed?`, [`It concludes a particular from two universal premises`,`Its middle term is not distributed in either premise`,`Its minor premise is particular and needs an ×`,`Its conclusion is negative, so a region must be marked`], 0,
+          `Shading alone cannot show that anything exists, and neither premise is particular, so no × is drawn. But “All M are …” is affirmative and asserts that some M exists, and the ⊗ goes in the only unshaded cell of M.`,
+          `M is the subject of two universals, so it is distributed; both premises are universal, so there is no × to draw; and the conclusion “Some S are P” is affirmative.`),
         Q(`A syllogism has a particular premise, and its × already shows the conclusion. Is a ⊗ drawn?`, [`No`,`Yes, beside the ×`,`Yes, in place of the ×`,`Yes, in every open cell`], 0,
           `The × of the particular premise already shows what the conclusion needs, so nothing more is drawn.`,
           `A ⊗ never replaces or doubles a particular premise’s ×.`)
@@ -4214,9 +4214,9 @@ if(typeof document!=='undefined'){
         Q(`“All fish are mammals; all whales are fish; so all whales are mammals.” Is the form valid?`, [`Valid, though a premise is false`,`Invalid, because a premise is false`,`Invalid, because the conclusion is true`,`Neither valid nor invalid`], 0,
           `The form is Barbara. Validity concerns form alone, so a false premise does not make it invalid.`,
           `Truth and falsity of premises and conclusion do not decide validity.`),
-        Q(`How is “Socrates is a philosopher” treated in a syllogism?`, [`As universal, since it speaks of the whole of its subject`,`As particular`,`As negative`,`As a question`], 0,
-          `A singular proposition counts as universal.`,
-          `It speaks of one individual, but of the whole of that individual.`)
+        Q(`How is “Socrates is a philosopher” treated in a syllogism?`, [`As universal`,`As particular`,`As indefinite`,`As negative`], 0,
+          `A singular proposition counts as universal, because it speaks of the whole of its subject.`,
+          `It speaks of one individual, but of the whole of that individual, so it is not particular; it is not indefinite, since its subject is not a common term; and it affirms, so it is not negative.`)
       ]},
       1:{ qs:[
         Q(`“Some philosophers are Greeks; Socrates is a philosopher; so Socrates is a Greek.” Is the form valid?`, [`Invalid; the middle term is not distributed`,`Valid; it is Darii`,`Valid; the conclusion is true`,`Invalid; it has two negative premises and so concludes nothing`], 0,
@@ -4327,8 +4327,8 @@ if(typeof document!=='undefined'){
         Q(`“If Plato is a philosopher, he loves wisdom. Plato loves wisdom. So he is a philosopher.” Is it valid?`, [`Invalid, since it affirms the consequent`,`Valid, since it posits the antecedent`,`Valid, since it removes the consequent`,`Invalid, since a conditional never yields a conclusion`], 0,
           `The second premise posits the consequent, and the consequent may be true on other grounds.`,
           `The antecedent is not posited and the consequent is not removed; and a conditional does yield conclusions by its two lawful moods.`),
-        Q(`“Necessarily, every man is an animal. Every runner is a man. So, necessarily, every runner is an animal.” Is it valid as stated?`, [`Valid, since in the first figure a necessary major premise with a plain minor premise gives a necessary conclusion`,`Invalid, since the conclusion must follow the weaker premise in mode`,`Invalid, since the minor premise is plain`,`Valid, since both premises are necessary`], 0,
-          `Aristotle holds this for the first figure (<em>Prior Analytics</em> I.9), and the course follows him.`,
+        Q(`“Necessarily, every man is an animal. Every runner is a man. So, necessarily, every runner is an animal.” Is it valid as stated?`, [`Valid, by Aristotle’s rule for the first figure`,`Invalid, since the conclusion must follow the weaker premise in mode`,`Invalid, since the minor premise is plain`,`Valid, since both premises are necessary`], 0,
+          `In the first figure a necessary major premise with a plain minor premise gives a necessary conclusion. Aristotle holds this (<em>Prior Analytics</em> I.9), and the course follows him.`,
           `The rule of the weaker premise in mode is Theophrastus’s, which the course does not follow here; and the minor premise is plain, not necessary.`),
         Q(`“Contingently, no traveler is a merchant. Contingently, every pilgrim is a merchant. So, contingently, no pilgrim is a traveler.” Is it valid?`, [`Invalid, since in the second figure two contingent premises give no conclusion`,`Valid, since its plain form (Cesare) is valid`,`Valid, since the conclusion claims only contingency`,`Invalid, since the middle term is undistributed`], 0,
           `“Merchant” is the predicate of both premises, so the syllogism is in the second figure, where two contingent premises give nothing (<em>Prior Analytics</em> I.17).`,
@@ -4374,12 +4374,12 @@ if(typeof document!=='undefined'){
     },
     18:{
       0:{ qs:[
-        Q(`“All fish are mammals; all whales are fish; so all whales are mammals.” How is it judged?`, [`Valid, Unsound`,`Valid &amp; Sound`,`Invalid`], 0,
+        Q(`“All fish are mammals; all whales are fish; so all whales are mammals.” How is it judged?`, [`Valid, Unsound`,`Valid &amp; Sound`,`Invalid`,`Invalid, but Sound`], 0,
           `The form is Barbara, so it is valid; but “All fish are mammals” is false, so it proves nothing.`,
-          `A true conclusion does not make the argument sound, and a false premise does not make the form invalid.`),
-        Q(`“All birds are animals; all robins are animals; so all robins are birds.” How is it judged?`, [`Invalid`,`Valid &amp; Sound`,`Valid, Unsound`], 0,
+          `A true conclusion does not make the argument sound, a false premise does not make the form invalid, and an argument must be valid before it can be sound.`),
+        Q(`“All birds are animals; all robins are animals; so all robins are birds.” How is it judged?`, [`Invalid`,`Valid &amp; Sound`,`Valid, Unsound`,`Invalid, but Sound`], 0,
           `“Animal” is the predicate of two affirmatives and is never distributed, so the form is invalid, although the premises and the conclusion are all true.`,
-          `True premises cannot make an invalid form valid.`),
+          `True premises cannot make an invalid form valid; and an argument is sound only when it is valid and its premises are true, so an invalid argument is never sound.`),
         Q(`Does a valid argument with a false premise prove its conclusion?`, [`No, since a valid form proves nothing from false matter`,`Yes, since the form is valid`,`Yes, if the conclusion happens to be true`,`No, since a false premise always makes the form itself invalid`], 0,
           `Validity concerns what would follow; proof needs true premises as well.`,
           `The form is still valid, but the argument is unsound, and a true conclusion reached this way is not proved by it.`)
@@ -4388,9 +4388,9 @@ if(typeof document!=='undefined'){
         Q(`Taken with Euclid’s definitions, is “No equilateral triangles are isosceles triangles” true?`, [`True, since for Euclid an isosceles triangle has two sides alone equal`,`False, since an equilateral triangle has two equal sides and so is isosceles too`,`Neither true nor false`,`True only of some triangles`], 0,
           `An equilateral triangle has three equal sides, so it does not have two sides alone equal.`,
           `On the looser modern definition the statement would be false, but the exercise judges by the classical definition.`),
-        Q(`What does a demonstration in the strict sense have that a merely sound argument may lack?`, [`Premises better known than the conclusion that express its necessary causes`,`More than two premises`,`Premises granted by everyone`,`A surprising conclusion`], 0,
-          `A demonstration shows why the conclusion must be so, through premises that give its cause.`,
-          `Number of premises, general agreement, and surprise have nothing to do with demonstration.`),
+        Q(`What does a demonstration in the strict sense have that a merely sound argument may lack?`, [`Premises that give the cause of the conclusion`,`Premises that the learned or most people grant`,`More premises, each probable, leading up to it`,`A conclusion that no one has known before`], 0,
+          `A demonstration shows why the conclusion must be so, through premises that are necessary, better known than the conclusion, and expressive of its cause.`,
+          `What the learned or most people grant is the matter of dialectic; a chain of probable premises gives only opinion; and a demonstration may prove what was already known, since it adds the reason why.`),
         Q(`A valid argument has true premises, but they do not give the cause of the conclusion. Is it a demonstration in the strict sense?`, [`No, though it is sound`,`Yes, since it is valid and its premises are true`,`No, since it is unsound`,`Yes, if its conclusion is necessary`], 0,
           `It is sound, and so it proves that its conclusion is true; but it does not show why it must be so.`,
           `Soundness is not yet demonstration, and the argument is not unsound.`)
@@ -4439,9 +4439,9 @@ if(typeof document!=='undefined'){
         Q(`What is the maxim of a place?`, [`The governing proposition an argument drawn from that place depends on`,`The strongest argument the place can supply for the conclusion being sought`,`The name of the place in Latin`,`The conclusion the argument reaches`], 0,
           `When the maxim is true the argument holds; when it is false but looks true, the argument is a fallacy.`,
           `The maxim is neither an argument, nor a name, nor a conclusion, but the rule the argument depends on.`),
-        Q(`Why is authority called the weakest of the places?`, [`It moves us by who says a thing, not by what makes it so`,`Authorities are usually wrong`,`It is not a place at all`,`Only the ignorant use it`], 0,
+        Q(`Why is authority called the weakest of the places?`, [`It moves us by who says a thing, not by what makes it so`,`It rests on what most people believe, not on the learned`,`It is not a real reason, only a habit of trust`,`It reasons from a likeness between two cases`], 0,
           `It is a real place and a real reason, but it gives no reason drawn from the thing itself. This is said of human authority; divine authority is the strongest argument.`,
-          `The tradition counts authority among the places, and those who know a subject are often right.`)
+          `The maxim of authority concerns what those who know a subject agree on, not what most people believe; the tradition counts it a real reason, though the weakest; and reasoning from a likeness is a different place.`)
       ]},
       2:{ qs:[
         Q(`Claim: “A good knife cuts well.” Objection: “A good knife in a murderer’s hand does harm, so a good knife is not good.” How should it be answered?`, [`Distinguish the term, since “good” is said in two ways`,`Deny the premise, since it is simply not so`,`Grant it all, and deny that the conclusion follows from the premises`,`Grant the whole objection and narrow the thesis`], 0,
@@ -4450,9 +4450,9 @@ if(typeof document!=='undefined'){
         Q(`Every premise of an objection is true, yet its conclusion does not follow. Which answer fits?`, [`Grant it all, and deny that the conclusion follows`,`Deny the premise`,`Distinguish the term`,`Grant the whole objection`], 0,
           `The matter is sound but the form is not, so the respondent concedes the premises and denies the consequence.`,
           `Nothing false is to be denied and no word is ambiguous; and since the conclusion does not follow, the thesis need not be given up.`),
-        Q(`How does a testing disputation differ from a dialectical one?`, [`It only finds out whether someone really knows, whereas dialectic argues toward the better view`,`They are the same thing`,`Testing reaches certainty and dialectic does not`,`Dialectic uses syllogisms and testing does not`], 0,
-          `A testing disputation works from what seems true to the respondent, in order to see how much he knows.`,
-          `They differ in aim, and neither one reaches the certainty of demonstration.`)
+        Q(`How does a testing disputation differ from a dialectical one?`, [`Its aim is to find out whether someone knows`,`It reaches certainty, and dialectic reaches only opinion`,`Dialectic uses syllogisms, and testing uses none`,`Its aim is to defeat an opponent by any argument`], 0,
+          `Dialectic argues toward the better view, whereas a testing disputation works from what seems true to the respondent, only in order to find out whether he really knows.`,
+          `Neither one reaches the certainty of demonstration; both may argue in syllogisms; and defeating an opponent by any argument is the aim of the sophist.`)
       ]}
     },
     21:{
@@ -4893,7 +4893,7 @@ if(typeof document!=='undefined'){
     return show ? `<p class="orient-hint">The next card stays closed until the Study Check is answered correctly.</p>` : '';
   }
   function studyCheckHTML(inner, open){
-    return `<p class="before">Before Proceeding:</p><details class="check"${open?' open':''}><summary>${STAR}Study Check<span class="chev" aria-hidden="true">›</span></summary><div class="qbody">${inner}</div></details>`;
+    return `<details class="check"${open?' open':''}><summary>${STAR}Study Check (optional)<span class="chev" aria-hidden="true">›</span></summary><div class="qbody">${inner}</div></details>`;
   }
   /* Each panel carries a set of questions (three in the study decks, two or
      three in a lead-in). One is drawn at random and asked. Get it right and you go on.
@@ -5006,11 +5006,9 @@ if(typeof document!=='undefined'){
         if(passed&&(!q||next?.onclick===advanceOrient)){next.disabled=false;advanceOrient();}
       });
     }
-    if(q && !orientCardOpen()){
-      setOrientNav(orientContBtn(false)+orientHint(true));
-      orientBindOpts(answerOrient);
-    } else if(q){
-      /* a card already passed in this tab, reached again by Back: Continue stays open, and the question can still be answered */
+    if(q){
+      /* The Study Check is optional (T, 15 Dec 2026): Continue is open on every card, and the question can be answered
+         or passed by. Only a recitation set at this point still holds Continue. */
       setOrientNav(orientContBtn(true));
       $('orient-cont').onclick = advanceOrient;
       orientBindOpts(answerOrient);
@@ -5024,11 +5022,17 @@ if(typeof document!=='undefined'){
     const qs = orientQs(f), q = orientCurQ();
     const ok = orientShowAnswer(q, pick);
     if(ok){
+      const t = orientTry;
       orientTry = 0;
       setOrientNav(orientContBtn(true));
       $('orient-cont').onclick = advanceOrient;
+      /* Once a question is answered, another of the same set can be shown while one is left (T, 15 Dec 2026). */
+      if(t < qs.length-1){
+        $('orient-explain').insertAdjacentHTML('beforeend', `<div class="orient-retry-row"><button class="submit-btn" type="button" id="orient-retry">Show another question ⟶</button></div>`);
+        $('orient-retry').onclick = ()=>{ orientTry = t+1; orientCheckOpen = true; orientNextTry(); };
+      }
     } else if(qs.length<2 || orientTry >= qs.length-1){
-      /* The set is exhausted, or it has a single question: draw it again. Continue stays closed. */
+      /* The set is exhausted, or it has a single question: draw it again. Continue stays open. */
       orientTry = 0; orientResetOrder();
       const ex = $('orient-explain');
       const label = qs.length<2 ? 'Try the question again ⟶' : 'Back to the first question ⟶';
