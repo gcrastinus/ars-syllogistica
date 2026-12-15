@@ -7989,19 +7989,19 @@ if(typeof document!=='undefined'){
     if(next && next.wait && next.it){ /* nothing: the waiting set is named in Due today */ }
     cont.innerHTML = ch;
     if($('cc-btn')) $('cc-btn').onclick = ()=>cLaunch(next.it, false);
-    /* Print and Make a Quiz on the course page (T, Dec 14, 2026): what comes next, for the Studium tick list
-       (studiuminstitute.org/portal/this-week.js draws it in [data-studium-tools]). */
+    /* Print and Make a Quiz on the course page (T, Dec 14 and 15, 2026): everything set for the week the student is in,
+       for the Studium tick list (studiuminstitute.org/portal/this-week.js draws it in [data-studium-tools]). The fifteen
+       weeks follow the course's week plan in portal/course-weeks.js. */
     {
-      let ahead = [];
-      if(next && (next.it || next.wait)){
-        const flat = [].concat(...chunks.map(c=>c.items)), from = flat.indexOf(next.it || next.wait);
-        ahead = (from<0 ? [next.it || next.wait] : flat.slice(from)).filter((it,i)=>!i || ['done','passed','mastered'].indexOf(cItemState(it))<0).slice(0,14);
-      }
+      const flat = [].concat(...chunks.map(c=>c.items.map(it=>({it, chunk:c.key}))));
       window.studiumUpNext = ()=>({
         course:'logica',
-        items: ahead.map(it=>({key: it.k==='r' ? 'recitation:'+it.d.id : it.k==='d' ? 'unit:'+it.d.id : 'exercise:'+it.s.id,
+        flat: flat.map(({it, chunk})=>({chunk, done: ['done','passed','mastered'].indexOf(cItemState(it))>=0,
+          key: it.k==='r' ? 'recitation:'+it.d.id : it.k==='d' ? 'unit:'+it.d.id : 'exercise:'+it.s.id,
           kind: it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise', title: it.k==='r' ? it.part.title : it.k==='d' ? it.d.title : it.s.title})),
-        none:'Every exercise of the course is mastered. Choose what to print from the whole course.'
+        starts: ['exercise:1','exercise:3','unit:act2','unit:act3','exercise:11','exercise:14','exercise:16','exercise:18','exercise:19',
+          {chunk:'v1',at:0},{chunk:'v2',at:0},{chunk:'v3',at:0},'exercise:26',null],
+        emptyWeek:'Nothing new is set for this week. Choose what to review from the whole course.'
       });
       document.dispatchEvent(new Event('studium-upnext'));
     }
@@ -8579,7 +8579,7 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc[open] > summary
 html body .recite-overlay .recite-panel .recite-top .recite-desc[open] > summary::before{color:var(--cx-on-acc,var(--cx-bg))}
 html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!important;right:auto!important;width:min(34em,100%)!important;top:calc(100% + 6px)}
 </style>
-<script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/this-week.js?v=20261214-print2").catch(()=>{});</script>
+<script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/this-week.js?v=20261215-week1").catch(()=>{});</script>
 <script>
 /* Print and Make a Quiz in the + menu (T, Dec 14, 2026): each opens the Studium dashboard's tool for this course,
    in a new tab. The dashboard uses the course on the account, or offers to add it to My studies first. */
