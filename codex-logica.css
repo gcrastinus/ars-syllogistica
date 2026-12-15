@@ -1055,6 +1055,7 @@ html body #scr-home .course-outline li::marker{color:var(--cx-acc)}
 /* the way in: a strong rule above the buttons; the buttons at one size; in the directed course, Resume the Course with
    Explore the Full Contents under it, the same width */
 html body #scr-home .course-choice{padding-top:1.4rem; border-top:1px solid var(--cx-rule-strong)}
+html body.contents-closed #scr-home .course-choice{border-bottom:0; padding-bottom:0}
 html body #scr-home .course-choice p{font-size:.85rem; line-height:1.45; color:var(--cx-muted)}
 html body #scr-home .course-choice :is(.cch-begin, .cch-explore){font-size:1.05rem; min-height:52px}
 html body #scr-home :is(#course-start, #guided-nav){margin:1.8rem 0 0; padding:1.4rem 0 0; border-top:1px solid var(--cx-rule-strong); text-align:left}
