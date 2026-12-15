@@ -1040,3 +1040,41 @@ body:not(.contents-closed) #scr-home .cx-home-rest > .teacher-note{border-top:0;
 html[data-app] body .cx-top a.cx-app, html[data-app] body .cx-top a.cx-app:hover{text-decoration:none; background:none; cursor:pointer}
 html[data-app] body .cx-top a.cx-app{transition:opacity .15s}
 html[data-app] body .cx-top a.cx-app:hover{opacity:.72}
+
+/* 30. The foot of the front page, one pattern for the three Trivium courses, taken from Ars Rhetorica (T, 15 Dec 2026:
+   "I like the way Rhetorica's current setup is with the footer and spacing and then the What the Course Covers font
+   size"). The same block stands at the end of codex-grammatica.css, codex-logica.css and codex-rhetorica.css. */
+/* the opening paragraph at the size of the text (Logica's had grown a third larger, so its outline looked small) */
+html body #scr-home .intro-note{font-size:1rem; line-height:1.6}
+/* What the Course Covers */
+html body #scr-home .course-outline{margin:1.4rem 0 0; padding:1rem 0 0; border-top:1px solid var(--cx-rule); text-align:left}
+html body #scr-home .course-outline .outline-head{font:400 max(18px, .85rem)/1.3 var(--text); letter-spacing:.12em; text-transform:none; font-variant:normal; color:var(--cx-acc); margin:0 0 .5rem; padding:0; text-align:left}
+html body #scr-home .course-outline ul{margin:0; padding:0 0 0 1.2em; list-style:disc}
+html body #scr-home .course-outline li{margin:.2rem 0; line-height:1.45; font-size:max(18px, .95rem); color:var(--cx-ink)}
+html body #scr-home .course-outline li::marker{color:var(--cx-acc)}
+/* the way in: a strong rule above the buttons; the buttons at one size; in the directed course, Resume the Course with
+   Explore the Full Contents under it, the same width */
+html body #scr-home .course-choice{padding-top:1.4rem; border-top:1px solid var(--cx-rule-strong)}
+html body #scr-home .course-choice p{font-size:.85rem; line-height:1.45; color:var(--cx-muted)}
+html body #scr-home .course-choice :is(.cch-begin, .cch-explore){font-size:1.05rem; min-height:52px}
+html body #scr-home :is(#course-start, #guided-nav){margin:1.8rem 0 0; padding:1.4rem 0 0; border-top:1px solid var(--cx-rule-strong); text-align:left}
+html body #scr-home #course-start:not([hidden]){display:grid; justify-content:start; row-gap:.9rem}
+html body #scr-home :is(#course-start, #guided-nav) :is(.course-start-btn, .course-explore-btn){display:flex; align-items:center; justify-content:center; gap:.4em; width:auto; min-width:16rem; margin:0; font-size:1.05rem; min-height:52px; padding:.35rem 1.1rem; white-space:nowrap}
+html body #scr-home #guided-nav .course-explore-btn{margin-top:.9rem}
+@media (max-width:560px){
+  html body #scr-home #course-start:not([hidden]){justify-content:stretch}
+  html body #scr-home :is(#course-start, #guided-nav) :is(.course-start-btn, .course-explore-btn){width:100%; min-width:0; white-space:normal}
+}
+/* the footer: before the contents are opened, nothing but Studium Institute and the copyright line (the instructors'
+   links show with the contents); one faint rule, Studium Institute in small capitals, the copyright line upright */
+body.contents-closed #scr-home .teacher-note{display:none !important}
+html body #scr-home .si-home{max-width:none; padding:1.2rem 0 0; border-top:1px solid var(--cx-rule); text-align:left;
+  font-family:var(--cx-serif); font-size:max(18px, .88rem); font-style:normal; font-weight:400; font-variant:small-caps; letter-spacing:0; line-height:1.3; text-transform:none; color:var(--cx-ink)}
+html body #scr-home .si-home a{display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; border-radius:0; background:none;
+  color:var(--cx-ink); font:inherit; font-variant:small-caps; letter-spacing:0; text-transform:none; text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:1px; text-decoration-color:currentColor}
+html body #scr-home .si-home a:is(:hover, :focus-visible){color:var(--cx-acc); background:none}
+html body #scr-home :is(.lic-note, .license-line){max-width:none; margin:.4rem 0 0; padding:0; text-align:left;
+  font-family:var(--text) !important; font-style:normal !important; font-size:max(18px, .88rem) !important; line-height:1.45 !important; color:var(--cx-muted)}
+html body #scr-home :is(.lic-note, .license-line) a{color:var(--cx-ink); border-bottom:0; text-decoration:underline; text-underline-offset:.18em; text-decoration-color:currentColor}
+html body #scr-home :is(.lic-note, .license-line) a:hover{color:var(--cx-acc)}
+html body.contents-closed #scr-home .si-home, html body.contents-closed #scr-home .teacher-note + .si-home{margin-top:2.4rem; padding-top:1.2rem; border-top:1px solid var(--cx-rule)}
