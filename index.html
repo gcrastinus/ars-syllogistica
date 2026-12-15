@@ -2182,7 +2182,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=20261215-book">
+<link rel="stylesheet" href="codex-logica.css?v=20261215-book2">
 <link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
 <script defer src="studium-bar.js?v=20261214-fontfast"></script>
 </head>
@@ -8117,7 +8117,7 @@ if(typeof document!=='undefined'){
     courseHomeButton();
   }
   function exploreDown(){
-    const t = $('method-title');
+    const t = document.querySelector('#scr-home .cx-home-rest > .part') || $('method-title');
     if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
   }
   function exploreContents(){

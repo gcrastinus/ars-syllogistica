@@ -997,3 +997,4 @@ html[data-app] #scr-progress .quiz-top{margin-bottom:.6rem}
 html[data-app] #scr-progress .course-quote{margin:.4rem auto 1.4rem}
 html[data-app] #scr-progress .cq-text{font-size:max(18px, 1rem); line-height:1.55}
 html[data-app] #scr-progress .cq-by{margin-top:.4rem; font-size:max(18px, .9rem)}
+html[data-app] #scr-home .cx-home-rest > .part:first-child{scroll-margin-top:9rem}
