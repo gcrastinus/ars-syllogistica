@@ -8648,7 +8648,7 @@ document.addEventListener('click', function (e) {
 if (window.studiumCatalogueVisit || new URLSearchParams(location.search).get('welcome') === '1') {
   const portal = location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org';
   try{
-    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js');
+    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js?v=20261217-one1');
     await showGuestCourse('logica', portal);
   }catch{
     // A quick Back can cancel a module request. Offer a retry if the visitor is still here.
