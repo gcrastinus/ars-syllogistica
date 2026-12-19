@@ -394,10 +394,10 @@
       }
       const levelLabel = multi ? '' : cat.levels && cat.levels.length ? ((cat.levels.find(l => String(l.v) === String(level)) || {}).label || '') : '';
       let paper = '';
-      if (study) paper += `<div class="pm-sheet"><div class="pm-title">${esc(cfg.app)} · ${esc(W.deckSheet)}</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns · Studium Institute</div><div class="pm-meta">${date}</div>${study}</div>`;
-      if (exq) paper += `<div class="pm-sheet${study ? ' pm-break' : ''}"><div class="pm-title">${esc(cfg.app)} · Exercises</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns · Studium Institute</div><div class="pm-meta">${[date, levelLabel].filter(Boolean).join(' · ')}</div>
+      if (study) paper += `<div class="pm-sheet"><div class="pm-title">${esc(cfg.app)} · ${esc(W.deckSheet)}</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns</div><div class="pm-meta">${date}</div>${study}</div>`;
+      if (exq) paper += `<div class="pm-sheet${study ? ' pm-break' : ''}"><div class="pm-title">${esc(cfg.app)} · Exercises</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns</div><div class="pm-meta">${[date, levelLabel].filter(Boolean).join(' · ')}</div>
         <div class="pm-namerow"><span>Name</span><span class="sm">Date</span></div>${exq}</div>`;
-      if (keyStudy || keyEx) paper += `<div class="pm-sheet pm-break"><div class="pm-title">${esc(cfg.app)} · Answers and Explanations</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns · Studium Institute</div><div class="pm-meta">${date}</div>
+      if (keyStudy || keyEx) paper += `<div class="pm-sheet pm-break"><div class="pm-title">${esc(cfg.app)} · Answers and Explanations</div><div class="pm-author" style="margin:.15rem 0 .2rem;font-size:10.5pt;color:#555">By Timothy Kearns</div><div class="pm-meta">${date}</div>
         ${keyStudy ? `<h2 class="pm-dt">${esc(W.studyQHeading)}</h2>${keyStudy}` : ''}${keyEx ? `<h2 class="pm-dt"${keyStudy ? ' style="margin-top:24px"' : ''}>Exercises</h2>${keyEx}` : ''}</div>`;
       paper += `<div class="pm-foot">${COPY}</div>`;
       const box = root.querySelector('#pm-paper');
