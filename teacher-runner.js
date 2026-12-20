@@ -1275,8 +1275,7 @@
           curStage = it.lvl;
           const stName = DIFF[curStage].label.split('—')[0].trim();
           const band = '<li class="pm-stage-band">Level ' + ROMAN[curStage] + ' · ' + esc(stName) + '</li>';
-          qHtml += band;
-          kHtml += band;
+          kHtml += band;   /* level headings appear only on the answer key (T, Dec 20) */
         }
         qHtml += '<li class="pm-q"><span class="pm-n">' + num + '.</span>'
           + (it.instr ? '<div class="pm-instr">' + it.instr + '</div>' : '')
