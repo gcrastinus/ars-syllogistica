@@ -17,9 +17,19 @@ try {
 <link rel="stylesheet" href="codex.css?v=codex-2">
 <link rel="stylesheet" href="teacher-exercise-styles.css">
 <link rel="stylesheet" href="codex-logica.css?v=20261215-pref1">
+<link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
+<link rel="stylesheet" href="https://studiuminstitute.org/portal/course-menu.css?v=20261211-menu">
+<link rel="stylesheet" href="codex-pages.css?v=codex-2">
+<style>
+#dark-toggle{
+  width:auto; height:auto; border-radius:0; padding:4px 10px;
+  border:1px solid var(--ink); background:none; color:var(--ink);
+  font:inherit; font-size:18px; line-height:1.4; box-shadow:none;
+}
+#dark-toggle:hover{transform:none; background:var(--hover)}
+</style>
 <style>
 /* ---- Teacher page layout & print panes (keeps exact Codex fonts and palette) ---- */
-:root { --cx-top-h: 0px; }
 body.teacher-page {
   margin: 0;
   background: var(--paper, #f6f0e1);
@@ -672,7 +682,7 @@ body.teacher-page {
 @media print {
   html, body { background: #fff !important; color: #111 !important; }
   #pp-paper .pm-set, #pp-paper .pm-stage-band { break-after: avoid; page-break-after: avoid; }
-  .screen, .tp-topbar, .pp-head, .pp-wrap > h1, .pp-sub, .pp-box, .pp-go, .pp-preview-bar {
+  .cx-top, .dashboard-menu, .screen, .tp-topbar, .pp-head, .pp-wrap > h1, .pp-sub, .pp-box, .pp-go, .pp-preview-bar {
     display: none !important;
   }
   #print-pane {
@@ -700,14 +710,19 @@ body.teacher-page {
 </style>
 </head>
 <body class="teacher-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
+<!-- The Codex (Dec 2026): one header bar, with the page's own controls at the right -->
+<header class="cx-top"><a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><a class="cx-app" href="index.html">Ars Logica</a>
+<div class="cx-ctl">
+<!-- codex: new wording, for T to check (a Light / dark button for this page; its title and label are those of the Progress Report's button) -->
+<button id="dark-toggle" title="Light / dark" aria-label="Toggle light and dark"><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+<details class="dashboard-menu"><summary aria-label="Studium menu">+</summary><div class="dashboard-menu-panel"><a class="si-dash" href="https://studiuminstitute.org/dashboard">Studium Institute</a><details class="si-acct"><summary aria-label="Sign in or sign out"><span aria-hidden="true">&#9662;</span></summary><div data-studium-account><a class="studium-link" href="https://studiuminstitute.org/dashboard">Sign in</a></div></details></div></details>
+</div>
+</header>
 
   <!-- ============ HOME: TEACHER EXERCISE SELECTION ============ -->
   <div class="screen active" id="scr-home">
     <div class="tp-shell">
-      <div class="tp-topbar">
-        <button type="button" class="tp-dark-btn" id="btn-dark" aria-pressed="false">Dark page</button>
-      </div>
-
       <header class="tp-hero">
         <h1>Ars Logica</h1>
         <p class="tp-hero-sub">Online and printable exercises and quizzes for Aristotelian logic</p>
@@ -910,6 +925,16 @@ body.teacher-page {
     </div>
   </div>
 
+<script src="studium-account.js?v=20261119tu"></script>
+<script defer src="studium-bar.js?v=20261214-fontfast"></script>
+<script>
+/* The Codex (Dec 2026): the Light / dark button keeps <html data-mode> and the course's saved choice (arsDark) in step. */
+(function(){
+  const dt = document.getElementById('dark-toggle'); if(!dt) return;
+  try{ if(localStorage.getItem('arsDark')==='1') document.body.classList.add('dark'); }catch(e){}
+  dt.onclick = ()=>{ const d = document.body.classList.toggle('dark'); document.documentElement.setAttribute('data-mode', d ? 'dark' : 'light'); try{ localStorage.setItem('arsDark', d ? '1' : '0'); }catch(e){} };
+})();
+</script>
 <script src="ars-engine.js?v=20261215-gen5"></script>
 <script src="teacher-data.js?v=20261220-preview1"></script>
 <script src="teacher-runner.js?v=20261220-preview1"></script>
