@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" data-app="logica">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ars Logica — Online and Printable Exercises and Quizzes</title>
+<script>
+try {
+  document.documentElement.setAttribute('data-mode', localStorage.getItem('arsDark') === '1' ? 'dark' : 'light');
+} catch (e) {}
+</script>
+<link rel="preload" as="font" type="font/ttf" href="codex-fonts/normal.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="codex-fonts/italic.ttf" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="codex-fonts/display.woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="codex.css?v=codex-2">
+<link rel="stylesheet" href="teacher-exercise-styles.css">
+<link rel="stylesheet" href="codex-logica.css?v=20261215-pref1">
+<style>
+/* ---- Teacher page layout & print panes (keeps exact Codex fonts and palette) ---- */
+:root { --cx-top-h: 0px; }
+body.teacher-page {
+  margin: 0;
+  background: var(--paper, #f6f0e1);
+  color: var(--ink, #2b2118);
+  font-family: var(--text, 'Libre Caslon Text', Georgia, serif);
+}
+.tp-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+.tp-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.tp-dark-btn {
+  background: transparent;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink-soft, #5a4a38);
+  cursor: pointer;
+}
+.tp-dark-btn:hover {
+  border-color: var(--gold, #725338);
+  color: var(--ink, #2b2118);
+}
+.tp-hero {
+  text-align: center;
+  padding: 12px 0 26px;
+  border-bottom: 1px solid var(--line, #d9c9a3);
+  margin-bottom: 34px;
+}
+.tp-hero h1, .tp-hero-sub, .tp-hero-author, .tp-ref-row { text-align: center !important; margin-left: auto; margin-right: auto; }
+.tp-hero h1 {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  color: var(--ink, #2b2118);
+}
+.tp-hero-sub {
+  font-style: italic;
+  font-size: 21px;
+  color: var(--ink-soft, #5a4a38);
+  margin: 0 auto 8px;
+  max-width: 680px;
+  line-height: 1.45;
+}
+.tp-hero-author {
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft, #5a4a38);
+  margin: 0 0 24px;
+}
+.tp-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 auto 14px;
+}
+.tp-print-btn {
+  appearance: none;
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  padding: 14px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--gold, #725338);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+  min-width: 220px;
+}
+.tp-print-btn.is-primary {
+  background: var(--gold, #725338);
+  color: var(--paper, #f6f0e1);
+}
+.tp-print-btn.is-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.tp-print-btn.is-secondary {
+  background: var(--card, #fbf9f2);
+  color: var(--ink, #2b2118);
+  border-color: var(--gold, #725338);
+}
+.tp-print-btn.is-secondary:hover {
+  background: var(--panel, #ede4cf);
+  transform: translateY(-1px);
+}
+.tp-ref-row {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--ink-soft, #5a4a38);
+}
+.tp-ref-link {
+  color: var(--gold, #725338);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font: inherit;
+  padding: 4px 2px;
+}
+.tp-ref-link:hover {
+  color: var(--ink, #2b2118);
+}
+
+/* ---- Grouped exercise sections ---- */
+.teacher-group {
+  margin-bottom: 42px;
+}
+.teacher-group .act-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line, #d9c9a3);
+}
+.teacher-group .sec-kicker {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold, #725338);
+}
+.teacher-group .sec-title {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ink, #2b2118);
+}
+.teacher-group .section-gloss {
+  font-style: italic;
+  color: var(--ink-soft, #5a4a38);
+  font-size: 18px;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.teacher-group .sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.teacher-group .set-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.teacher-group .set-card p {
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+
+.tp-footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line, #d9c9a3);
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-soft, #5a4a38);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---- Quiz screen overrides (clean teacher open practice, no progress bar) ---- */
+#scr-quiz .tp-quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #d9c9a3);
+  font-size: 16px;
+  color: var(--ink-soft, #5a4a38);
+}
+#scr-quiz .tp-lvl-btn {
+  background: transparent;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 18px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink, #2b2118);
+  cursor: pointer;
+}
+#scr-quiz .tp-lvl-btn:hover {
+  border-color: var(--gold, #725338);
+}
+
+/* ---- Secondary Reference Pages screen ---- */
+#scr-reference .tp-ref-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+.tp-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 22px;
+  flex-wrap: wrap;
+}
+.tp-tab {
+  flex: 1 1 260px;
+  text-align: left;
+  background: var(--card, #fbf9f2);
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--ink, #2b2118);
+  font-family: inherit;
+}
+.tp-tab.is-active {
+  border-color: var(--gold, #725338);
+  background: var(--panel, #ede4cf);
+}
+.tp-tab-n {
+  display: block;
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold, #725338);
+}
+.tp-tab-t {
+  display: block;
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 20px;
+  margin-top: 2px;
+}
+.tp-page-head {
+  margin-bottom: 18px;
+}
+.tp-page-kicker {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold, #725338);
+}
+.tp-page-title {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 30px;
+  font-weight: 400;
+  margin: 4px 0 6px;
+}
+.tp-page-sub {
+  font-style: italic;
+  color: var(--ink-soft, #5a4a38);
+  font-size: 18px;
+  margin: 0;
+}
+.tp-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tp-card {
+  background: var(--card, #fbf9f2);
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+.tp-card-body p {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.tp-card-body p:last-child {
+  margin-bottom: 0;
+}
+.tp-card-src {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #d9c9a3);
+  font-size: 14.5px;
+  color: var(--ink-soft, #5a4a38);
+}
+.tp-pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+/* ---- Print Pane Modal ---- */
+#print-pane {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow-y: auto;
+  background: var(--paper, #f6f0e1);
+  color: var(--ink, #2b2118);
+  padding: 24px 20px 80px;
+}
+#print-pane[hidden] {
+  display: none !important;
+}
+.pp-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.pp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.pp-wrap h1 {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 32px;
+  font-weight: 400;
+  margin: 8px 0 4px;
+}
+.pp-sub {
+  font-style: italic;
+  color: var(--ink-soft, #5a4a38);
+  font-size: 17px;
+  margin: 0 0 20px;
+  line-height: 1.45;
+}
+.pp-box {
+  background: var(--card, #fbf9f2);
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.pp-box h2 {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold, #725338);
+  margin: 0 0 12px;
+}
+.pp-fields {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pp-field {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 16px;
+}
+.pp-field input[type="text"],
+.pp-field input[type="number"],
+.pp-field select {
+  font-family: inherit;
+  font-size: 16px;
+  padding: 8px 11px;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 8px;
+  background: var(--paper, #f6f0e1);
+  color: var(--ink, #2b2118);
+}
+.pp-mini {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pp-mini button {
+  background: transparent;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink-soft, #5a4a38);
+  cursor: pointer;
+}
+.pp-mini button:hover {
+  border-color: var(--gold, #725338);
+  color: var(--ink, #2b2118);
+}
+.pp-ex-list {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--paper, #f6f0e1);
+}
+.pp-grp {
+  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold, #725338);
+  margin: 12px 0 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line, #d9c9a3);
+}
+.pp-grp:first-child {
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: 0;
+}
+.pp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.pp-row:hover {
+  background: var(--panel, #ede4cf);
+  border-radius: 6px;
+}
+.pp-tag {
+  font-size: 12.5px;
+  color: var(--ink-soft, #5a4a38);
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 4px;
+}
+.pp-radios {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pp-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.pp-note {
+  font-size: 14.5px;
+  color: var(--ink-soft, #5a4a38);
+  margin: 4px 0 0;
+}
+.pp-lvl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pp-lvl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 8px;
+  background: var(--paper, #f6f0e1);
+  cursor: pointer;
+  font-size: 15px;
+}
+.pp-lvl-chip small {
+  color: var(--ink-soft, #5a4a38);
+}
+.pp-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 10px;
+}
+.pp-status {
+  font-size: 15px;
+  color: var(--ink-soft, #5a4a38);
+}
+.pp-status.is-err {
+  color: var(--wine, #8f3f1e);
+  font-weight: 600;
+}
+.pp-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--panel, #ede4cf);
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 18px 0 14px;
+}
+.pp-gen-info {
+  font-size: 15px;
+  color: var(--ink, #2b2118);
+}
+
+/* ---- Printable paper preview & @media print (crisp white paper + page break before answer key) ---- */
+#pp-paper {
+  display: none;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid var(--line, #d9c9a3);
+  border-radius: 8px;
+  padding: 36px 44px;
+  margin-top: 12px;
+  font-family: 'Libre Caslon Text', Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+#pp-paper.show {
+  display: block;
+}
+#pp-paper .pm-sheet {
+  padding-bottom: 18px;
+}
+#pp-paper .pm-break {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 2px dashed #c8bfa8;
+}
+#pp-paper .pm-title {
+  font-family: 'Libre Caslon Display', Georgia, serif;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 2px;
+  color: #111;
+}
+#pp-paper .pm-author {
+  text-align: center;
+  font-size: 13.5px;
+  color: #555;
+  margin-bottom: 4px;
+}
+#pp-paper .pm-meta {
+  text-align: center;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 18px;
+}
+#pp-paper .pm-namerow {
+  display: flex;
+  gap: 24px;
+  margin: 10px 0 20px;
+  font-size: 14px;
+  color: #222;
+}
+#pp-paper .pm-namerow span {
+  flex: 2;
+  border-bottom: 1px solid #333;
+  padding-bottom: 3px;
+}
+#pp-paper .pm-namerow span.sm {
+  flex: 1;
+}
+#pp-paper .pm-set {
+  font-family: 'Libre Caslon Display', Georgia, serif;
+  font-size: 17px;
+  margin: 18px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #bbb;
+  color: #111;
+}
+#pp-paper .pm-qs,
+#pp-paper .pm-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#pp-paper .pm-stage-band {
+  font-family: 'Libre Caslon Display', Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  margin: 14px 0 8px;
+  padding: 3px 0;
+  border-bottom: 1px dotted #ccc;
+}
+#pp-paper .pm-q,
+#pp-paper .pm-k {
+  position: relative;
+  padding-left: 30px;
+  margin: 0 0 15px;
+  break-inside: avoid;
+}
+#pp-paper .pm-n {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+#pp-paper .pm-instr {
+  font-style: italic;
+  color: #333;
+  margin-bottom: 4px;
+}
+#pp-paper .pm-ch {
+  list-style-type: upper-alpha;
+  margin: 6px 0 4px 20px;
+  padding: 0;
+}
+#pp-paper .pm-ch li {
+  margin: 2px 0;
+}
+#pp-paper .ansline {
+  border-bottom: 1px solid #555;
+  height: 22px;
+  margin-top: 8px;
+  max-width: 420px;
+}
+#pp-paper .pm-ka {
+  font-weight: 700;
+  color: #111;
+}
+#pp-paper .pm-kx {
+  color: #333;
+  font-size: 14px;
+  margin-top: 3px;
+}
+#pp-paper .pm-foot {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}
+#pp-paper .syllogism {
+  font-size: 15.5px;
+  line-height: 1.55;
+  margin: 6px 0;
+}
+#pp-paper .prose-arg {
+  margin: 4px 0 6px;
+}
+#pp-paper .pm-svg-img {
+  display: block;
+  margin: 8px 0;
+}
+
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  #pp-paper .pm-set, #pp-paper .pm-stage-band { break-after: avoid; page-break-after: avoid; }
+  .screen, .tp-topbar, .pp-head, .pp-wrap > h1, .pp-sub, .pp-box, .pp-go, .pp-preview-bar {
+    display: none !important;
+  }
+  #print-pane {
+    position: static !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .pp-wrap { max-width: none !important; margin: 0 !important; }
+  #pp-paper {
+    display: block !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11pt !important;
+  }
+  #pp-paper .pm-break {
+    page-break-before: always;
+    break-before: page;
+    border-top: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+</style>
+</head>
+<body class="teacher-page">
+
+  <!-- ============ HOME: TEACHER EXERCISE SELECTION ============ -->
+  <div class="screen active" id="scr-home">
+    <div class="tp-shell">
+      <div class="tp-topbar">
+        <button type="button" class="tp-dark-btn" id="btn-dark" aria-pressed="false">Dark page</button>
+      </div>
+
+      <header class="tp-hero">
+        <h1>Ars Logica</h1>
+        <p class="tp-hero-sub">Online and printable exercises and quizzes for Aristotelian logic</p>
+        <p class="tp-hero-author">By Timothy Kearns</p>
+
+        <div class="tp-actions">
+          <button type="button" class="tp-print-btn is-primary" id="btn-print-exercises">Print exercises</button>
+          <button type="button" class="tp-print-btn is-secondary" id="btn-print-quiz">Print a quiz</button>
+        </div>
+
+        <div class="tp-ref-row">
+          <button type="button" class="tp-ref-link" data-open-ref>Teacher reference: Overview of the three acts and key terms</button>
+        </div>
+      </header>
+
+      <main id="teacher-groups" aria-label="Exercises"></main>
+
+      <footer class="tp-footer">
+        <div>
+          <button type="button" class="tp-ref-link" data-open-ref>Teacher reference: Overview of the three acts and key terms</button>
+        </div>
+        <div>By Timothy Kearns · Studium Institute</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL PICKER (ALL FIVE LEVELS OPEN) ============ -->
+  <div class="screen cx-work is-first-page" id="scr-levelpick">
+    <div class="cx-verso cx-exside">
+      <div class="quiz-top">
+        <button type="button" class="back-btn" id="lp-back">⟵ Return</button>
+        <div class="quiz-title" id="lp-title"></div>
+        <div class="badge badge-word">Choose a Level</div>
+      </div>
+    </div>
+    <div class="cx-recto cx-problem">
+      <div class="q-card">
+        <div class="q-instr" id="lp-instr"></div>
+        <div class="lp-levels" id="lp-levels"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INTERACTIVE EXERCISE ============ -->
+  <div class="screen cx-work" id="scr-quiz">
+    <div class="cx-verso cx-exside">
+      <div class="quiz-top">
+        <button type="button" class="back-btn" id="btn-back">⟵ Return</button>
+        <div class="quiz-title" id="quiz-title"></div>
+        <div class="mode-mini" id="mode-mini" style="display:none">
+          <button type="button" class="mode-btn sel" id="mm-let">Letters</button>
+          <button type="button" class="mode-btn" id="mm-eng">English</button>
+        </div>
+        <div class="badge" id="quiz-badge"></div>
+      </div>
+      <div class="cx-ex-desc" id="cx-ex-desc"></div>
+      <div class="tp-quiz-meta">
+        <span id="q-count-label">Open practice</span>
+        <button type="button" class="tp-lvl-btn" id="btn-change-level">Change Level</button>
+      </div>
+    </div>
+    <div class="cx-recto cx-problem">
+      <div class="q-card">
+        <div class="cx-qnum" id="q-num" aria-hidden="true"></div>
+        <div class="cx-qbody">
+          <div class="q-instr" id="q-instr"></div>
+          <div id="q-body"></div>
+          <div class="answer-row" id="vi-row">
+            <button type="button" class="ans-btn btn-valid" id="btn-v">Valid</button>
+            <button type="button" class="ans-btn btn-invalid" id="btn-i">Invalid</button>
+          </div>
+          <div class="answer-row" id="tf-row" style="display:none">
+            <button type="button" class="ans-btn btn-valid" id="btn-true">True</button>
+            <button type="button" class="ans-btn btn-invalid" id="btn-false">False</button>
+            <button type="button" class="ans-btn btn-mid" id="btn-und">Undetermined</button>
+          </div>
+          <div class="answer-row" id="quad-row" style="display:none">
+            <button type="button" class="ans-btn btn-quad" id="qbtn-0"></button>
+            <button type="button" class="ans-btn btn-quad" id="qbtn-1"></button>
+            <button type="button" class="ans-btn btn-quad" id="qbtn-2"></button>
+            <button type="button" class="ans-btn btn-quad-last" id="qbtn-3"></button>
+          </div>
+          <div class="answer-row" id="snd-row" style="display:none">
+            <button type="button" class="ans-btn btn-valid" id="btn-sound">Valid &amp; Sound</button>
+            <button type="button" class="ans-btn btn-mid" id="btn-vun">Valid, Unsound</button>
+            <button type="button" class="ans-btn btn-invalid" id="btn-inv2">Invalid</button>
+          </div>
+          <div class="type-row" id="type-row" style="display:none">
+            <input class="type-input" id="type-input" autocomplete="off" spellcheck="false"
+                   placeholder="Type the answer here . . .">
+            <button type="button" class="submit-btn" id="btn-submit">Submit</button>
+          </div>
+          <div class="input-hint" id="input-hint" style="display:none"></div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+        <div class="next-row"><button type="button" class="next-btn" id="btn-next">Next Question ⟶</button></div>
+      </div>
+      <div class="kbd-hint" id="kbd-hint"></div>
+    </div>
+  </div>
+
+  <!-- ============ SECONDARY: TEACHER REFERENCE PAGES ============ -->
+  <div class="screen" id="scr-reference">
+    <div class="tp-ref-wrap">
+      <div class="quiz-top">
+        <button type="button" class="back-btn" id="ref-back">⟵ Return to Exercises</button>
+        <div class="quiz-title">Teacher Reference</div>
+      </div>
+      <div class="tp-tabs" id="tp-tabs" role="tablist" aria-label="Reference pages"></div>
+      <div id="tp-page-body"></div>
+      <div class="tp-pager">
+        <button type="button" class="back-btn" id="tp-prev">⟵ Previous Page</button>
+        <button type="button" class="back-btn" id="tp-next">Next Page ⟶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRINT PANE (EXERCISES / QUIZ) ============ -->
+  <div id="print-pane" role="dialog" aria-modal="true" aria-labelledby="pp-title" hidden>
+    <div class="pp-wrap">
+      <div class="pp-head">
+        <button type="button" class="back-btn" id="pp-close">⟵ Return to Ars Logica</button>
+      </div>
+      <h1 id="pp-title">Print Exercises</h1>
+      <p class="pp-sub" id="pp-sub"></p>
+
+      <div class="pp-box" id="pp-quiz-meta" hidden>
+        <h2>Quiz header (optional)</h2>
+        <div class="pp-fields">
+          <label class="pp-field">
+            <span>Quiz title</span>
+            <input type="text" id="pp-quiz-title" placeholder="e.g. Quiz 1 · The First Act">
+          </label>
+          <label class="pp-field">
+            <span>Course or section</span>
+            <input type="text" id="pp-quiz-course" placeholder="e.g. Logic 101 · Section A">
+          </label>
+        </div>
+      </div>
+
+      <div class="pp-box">
+        <h2>1 · Choose exercises</h2>
+        <div class="pp-mini">
+          <button type="button" id="pp-all">Select all</button>
+          <button type="button" id="pp-none">Clear</button>
+        </div>
+        <div class="pp-ex-list" id="pp-ex-list"></div>
+      </div>
+
+      <div class="pp-box">
+        <h2>2 · Items, terms, and levels</h2>
+        <div class="pp-fields" style="margin-bottom:14px">
+          <label class="pp-field" style="max-width:260px">
+            <span id="pp-count-label-text">Number of items per exercise</span>
+            <input type="number" id="pp-count" min="1" max="40" value="15">
+          </label>
+          <div class="pp-field">
+            <span>Terms (where supported)</span>
+            <div class="pp-radios" style="margin-top:6px">
+              <label><input type="radio" name="pp-terms" value="letters" checked> Letters (S, P, M)</label>
+              <label><input type="radio" name="pp-terms" value="english"> English words</label>
+            </div>
+            <p class="pp-note">Applies to exercises marked “Letters / English” above.</p>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:16px; margin-bottom:8px; font-weight:600">Difficulty level</div>
+          <div class="pp-radios">
+            <label><input type="radio" name="pp-lvl-mode" value="single" checked> Single level for the whole set</label>
+            <label><input type="radio" name="pp-lvl-mode" value="multi"> Multiple levels (staged in increasing order)</label>
+          </div>
+
+          <div id="pp-single-wrap" class="pp-field" style="max-width:340px">
+            <select id="pp-single-level" aria-label="Single difficulty level"></select>
+          </div>
+
+          <div id="pp-multi-wrap" hidden>
+            <p class="pp-note">Choose two or more levels. Items are divided evenly across the chosen levels and printed in increasing order (for example, 15 items across Levels II, III, and IV gives 5 at Level II, then 5 at Level III, then 5 at Level IV).</p>
+            <div class="pp-lvl-chips" id="pp-multi-levels"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-go">
+        <button type="button" class="tp-print-btn is-primary" id="pp-btn-preview" style="min-width:200px; font-size:19px; padding:11px 22px">Generate &amp; Preview</button>
+        <button type="button" class="tp-print-btn is-secondary" id="pp-btn-print" style="min-width:180px; font-size:19px; padding:11px 22px">Generate &amp; Print</button>
+        <span class="pp-status" id="pp-status" aria-live="polite"></span>
+      </div>
+
+      <div class="pp-preview-bar" id="pp-preview-bar" hidden>
+        <span class="pp-gen-info" id="pp-gen-info"></span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button type="button" class="back-btn" id="pp-btn-regen">Generate New Set</button>
+          <button type="button" class="tp-print-btn is-primary" id="pp-btn-print-now" style="min-width:auto; font-size:16px; padding:8px 18px">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div id="pp-paper"></div>
+    </div>
+  </div>
+
+<script src="ars-engine.js?v=20261215-gen5"></script>
+<script src="teacher-data.js?v=20261220-preview1"></script>
+<script src="teacher-runner.js?v=20261220-preview1"></script>
+</body>
+</html>
