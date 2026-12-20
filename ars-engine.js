@@ -5599,49 +5599,99 @@ const CATPROP_DIST_PLAIN = {
   none: 'Neither subject nor predicate'
 };
 
-/* Clean, ordinary plural subject-predicate pairs for standard-form generation */
-const CATPROP_PAIRS = [
-  ['eagles', 'birds'],
+/* Curated subject-predicate pairs, kept apart by the matter of the proposition,
+   so that no standard-form sentence is false or absurd.
+   Affirmative pairs (A and I): the predicate belongs to the subject in necessary
+   matter (every oak is a tree) or in contingent matter (some philosophers are teachers).
+   Negative pairs (E and O): the predicate is excluded from the subject.
+   Only the indefinite items of Levels IV and V, which are deliberately about matter,
+   use impossible matter ("Man is not a stone"). */
+const CATPROP_AFF_PAIRS = [
   ['oaks', 'trees'],
+  ['eagles', 'birds'],
+  ['sparrows', 'birds'],
   ['whales', 'mammals'],
   ['triangles', 'polygons'],
-  ['poets', 'writers'],
-  ['sailors', 'navigators'],
-  ['metals', 'conductors'],
-  ['stones', 'living things'],
-  ['reptiles', 'mammals'],
-  ['songbirds', 'creatures with wings'],
-  ['philosophers', 'teachers'],
-  ['historians', 'scholars'],
-  ['bakers', 'tradesmen'],
-  ['violinists', 'musicians'],
-  ['sparrows', 'birds'],
-  ['horses', 'quadrupeds'],
-  ['planets', 'heavenly bodies'],
-  ['circles', 'curved figures'],
   ['squares', 'rectangles'],
-  ['librarians', 'readers'],
-  ['carpenters', 'craftsmen'],
-  ['astronomers', 'observers of the sky'],
+  ['horses', 'quadrupeds'],
   ['hounds', 'dogs'],
-  ['owls', 'birds of prey'],
-  ['pines', 'evergreens'],
-  ['wolves', 'carnivores'],
-  ['rivers', 'bodies of water'],
-  ['painters', 'artists'],
-  ['sculptors', 'artists'],
-  ['mariners', 'travelers'],
-  ['shepherds', 'herdsmen'],
-  ['geometers', 'mathematicians'],
-  ['botanists', 'naturalists'],
-  ['archers', 'marksmen'],
-  ['dogs', 'domestic animals'],
   ['cats', 'felines'],
   ['flowers', 'plants'],
-  ['gold coins', 'precious objects'],
+  ['pines', 'evergreens'],
+  ['circles', 'curved figures'],
+  ['planets', 'heavenly bodies'],
+  ['dogs', 'domestic animals'],
+  ['rivers', 'bodies of water'],
+  ['wolves', 'carnivores'],
+  ['songbirds', 'creatures with wings'],
+  ['violinists', 'musicians'],
+  ['painters', 'artists'],
+  ['sculptors', 'artists'],
+  ['geometers', 'mathematicians'],
   ['wooden ships', 'vessels'],
-  ['classical languages', 'inflected tongues']
+  ['philosophers', 'teachers'],
+  ['sailors', 'navigators'],
+  ['librarians', 'readers'],
+  ['historians', 'scholars'],
+  ['carpenters', 'craftsmen'],
+  ['astronomers', 'observers of the sky'],
+  ['botanists', 'naturalists'],
+  ['archers', 'marksmen'],
+  ['mariners', 'travelers'],
+  ['shepherds', 'herdsmen'],
+  ['poets', 'teachers'],
+  ['bakers', 'singers'],
+  ['metals', 'precious objects'],
+  ['gold coins', 'precious objects']
 ];
+
+const CATPROP_NEG_PAIRS = [
+  ['stones', 'living things'],
+  ['reptiles', 'mammals'],
+  ['circles', 'squares'],
+  ['triangles', 'circles'],
+  ['oaks', 'animals'],
+  ['whales', 'birds'],
+  ['rivers', 'mountains'],
+  ['horses', 'birds'],
+  ['trees', 'metals'],
+  ['dogs', 'reptiles'],
+  ['sparrows', 'fish'],
+  ['planets', 'animals'],
+  ['flowers', 'stones'],
+  ['squares', 'triangles'],
+  ['eagles', 'mammals'],
+  ['cats', 'birds'],
+  ['birds', 'songbirds'],
+  ['dogs', 'brown things'],
+  ['metals', 'precious objects'],
+  ['sailors', 'tall people'],
+  ['flowers', 'red things'],
+  ['poems', 'rhyming poems'],
+  ['promises', 'things that are kept'],
+  ['students', 'diligent pupils'],
+  ['rivers', 'rivers that flow north'],
+  ['books', 'books with leather covers'],
+  ['ships', 'ships that return to harbor'],
+  ['musicians', 'violinists'],
+  ['artists', 'sculptors'],
+  ['trees', 'evergreens']
+];
+
+const CATPROP_PAIRS = CATPROP_AFF_PAIRS.concat(CATPROP_NEG_PAIRS);
+
+function catPropPairFor(type, key){
+  const aff = (type==='A' || type==='I');
+  return catPropPick(key + (aff ? '-aff' : '-neg'), aff ? CATPROP_AFF_PAIRS : CATPROP_NEG_PAIRS, p => p[0] + '|' + p[1]);
+}
+/* One fitting pair for each of the four forms, for questions whose options are propositions. */
+function catPropOptionTexts(schema){
+  const sch = schema ? rand(CATPROP_SCHEMAS) : null;
+  return TYPES.map(t => {
+    const pr = schema ? sch : catPropPairFor(t, 'cp-opt');
+    return catPropStdText(t, pr[0], pr[1]);
+  });
+}
 
 const CATPROP_SCHEMAS = [
   ['S', 'P'], ['M', 'P'], ['S', 'M'], ['A', 'B'], ['B', 'C'], ['P', 'M']
@@ -5820,9 +5870,23 @@ const CATPROP_ORDINARY = [
   {lvl:5, cat:'equip', type:'I', text:'Not every man is not wise.',
    subj:'men', pred:'wise beings', std:'Some men are wise',
    note:'By equipollence (negatives placed both before and after “every”), “Not every man is not wise” has the same force as “Some men are wise,” which is particular affirmative (I).'},
+  /* “Every ... is not ...”: in the traditional Thomistic reading a negative placed after
+     the subject and before the copula makes contraries equipollent, so the proposition is E. */
+  {lvl:4, cat:'everyNot', type:'E', text:'Every man is not just.',
+   subj:'men', pred:'just men', std:'No men are just',
+   note:'In the traditional reading, “not” placed after “every” and before the verb gives the contrary, so “Every man is not just” has the same meaning as “No man is just,” which is universal negative (E).'},
+  {lvl:4, cat:'everyNot', type:'E', text:'Every bird is not a fish.',
+   subj:'birds', pred:'fish', std:'No birds are fish',
+   note:'In the traditional reading, “not” placed after “every” and before the verb gives the contrary, so “Every bird is not a fish” has the same meaning as “No bird is a fish,” which is universal negative (E).'},
+  {lvl:5, cat:'everyNot', type:'E', text:'Every promise is not kept.',
+   subj:'promises', pred:'things that are kept', std:'No promises are things that are kept',
+   note:'In the traditional reading, “Every promise is not kept” has the same meaning as “No promise is kept,” which is universal negative (E). “Not every promise is kept” would instead be particular negative (O).'},
+  {lvl:5, cat:'everyNot', type:'E', text:'Every tree is not an animal.',
+   subj:'trees', pred:'animals', std:'No trees are animals',
+   note:'In the traditional reading, “not” placed after “every” and before the verb gives the contrary, so “Every tree is not an animal” has the same meaning as “No tree is an animal,” which is universal negative (E).'},
   {lvl:5, cat:'equip', type:'E', text:'Every stone is not alive.',
    subj:'stones', pred:'living things', std:'No stones are living things',
-   note:'By equipollence in the traditional rule (a negative placed after the subject and before the copula), “Every stone is not alive” equals “No stones are living things,” which is universal negative (E).'}
+   note:'In the traditional reading, “not” placed after “every” and before the verb gives the contrary, so “Every stone is not alive” has the same meaning as “No stone is alive,” which is universal negative (E).'}
 ];
 
 const _catPropHist = {};
@@ -5839,8 +5903,8 @@ function catPropPick(key, arr, idFn){
 
 /* Level 1: Quality and quantity of standard-form propositions */
 function genCatPropL1(){
-  const pair = catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
   const type = rand(TYPES);
+  const pair = catPropPairFor(type, 'cp-pair');
   if(Math.random() < 0.6){
     const text = catPropStdText(type, pair[0], pair[1]);
     return mc4Make({
@@ -5852,8 +5916,8 @@ function genCatPropL1(){
       mcInstr: 'What are the quality and quantity of this proposition?'
     });
   }
-  const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
-  const correct = catPropStdText(type, pair[0], pair[1]);
+  const opts = catPropOptionTexts(false);
+  const correct = opts[TYPES.indexOf(type)];
   return mc4Make({
     promptRaw: '',
     options: opts,
@@ -5867,10 +5931,10 @@ function genCatPropL1(){
 /* Level 2: Naming the form as A, E, I, or O */
 function genCatPropL2(){
   const useSchema = Math.random() < 0.22;
+  const type = rand(TYPES);
   const pair = useSchema
     ? catPropPick('cp-sch', CATPROP_SCHEMAS, p => p[0] + '|' + p[1])
-    : catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
-  const type = rand(TYPES);
+    : catPropPairFor(type, 'cp-pair');
   if(Math.random() < 0.65){
     const text = catPropStdText(type, pair[0], pair[1]);
     return mc4Make({
@@ -5882,8 +5946,8 @@ function genCatPropL2(){
       mcInstr: 'Which form (A, E, I, or O) is this proposition?'
     });
   }
-  const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
-  const correct = catPropStdText(type, pair[0], pair[1]);
+  const opts = catPropOptionTexts(useSchema);
+  const correct = opts[TYPES.indexOf(type)];
   return mc4Make({
     promptRaw: '',
     options: opts,
@@ -5898,10 +5962,10 @@ function genCatPropL2(){
 function genCatPropL3(){
   const r = Math.random();
   const useSchema = Math.random() < 0.22;
+  const type = rand(TYPES);
   const pair = useSchema
     ? catPropPick('cp-sch', CATPROP_SCHEMAS, p => p[0] + '|' + p[1])
-    : catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
-  const type = rand(TYPES);
+    : catPropPairFor(type, 'cp-pair');
   if(r < 0.58){
     const text = catPropStdText(type, pair[0], pair[1]);
     const optSubj = 'Only the subject (“' + pair[0] + '”)';
@@ -5919,8 +5983,8 @@ function genCatPropL3(){
     });
   }
   if(r < 0.82){
-    const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
-    const correct = catPropStdText(type, pair[0], pair[1]);
+    const opts = catPropOptionTexts(useSchema);
+    const correct = opts[TYPES.indexOf(type)];
     const ask = type==='A' ? 'its subject only'
               : type==='E' ? 'both its subject and its predicate'
               : type==='I' ? 'neither its subject nor its predicate'
@@ -6365,7 +6429,7 @@ if(typeof module!=='undefined' && module.exports){
     MSQ_PAIR, SENSE_POOL, MOD_RANK, M_CORNERS, modalSquareSvg, SENSE_VALUES, MODSYLL_VALUES,
     proseWrap, genWildHypQ, genWildModalQ,
     BURIDAN_NOTE, EMPTY_KINDS, ADVANCED_SET_IDS, genAdvancedQ, genSuppositionQ, SUPP_ITEMS,
-    genCatPropQ, CATPROP_ORDINARY, CATPROP_PAIRS,
+    genCatPropQ, CATPROP_ORDINARY, CATPROP_PAIRS, CATPROP_AFF_PAIRS, CATPROP_NEG_PAIRS,
     QUIZ_MODE_SETS, generateQuizQuestion, quizFingerprint, formatQuizItem};
 }
 

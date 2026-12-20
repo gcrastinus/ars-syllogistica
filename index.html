@@ -2862,8 +2862,8 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <div id="recite-sheet" class="recite-print" aria-hidden="true"></div>
 
 <script src="nav.js?v=recite-sections-1"></script>
-<script src="ars-engine.js?v=20261220-catprop1"></script>
-<script src="ars-advanced.js?v=20261215-reductio"></script>
+<script src="ars-engine.js?v=20261220-catprop2"></script>
+<script src="ars-advanced.js?v=20261220-catprop2"></script>
 <script src="ars-reviews.js?v=20261215-rev1"></script>
 <script src="course-text.js?v=20261202cs"></script>
 <script src="course-quotes.js?v=20261202cs"></script>
@@ -2909,7 +2909,7 @@ if(typeof document!=='undefined'){
      desc:'John of St. Thomas counts four modes: necessary, impossible, possible, and contingent. In this course the contingent is what can be, and can also not be. We judge equipollences (whether two expressions have the same force and the same corner of the square, as when we ask whether “not possible that not” comes to “necessary”), the modal square, and the composite and divided senses (whether the seated man may walk).',
      instr:'The modes of propositions.'},
     {id:8, title:'Diagramming Syllogisms',
-     desc:'We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises VIII through XI, XVI, and XVIII, and in the categorical arguments of XV and XIX, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.',
+     desc:'We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises IX through XII, XVII, and XIX, and in the categorical arguments of XVI and XX, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.',
      instr:'Diagram the full syllogism, then submit.'},
     {id:9, title:'Syllogistic Form in the Abstract',
      desc:'We judge whether a syllogism in schematic letters is valid, considering its form alone. Capital letters are general terms; lower-case letters are singular terms.',
@@ -3512,8 +3512,8 @@ if(typeof document!=='undefined'){
       + `<p>A negative proposition carries no such existence: “No unicorns are white” is true, and so is “Some unicorn is not white.” Modern set theory reads “All S are P” as true when there are no S, and so it denies the step from “All S are P” to “Some S are P.” This course follows the classical way: affirmatives carry existential import, and negatives do not. We do speak truly of fictional and merely thought things, as in “Sherlock Holmes lives on Baker Street,” but there the copula signifies being in a story or in the mind. In the exercises the copula signifies actual existence, unless the matter or the wording extends it, as in a proposition in necessary matter or one with “can,” “will,” or “was.” (We restrict the copula, and with it the supposition of the subject, to actual existence here because our goal in logic is guiding reasoning toward certain knowledge. This restriction keeps that goal clear and it also allows us to choose example propositions that are obviously false, like propositions about the Phoenix or Sherlock Holmes; and if we did not restrict consideration to actual existence some of these propositions would be true or at least their truth might be in doubt.) <em>The Square of Opposition</em> (workshop) sets the classical reading beside the modern one, on which only the contradictories survive.</p>` },
     { h:`<p><strong>Opposition.</strong> Propositions with the same subject and predicate that differ in quality, in quantity, or in both are <em>opposed</em> (subalterns, which differ only in quantity, are opposed only improperly), and their relations make up the square of opposition. <strong>Contradictories</strong> (A and O; E and I) differ in both quality and quantity, so one must be true and the other false. <strong>Contraries</strong> (A and E) cannot both be true, though both may be false. <strong>Subcontraries</strong> (I and O) cannot both be false, though both may be true. <strong>Subalterns</strong> (A and I; E and O) share their quality: if the universal is true, the particular is true, and if the particular is false, the universal is false.</p>`
       + `<p>Because the affirmatives carry existential import and the negatives do not, these relations hold even when the subject stands for nothing: then A and I are false, and E and O are true. On the modern reading, which gives the universal no existential import, contrariety, subcontrariety, and subalternation fail; this is why the course states where import lies.</p>` },
-    { h:`<p><strong>What follows in the Second Act.</strong> Exercise V draws single propositions on Venn diagrams, in which shading a region declares it empty and an × marks a region (for I, that something is there). Exercise VI treats opposition, equipollence, and conversion as properties of the proposition. Later logicians call these properties “immediate inferences.” Exercise VII treats the <em>modal</em> propositions, which say how the predicate belongs to the subject: necessarily, impossibly, possibly, or contingently.</p>`
-      + `<p>The diagrams are taught at the head of Exercise V, and <em>The Square of Opposition</em> shows each relation for any pair of terms. The circles picture the extension of the terms, that is, what they stand for, and not their meaning; Venn devised them in 1880 for Boole’s algebra of classes.</p>` }
+    { h:`<p><strong>What follows in the Second Act.</strong> Exercise VI draws single propositions on Venn diagrams, in which shading a region declares it empty and an × marks a region (for I, that something is there). Exercise VII treats opposition, equipollence, and conversion as properties of the proposition. Later logicians call these properties “immediate inferences.” Exercise VIII treats the <em>modal</em> propositions, which say how the predicate belongs to the subject: necessarily, impossibly, possibly, or contingently.</p>`
+      + `<p>The diagrams are taught at the head of Exercise VI, and <em>The Square of Opposition</em> shows each relation for any pair of terms. The circles picture the extension of the terms, that is, what they stand for, and not their meaning; Venn devised them in 1880 for Boole’s algebra of classes.</p>` }
   ];
 
   const SECOND_ACT_EXTRA = {
@@ -3645,8 +3645,8 @@ if(typeof document!=='undefined'){
       + `<p>So every demonstration is sound, and every sound argument is valid, but the reverse does not hold. For example, “No man can do evil; this criminal is a man; therefore this criminal can do no evil” is valid, but it is not sound, because its first premise is false.</p>` },
     { h:`<p><strong>Induction and demonstration.</strong> John of St. Thomas, following St. Thomas, names two ways of acquiring science: demonstration, which is a syllogism and proceeds from universals, and induction, which proceeds from singulars (<em>Summulae</em>, bk. III, ch. 2). There are only two ways of making a truth manifest: from principles known by the intellect, or from the singular things given in experience.</p>`
       + `<p><strong>Induction</strong> is the movement from sufficiently enumerated singulars to a universal: this fire warms, and this one, and this one; therefore every fire warms. The <em>example</em>, which argues from one case to another like it, is an incomplete induction. A proof by induction shows <em>that</em> something is so (knowledge of the fact), not <em>why</em> it is so; a syllogism whose middle term gives the cause can show why.</p>` },
-    { h:`<p><strong>What follows in the Third Act.</strong> The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise VIII), judging its validity in letters and in English (IX and X), and drawing the conclusion from two premises (XI). They then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XII, the conditional (“if … then”) in XIII, and all of them together in XIV. Exercise XV finds the syllogism in ordinary speech, XVI treats the modal syllogism, and XVII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.</p>`
-      + `<p>The later sections apply the third act to its uses. <em>Ad Demonstrationem</em> (XVIII) weighs an argument in its form and its matter together; <em>Dialectica</em> (XX) treats reasoning from what is probable; <em>Rhetorica</em> (XIX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXI) treats the fallacies, arguments that seem sound and are not.</p>` }
+    { h:`<p><strong>What follows in the Third Act.</strong> The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise IX), judging its validity in letters and in English (X and XI), and drawing the conclusion from two premises (XII). They then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XIII, the conditional (“if … then”) in XIV, and all of them together in XV. Exercise XVI finds the syllogism in ordinary speech, XVII treats the modal syllogism, and XVIII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.</p>`
+      + `<p>The later sections apply the third act to its uses. <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XXI) treats reasoning from what is probable; <em>Rhetorica</em> (XX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.</p>` }
   ];
 
   const THIRD_ACT_EXTRA = {
@@ -3830,7 +3830,8 @@ if(typeof document!=='undefined'){
               `A singular proposition speaks of the whole of its individual subject, so it is treated as universal.`,
               `Because its subject is one individual taken as a whole, it is treated as universal, not particular or indefinite.`) },
       { h:`<p><strong>Distribution of terms.</strong> A term is <strong>distributed</strong> when the proposition speaks of every member of its class, and <strong>undistributed</strong> when it does not. Universal propositions (A and E) distribute their subject; particular propositions (I and O) do not. Negative propositions (E and O) distribute their predicate, since they exclude the subject from the whole class of the predicate; affirmative propositions (A and I) do not.</p>`
-        + `<p>Thus <strong>A</strong> distributes its subject only, <strong>E</strong> distributes both subject and predicate, <strong>I</strong> distributes neither term, and <strong>O</strong> distributes its predicate only. In ordinary speech, put the proposition into standard categorical form first: “Not every bird flies” is O (“Some birds are not things that fly”), and “Only the brave deserve the fair” reverses the terms into A (“All who deserve the fair are brave”).</p>`,
+        + `<p>Thus <strong>A</strong> distributes its subject only, <strong>E</strong> distributes both subject and predicate, <strong>I</strong> distributes neither term, and <strong>O</strong> distributes its predicate only. In ordinary speech, put the proposition into standard categorical form first: “Not every bird flies” is O (“Some birds are not things that fly”), and “Only the brave deserve the fair” reverses the terms into A (“All who deserve the fair are brave”).</p>`
+        + `<p>The place of the negative also matters. “Not every” denies the universal, so “Not every man is just” means “Some man is not just,” which is O. But when “every” comes first and the negative follows it, before the verb, the traditional reading takes the proposition as the universal negative: “Every man is not just” means “No man is just,” which is E.</p>`,
         q: Q(`Which terms are distributed in an O proposition (“Some S are not P”)?`,
              [`Predicate only`,`Subject only`,`Both subject and predicate`,`Neither subject nor predicate`], 0,
              `An O proposition speaks of only some S, but excludes them from the entire class of P, so it distributes its predicate only.`,
@@ -3875,7 +3876,7 @@ if(typeof document!=='undefined'){
     ],
     10:[
       { src:SRC_LEAD,
-        h:`<p><strong>Judging the form of the reasoning.</strong> Each question gives a syllogism in English terms and asks, as in Exercise IX, whether its form is valid. True premises and a true conclusion do not make an argument valid, and false or absurd premises do not make it invalid. The surest method is to replace each term by a letter and judge the form as in Exercise IX.</p>`
+        h:`<p><strong>Judging the form of the reasoning.</strong> Each question gives a syllogism in English terms and asks, as in Exercise X, whether its form is valid. True premises and a true conclusion do not make an argument valid, and false or absurd premises do not make it invalid. The surest method is to replace each term by a letter and judge the form as in Exercise X.</p>`
         + `<p>A proper name such as “Socrates” is a singular term, and a singular proposition counts as universal, since it speaks of the whole of its subject. Wording in the plural or the singular (“dogs,” “a dog,” “every dog”) does not change the term.</p>` },
       { h:`<p><strong>The rules, in brief.</strong> A distributes its subject, E both terms, I neither, and O its predicate. The middle term must be distributed at least once; no term may be distributed in the conclusion unless it is distributed in its premise; nothing follows from two negative premises or from two particular premises; a negative premise requires a negative conclusion, and a negative conclusion requires a negative premise.</p>` }
     ],
@@ -4633,9 +4634,9 @@ if(typeof document!=='undefined'){
     `<strong>Contraries</strong> (A and E) cannot both be true, though both may be false, and <strong>subcontraries</strong> (I and O) cannot both be false, though both may be true.`,
     `<strong>Subalterns</strong> (A and I; E and O) share their quality: if the universal is true, the particular is true, and if the particular is false, the universal is false.`,
     `Because the affirmatives carry existential import and the negatives do not, these relations hold even when the subject stands for nothing, for then A and I are false, and E and O are true.`,
-    `Exercise V draws single propositions on Venn diagrams, in which shading a region declares it empty and an × marks a region (for I, that something is there), and these diagrams are taught at the head of that exercise. The circles picture the extension of the terms, that is, what they stand for, and not their meaning; Venn devised them in 1880 for Boole’s algebra of classes.`,
-    `Exercise VI treats opposition, equipollence, and conversion as properties of the proposition, and the study <em>The Square of Opposition</em> shows each relation for any pair of terms. Later logicians call these properties “immediate inferences.”`,
-    `Exercise VII treats the <em>modal</em> propositions, which say how the predicate belongs to the subject: necessarily, impossibly, possibly, or contingently.`
+    `Exercise VI draws single propositions on Venn diagrams, in which shading a region declares it empty and an × marks a region (for I, that something is there), and these diagrams are taught at the head of that exercise. The circles picture the extension of the terms, that is, what they stand for, and not their meaning; Venn devised them in 1880 for Boole’s algebra of classes.`,
+    `Exercise VII treats opposition, equipollence, and conversion as properties of the proposition, and the study <em>The Square of Opposition</em> shows each relation for any pair of terms. Later logicians call these properties “immediate inferences.”`,
+    `Exercise VIII treats the <em>modal</em> propositions, which say how the predicate belongs to the subject: necessarily, impossibly, possibly, or contingently.`
   ];
   const RECITE_ACT3 = [
     `Reasoning is the third act of the mind, by which we move from what we already know to what we do not yet know, and John of St. Thomas defines argumentation as a “statement in which knowledge follows from something already known.”`,
@@ -4654,9 +4655,9 @@ if(typeof document!=='undefined'){
     `John of St. Thomas, following St. Thomas, names two ways of acquiring science: demonstration, which is a syllogism and proceeds from universals, and induction, which proceeds from singulars; for there are only two ways of making a truth manifest, from principles known by the intellect or from the singular things given in experience.`,
     `<strong>Induction</strong> is the movement from sufficiently enumerated singulars to a universal (this fire warms, and this one, and this one; therefore every fire warms), and the <em>example</em>, which argues from one case to another like it, is an incomplete induction.`,
     `A proof by induction shows <em>that</em> something is so (knowledge of the fact), not <em>why</em> it is so, but a syllogism whose middle term gives the cause can show why.`,
-    `The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise VIII), judging its validity in letters and in English (IX and X), and drawing the conclusion from two premises (XI); they then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XII, the conditional (“if … then”) in XIII, and all of them together in XIV.`,
-    `Exercise XV finds the syllogism in ordinary speech, XVI treats the modal syllogism, and XVII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.`,
-    `The later sections apply the third act to its uses: <em>Ad Demonstrationem</em> (XVIII) weighs an argument in its form and its matter together; <em>Dialectica</em> (XX) treats reasoning from what is probable; <em>Rhetorica</em> (XIX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXI) treats the fallacies, arguments that seem sound and are not.`
+    `The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise IX), judging its validity in letters and in English (X and XI), and drawing the conclusion from two premises (XII); they then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XIII, the conditional (“if … then”) in XIV, and all of them together in XV.`,
+    `Exercise XVI finds the syllogism in ordinary speech, XVII treats the modal syllogism, and XVIII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.`,
+    `The later sections apply the third act to its uses: <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XXI) treats reasoning from what is probable; <em>Rhetorica</em> (XX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.`
   ];
   const STUDY_DECKS = [
     {id:'logic', num:'INTRODUCTION', title:'What is Logic?', deck:INTRO_LOGIC, review:true,
@@ -7211,14 +7212,14 @@ if(typeof document!=='undefined'){
     PREREQS : {
       1:[],  2:[],  3:[],  4:[],                       /* First Act — open from the start */
       27:[3,4], 5:[3,4], 6:[3,4], 7:[3,4],                        /* Second Act — after Division & Definition */
-      8:[5,6,7], 9:[5,6,7], 10:[5,6,7], 11:[5,6,7],    /* Third Act (Ratiocinatio)         */
-      12:[5,6,7], 13:[5,6,7], 14:[5,6,7], 15:[5,6,7], 16:[5,6,7], 17:[5,6,7],
+      8:[27,5,6,7], 9:[27,5,6,7], 10:[27,5,6,7], 11:[27,5,6,7],    /* Third Act (Ratiocinatio)    */
+      12:[27,5,6,7], 13:[27,5,6,7], 14:[27,5,6,7], 15:[27,5,6,7], 16:[27,5,6,7], 17:[27,5,6,7],
       18:[8,9,10,11,12,13,14,15,16,17],                /* Ad Demonstrationem — after the   */
       19:[8,9,10,11,12,13,14,15,16,17],                /* Rhetorica          — Third Act    */
       20:[8,9,10,11,12,13,14,15,16,17],                /* Dialectica         — after the    */
       21:[8,9,10,11,12,13,14,15,16,17],                /* Sophistica         — Third Act    */
       22:[1,2,3,4],                                    /* Advanced Studies: each act's     */
-      23:[5,6,7],                                      /* exercises open when that act's   */
+      23:[27,5,6,7],                                      /* exercises open when that act's   */
       24:[8,9,10,11,12,13,14,15,16,17],                /* exercises are passed; the        */
       25:[8,9,10,11,12,13,14,15,16,17],                /* Demonstration set after          */
       26:[18]                                          /* Ad Demonstrationem (XVIII)       */
@@ -8610,16 +8611,16 @@ if(typeof document!=='undefined'){
 })();
 }
 </script>
-<script src="recitation-sections.js?v=20261215-reductio"></script>
+<script src="recitation-sections.js?v=20261220-catprop2"></script>
 <script src="recitation-parts.js?v=recite-audit-2"></script>
 <script src="recite-notes.js?v=20261127ds"></script>
-<script src="recitation-quick.js?v=20261215-reductio"></script>
+<script src="recitation-quick.js?v=20261220-catprop2"></script>
 <script src="recitation-brief.js?v=20261206sg"></script>
 <script src="recitation-adapter.js?v=20261119tu"></script>
 <script src="recitation.js?v=recite-phone-2"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261219-author2"></script>
-<script src="print-logica.js?v=20261220-catprop1"></script>
+<script src="print-logica.js?v=20261220-catprop2"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
 <script>

@@ -245,7 +245,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "Exercise V draws single propositions on Venn diagrams; Exercise VI treats opposition, equipollence, and conversion as properties of the proposition; and Exercise VII treats the <em>modal</em> propositions.",
+      "html": "Exercise VI draws single propositions on Venn diagrams; Exercise VII treats opposition, equipollence, and conversion as properties of the proposition; and Exercise VIII treats the <em>modal</em> propositions.",
       "card": 8,
       "from": [
         17,
