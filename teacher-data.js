@@ -217,12 +217,20 @@ window.TEACHER_GROUPS = [
     "key": "act3-sci",
     "kicker": "The Third Act of the Mind · Reasoning",
     "title": "From Common Speech to Science",
-    "gloss": "Demonstration, where true premises in valid form yield science; dialectic, reasoning from what is probable; the enthymeme of rhetoric; and the detection of fallacies.",
+    "gloss": "Demonstration, where true premises in valid form yield science; dialectic, reasoning from what is probable; and the enthymeme of rhetoric.",
     "ids": [
       18,
       26,
       20,
-      19,
+      19
+    ]
+  },
+  {
+    "key": "fallacies",
+    "kicker": "Errors of Reasoning",
+    "title": "Sophistica · The Detection of Fallacy",
+    "gloss": "A fallacy is an argument that looks sound and is not. Each fallacy has two causes: what makes it look sound, and what makes it fail. Six fallacies come from the words and seven from outside them.",
+    "ids": [
       21
     ]
   }
