@@ -299,14 +299,16 @@ header h1{font:400 64px/1 var(--display); letter-spacing:0; font-weight:400; tex
   dt.onclick = ()=>{ const d = document.body.classList.toggle('dark'); document.documentElement.setAttribute('data-mode', d ? 'dark' : 'light'); try{ localStorage.setItem('arsDark', d ? '1' : '0'); }catch(e){} };
 })();
 </script>
-<script src="ars-engine.js?v=20261214-arrow"></script>
+<script src="ars-engine.js?v=20261220-catprop1"></script>
 <script>
-const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI'};
+const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI',27:'XXVII'};
+const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XX',20:'XXI',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
 const QUIZ_SETS = [
   {id:1, title:'The Predicables'},
   {id:2, title:'The Categories'},
   {id:3, title:'Division'},
   {id:4, title:'Definition'},
+  {id:27, title:'The Categorical Proposition'},
   {id:5, title:'Diagramming Propositions'},
   {id:6, title:'Opposition, Equipollence, and Conversion'},
   {id:7, title:'The Modal Propositions'},
@@ -354,8 +356,8 @@ function buildSetList(){
         </div>`
       : '';
     return divider + `<label class="setrow"><input type="checkbox" data-id="${s.id}">
-      <span class="id">${ROMAN[s.id]}</span>
-      <span class="nm">${s.title}<span class="meta">Set ${ROMAN[s.id]}${modeNote}</span></span></label>`;
+      <span class="id">${SET_ROMAN[s.id]}</span>
+      <span class="nm">${s.title}<span class="meta">Set ${SET_ROMAN[s.id]}${modeNote}</span></span></label>`;
   }).join('');
 }
 
@@ -401,7 +403,7 @@ function generateItems(){
       if(seen.has(fp)) continue;
       seen.add(fp);
       const formatted = formatQuizItem(q);
-      items.push({setId:id, setTitle:title, roman:ROMAN[id], q, formatted});
+      items.push({setId:id, setTitle:title, roman:SET_ROMAN[id], q, formatted});
       made++;
     }
     if(made < n) console.warn('Only generated', made, 'for set', id);
@@ -415,7 +417,7 @@ function renderPaper(bundle){
   const course = $('courseName').value.trim();
   const teacher = $('teacherName').value.trim();
   const date = $('quizDate').value.trim() || todayStr();
-  const covers = [...new Set(items.map(it => ROMAN[it.setId]+' · '+it.setTitle))];
+  const covers = [...new Set(items.map(it => SET_ROMAN[it.setId]+' · '+it.setTitle))];
   const levelLabel = (DIFF && DIFF[diff] && DIFF[diff].label) || ('Level '+ROMAN[diff]);
 
   let head = `<div class="qhead"><div class="ttl"><h1>Ars Logica · Quiz</h1>

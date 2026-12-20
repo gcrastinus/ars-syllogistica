@@ -262,6 +262,7 @@ const SETS = [
   {id:2,  title:'The Categories'},
   {id:3,  title:'Division'},
   {id:4,  title:'Definition'},
+  {id:27, title:'The Categorical Proposition'},
   {id:5,  title:'Diagramming Propositions'},
   {id:6,  title:'Opposition, Equipollence, and Conversion'},
   {id:7,  title:'The Modal Propositions'},
@@ -288,12 +289,13 @@ const SETS = [
   {id:26, title:'Demonstration'}
 ];
 const TITLE = {}; SETS.forEach(s=>TITLE[s.id]=s.title);
-const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI'};
+const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI',27:'XXVII'};
+const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XX',20:'XXI',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
 /* The groups, in the order the app itself lists them on the home page. The four
    final sections all open together, once the whole Third Act has been passed. */
 const GROUPS = [
   ['The First Act · Simple Apprehension', [1,2,3,4]],
-  ['The Second Act · Judgment', [5,6,7]],
+  ['The Second Act · Judgment', [27,5,6,7]],
   ['The Third Act · Ratiocinatio', [8,9,10,11,12,13,14,15,16,17]],
   ['Ad Demonstrationem · Approaching Science', [18]],
   ['Dialectica · Reasoning from What Is Granted', [20]],
@@ -562,7 +564,7 @@ function renderReport(A){
         if(p.mastered && p.nextDue) bits.push(`next review ${nice(p.nextDue)}`);
       }
       const meta = bits.length ? `<span class="meta">${bits.join(' · ')}</span>` : '';
-      h += `<div class="row"><div class="rn">${ROMAN[id]}</div>
+      h += `<div class="row"><div class="rn">${SET_ROMAN[id]}</div>
         <div class="ti">${p.title}${meta}</div>
         <div><span class="chip ${p.statusKey}">${p.statusText}</span></div></div>`;
     });
@@ -588,7 +590,7 @@ function renderReport(A){
     h += `<div class="card"><h2>Review Pipeline</h2>`;
     coming.forEach(p=>{
       const due = p.nextDue<=t ? 'due now' : nice(p.nextDue);
-      h += `<div class="agenda"><span>${ROMAN[p.id]} · ${p.title} <span style="color:var(--ink-soft)">(box ${p.box})</span></span><span class="d">${due}</span></div>`;
+      h += `<div class="agenda"><span>${SET_ROMAN[p.id]} · ${p.title} <span style="color:var(--ink-soft)">(box ${p.box})</span></span><span class="d">${due}</span></div>`;
     });
     h += `</div>`;
   }

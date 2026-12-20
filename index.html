@@ -2862,7 +2862,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <div id="recite-sheet" class="recite-print" aria-hidden="true"></div>
 
 <script src="nav.js?v=recite-sections-1"></script>
-<script src="ars-engine.js?v=20261215-gen5"></script>
+<script src="ars-engine.js?v=20261220-catprop1"></script>
 <script src="ars-advanced.js?v=20261215-reductio"></script>
 <script src="ars-reviews.js?v=20261215-rev1"></script>
 <script src="course-text.js?v=20261202cs"></script>
@@ -2881,7 +2881,8 @@ if(typeof document!=='undefined'){
   }
   const $ = id => document.getElementById(id);
   const STAR = '<svg class="orn" viewBox="0 0 16 16" aria-hidden="true"><use href="#star"/></svg>';
-  const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI'};
+  const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI',27:'XXVII'};
+  const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XX',20:'XXI',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
   const SETS = [
     {id:1, title:'The Predicables',
      desc:'The five ways a general term can be said of a subject, after Porphyry: genus and species, the difference that makes a species, the property that follows from a thing’s nature, and the accident that merely happens to be true of it. We name the predicable in each statement, and we learn why “genus” and “species” are relative terms, and how a property differs from an accident.',
@@ -2895,6 +2896,9 @@ if(typeof document!=='undefined'){
     {id:4, title:'Definition',
      desc:'We learn the rules of definition by using them. Each question shows one rule (exact fit, clarity, no circle, saying what a thing is rather than what it is not, and brevity) and asks which everyday definition breaks or keeps it. The four kinds (nominal, essential, descriptive, causal) are taught the same way.',
      instr:'Definition.'},
+    {id:27, title:'The Categorical Proposition',
+     desc:'Every simple categorical proposition has a quality (affirmative or negative) and a quantity (universal or particular), giving the four forms A, E, I, and O, and each form distributes its subject, its predicate, both, or neither. We identify quality, quantity, form, and distribution in standard propositions and in the turns of ordinary speech.',
+     instr:'Quality, quantity, form, and distribution.'},
     {id:5, title:'Diagramming Propositions',
      desc:'We picture single propositions on a Venn diagram, shading what they declare empty and placing an × in the region a particular proposition marks. Later in each round, two premises are diagrammed together on three circles.',
      instr:'Diagram exactly what the proposition asserts, then submit.'},
@@ -3002,7 +3006,7 @@ if(typeof document!=='undefined'){
      GP.ACTS below must agree with it, and the check at the foot of this file
      reports it if they ever part company. */
   const ACT_MEMBERS = {
-    a1:[1,2,3,4], a2:[5,6,7], a3:[8,9,10,11,12,13,14,15,16,17],
+    a1:[1,2,3,4], a2:[27,5,6,7], a3:[8,9,10,11,12,13,14,15,16,17],
     a4:[18], a6:[20], a5:[19], a7:[21],
     v1:[22], v2:[23], v3:[24,25,26]
   };
@@ -3014,7 +3018,7 @@ if(typeof document!=='undefined'){
     const c = document.createElement('div');
     c.className = 'set-card exercise-set';
     c.id = 'set-card-'+s.id;
-    c.innerHTML = STAR+`<span class="tile-main"><div class="set-num"><span class="cx-word">EXERCISE </span><span class="cx-n">${ROMAN[s.id]}</span></div><h3>${s.title}</h3>
+    c.innerHTML = STAR+`<span class="tile-main"><div class="set-num"><span class="cx-word">EXERCISE </span><span class="cx-n">${SET_ROMAN[s.id]}</span></div><h3>${s.title}</h3>
                    <p>${s.desc}</p><span class="begin">BEGIN ⟶</span>
                    <div class="set-flag" id="set-flag-${s.id}" style="display:none"></div></span>`;
     c.onclick = ()=>{
@@ -3812,6 +3816,29 @@ if(typeof document!=='undefined'){
         + `<p>Two modal expressions are <strong>equipollent</strong> (equal in force) when they come to the same corner. A “not” placed before the mode moves the expression to the contradictory corner: “not possible” is “impossible,” and “not necessary” is only “possible not.” A “not” placed after the mode denies only the dictum: “possible that he is not” is “possible not,” and “necessary that he is not” is “impossible.” So “It is not possible that Peter is not running” comes to “It is necessary that Peter is running.” The commonest error is to read “not necessary” as “impossible,” but denying the stronger mode grants only the weaker denial. The scholastics set out these equipollences under the words Amabimus, Edentuli, Iliace, Purpurea.</p>` },
       { h:`<p><strong>The modal square.</strong> The four corners stand on a square, as A, E, I, and O do. Necessary and impossible are <strong>contraries</strong>: they cannot both be true, but both are false of whatever is contingent. Possible and possible not are <strong>subcontraries</strong>: they cannot both be false, but both are true of whatever is contingent. Necessary and possible not are <strong>contradictories</strong>, and so are impossible and possible; they always take opposite truth values. From the necessary to the possible the inference holds (<em>ab necesse ad posse valet consequentia</em>), and likewise from the impossible to the possible not; so truth descends from the stronger mode to the weaker. From the possible to the necessary it does not hold (<em>a posse ad necesse non valet consequentia</em>), and only falsity ascends from the weaker mode to the stronger.</p>`
         + `<p><strong>The composite and the divided sense.</strong> Other questions ask whether a modal sentence is true in the composite sense, in the divided sense, in both, or in neither. In the composite sense (<em>in sensu composito</em>) the mode governs the whole dictum, its parts taken together at once: “It is possible that the seated man walks” asks whether sitting and walking can be joined at once, and so it is false. In the divided sense (<em>in sensu diviso</em>) the mode is said of the subject alone: “The seated man can walk” says that the man who is seated has the power to walk, and this is true, since sitting does not take the power away. In the same way “The one who is seated is necessarily seated” is true in the composite sense and false in the divided sense. Some sentences are true in both senses, as “A man is necessarily an animal,” where the predicate belongs by essence. Some are true in neither, as “The blind man can see,” since blindness is a privation that removes the power itself, and “A man can be a stone,” since the essence of man excludes it.</p>` }
+    ],
+    27:[
+      { src:`${SRC_ECT}; ${SRC_JST}; Aristotle, <i>De interpretatione</i>; ${SRC_MAR}.`,
+        h:`<p><strong>Quality, quantity, and the four forms.</strong> Each simple categorical proposition has a quality and a quantity. Its <strong>quality</strong> is affirmative or negative, according as it affirms or denies the predicate of the subject. Its <strong>quantity</strong> is universal or particular, according as it speaks of every member of the subject (“all,” “no”) or only of some (“some”). Together they give four forms, named from the vowels of <em>affirmo</em> and <em>nego</em>: <strong>A</strong> (All S are P), <strong>E</strong> (No S are P), <strong>I</strong> (Some S are P), and <strong>O</strong> (Some S are not P).</p>`
+        + `<p>A <strong>singular</strong> proposition, such as “Socrates is wise,” speaks of the whole of its individual subject and is treated as universal. An <strong>indefinite</strong> proposition, with no sign of quantity, takes its quantity from its matter: universal in necessary matter (“Man is mortal”) or impossible matter (“Man is not a stone”), and particular in contingent matter (“Man is wise”).</p>`,
+        q: Q(`What are the quality and quantity of “Some metals are not precious”?`,
+             [`Particular negative`,`Universal negative`,`Particular affirmative`,`Universal affirmative`], 0,
+             `“Some” marks particular quantity and “are not” marks negative quality, so the proposition is particular negative (O).`,
+             `“Some” is particular, not universal, and “are not” denies the predicate, so it is negative.`),
+        q2: Q(`How is a singular proposition such as “Socrates is wise” treated in quantity?`,
+              [`As universal`,`As particular`,`As indefinite`,`As neither universal nor particular`], 0,
+              `A singular proposition speaks of the whole of its individual subject, so it is treated as universal.`,
+              `Because its subject is one individual taken as a whole, it is treated as universal, not particular or indefinite.`) },
+      { h:`<p><strong>Distribution of terms.</strong> A term is <strong>distributed</strong> when the proposition speaks of every member of its class, and <strong>undistributed</strong> when it does not. Universal propositions (A and E) distribute their subject; particular propositions (I and O) do not. Negative propositions (E and O) distribute their predicate, since they exclude the subject from the whole class of the predicate; affirmative propositions (A and I) do not.</p>`
+        + `<p>Thus <strong>A</strong> distributes its subject only, <strong>E</strong> distributes both subject and predicate, <strong>I</strong> distributes neither term, and <strong>O</strong> distributes its predicate only. In ordinary speech, put the proposition into standard categorical form first: “Not every bird flies” is O (“Some birds are not things that fly”), and “Only the brave deserve the fair” reverses the terms into A (“All who deserve the fair are brave”).</p>`,
+        q: Q(`Which terms are distributed in an O proposition (“Some S are not P”)?`,
+             [`Predicate only`,`Subject only`,`Both subject and predicate`,`Neither subject nor predicate`], 0,
+             `An O proposition speaks of only some S, but excludes them from the entire class of P, so it distributes its predicate only.`,
+             `A distributes the subject only, E distributes both, I distributes neither, and O distributes the predicate only.`),
+        q2: Q(`Put in standard categorical form, what is “Only the brave deserve the fair”?`,
+              [`All who deserve the fair are brave`,`All who are brave deserve the fair`,`Some who deserve the fair are brave`,`No one who is brave deserves the fair`], 0,
+              `“Only” reverses the order of the terms, making “those who deserve the fair” the subject of a universal affirmative (A) proposition.`,
+              `“Only S are P” means “All P are S,” not “All S are P.”`) }
     ],
     5:[
       { src:SRC_LEAD,
@@ -5527,7 +5554,7 @@ if(typeof document!=='undefined'){
     resetSessionOneShots();
     state.set = s; state.score = 0; state.answered = 0; state.correct = 0; state.mistakes = [];
     state.streak = 0; state.bestStreak = 0;
-    $('quiz-title').textContent = `${ROMAN[s.id]} · ${s.title}`;
+    $('quiz-title').textContent = `${SET_ROMAN[s.id]} · ${s.title}`;
     if($('cx-ex-desc')) $('cx-ex-desc').innerHTML = s.desc || '';   /* The Codex: the set's description on the verso */
     $('quiz-badge').textContent = `Level ${ROMAN[state.diff]} · +${setGain()} / −${setLoss()}`;
     const capable = MODE_SETS.has(s.id);
@@ -5565,6 +5592,7 @@ if(typeof document!=='undefined'){
     if(id===2) return genCategoryQ(d);
     if(id===3) return genDivQ(d);
     if(id===4) return genDefQ(d);
+    if(id===27) return genCatPropQ(d);
     if(id===5) return exCooldown('venn',
       ()=> state.score>=50 ? genVenn2Q(d, state.mode) : genVennQ(d, state.mode),
       q=> q.kind==='venn' ? 'v1:'+q.type : 'v2:'+q.t1+q.t2);
@@ -7182,7 +7210,7 @@ if(typeof document!=='undefined'){
            the Third Act's reasoning (VIII–XVI) is passed. */
     PREREQS : {
       1:[],  2:[],  3:[],  4:[],                       /* First Act — open from the start */
-      5:[3,4], 6:[3,4], 7:[3,4],                        /* Second Act — after Division & Definition */
+      27:[3,4], 5:[3,4], 6:[3,4], 7:[3,4],                        /* Second Act — after Division & Definition */
       8:[5,6,7], 9:[5,6,7], 10:[5,6,7], 11:[5,6,7],    /* Third Act (Ratiocinatio)         */
       12:[5,6,7], 13:[5,6,7], 14:[5,6,7], 15:[5,6,7], 16:[5,6,7], 17:[5,6,7],
       18:[8,9,10,11,12,13,14,15,16,17],                /* Ad Demonstrationem — after the   */
@@ -7198,7 +7226,7 @@ if(typeof document!=='undefined'){
     /* Act groups, in order — used for by-act gating, reveal, and messaging. */
     ACTS : [
       {key:'a1', label:'The First Act · Simple Apprehension', ids:[1,2,3,4]},
-      {key:'a2', label:'The Second Act · Judgment',           ids:[5,6,7]},
+      {key:'a2', label:'The Second Act · Judgment',           ids:[27,5,6,7]},
       {key:'a3', label:'The Third Act · Ratiocinatio',        ids:[8,9,10,11,12,13,14,15,16,17]},
       {key:'a4', label:'Ad Demonstrationem · Approaching Science', ids:[18]},
       {key:'a6', label:'Dialectica · Reasoning from What Is Granted', ids:[20]},
@@ -7452,7 +7480,7 @@ if(typeof document!=='undefined'){
     if(!gate.length) return '';
     const act = GP.ACTS.find(a=> a.ids.length===gate.length && a.ids.every((x,i)=>x===gate[i]));
     if(act) return act.label;
-    const titles = gate.map(g=>{ const s = SETS.find(x=>x.id===g); return s ? s.title : ('Exercise '+ROMAN[g]); });
+    const titles = gate.map(g=>{ const s = SETS.find(x=>x.id===g); return s ? s.title : ('Exercise '+SET_ROMAN[g]); });
     return titles.length<=1 ? titles[0]
       : titles.length===2 ? titles[0]+' and '+titles[1]
       : titles.slice(0,-1).join(', ')+', and '+titles[titles.length-1];
@@ -7490,7 +7518,7 @@ if(typeof document!=='undefined'){
     const guided = gpPath==='guided';
     const maxLvl = (!guided || gpEverPassed(s.id)) ? 5 : 3;
     const last = lastLevel(s.id);
-    $('lp-title').textContent = `Exercise ${ROMAN[s.id]} · ${s.title}`;
+    $('lp-title').textContent = `Exercise ${SET_ROMAN[s.id]} · ${s.title}`;
     $('lp-instr').innerHTML = !guided
       ? 'Choose the level at which to work this exercise. A higher level gives harder questions, and it earns fewer points for a correct answer and takes away more for an error. All five levels are open. The unlocked course keeps no record, and the level chosen is remembered for this exercise.'
       : maxLvl < 5
@@ -7648,7 +7676,7 @@ if(typeof document!=='undefined'){
        rising to the Master level only once the set is well-established) */
     const rr = gpProg && gpProg.sets && gpProg.sets[id];
     state.diff = GP.REVIEW_LEVEL[Math.min(5, (rr && rr.box) || 1)] || 5;
-    $('quiz-title').textContent = `Review · ${ROMAN[s.id]} · ${s.title}`;
+    $('quiz-title').textContent = `Review · ${SET_ROMAN[s.id]} · ${s.title}`;
     if($('cx-ex-desc')) $('cx-ex-desc').innerHTML = s.desc || '';
     $('quiz-badge').textContent = `Level ${ROMAN[state.diff]} · Today’s Review`;
     const capable = MODE_SETS.has(s.id);
@@ -7663,7 +7691,7 @@ if(typeof document!=='undefined'){
       p.done = true;
       gpReview.total -= gpReview.queue.slice(gpReview.idx).filter(x=>x===id).length;
       r.state = 'lapsed'; r.box = 1; r.nextDue = gpAddDays(GP.INTERVALS[1]);
-      gpReview.results.push(`${ROMAN[id]} · ${title}: lapsed to box 1; due again ${gpNiceDate(r.nextDue)}.`);
+      gpReview.results.push(`${SET_ROMAN[id]} · ${title}: lapsed to box 1; due again ${gpNiceDate(r.nextDue)}.`);
     } else {
       p.correct++;
       if(p.correct>=p.need){
@@ -7671,7 +7699,7 @@ if(typeof document!=='undefined'){
         r.box = Math.min(5, (r.box||1)+1);
         r.state = 'mastered';
         r.nextDue = gpAddDays(GP.INTERVALS[r.box]);
-        gpReview.results.push(`${ROMAN[id]} · ${title}: advanced to box ${r.box}; next review ${gpNiceDate(r.nextDue)}.`);
+        gpReview.results.push(`${SET_ROMAN[id]} · ${title}: advanced to box ${r.box}; next review ${gpNiceDate(r.nextDue)}.`);
       }
     }
   }
@@ -7683,7 +7711,7 @@ if(typeof document!=='undefined'){
     let html = '<strong>Review complete.</strong> ' + gpReview.results.join(' ');
     if(gpReview.learnAfter){
       const s = SETS.find(x=>x.id===gpReview.learnAfter);
-      html += ` Next on the path: Exercise ${ROMAN[s.id]} · ${s.title}. Begin it below.`;
+      html += ` Next on the path: Exercise ${SET_ROMAN[s.id]} · ${s.title}. Begin it below.`;
     }
     note.innerHTML = html; note.style.display = 'block';
     show('scr-progress');
@@ -7781,7 +7809,7 @@ if(typeof document!=='undefined'){
     let html = (due.length ? '<h2 class="course-h">Due today</h2>' : '') + '<div class="prog-due">';
     if(due.length){
       html += `<p>${due.length===1 ? 'One review is' : due.length+' reviews are'} due: `
-        + due.map(s=>`${ROMAN[s.id]} · ${s.title}`).join('; ')
+        + due.map(s=>`${SET_ROMAN[s.id]} · ${s.title}`).join('; ')
         + (due.length===1 ? `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions.</p>` : `, ${C_NUM[GP.REVIEW_ITEMS]||GP.REVIEW_ITEMS} questions each, interleaved.</p>`)
         + '<div class="venn-submit-row"><button class="submit-btn" id="prog-start">Start Today\u2019s Review \u27f6</button></div>';
     }
@@ -7793,7 +7821,7 @@ if(typeof document!=='undefined'){
         .sort((a,b)=> a.r.nextDue<b.r.nextDue ? -1 : 1);
       if(upcoming.length){
         html += '<details class="prog-coming"><summary>Coming reviews</summary><div class="prog-agenda">'
-          + upcoming.map(o=>`<div class="prog-agenda-row"><span>${gpNiceDate(o.r.nextDue)}</span><span>${ROMAN[o.s.id]} · ${o.s.title} (box ${o.r.box})</span></div>`).join('')
+          + upcoming.map(o=>`<div class="prog-agenda-row"><span>${gpNiceDate(o.r.nextDue)}</span><span>${SET_ROMAN[o.s.id]} · ${o.s.title} (box ${o.r.box})</span></div>`).join('')
           + '</div></details>';
       }
     }
@@ -8094,7 +8122,7 @@ if(typeof document!=='undefined'){
       + c.items.map((it, i)=>{
         const st = cItemState(it), isNext = next && next.it===it;
         const chip = it.k==='r' ? (st==='done' ? 'Recited' : '') : ({done:'Studied', passed:'Passed', mastered:'Mastered ★', open:'', locked:''}[st] || '');
-        const kind = it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise ' + ROMAN[it.s.id];
+        const kind = it.k==='r' ? 'Recite' : it.k==='d' ? 'Study' : 'Exercise ' + SET_ROMAN[it.s.id];
         const title = cEsc(cPlain(it.k==='r'?it.part.title:it.k==='d'?it.d.title:it.s.title));
         const key = c.key + ':' + i;
         if(st==='done' || st==='passed' || st==='mastered' || isNext)
@@ -8573,7 +8601,7 @@ if(typeof document!=='undefined'){
   }
 
   /* Print study decks and exercises (print-materials.js, print-logica.js): what the print screen needs from this script. */
-  window.__arsPrint = {SETS, LEADINS, METHOD_DECK, STUDY_DECKS, ADVANCED_DECKS, DIFF, ROMAN,
+  window.__arsPrint = {SETS, LEADINS, METHOD_DECK, STUDY_DECKS, ADVANCED_DECKS, DIFF, ROMAN, SET_ROMAN,
     guided: ()=>gpPath==='guided', setOpen: id=>!guidedLocked(id), deckOpen: d=>!advLocked(d),
     level: ()=>state.diff, mode: ()=>state.mode};
   setPath(gpPath, false);   /* reflect stored choice; write nothing for new visitors */
@@ -8591,7 +8619,7 @@ if(typeof document!=='undefined'){
 <script src="recitation.js?v=recite-phone-2"></script>
 <script>reciteScreenChanged(document.querySelector('.screen.active').id);</script>
 <script src="print-materials.js?v=20261219-author2"></script>
-<script src="print-logica.js?v=dashboard-settings-1"></script>
+<script src="print-logica.js?v=20261220-catprop1"></script>
 <script src="tab-lock.js?v=20261031a" data-app="Ars Logica" data-key="arsLogica.activeTab">
 </script>
 <script>

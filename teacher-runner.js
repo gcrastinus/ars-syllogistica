@@ -13,8 +13,9 @@
   const ROMAN = {
     1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',
     11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',
-    19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI'
+    19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI',27:'XXVII'
   };
+  const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XX',20:'XXI',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
   const MODE_SETS = new Set([5,6,7,8,11,12,13,14,16,19]);
   const gpReview = { active: false };
 
@@ -136,7 +137,7 @@
         c.setAttribute('tabindex', '0');
         c.setAttribute('role', 'button');
         c.innerHTML = '<span class="tile-main">'
-          + '<div class="set-num"><span class="cx-word">EXERCISE </span><span class="cx-n">' + ROMAN[s.id] + '</span></div>'
+          + '<div class="set-num"><span class="cx-word">EXERCISE </span><span class="cx-n">' + SET_ROMAN[s.id] + '</span></div>'
           + '<h3>' + esc(s.title) + '</h3>'
           + '<p>' + esc(s.desc) + '</p>'
           + '<span class="begin">BEGIN ⟶</span>'
@@ -152,7 +153,7 @@
   /* ---- level picker (all five levels open, no tracking) ---- */
   function pickLevel(s) {
     state.set = s;
-    $('lp-title').textContent = 'Exercise ' + ROMAN[s.id] + ' · ' + s.title;
+    $('lp-title').textContent = 'Exercise ' + SET_ROMAN[s.id] + ' · ' + s.title;
     $('lp-instr').textContent = 'Choose the level at which to work this exercise. A higher level gives harder questions. All five levels are open, and each run draws questions in a fresh random order.';
     const box = $('lp-levels');
     box.innerHTML = '';
@@ -185,7 +186,7 @@
     state.answered = 0;
     state.correct = 0;
     state.mistakes = [];
-    $('quiz-title').textContent = ROMAN[s.id] + ' · ' + s.title;
+    $('quiz-title').textContent = SET_ROMAN[s.id] + ' · ' + s.title;
     if ($('cx-ex-desc')) $('cx-ex-desc').innerHTML = s.desc || '';
     $('quiz-badge').textContent = 'Level ' + ROMAN[state.diff] + ' · ' + DIFF[state.diff].label.split('—')[0].trim();
     const capable = MODE_SETS.has(s.id);
@@ -212,6 +213,7 @@
     if(id===2) return genCategoryQ(d);
     if(id===3) return genDivQ(d);
     if(id===4) return genDefQ(d);
+    if(id===27) return genCatPropQ(d);
     if(id===5) return exCooldown('venn',
       ()=> state.answered>=4 ? genVenn2Q(d, state.mode) : genVennQ(d, state.mode),
       q=> q.kind==='venn' ? 'v1:'+q.type : 'v2:'+q.t1+q.t2);
@@ -1042,7 +1044,7 @@
         const modeTag = MODE_SETS.has(id) ? ' <span class="pp-tag">Letters / English</span>' : '';
         html += '<label class="pp-row">'
           + '<input type="checkbox" class="pp-ex-cb" value="' + s.id + '">'
-          + '<span><strong>Exercise ' + ROMAN[s.id] + '</strong> · ' + esc(s.title) + modeTag + '</span>'
+          + '<span><strong>Exercise ' + SET_ROMAN[s.id] + '</strong> · ' + esc(s.title) + modeTag + '</span>'
           + '</label>';
       });
     });
@@ -1260,14 +1262,14 @@
       if (!s) continue;
       const items = drawExerciseItems(id, n, levels, termMode);
       if (!items.length) {
-        notes.push('Exercise ' + ROMAN[id] + ' gave no questions.');
+        notes.push('Exercise ' + SET_ROMAN[id] + ' gave no questions.');
         continue;
       }
       if (items.length < n) {
-        notes.push('Exercise ' + ROMAN[id] + ' gave ' + items.length + ' of ' + n + ' unique items.');
+        notes.push('Exercise ' + SET_ROMAN[id] + ' gave ' + items.length + ' of ' + n + ' unique items.');
       }
-      qHtml += '<h3 class="pm-set">Exercise ' + ROMAN[id] + ' · ' + esc(s.title) + '</h3><ol class="pm-qs">';
-      kHtml += '<h3 class="pm-set">Exercise ' + ROMAN[id] + ' · ' + esc(s.title) + '</h3><ol class="pm-keys">';
+      qHtml += '<h3 class="pm-set">Exercise ' + SET_ROMAN[id] + ' · ' + esc(s.title) + '</h3><ol class="pm-qs">';
+      kHtml += '<h3 class="pm-set">Exercise ' + SET_ROMAN[id] + ' · ' + esc(s.title) + '</h3><ol class="pm-keys">';
       let curStage = null;
       items.forEach(it => {
         num++;

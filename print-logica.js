@@ -34,7 +34,7 @@
   function exItem(s, group, open) {
     return {
       id:String(s.id), group, open,
-      title: `Exercise ${P.ROMAN[s.id]} · ${s.title}`,
+      title: `Exercise ${(P.SET_ROMAN || P.ROMAN)[s.id]} · ${s.title}`,
       draw: async (n, level) => {
         if (typeof resetSessionOneShots === 'function') resetSessionOneShots();
         const out = [], seen = new Set();
@@ -80,7 +80,7 @@
       const s = SET_BY[+m[1]];
       if (!s) return;
       const open = !guided || P.setOpen(s.id);
-      if (P.LEADINS[s.id]) decks.push(deckItem(P.LEADINS[s.id], `Before Exercise ${P.ROMAN[s.id]} · ${s.title}`, group, open));
+      if (P.LEADINS[s.id]) decks.push(deckItem(P.LEADINS[s.id], `Before Exercise ${(P.SET_ROMAN || P.ROMAN)[s.id]} · ${s.title}`, group, open));
       exercises.push(exItem(s, group, open));
     });
     const levels = [1, 2, 3, 4, 5].map(v => ({ v, label: `Level ${P.ROMAN[v]}` + (P.DIFF[v] && P.DIFF[v].label ? ` · ${P.DIFF[v].label.split(' — ')[0]}` : '') }));

@@ -26,6 +26,12 @@ window.TEACHER_SETS = [
     "instr": "Definition."
   },
   {
+    "id": 27,
+    "title": "The Categorical Proposition",
+    "desc": "Every simple categorical proposition has a quality (affirmative or negative) and a quantity (universal or particular), giving the four forms A, E, I, and O, and each form distributes its subject, its predicate, both, or neither. We identify quality, quantity, form, and distribution in standard propositions and in the turns of ordinary speech.",
+    "instr": "Quality, quantity, form, and distribution."
+  },
+  {
     "id": 5,
     "title": "Diagramming Propositions",
     "desc": "We picture single propositions on a Venn diagram, shading what they declare empty and placing an × in the region a particular proposition marks. Later in each round, two premises are diagrammed together on three circles.",
@@ -178,8 +184,9 @@ window.TEACHER_GROUPS = [
     "key": "act2",
     "kicker": "The Second Act of the Mind",
     "title": "Judgment",
-    "gloss": "The proposition: pictured on circles, turned by opposition, equipollence, and conversion across the square, clothed in the modes, and compounded.",
+    "gloss": "The proposition: its quality, quantity, form, and distribution; pictured on circles, turned by opposition, equipollence, and conversion across the square, clothed in the modes, and compounded.",
     "ids": [
+      27,
       5,
       6,
       7,
@@ -274,6 +281,11 @@ window.TEACHER_OPENING_PAGES = [
         "h": "<p><strong>The proposition.</strong> A proposition is a sentence that is true or false; more fully, it is “a complete discourse signifying the true or the false” (Jacques Maritain, <i>Formal Logic</i>). Not every sentence is a proposition. A command (“Shut the door”), a question (“Is it raining?”), or a wish (“May you be well”) is neither true nor false, so none of these is a proposition.</p><p>Every simple proposition has three parts: the <strong>subject</strong>, of which something is said; the <strong>predicate</strong>, which is said of it; and the <strong>copula</strong> “is” (or “is not”), which joins or separates them. In “Every man is mortal,” the subject is “man,” the predicate is “mortal,” and the copula is “is.”</p>",
         "src": "",
         "from": "The Second Act: Judgment · Card 2"
+      },
+      {
+        "h": "<p><strong>Quality and quantity.</strong> Each simple categorical proposition has a quality and a quantity. Its <strong>quality</strong> is affirmative or negative, according as it affirms or denies the predicate of the subject. Its <strong>quantity</strong> is universal or particular, according as it speaks of every member of the subject (“all,” “no”) or only of some (“some”).</p><p>A singular proposition, such as “Socrates is wise,” has a single individual as its subject. Because it speaks of the whole of its subject, it is treated in the syllogism as universal.</p><p>A proposition with no sign of quantity, such as “Man is mortal,” is <strong>indefinite</strong>, and its quantity is judged by its <strong>matter</strong>, that is, by how the predicate is related to the subject. In <strong>necessary</strong> matter, where the predicate belongs to the subject by what the subject is, it is taken as universal: “Man is mortal” means every man. In <strong>contingent</strong> matter, where the predicate may belong or not, it is taken as particular: “Man is wise” means some man. In <strong>impossible</strong> matter, where the predicate cannot belong, the affirmative is false and the negative true universally: “Man is a stone” is false of every man.</p>",
+        "src": "",
+        "from": "The Second Act: Judgment · Card 3"
       },
       {
         "h": "<p><strong>The four forms: A, E, I, O.</strong> Quality and quantity together give four forms, which the tradition names with the vowels of the Latin <em>affirmo</em> (“I affirm”) and <em>nego</em> (“I deny”):</p><p><strong>A</strong>, the universal affirmative: All S are P.<br><strong>E</strong>, the universal negative: No S are P.<br><strong>I</strong>, the particular affirmative: Some S are P.<br><strong>O</strong>, the particular negative: Some S are not P.</p><p>These four are not an arbitrary choice. They relate two general terms in the simplest ways possible, and so the study of them shows the basic structure of the assertions and denials we make in demonstration.</p>",

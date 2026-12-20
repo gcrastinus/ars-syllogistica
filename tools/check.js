@@ -115,7 +115,7 @@ D.ADVANCED_DECKS.forEach(d => {
 });
 
 /* 6. new exercise sets */
-const NEW_SETS = (E.ADVANCED_SET_IDS || []);
+const NEW_SETS = (E.ADVANCED_SET_IDS || []).concat([27]);
 NEW_SETS.forEach(id => {
   const seen = new Set(); let n = 0, longest = 0, mc = 0;
   for (let lvl = 1; lvl <= 5; lvl++) {

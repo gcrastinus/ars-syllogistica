@@ -5576,6 +5576,492 @@ function genAdvancedQ(setId, d){
 
 /* ==================== ADVANCED STUDIES SETS: END ==================== */
 
+/* ==================== EXERCISE: THE CATEGORICAL PROPOSITION (id 27) ==================== */
+const CATPROP_RULES = 'Every categorical proposition has a quality (affirmative or negative) and a quantity (universal or particular), giving four forms: A (All S are P), E (No S are P), I (Some S are P), and O (Some S are not P). A term is distributed when the proposition speaks of every member of its class: A distributes the subject only, E distributes both terms, I distributes neither, and O distributes the predicate only. Singular propositions are treated as universal, and indefinite propositions take their quantity from their matter.';
+
+const CATPROP_QQ_LABEL = {
+  A: 'Universal affirmative',
+  E: 'Universal negative',
+  I: 'Particular affirmative',
+  O: 'Particular negative'
+};
+const CATPROP_FORM_LABEL = {
+  A: 'A (universal affirmative)',
+  E: 'E (universal negative)',
+  I: 'I (particular affirmative)',
+  O: 'O (particular negative)'
+};
+const CATPROP_DIST_KEY = { A: 'subj', E: 'both', I: 'none', O: 'pred' };
+const CATPROP_DIST_PLAIN = {
+  subj: 'Subject only',
+  pred: 'Predicate only',
+  both: 'Both subject and predicate',
+  none: 'Neither subject nor predicate'
+};
+
+/* Clean, ordinary plural subject-predicate pairs for standard-form generation */
+const CATPROP_PAIRS = [
+  ['eagles', 'birds'],
+  ['oaks', 'trees'],
+  ['whales', 'mammals'],
+  ['triangles', 'polygons'],
+  ['poets', 'writers'],
+  ['sailors', 'navigators'],
+  ['metals', 'conductors'],
+  ['stones', 'living things'],
+  ['reptiles', 'mammals'],
+  ['songbirds', 'creatures with wings'],
+  ['philosophers', 'teachers'],
+  ['historians', 'scholars'],
+  ['bakers', 'tradesmen'],
+  ['violinists', 'musicians'],
+  ['sparrows', 'birds'],
+  ['horses', 'quadrupeds'],
+  ['planets', 'heavenly bodies'],
+  ['circles', 'curved figures'],
+  ['squares', 'rectangles'],
+  ['librarians', 'readers'],
+  ['carpenters', 'craftsmen'],
+  ['astronomers', 'observers of the sky'],
+  ['hounds', 'dogs'],
+  ['owls', 'birds of prey'],
+  ['pines', 'evergreens'],
+  ['wolves', 'carnivores'],
+  ['rivers', 'bodies of water'],
+  ['painters', 'artists'],
+  ['sculptors', 'artists'],
+  ['mariners', 'travelers'],
+  ['shepherds', 'herdsmen'],
+  ['geometers', 'mathematicians'],
+  ['botanists', 'naturalists'],
+  ['archers', 'marksmen'],
+  ['dogs', 'domestic animals'],
+  ['cats', 'felines'],
+  ['flowers', 'plants'],
+  ['gold coins', 'precious objects'],
+  ['wooden ships', 'vessels'],
+  ['classical languages', 'inflected tongues']
+];
+
+const CATPROP_SCHEMAS = [
+  ['S', 'P'], ['M', 'P'], ['S', 'M'], ['A', 'B'], ['B', 'C'], ['P', 'M']
+];
+
+function catPropStdText(type, s, p){
+  if(type==='A') return 'All ' + s + ' are ' + p + '.';
+  if(type==='E') return 'No ' + s + ' are ' + p + '.';
+  if(type==='I') return 'Some ' + s + ' are ' + p + '.';
+  return 'Some ' + s + ' are not ' + p + '.';
+}
+
+function catPropQQWhy(type, text){
+  const q = text.replace(/\.$/, '');
+  if(type==='A') return '“' + q + '” speaks of every member of the subject and affirms the predicate of it, so it is universal affirmative (A).';
+  if(type==='E') return '“' + q + '” speaks of every member of the subject and denies the predicate of it, so it is universal negative (E).';
+  if(type==='I') return '“' + q + '” speaks of only some members of the subject and affirms the predicate of them, so it is particular affirmative (I).';
+  return '“' + q + '” speaks of only some members of the subject and denies the predicate of them, so it is particular negative (O).';
+}
+
+function catPropDistWhy(type, text, subj, pred){
+  const q = text.replace(/\.$/, '');
+  if(type==='A') return '“' + q + '” is an A proposition: it speaks of every member of “' + subj + ',” but not of every member of “' + pred + '.” Therefore only the subject (“' + subj + '”) is distributed.';
+  if(type==='E') return '“' + q + '” is an E proposition: it excludes every member of “' + subj + '” from the whole class of “' + pred + '.” Therefore both subject and predicate are distributed.';
+  if(type==='I') return '“' + q + '” is an I proposition: it speaks of only some members of “' + subj + '” and of only some members of “' + pred + '.” Therefore neither term is distributed.';
+  return '“' + q + '” is an O proposition: it speaks of only some members of “' + subj + ',” but excludes them from the whole class of “' + pred + '.” Therefore only the predicate (“' + pred + '”) is distributed.';
+}
+
+/* Ordinary-speech items for Level IV and Level V.
+   Every item follows the app's own cards and standard traditional doctrine:
+   - "Not every / Not all" -> O (Prae Contradic)
+   - "Only / None but" -> A with terms reversed (All P are S)
+   - Singular propositions -> treated as universal (A or E)
+   - Indefinite propositions -> quantity judged by matter (necessary -> A, contingent -> I, impossible negative -> E)
+   - "Whoever / Whatever / Each / No one / Nothing" -> universal (A or E)
+   - "Many / Most / Several / Certain" -> particular (I or O)
+   - Equipollent negatives (John of St. Thomas: Post Contra, Prae postque Subalter)
+*/
+const CATPROP_ORDINARY = [
+  /* Not every / Not all -> O */
+  {lvl:4, cat:'notEvery', type:'O', text:'Not every bird flies.',
+   subj:'birds', pred:'things that fly', std:'Some birds are not things that fly',
+   note:'“Not every” negates a universal affirmative and yields its contradictory, “Some birds are not things that fly,” which is particular negative (O).'},
+  {lvl:4, cat:'notEvery', type:'O', text:'Not all metals are heavy.',
+   subj:'metals', pred:'heavy things', std:'Some metals are not heavy things',
+   note:'“Not all” denies the universal affirmative and equals “Some metals are not heavy,” which is particular negative (O).'},
+  {lvl:4, cat:'notEvery', type:'O', text:'Not every poem rhymes.',
+   subj:'poems', pred:'things that rhyme', std:'Some poems are not things that rhyme',
+   note:'“Not every” contradicts “All poems rhyme,” giving “Some poems do not rhyme,” which is particular negative (O).'},
+  {lvl:4, cat:'notEvery', type:'O', text:'Not all snakes are venomous.',
+   subj:'snakes', pred:'venomous creatures', std:'Some snakes are not venomous creatures',
+   note:'“Not all” denies the universal affirmative and has the force of “Some snakes are not venomous,” which is particular negative (O).'},
+  {lvl:4, cat:'notEvery', type:'O', text:'Not every promise is wise.',
+   subj:'promises', pred:'wise things', std:'Some promises are not wise things',
+   note:'“Not every” contradicts the universal affirmative and equals “Some promises are not wise,” which is particular negative (O).'},
+  {lvl:5, cat:'notEvery', type:'O', text:'Not every ship that sails returns to harbor.',
+   subj:'ships that sail', pred:'things that return to harbor', std:'Some ships that sail are not things that return to harbor',
+   note:'Placing “not” before “every” contradicts the universal affirmative and gives a particular negative (O).'},
+
+  /* Only / None but -> A with terms reversed (All P are S) */
+  {lvl:4, cat:'exclusive', type:'A', text:'Only the brave deserve the fair.',
+   subj:'those who deserve the fair', pred:'the brave', std:'All who deserve the fair are brave',
+   note:'“Only” reverses the order of the terms in standard form: “All who deserve the fair are brave,” which is universal affirmative (A).'},
+  {lvl:4, cat:'exclusive', type:'A', text:'Only citizens may vote.',
+   subj:'those who may vote', pred:'citizens', std:'All who may vote are citizens',
+   note:'“Only” puts “those who may vote” as the logical subject: “All who may vote are citizens,” which is universal affirmative (A).'},
+  {lvl:4, cat:'exclusive', type:'A', text:'Only mammals nurse their young.',
+   subj:'animals that nurse their young', pred:'mammals', std:'All animals that nurse their young are mammals',
+   note:'In standard form “Only mammals nurse their young” becomes “All animals that nurse their young are mammals,” which is universal affirmative (A).'},
+  {lvl:4, cat:'exclusive', type:'A', text:'None but the diligent pass the examination.',
+   subj:'those who pass the examination', pred:'the diligent', std:'All who pass the examination are diligent',
+   note:'“None but” works like “only” and translates into “All who pass the examination are diligent,” which is universal affirmative (A).'},
+  {lvl:4, cat:'exclusive', type:'A', text:'None but members may enter the library.',
+   subj:'those who may enter the library', pred:'members', std:'All who may enter the library are members',
+   note:'“None but” reverses the terms into “All who may enter the library are members,” which is universal affirmative (A).'},
+  {lvl:5, cat:'exclusive', type:'A', text:'None but rational animals laugh.',
+   subj:'animals that laugh', pred:'rational animals', std:'All animals that laugh are rational animals',
+   note:'“None but” translates into “All animals that laugh are rational animals,” a universal affirmative (A) whose logical subject is “animals that laugh.”'},
+  {lvl:5, cat:'exclusive', type:'A', text:'Only squares are regular four-sided figures.',
+   subj:'regular four-sided figures', pred:'squares', std:'All regular four-sided figures are squares',
+   note:'“Only” reverses the terms into “All regular four-sided figures are squares,” a universal affirmative (A) distributing “regular four-sided figures.”'},
+
+  /* Singular propositions -> universal (A or E) */
+  {lvl:4, cat:'singular', type:'A', text:'Socrates is wise.',
+   subj:'Socrates', pred:'wise beings', std:'Socrates is wise',
+   note:'“Socrates” is a singular term, and because a singular proposition speaks of the whole of its subject, it is treated as universal affirmative (A).'},
+  {lvl:4, cat:'singular', type:'A', text:'Aristotle is a philosopher.',
+   subj:'Aristotle', pred:'philosophers', std:'Aristotle is a philosopher',
+   note:'A singular affirmative proposition speaks of its whole subject, so it is treated as universal affirmative (A).'},
+  {lvl:4, cat:'singular', type:'A', text:'Rome is in Italy.',
+   subj:'Rome', pred:'places in Italy', std:'Rome is in Italy',
+   note:'Because “Rome” is a single individual taken as a whole, this affirmative singular proposition is treated as universal affirmative (A).'},
+  {lvl:4, cat:'singular', type:'E', text:'Socrates is not a poet.',
+   subj:'Socrates', pred:'poets', std:'Socrates is not a poet',
+   note:'A singular negative proposition speaks of the whole of its subject and denies the predicate, so it is treated as universal negative (E).'},
+  {lvl:4, cat:'singular', type:'E', text:'This stone is not alive.',
+   subj:'this stone', pred:'living things', std:'This stone is not alive',
+   note:'“This stone” is a singular subject taken as a whole, and the copula is negative, so the proposition is treated as universal negative (E).'},
+  {lvl:5, cat:'singular', type:'E', text:'Cicero was not a Greek.',
+   subj:'Cicero', pred:'Greeks', std:'Cicero was not a Greek',
+   note:'A singular negative proposition speaks of the whole of its individual subject and excludes it from the entire class of Greeks, so it is treated as universal negative (E).'},
+
+  /* Indefinite propositions -> quantity judged by matter */
+  {lvl:4, cat:'indef', type:'A', text:'Man is mortal.',
+   subj:'men', pred:'mortal beings', std:'All men are mortal',
+   note:'This proposition has no sign of quantity (it is indefinite). Because mortality belongs to man in necessary matter, it is taken as universal affirmative (A).'},
+  {lvl:4, cat:'indef', type:'A', text:'A triangle has three sides.',
+   subj:'triangles', pred:'three-sided figures', std:'All triangles are three-sided figures',
+   note:'In necessary matter, where the predicate belongs to the subject by what it is, an indefinite affirmative proposition is taken as universal affirmative (A).'},
+  {lvl:4, cat:'indef', type:'A', text:'Gold is a metal.',
+   subj:'gold', pred:'metals', std:'All gold is metal',
+   note:'Being a metal belongs to gold in necessary matter, so this indefinite affirmative proposition is taken as universal affirmative (A).'},
+  {lvl:4, cat:'indef', type:'I', text:'Man is wise.',
+   subj:'men', pred:'wise beings', std:'Some men are wise',
+   note:'This proposition is indefinite. Because wisdom belongs to man in contingent matter (it may belong or not), it is taken as particular affirmative (I).'},
+  {lvl:4, cat:'indef', type:'I', text:'Dogs are brown.',
+   subj:'dogs', pred:'brown things', std:'Some dogs are brown',
+   note:'Being brown belongs to dogs in contingent matter, so this indefinite proposition is taken as particular affirmative (I).'},
+  {lvl:4, cat:'indef', type:'I', text:'Sailors are tall.',
+   subj:'sailors', pred:'tall people', std:'Some sailors are tall',
+   note:'Height belongs to sailors in contingent matter, so this indefinite proposition is taken as particular affirmative (I).'},
+  {lvl:4, cat:'indef', type:'E', text:'Man is not a stone.',
+   subj:'men', pred:'stones', std:'No men are stones',
+   note:'Being a stone is impossible for man; in impossible matter, an indefinite negative proposition holds universally and is universal negative (E).'},
+  {lvl:5, cat:'indef', type:'E', text:'A circle is not square.',
+   subj:'circles', pred:'square figures', std:'No circles are square figures',
+   note:'Being square is impossible for a circle, so this indefinite negative proposition in impossible matter is taken as universal negative (E).'},
+  {lvl:5, cat:'indef', type:'A', text:'Fire is hot.',
+   subj:'fire', pred:'hot things', std:'All fire is hot',
+   note:'Heat belongs to fire in necessary matter, so this indefinite affirmative proposition is taken as universal affirmative (A).'},
+
+  /* Whoever / Whatever / Each / No one / Nothing -> universal */
+  {lvl:4, cat:'univ', type:'A', text:'Whoever seeks wisdom welcomes correction.',
+   subj:'those who seek wisdom', pred:'those who welcome correction', std:'All who seek wisdom are those who welcome correction',
+   note:'“Whoever” speaks of every person in the subject class and affirms the predicate, so the proposition is universal affirmative (A).'},
+  {lvl:4, cat:'univ', type:'A', text:'Whatever breathes is alive.',
+   subj:'things that breathe', pred:'living things', std:'All things that breathe are living things',
+   note:'“Whatever” is a universal sign, making this a universal affirmative (A) proposition.'},
+  {lvl:4, cat:'univ', type:'A', text:'Each oak grows from an acorn.',
+   subj:'oaks', pred:'trees that grow from an acorn', std:'All oaks are trees that grow from an acorn',
+   note:'“Each” refers to every individual member of the class, so the proposition is universal affirmative (A).'},
+  {lvl:4, cat:'univ', type:'E', text:'No one who lies is trustworthy.',
+   subj:'those who lie', pred:'trustworthy people', std:'No people who lie are trustworthy',
+   note:'“No one” excludes the entire subject class from the predicate, so the proposition is universal negative (E).'},
+  {lvl:4, cat:'univ', type:'E', text:'Nothing mortal endures forever.',
+   subj:'mortal things', pred:'things that endure forever', std:'No mortal things are things that endure forever',
+   note:'“Nothing” denies the predicate of every member of the subject class, so the proposition is universal negative (E).'},
+  {lvl:5, cat:'univ', type:'E', text:'Not a single witness spoke against him.',
+   subj:'witnesses', pred:'people who spoke against him', std:'No witnesses are people who spoke against him',
+   note:'“Not a single” excludes every member of the subject class from the predicate, giving a universal negative (E).'},
+
+  /* Many / Most / Several / Certain -> particular */
+  {lvl:4, cat:'part', type:'I', text:'Many birds migrate in autumn.',
+   subj:'birds', pred:'creatures that migrate in autumn', std:'Some birds are creatures that migrate in autumn',
+   note:'“Many” speaks of only part of the class of birds, so in standard form this is particular affirmative (I).'},
+  {lvl:4, cat:'part', type:'I', text:'Several pupils finished early.',
+   subj:'pupils', pred:'people who finished early', std:'Some pupils are people who finished early',
+   note:'“Several” marks a part of the class, not the whole, so the proposition is particular affirmative (I).'},
+  {lvl:4, cat:'part', type:'I', text:'Certain metals melt at low heat.',
+   subj:'metals', pred:'things that melt at low heat', std:'Some metals are things that melt at low heat',
+   note:'“Certain” picks out some members of the class without speaking of all, so it is particular affirmative (I).'},
+  {lvl:4, cat:'part', type:'O', text:'Many promises are not kept.',
+   subj:'promises', pred:'things that are kept', std:'Some promises are not things that are kept',
+   note:'“Many” is particular and “are not” is negative, so the proposition is particular negative (O).'},
+  {lvl:4, cat:'part', type:'O', text:'Most rivers do not flow north.',
+   subj:'rivers', pred:'things that flow north', std:'Some rivers are not things that flow north',
+   note:'“Most” speaks of less than the whole class and denies the predicate, so in categorical form it is particular negative (O).'},
+  {lvl:5, cat:'part', type:'I', text:'There are stars brighter than the sun.',
+   subj:'stars', pred:'bodies brighter than the sun', std:'Some stars are bodies brighter than the sun',
+   note:'“There are” asserts that at least some members of the subject class have the predicate, so it is particular affirmative (I).'},
+
+  /* Equipollent negatives (John of St. Thomas: Post Contra & Prae postque Subalter) */
+  {lvl:5, cat:'equip', type:'A', text:'No man is not mortal.',
+   subj:'men', pred:'mortal beings', std:'All men are mortal',
+   note:'By equipollence (a negative placed after “no”), “No man is not mortal” has the same force as “All men are mortal,” which is universal affirmative (A).'},
+  {lvl:5, cat:'equip', type:'I', text:'Not every man is not wise.',
+   subj:'men', pred:'wise beings', std:'Some men are wise',
+   note:'By equipollence (negatives placed both before and after “every”), “Not every man is not wise” has the same force as “Some men are wise,” which is particular affirmative (I).'},
+  {lvl:5, cat:'equip', type:'E', text:'Every stone is not alive.',
+   subj:'stones', pred:'living things', std:'No stones are living things',
+   note:'By equipollence in the traditional rule (a negative placed after the subject and before the copula), “Every stone is not alive” equals “No stones are living things,” which is universal negative (E).'}
+];
+
+const _catPropHist = {};
+function catPropPick(key, arr, idFn){
+  const seen = _catPropHist[key] || (_catPropHist[key] = []);
+  const fresh = arr.filter(x => seen.indexOf(idFn(x)) < 0);
+  const pool = fresh.length ? fresh : arr;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  seen.push(idFn(pick));
+  const cap = Math.min(12, Math.max(4, Math.floor(arr.length * 0.55)));
+  if(seen.length > cap) seen.shift();
+  return pick;
+}
+
+/* Level 1: Quality and quantity of standard-form propositions */
+function genCatPropL1(){
+  const pair = catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
+  const type = rand(TYPES);
+  if(Math.random() < 0.6){
+    const text = catPropStdText(type, pair[0], pair[1]);
+    return mc4Make({
+      prompt: text,
+      options: TYPES.map(t => CATPROP_QQ_LABEL[t]),
+      correct: CATPROP_QQ_LABEL[type],
+      why: catPropQQWhy(type, text),
+      rules: CATPROP_RULES,
+      mcInstr: 'What are the quality and quantity of this proposition?'
+    });
+  }
+  const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
+  const correct = catPropStdText(type, pair[0], pair[1]);
+  return mc4Make({
+    promptRaw: '',
+    options: opts,
+    correct: correct,
+    why: catPropQQWhy(type, correct),
+    rules: CATPROP_RULES,
+    mcInstr: 'Which proposition is ' + CATPROP_QQ_LABEL[type].toLowerCase() + '?'
+  });
+}
+
+/* Level 2: Naming the form as A, E, I, or O */
+function genCatPropL2(){
+  const useSchema = Math.random() < 0.22;
+  const pair = useSchema
+    ? catPropPick('cp-sch', CATPROP_SCHEMAS, p => p[0] + '|' + p[1])
+    : catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
+  const type = rand(TYPES);
+  if(Math.random() < 0.65){
+    const text = catPropStdText(type, pair[0], pair[1]);
+    return mc4Make({
+      prompt: text,
+      options: TYPES.map(t => CATPROP_FORM_LABEL[t]),
+      correct: CATPROP_FORM_LABEL[type],
+      why: catPropQQWhy(type, text),
+      rules: CATPROP_RULES,
+      mcInstr: 'Which form (A, E, I, or O) is this proposition?'
+    });
+  }
+  const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
+  const correct = catPropStdText(type, pair[0], pair[1]);
+  return mc4Make({
+    promptRaw: '',
+    options: opts,
+    correct: correct,
+    why: catPropQQWhy(type, correct),
+    rules: CATPROP_RULES,
+    mcInstr: 'Which proposition is an ' + type + ' proposition?'
+  });
+}
+
+/* Level 3: Distribution of subject and predicate */
+function genCatPropL3(){
+  const r = Math.random();
+  const useSchema = Math.random() < 0.22;
+  const pair = useSchema
+    ? catPropPick('cp-sch', CATPROP_SCHEMAS, p => p[0] + '|' + p[1])
+    : catPropPick('cp-pair', CATPROP_PAIRS, p => p[0] + '|' + p[1]);
+  const type = rand(TYPES);
+  if(r < 0.58){
+    const text = catPropStdText(type, pair[0], pair[1]);
+    const optSubj = 'Only the subject (“' + pair[0] + '”)';
+    const optPred = 'Only the predicate (“' + pair[1] + '”)';
+    const optBoth = 'Both subject and predicate';
+    const optNone = 'Neither subject nor predicate';
+    const ans = type==='A' ? optSubj : type==='E' ? optBoth : type==='I' ? optNone : optPred;
+    return mc4Make({
+      prompt: text,
+      options: [optSubj, optPred, optBoth, optNone],
+      correct: ans,
+      why: catPropDistWhy(type, text, pair[0], pair[1]),
+      rules: CATPROP_RULES,
+      mcInstr: 'Which terms are distributed in this proposition?'
+    });
+  }
+  if(r < 0.82){
+    const opts = TYPES.map(t => catPropStdText(t, pair[0], pair[1]));
+    const correct = catPropStdText(type, pair[0], pair[1]);
+    const ask = type==='A' ? 'its subject only'
+              : type==='E' ? 'both its subject and its predicate'
+              : type==='I' ? 'neither its subject nor its predicate'
+              : 'its predicate only';
+    return mc4Make({
+      promptRaw: '',
+      options: opts,
+      correct: correct,
+      why: catPropDistWhy(type, correct, pair[0], pair[1]),
+      rules: CATPROP_RULES,
+      mcInstr: 'Which proposition distributes ' + ask + '?'
+    });
+  }
+  const ask = type==='A' ? 'its subject only'
+            : type==='E' ? 'both its subject and its predicate'
+            : type==='I' ? 'neither its subject nor its predicate'
+            : 'its predicate only';
+  const whyRule = type==='A' ? 'An A proposition (“All S are P”) speaks of every S, but not every P, so it distributes its subject only.'
+                : type==='E' ? 'An E proposition (“No S are P”) excludes every S from every P, so it distributes both its subject and its predicate.'
+                : type==='I' ? 'An I proposition (“Some S are P”) speaks of only some S and some P, so it distributes neither term.'
+                : 'An O proposition (“Some S are not P”) speaks of only some S, but excludes them from every P, so it distributes its predicate only.';
+  return mc4Make({
+    promptRaw: '',
+    options: TYPES.map(t => CATPROP_FORM_LABEL[t]),
+    correct: CATPROP_FORM_LABEL[type],
+    why: whyRule,
+    rules: CATPROP_RULES,
+    mcInstr: 'Which categorical form distributes ' + ask + '?'
+  });
+}
+
+/* Level 4: Ordinary speech (quality, quantity, form, distribution) */
+function genCatPropOrdItem(maxLvl, forceAspect){
+  const pool = CATPROP_ORDINARY.filter(x => x.lvl <= maxLvl);
+  const it = catPropPick('cp-ord-' + maxLvl, pool, x => x.text);
+  const aspect = forceAspect || rand(['form', 'qq', 'dist']);
+  if(aspect === 'qq'){
+    return mc4Make({
+      prompt: it.text,
+      options: TYPES.map(t => CATPROP_QQ_LABEL[t]),
+      correct: CATPROP_QQ_LABEL[it.type],
+      why: it.note,
+      rules: CATPROP_RULES,
+      mcInstr: 'In standard categorical form, what are the quality and quantity of this proposition?'
+    });
+  }
+  if(aspect === 'form'){
+    return mc4Make({
+      prompt: it.text,
+      options: TYPES.map(t => CATPROP_FORM_LABEL[t]),
+      correct: CATPROP_FORM_LABEL[it.type],
+      why: it.note,
+      rules: CATPROP_RULES,
+      mcInstr: 'In standard categorical form, which form (A, E, I, or O) does this proposition have?'
+    });
+  }
+  /* distribution */
+  if(it.cat === 'exclusive'){
+    const optSubj = 'Only “' + it.subj + '”';
+    const optPred = 'Only “' + it.pred + '”';
+    const optBoth = 'Both terms';
+    const optNone = 'Neither term';
+    return mc4Make({
+      prompt: it.text,
+      options: [optSubj, optPred, optBoth, optNone],
+      correct: optSubj,
+      why: it.note + ' Because “' + it.subj + '” is the subject of this A proposition, only “' + it.subj + '” is distributed.',
+      rules: CATPROP_RULES,
+      mcInstr: 'Which term is distributed when this proposition is put in standard categorical form?'
+    });
+  }
+  const dk = CATPROP_DIST_KEY[it.type];
+  const distTail = it.type==='A' ? ' As an A proposition, it distributes its subject only.'
+                 : it.type==='E' ? ' As an E proposition, it distributes both its subject and its predicate.'
+                 : it.type==='I' ? ' As an I proposition, it distributes neither term.'
+                 : ' As an O proposition, it distributes its predicate only.';
+  return mc4Make({
+    prompt: it.text,
+    options: ['subj', 'pred', 'both', 'none'].map(k => CATPROP_DIST_PLAIN[k]),
+    correct: CATPROP_DIST_PLAIN[dk],
+    why: it.note + distTail,
+    rules: CATPROP_RULES,
+    mcInstr: 'In standard categorical form, which terms are distributed in this proposition?'
+  });
+}
+
+/* Level 5 contrast: pick one ordinary-speech proposition of a target form or distribution */
+function genCatPropContrast(){
+  const byType = {A:[], E:[], I:[], O:[]};
+  CATPROP_ORDINARY.forEach(x => byType[x.type].push(x));
+  const picks = {
+    A: rand(byType.A),
+    E: rand(byType.E),
+    I: rand(byType.I),
+    O: rand(byType.O)
+  };
+  const target = rand(TYPES);
+  const chosen = picks[target];
+  const opts = TYPES.map(t => picks[t].text);
+  if(Math.random() < 0.5){
+    return mc4Make({
+      promptRaw: '',
+      options: opts,
+      correct: chosen.text,
+      why: '“' + chosen.text.replace(/\.$/, '') + '” is the ' + target + ' proposition. ' + chosen.note,
+      rules: CATPROP_RULES,
+      mcInstr: 'Which of these propositions has the form ' + CATPROP_FORM_LABEL[target] + '?'
+    });
+  }
+  const ask = target==='A' ? 'its subject only'
+            : target==='E' ? 'both its subject and its predicate'
+            : target==='I' ? 'neither its subject nor its predicate'
+            : 'its predicate only';
+  const distTail = target==='A' ? ' As an A proposition, it distributes its subject only.'
+                 : target==='E' ? ' As an E proposition, it distributes both its subject and its predicate.'
+                 : target==='I' ? ' As an I proposition, it distributes neither term.'
+                 : ' As an O proposition, it distributes its predicate only.';
+  return mc4Make({
+    promptRaw: '',
+    options: opts,
+    correct: chosen.text,
+    why: '“' + chosen.text.replace(/\.$/, '') + '” is the right choice. ' + chosen.note + distTail,
+    rules: CATPROP_RULES,
+    mcInstr: 'Which of these propositions distributes ' + ask + ' when put in standard form?'
+  });
+}
+
+function genCatPropQ(d){
+  if(d <= 1) return genCatPropL1();
+  if(d === 2) return genCatPropL2();
+  if(d === 3) return genCatPropL3();
+  if(d === 4) return genCatPropOrdItem(4);
+  /* Level V: all skills mixed with harder ordinary-speech and contrast cases */
+  const r = Math.random();
+  if(r < 0.42) return genCatPropOrdItem(5);
+  if(r < 0.68) return genCatPropContrast();
+  if(r < 0.84) return genCatPropL3();
+  if(r < 0.92) return genCatPropL2();
+  return genCatPropL1();
+}
+
 const QUIZ_MODE_SETS = new Set([5,6,7,8,11,12,13,14,16,19]);
 
 function generateQuizQuestion(setId, diff, mode){
@@ -5589,6 +6075,7 @@ function generateQuizQuestion(setId, diff, mode){
   if(setId===2) return genCategoryQ(d);
   if(setId===3) return genDivQ(d);
   if(setId===4) return genDefQ(d);
+  if(setId===27) return genCatPropQ(d);
   if(setId===5) return (Math.random()<0.45 && d>=2) ? genVenn2Q(d, m) : genVennQ(d, m);
   if(setId===6) return genImmediateQ(d, m);
   if(setId===7){
@@ -5878,6 +6365,7 @@ if(typeof module!=='undefined' && module.exports){
     MSQ_PAIR, SENSE_POOL, MOD_RANK, M_CORNERS, modalSquareSvg, SENSE_VALUES, MODSYLL_VALUES,
     proseWrap, genWildHypQ, genWildModalQ,
     BURIDAN_NOTE, EMPTY_KINDS, ADVANCED_SET_IDS, genAdvancedQ, genSuppositionQ, SUPP_ITEMS,
+    genCatPropQ, CATPROP_ORDINARY, CATPROP_PAIRS,
     QUIZ_MODE_SETS, generateQuizQuestion, quizFingerprint, formatQuizItem};
 }
 
