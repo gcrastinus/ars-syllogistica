@@ -13,6 +13,8 @@ try {
 <link rel="preload" as="font" type="font/ttf" href="codex-fonts/italic.ttf" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="codex-fonts/display.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- Medieval Gothic (UnifrakturMaguntia), the face of the Medieval Gothic display choice in the main app, for the title -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="codex.css?v=codex-2">
 <link rel="stylesheet" href="teacher-exercise-styles.css">
@@ -68,11 +70,15 @@ body.teacher-page {
   margin-bottom: 34px;
 }
 .tp-hero h1, .tp-hero-sub, .tp-hero-author, .tp-ref-row { text-align: center !important; margin-left: auto; margin-right: auto; }
-.tp-hero h1 {
-  font-family: var(--display, 'Libre Caslon Display', Georgia, serif);
+/* The title in Medieval Gothic, with the woodcut initial A (du Bellay, Paris 1549), as the main app's title in that display choice */
+html[data-app] #scr-home header.tp-hero h1 .title-initial{display:inline-block !important; height:1.85em; width:auto; vertical-align:-.22em;
+  margin:0 .03em 0 0; border-radius:0; box-shadow:none}
+html[data-app] #scr-home header.tp-hero h1 .title-a{display:none !important}
+html[data-app] #scr-home .tp-hero h1 {
+  font-family: 'UnifrakturMaguntia', var(--display, 'Libre Caslon Display', Georgia, serif);
   font-size: clamp(40px, 5vw, 56px);
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   margin: 0 0 8px;
   color: var(--ink, #2b2118);
 }
@@ -724,7 +730,7 @@ body.teacher-page {
   <div class="screen active" id="scr-home">
     <div class="tp-shell">
       <header class="tp-hero">
-        <h1>Ars Logica</h1>
+        <h1 aria-label="Ars Logica"><img class="title-initial" src="assets/initial-A-1549.webp" alt="A" width="640" height="650" decoding="async"><span class="title-a">A</span>rs Logica</h1>
         <p class="tp-hero-sub">Online and printable exercises and quizzes for Aristotelian logic</p>
         <p class="tp-hero-author">By Timothy Kearns</p>
 
