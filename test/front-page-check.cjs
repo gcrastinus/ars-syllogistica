@@ -154,6 +154,33 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   check('F: progress record untouched', !w.localStorage.getItem('arsSyllogistica.progress.v1') || !JSON.parse(w.localStorage.getItem('arsSyllogistica.progress.v1')).course, w.localStorage.getItem('arsSyllogistica.progress.v1'));
   check('F: no page errors', !errs.length, errs.join(' / '));
   dom.window.close();
+  /* 9. Follow the Weekly Plan after the open course (T, 21 Dec 2026, "Fix all six"): the studies finished there are
+     carried into the directed course's record; the exercise is not; nothing already there changes */
+  const day = s => new Date(s+'T12:00:00').getTime();
+  ({dom, d, w, errs} = await load(w=>{ w.localStorage.clear();
+    w.localStorage.setItem('arsSyllogistica.open.v1', JSON.stringify({v:1, done:{'study:method':day('2026-12-10'), 'study:logic':day('2026-12-11'), 'exercise:1':day('2026-12-12')}}));
+    w.localStorage.setItem('arsSyllogistica.progress.v1', JSON.stringify({recite:{decks:{logic:{done:true, doneAt:day('2026-12-11')}}}})); }));
+  d.getElementById('studium-door-toggle').click();
+  d.querySelector('#course-choice .door-weekly').click();
+  await new Promise(r=>setTimeout(r, 100));
+  let p9 = JSON.parse(w.localStorage.getItem('arsSyllogistica.progress.v1')||'{}');
+  check('H: the directed course begins', !!(p9.course && p9.course.startedAt), JSON.stringify(p9.course));
+  check('H: Method and What is Logic? carried, dated when finished', p9.course && p9.course.decks.method==='2026-12-10' && p9.course.decks.logic==='2026-12-11', JSON.stringify(p9.course && p9.course.decks));
+  check('H: the exercise is not carried', !(p9.sets && p9.sets[1] && (p9.sets[1].passedOn || p9.sets[1].masteredOn)), JSON.stringify(p9.sets));
+  check('H: the course page goes on past both studies', [...d.querySelectorAll('#course-page .ct-next .ct-title')].map(txt).join('|')==='The First Act: Simple Apprehension', [...d.querySelectorAll('#course-page .ct-next .ct-title')].map(txt).join('|'));
+  check('H: no page errors', !errs.length, errs.join(' / '));
+  dom.window.close();
+  /* 9b. a directed record already begun keeps its own dates; a study finished later in the open course is added */
+  ({dom, d, w, errs} = await load(w=>{ w.localStorage.clear();
+    w.localStorage.setItem('arsSyllogistica.open.v1', JSON.stringify({v:1, done:{'study:method':day('2026-12-10'), 'study:logic':day('2026-12-11')}}));
+    w.localStorage.setItem('arsSyllogistica.progress.v1', JSON.stringify({schemaVersion:1, sets:{}, course:{v:1, startedAt:'2026-12-01', decks:{logic:'2026-12-02'}, log:[], cohort:null, milestones:[]}})); }));
+  d.getElementById('cch-begin').click();
+  await new Promise(r=>setTimeout(r, 100));
+  p9 = JSON.parse(w.localStorage.getItem('arsSyllogistica.progress.v1')||'{}');
+  check('H2: the date already there is kept; Method added', p9.course.decks.logic==='2026-12-02' && p9.course.decks.method==='2026-12-10' && p9.course.startedAt==='2026-12-01', JSON.stringify(p9.course.decks));
+  check('H2: no page errors', !errs.length, errs.join(' / '));
+  dom.window.close();
+
   /* 8. an exercise finished in the open course (a test copy exposes showComplete) */
   if(process.env.TESTCOPY){
     const T = process.env.TESTCOPY;

@@ -8056,6 +8056,7 @@ if(typeof document!=='undefined'){
   /* ---- the course page ---- */
   function renderCourse(){
     const host = $('course-page'); if(!host) return;
+    if(courseCarryOpen()) gpSave();
     const chunks = courseChunks();
     const next = gpTracking() ? cNext(chunks) : cNext(chunks);
     const curChunk = next ? (next.it || next.wait).chunk : null;
@@ -8152,6 +8153,7 @@ if(typeof document!=='undefined'){
     if(!gpProg) gpProg = gpNewProgress();
     gpProg.course = gpProg.course || {v:1, decks:{}, log:[], cohort:null, milestones:[]};
     if(!gpProg.course.startedAt) gpProg.course.startedAt = gpToday();
+    courseCarryOpen();
     gpSave();
     courseActive = true;
     renderProgress(); show('scr-progress');
@@ -8292,6 +8294,28 @@ if(typeof document!=='undefined'){
     gpSet(OPEN_KEY, JSON.stringify(rec));
     const after = openState().n;
     if(after > before) openKeepWork(after);
+  }
+  /* Studies finished on the open course count in the Directed Course of Study (T, 21 Dec 2026, "Fix all six"): when
+     the directed course starts, and each time its page is drawn, every study the open record shows finished is marked
+     read in the course's own record (course.decks), dated the day it was finished there. Nothing already in the course
+     record is changed. Exercises are not carried: the directed course judges them by its own standard. (The studies
+     with a recitation were already shared through the Recitation Tablet's record; this brings in Method as well.)
+     Returns true when anything was added; the caller saves. */
+  function courseCarryOpen(){
+    const c = courseRec(); if(!c || !gpTracking()) return false;
+    const done = openRec().done;
+    let added = false;
+    Object.keys(done).forEach(k=>{
+      if(k.slice(0, 6)!=='study:') return;
+      const id = k.slice(6);
+      if(!navStudyDeck(id)) return;
+      c.decks = c.decks || {};
+      if(c.decks[id]) return;
+      const t = Number(done[k]);
+      c.decks[id] = (Number.isFinite(t) && t>0) ? gpDateStr(new Date(t)) : gpToday();
+      added = true;
+    });
+    return added;
   }
   /* the marks in the contents: a check on each finished item, and Up Next on the first unfinished one (in the open course) */
   function openMarks(st, showNext){
