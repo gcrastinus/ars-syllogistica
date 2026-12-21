@@ -7524,7 +7524,7 @@ if(typeof document!=='undefined'){
     const last = lastLevel(s.id);
     $('lp-title').textContent = `Exercise ${SET_ROMAN[s.id]} · ${s.title}`;
     $('lp-instr').innerHTML = !guided
-      ? 'Choose the level at which to work this exercise. A higher level gives harder questions, and it earns fewer points for a correct answer and takes away more for an error. All five levels are open. The unlocked course keeps no record, and the level chosen is remembered for this exercise.'
+      ? 'Choose the level at which to work this exercise. A higher level gives harder questions, and it earns fewer points for a correct answer and takes away more for an error. All five levels are open. An exercise is marked finished in the course contents once it reaches 100 points at any level, and the level chosen is remembered for this exercise. The Directed Course of Study judges each exercise by its own standard.'
       : maxLvl < 5
       ? 'Choose the level at which to work this exercise. <strong>Levels IV and V open once the exercise is passed at Level III</strong>, that is, when nine of the last ten answers are correct at Level III or above, across two different days.'
       : 'Choose the level at which to work this exercise. The exercise has been passed, so the Master levels are open; the exercise is mastered by working it at Level V.';
@@ -8281,7 +8281,7 @@ if(typeof document!=='undefined'){
   function openKeepWork(count){
     if(!onStudium()) return;
     const portal = portalBase();
-    import(portal + '/portal/guest-course.js?v=20261221-door1').then(m => m.keepWorkNote('logica', portal, count)).catch(()=>{});
+    import(portal + '/portal/guest-course.js?v=20261221-keep2').then(m => m.keepWorkNote('logica', portal, count)).catch(()=>{});
   }
   /* an item finished in the open course: recorded once; the portal's note offers to keep the work (after the first and
      the fifth, never to someone signed in) */
@@ -8870,7 +8870,7 @@ document.addEventListener('click', function (e) {
 if (window.studiumCatalogueVisit || new URLSearchParams(location.search).get('welcome') === '1') {
   const portal = location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org';
   try{
-    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js?v=20261221-door1');
+    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js?v=20261221-keep2');
     await showGuestCourse('logica', portal);
   }catch{
     // A quick Back can cancel a module request. Offer a retry if the visitor is still here.

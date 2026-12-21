@@ -1,0 +1,17 @@
+# Internal working files stay in the repository but are not served (T, Dec 21: "Do all of it").
+/.gitignore / 301
+/03-Scripts-Unit0.md / 301
+/AGENTS.md / 301
+/CHANGES.md / 301
+/CLAUDE.md / 301
+/First-Act-Direct-Instruction-Scripts.docx / 301
+/README.md / 301
+/RECITATION-SECTIONS.md / 301
+/notes / 301
+/notes/* / 301
+/shots / 301
+/shots/* / 301
+/test / 301
+/test/* / 301
+/tools / 301
+/tools/* / 301
