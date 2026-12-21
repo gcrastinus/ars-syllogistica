@@ -1081,15 +1081,20 @@ html[data-app] #scr-home .set-card:not(.locked):not(.soon):is(:hover, :focus-vis
 /* 32. "Preface" sits right above "Method", as "Introduction" and "Part One" sit above their titles (T, 15 Dec 2026). */
 html[data-app] #scr-home .cx-home-rest > .part + #method-title{margin-top:.2rem}
 
-/* 33. One Page for the Whole Course (T, 21 Dec 2026). The top block: Begin or Continue (the open course), its line, then
+/* 33. One Page for the Whole Course (T, 21 Dec 2026). The top block: Up Next, the title and Start (the open course), its line, then
    the door Take It on a Schedule or in a Class with its two ways in, and Teach This Course; for a learner in the directed
    course, Resume the Course and Teach This Course. The contents stand open under it, each finished item marked with a
-   check and the first unfinished one with Next. Square thin-ruled buttons, type of 18px or more, controls 44px high. */
+   check and the first unfinished one with Up Next. Square thin-ruled buttons, type of 18px or more, controls 44px high. */
 html[data-app] #scr-home .course-choice.cch-open:not([hidden]),
 html[data-app] #scr-home .course-choice.cch-resume:not([hidden]){display:flex; flex-direction:column; align-items:stretch; gap:1rem; padding-bottom:1.4rem}
 html[data-app] #scr-home .course-choice .cch-begin[hidden]{display:none !important}
-html[data-app] #scr-home .course-choice.cch-open .cch-begin{display:flex; align-self:flex-start; width:auto; max-width:100%; min-width:16rem;
-  white-space:normal; text-align:left; text-wrap:balance; justify-content:flex-start}
+html[data-app] #scr-home .course-choice.cch-open .cch-begin{display:flex; align-self:flex-start; width:auto; max-width:100%; min-width:12rem;
+  white-space:nowrap; text-align:center; justify-content:center}
+/* Up Next, then the item's title, over Start (Amendment 1, 21 Dec 2026: Khan Academy's "Up next" and "Start") */
+html[data-app] #scr-home .course-choice .cch-next{display:flex; flex-direction:column; gap:.15rem}
+html[data-app] #scr-home .course-choice .cch-next[hidden]{display:none !important}
+html body #scr-home .course-choice p.cch-kicker{margin:0; font:italic 400 max(18px, 1rem)/1.4 var(--text); color:var(--cx-acc)}
+html body #scr-home .course-choice p.cch-next-title{margin:0; font:400 1.35rem/1.3 var(--display); color:var(--cx-ink); text-wrap:balance}
 html body #scr-home .course-choice p.cch-line{font-size:max(18px, .85rem); line-height:1.45; color:var(--cx-muted); margin:0}
 html[data-app] .studium-door{display:flex; flex-direction:column; align-items:flex-start; gap:.9rem; margin:.2rem 0 0}
 html[data-app] .studium-door .door-toggle{min-height:48px; font-size:max(18px, .95rem); text-align:left; gap:.4em}
@@ -1110,7 +1115,7 @@ html[data-app] a.door-link:is(:hover, :focus-visible){color:var(--cx-acc)}
 html[data-app] #scr-home .set-card.om-row{grid-template-columns:3.6rem minmax(0,1fr) minmax(2.8rem, max-content)}
 html[data-app] #scr-home .set-card.om-row > .om{grid-column:3; grid-row:1; justify-self:end; align-self:baseline; white-space:nowrap; padding-right:.2rem}
 html[data-app] #scr-home .om .om-check{color:var(--cx-acc); font-size:1.1rem; line-height:1}
-html[data-app] #scr-home .om .om-next-label{font-style:italic; font-size:max(18px, .86rem); color:var(--cx-acc)}
+html[data-app] #scr-home .om .om-next-label{font-style:italic; font-size:max(18px, .86rem); color:var(--cx-acc); white-space:nowrap}
 @media (max-width:760px){
   html[data-app] #scr-home .course-choice.cch-open .cch-begin,
   html[data-app] .studium-door .door-toggle,

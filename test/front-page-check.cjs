@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The front page of the open course (T, 21 Dec 2026): Begin, Continue, everything finished, a learner in the directed
+/* The front page of the open course (T, 21 Dec 2026, with Amendment 1): Up Next with Start or Continue, everything finished, a learner in the directed
    course, the door Take It on a Schedule or in a Class, the marks in the contents, and the record kept when a study or
    an exercise is finished. Runs the page in jsdom from a small server of its own over this folder.
      NODE_PATH=/path/to/node_modules node test/front-page-check.cjs      (needs the jsdom package) */
@@ -29,6 +29,7 @@ async function load(init){
 let fails=0;
 const check=(name, ok, info)=>{ console.log((ok?'ok    ':'FAIL  ')+name+(ok||info===undefined?'':'  ['+info+']')); if(!ok) fails++; };
 const txt = el => el ? el.textContent.replace(/\s+/g,' ').trim() : null;
+const upNext = d => txt(d.querySelector('#course-choice .cch-kicker')) + ' | ' + txt(d.getElementById('cch-next-title')) + ' | ' + txt(d.getElementById('cch-begin'));
 const ORDER = 'study-card-method study-card-logic study-card-act1 set-card-1 set-card-2 set-card-3 set-card-4 study-card-act2 set-card-27 set-card-5 set-card-6 set-card-7 study-card-act3 set-card-8 set-card-9 set-card-10 set-card-11 set-card-12 set-card-13 set-card-14 set-card-15 set-card-16 set-card-17 set-card-18 set-card-20 set-card-19 set-card-21 study-card-adv-pred study-card-adv-cat study-card-adv-defdiv study-card-adv-supp set-card-22 study-card-adv-opp study-card-adv-modp study-card-adv-comp set-card-23 study-card-adv-fig study-card-adv-red study-card-adv-mods study-card-adv-carg study-card-adv-ind study-card-adv-dem study-card-adv-fal set-card-24 set-card-25 set-card-26'.split(' ');
 const keyOf = id => id.startsWith('study-card-') ? 'study:'+id.slice(11) : 'exercise:'+id.slice(9);
 const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsSyllogistica.open.v1', JSON.stringify({v:1, done})); };
@@ -50,13 +51,16 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   let {dom, d, w, errs} = await load(w=>w.localStorage.clear());
   const ch = d.getElementById('course-choice');
   check('A: top block shown', !ch.hidden && ch.classList.contains('cch-open'));
-  check('A: Begin names the first item', txt(d.getElementById('cch-begin'))==='Begin: Method: Reading, Recitation, Exercises ⟶', txt(d.getElementById('cch-begin')));
+  check('A: Up Next names the first item, with Start', upNext(d)==='Up Next | Method: Reading, Recitation, Exercises | Start ⟶', upNext(d));
+  check('A: Start is described by the title', d.getElementById('cch-begin').getAttribute('aria-describedby')==='cch-next-title');
+  check('A: no Begin wording', !/Begin:|Continue:/.test(txt(ch)));
   check('A: line, nothing finished', txt(ch.querySelector('.cch-line'))==='Every study and exercise is open, in any order; each one finished is marked in the outline below.', txt(ch.querySelector('.cch-line')));
-  check('no Explore button, no old wording', !/Explore the Full Contents|Study or Teach|Nothing is recorded/.test(d.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,'')));
+  check('no Explore button, no old wording', !/Explore the Full Contents|Study or Teach|Nothing is recorded|Begin: /.test(d.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,'')));
   check('contents open', !d.body.classList.contains('contents-closed') && !d.body.classList.contains('course-home'));
   const counted=[...d.querySelectorAll('#scr-home .set-card.om-row')].map(c=>c.id);
   check('counted rows in the outline order', counted.join(' ')===ORDER.join(' '), counted.length);
-  check('Next on the first item only', d.querySelectorAll('.om-next').length===1 && d.getElementById('study-card-method').classList.contains('om-next'));
+  check('Up Next on the first item only', d.querySelectorAll('.om-next').length===1 && d.getElementById('study-card-method').classList.contains('om-next') && txt(d.querySelector('#study-card-method .om'))==='Up Next', txt(d.querySelector('#study-card-method .om')));
+  check('A: the bar reads Up Next', txt(d.querySelector('#study-bar .sb-go'))==='Up Next: Method: Reading, Recitation, Exercises ⟶', txt(d.querySelector('#study-bar .sb-go')));
   const tog = d.getElementById('studium-door-toggle'), panel = d.getElementById('studium-door-panel');
   check('door closed at first', tog.getAttribute('aria-expanded')==='false' && panel.hidden && txt(tog)==='Take It on a Schedule or in a Class ↓');
   tog.click();
@@ -67,7 +71,7 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   check('door closes', tog.getAttribute('aria-expanded')==='false' && panel.hidden);
   /* Begin opens the Method deck, as a click on it does */
   d.getElementById('cch-begin').click();
-  check('Begin opens the first study', d.querySelector('.screen.active').id==='scr-orient' && /Method/.test(txt(d.getElementById('orient-title'))), d.querySelector('.screen.active').id);
+  check('Start opens the first study', d.querySelector('.screen.active').id==='scr-orient' && /Method/.test(txt(d.getElementById('orient-title'))), d.querySelector('.screen.active').id);
   check('nothing recorded by opening', w.localStorage.getItem('arsSyllogistica.open.v1')===null);
   check('no directed record started', !w.localStorage.getItem('arsSyllogistica.path'));
   check('A: no page errors', !errs.length, errs.join(' / '));
@@ -75,12 +79,12 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
 
   /* 2. some finished (method and logic, exercise 1) */
   ({dom, d, w, errs} = await load(seed({'study:method':1, 'study:logic':2, 'exercise:1':3})));
-  check('B: Continue names the first unfinished', txt(d.getElementById('cch-begin'))==='Continue: The First Act: Simple Apprehension ⟶', txt(d.getElementById('cch-begin')));
+  check('B: Up Next names the first unfinished, with Start', upNext(d)==='Up Next | The First Act: Simple Apprehension | Start ⟶', upNext(d));
   check('B: line counts', txt(d.querySelector('#course-choice .cch-line'))==='3 of the 46 studies and exercises are finished; every study and exercise is open, in any order.', txt(d.querySelector('#course-choice .cch-line')));
   check('B: checks on finished rows', ['study-card-method','study-card-logic','set-card-1'].every(id=>d.getElementById(id).classList.contains('om-done') && txt(d.getElementById(id).querySelector('.om'))==='✓Finished'));
-  check('B: Next on act1', d.getElementById('study-card-act1').classList.contains('om-next') && d.querySelectorAll('.om-next').length===1);
+  check('B: Up Next on act1', d.getElementById('study-card-act1').classList.contains('om-next') && d.querySelectorAll('.om-next').length===1);
   check('B: directed course not begun by the open record', d.getElementById('course-choice').classList.contains('cch-open'));
-  check('B: the bar under the header reads Continue', txt(d.querySelector('#study-bar .sb-go'))==='Continue: The First Act: Simple Apprehension ⟶', txt(d.querySelector('#study-bar .sb-go')));
+  check('B: the bar under the header reads Up Next', txt(d.querySelector('#study-bar .sb-go'))==='Up Next: The First Act: Simple Apprehension ⟶', txt(d.querySelector('#study-bar .sb-go')));
   check('B: no page errors', !errs.length, errs.join(' / '));
   dom.window.close();
 
@@ -92,16 +96,27 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   /* 3b. a study finished before (the Recitation Tablet's record) counts as finished */
   ({dom, d, w, errs} = await load(w=>{ w.localStorage.clear(); w.localStorage.setItem('arsSyllogistica.progress.v1', JSON.stringify({recite:{decks:{logic:{done:true, doneAt:1}}}})); }));
   check('study finished before is marked', d.getElementById('study-card-logic').classList.contains('om-done') && txt(d.querySelector('#course-choice .cch-line')).startsWith('1 of the 46'), txt(d.querySelector('#course-choice .cch-line')));
-  check('Begin still names Method (nothing else finished)', txt(d.getElementById('cch-begin'))==='Continue: Method: Reading, Recitation, Exercises ⟶', txt(d.getElementById('cch-begin')));
+  check('Up Next still names Method (nothing else finished)', upNext(d)==='Up Next | Method: Reading, Recitation, Exercises | Start ⟶', upNext(d));
   check('the old record does not begin the directed course', d.getElementById('course-choice').classList.contains('cch-open'));
+  dom.window.close();
+
+  /* 3c. a study left partway (a place kept inside it) reads Continue; a kept place on card 1 or the last card does not */
+  ({dom, d, w, errs} = await load(w=>{ w.localStorage.clear(); w.localStorage.setItem('arsSyllogistica.open.v1', JSON.stringify({v:1, done:{'study:method':1}}));
+    w.localStorage.setItem('arsSyllogistica.deckPlace', JSON.stringify({logic:{card:2, at:1}})); }));
+  check('partway: Continue', upNext(d)==='Up Next | What is Logic? | Continue ⟶', upNext(d));
+  check('partway: the bar still reads Up Next', txt(d.querySelector('#study-bar .sb-go'))==='Up Next: What is Logic? ⟶', txt(d.querySelector('#study-bar .sb-go')));
+  dom.window.close();
+  ({dom, d, w, errs} = await load(w=>{ w.localStorage.clear(); w.localStorage.setItem('arsSyllogistica.open.v1', JSON.stringify({v:1, done:{'study:method':1}}));
+    w.localStorage.setItem('arsSyllogistica.deckPlace', JSON.stringify({act1:{card:3, at:1}})); }));
+  check('a place kept in a later study does not make Continue', upNext(d)==='Up Next | What is Logic? | Start ⟶', upNext(d));
   dom.window.close();
 
   /* 4. all finished */
   const all = {}; ORDER.forEach((id,i)=>all[keyOf(id)]=i+1);
   ({dom, d, w, errs} = await load(seed(all)));
-  check('C: no button', d.getElementById('cch-begin').hidden);
+  check('C: no button, no Up Next, no title', d.getElementById('cch-begin').hidden && d.getElementById('cch-next').hidden && !txt(d.getElementById('cch-next-title')));
   check('C: line', txt(d.querySelector('#course-choice .cch-line'))==='Every study and exercise in the course is finished.', txt(d.querySelector('#course-choice .cch-line')));
-  check('C: no Next', !d.querySelector('.om-next') && d.querySelectorAll('.om-done').length===46);
+  check('C: no Up Next mark', !d.querySelector('.om-next') && d.querySelectorAll('.om-done').length===46);
   check('C: no bar', !d.getElementById('study-bar') || d.getElementById('study-bar').hidden);
   check('C: door still there', !!d.getElementById('studium-door-toggle'));
   check('C: no page errors', !errs.length, errs.join(' / '));
@@ -113,7 +128,7 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   const c5 = d.getElementById('course-choice');
   check('D: Resume the Course only', c5.classList.contains('cch-resume') && txt(d.getElementById('cch-begin'))==='Resume the Course ⟶' && !d.getElementById('studium-door-toggle'));
   check('D: Teach This Course', txt(c5.querySelector('.door-teach'))==='Teach This Course');
-  check('D: marks kept, no Next', d.getElementById('study-card-method').classList.contains('om-done') && !d.querySelector('.om-next'));
+  check('D: marks kept, no Up Next', d.getElementById('study-card-method').classList.contains('om-done') && !d.querySelector('.om-next'));
   check('D: no page errors', !errs.length, errs.join(' / '));
   dom.window.close();
 
@@ -135,7 +150,7 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
   }
   const rec = JSON.parse(w.localStorage.getItem('arsSyllogistica.open.v1')||'{}');
   check('F: Method recorded', rec.v===1 && rec.done && rec.done['study:method']>0, JSON.stringify(rec));
-  check('F: home again with Continue', d.querySelector('.screen.active').id==='scr-home' && txt(d.getElementById('cch-begin'))==='Continue: What is Logic? ⟶', txt(d.getElementById('cch-begin')));
+  check('F: home again, Up Next moves on', d.querySelector('.screen.active').id==='scr-home' && upNext(d)==='Up Next | What is Logic? | Start ⟶', upNext(d));
   check('F: progress record untouched', !w.localStorage.getItem('arsSyllogistica.progress.v1') || !JSON.parse(w.localStorage.getItem('arsSyllogistica.progress.v1')).course, w.localStorage.getItem('arsSyllogistica.progress.v1'));
   check('F: no page errors', !errs.length, errs.join(' / '));
   dom.window.close();
@@ -160,7 +175,7 @@ const seed = done => w => { w.localStorage.clear(); w.localStorage.setItem('arsS
     check('G: a review records nothing', !r8.done['exercise:2']);
     d8.getElementById('done-home') ? d8.getElementById('done-home').click() : null;
     T8.show('scr-home');
-    check('G: Continue moves on', txt(d8.getElementById('cch-begin'))==='Continue: The Categories ⟶', txt(d8.getElementById('cch-begin')));
+    check('G: Up Next moves on', upNext(d8)==='Up Next | The Categories | Start ⟶', upNext(d8));
     check('G: no page errors', !errs8.length, errs8.join(' / '));
     dom8.window.close();
   }

@@ -8158,8 +8158,9 @@ if(typeof document!=='undefined'){
   }
   /* One Page for the Whole Course (T, 21 Dec 2026). The front page's top block replaces Study or Teach This Course and
      Explore the Full Contents (T, Dec 14 and 15). A visitor not in the directed course sees one button that opens the
-     open course where it stands: Begin (the first item of the outline), Continue (the first unfinished item, in the
-     course's order), or nothing once every item is finished. Under it, the door Take It on a Schedule or in a Class
+     open course where it stands: Up Next, the title of the first unfinished item in the course's order, and Start (or
+     Continue, where a study was left partway), or nothing once every item is finished (Amendment 1, Khan Academy's
+     wording). Under it, the door Take It on a Schedule or in a Class
      opens two ways into the Directed Course of Study kept with an account (the weekly plan, or a class with its
      teacher's code), and Teach This Course goes to the portal's class setup. A learner in the directed course keeps
      Resume the Course, with Teach This Course under it. The contents stand open under the buttons on every visit.
@@ -8250,17 +8251,27 @@ if(typeof document!=='undefined'){
     return {items:items, n:n, total:items.length, next:items.find(it=>!it.done) || null};
   }
   function openTitle(html){ const t = document.createElement('span'); t.innerHTML = String(html||''); return t.textContent.replace(/\s+/g,' ').trim(); }
-  /* the primary button's words: Begin, Continue, or '' once every item is finished */
+  /* Up Next (T, 21 Dec 2026, Khan Academy's wording): the next item's title, or '' once every item is finished */
   function openLabel(st){
-    if(!st.next) return '';
-    return (st.n ? 'Continue: ' : 'Begin: ') + openTitle(st.next.title);
+    return st.next ? openTitle(st.next.title) : '';
+  }
+  /* the button's word: Continue only where a place is kept inside the item (a study opened partway, which its tile
+     opens again at that card); otherwise Start */
+  function openVerb(st){
+    const it = st.next;
+    if(it && it.deck){
+      const d = STUDY_DECKS.concat(ADVANCED_DECKS).find(x=>x.id===it.deck);
+      const pl = d ? deckPlaces()[d.id] : null;
+      if(d && pl && pl.card>0 && pl.card<d.deck.length-1) return 'Continue';
+    }
+    return 'Start';
   }
   function openLine(st){
     if(!st.next) return 'Every ' + OPEN_NOUN.one + ' in the course is finished.';
     if(!st.n) return 'Every ' + OPEN_NOUN.one + ' is open, in any order; each one finished is marked in the outline below.';
     return st.n + ' of the ' + st.total + ' ' + OPEN_NOUN.many + (st.n===1 ? ' is' : ' are') + ' finished; every ' + OPEN_NOUN.one + ' is open, in any order.';
   }
-  /* Begin or Continue opens the item exactly as a click on it in the contents does */
+  /* Start (or Continue) opens the item exactly as a click on it in the contents does */
   function openGo(){
     const st = openState();
     if(st.next && st.next.el) st.next.el.click();
@@ -8282,7 +8293,7 @@ if(typeof document!=='undefined'){
     const after = openState().n;
     if(after > before) openKeepWork(after);
   }
-  /* the marks in the contents: a check on each finished item, and Next on the first unfinished one (in the open course) */
+  /* the marks in the contents: a check on each finished item, and Up Next on the first unfinished one (in the open course) */
   function openMarks(st, showNext){
     st.items.forEach(it=>{
       const c = it.el; if(!c) return;
@@ -8296,11 +8307,11 @@ if(typeof document!=='undefined'){
       if(m.dataset.state===want) return;
       m.dataset.state = want;
       m.innerHTML = it.done ? '<span class="om-check" aria-hidden="true">✓</span><span class="cx-word">Finished</span>'
-        : isNext ? '<span class="om-next-label">Next</span>' : '';
+        : isNext ? '<span class="om-next-label">Up Next</span>' : '';
     });
   }
 
-  /* The bar under the header keeps the top block's button (Begin, Continue, or Resume the Course) in sight once the
+  /* The bar under the header keeps the top block's button (Up Next: <title>, or Resume the Course) in sight once the
      buttons have scrolled away, never on the course page; it can be closed for the visit. No bar once everything in
      the open course is finished. */
   function studyBarShow(){
@@ -8395,18 +8406,21 @@ if(typeof document!=='undefined'){
       host.innerHTML = begun
         ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button></div>'
           + teachHTML()
-        : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin"><span class="cch-label"></span>&nbsp;<span aria-hidden="true">⟶</span></button>'
+        : '<div class="cch-col"><div class="cch-next" id="cch-next"><p class="cch-kicker">Up Next</p><p class="cch-next-title" id="cch-next-title"></p></div>'
+          + '<button type="button" class="course-start-btn cch-begin" id="cch-begin" aria-describedby="cch-next-title"><span class="cch-label"></span>&nbsp;<span aria-hidden="true">⟶</span></button>'
           + '<p class="cch-line"></p></div>' + doorHTML();
       doorWire(host);
       $('cch-begin').onclick = begun ? resumeCourse : openGo;
     }
     host.hidden = false;
     if(begun) return {mode:'resume'};
-    const label = openLabel(st);
-    $('cch-begin').hidden = !label;
-    host.querySelector('.cch-label').textContent = label;
+    const title = openLabel(st);
+    $('cch-begin').hidden = !title;
+    $('cch-next').hidden = !title;
+    $('cch-next-title').textContent = title;
+    host.querySelector('.cch-label').textContent = title ? openVerb(st) : '';
     host.querySelector('.cch-line').textContent = openLine(st);
-    return label ? {mode:'open', label:label} : null;
+    return title ? {mode:'open', label:'Up Next: ' + title} : null;
   }
   function courseHomeButton(){
     const b = $('btn-progress'); if(!b) return;
