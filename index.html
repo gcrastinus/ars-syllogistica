@@ -2182,7 +2182,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 </style>
 <script defer src="course-controls.js"></script>
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
-<link rel="stylesheet" href="codex-logica.css?v=20261215-pref1">
+<link rel="stylesheet" href="codex-logica.css?v=20261221-door1">
 <link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
 <script defer src="studium-bar.js?v=20261214-fontfast"></script>
 </head>
@@ -5090,6 +5090,7 @@ if(typeof document!=='undefined'){
         const redo = courseRedo;
         if(finished) deckPlaceSet(finished, 0);
         if(finished && gpPath==='guided') courseDeckFinished(finished);
+        if(finished) openFinish('study:'+finished);   /* the open course's record (T, 21 Dec 2026) */
         orientStudyId = null;
         if(finished && finished!=='method' && typeof reciteDeckFinished==='function') reciteDeckFinished(finished);
         show('scr-home');
@@ -7147,6 +7148,8 @@ if(typeof document!=='undefined'){
     }).join('');
   }
   function showComplete(){
+    /* the open course: an exercise brought to 100 points and finished, outside a review (T, 21 Dec 2026) */
+    if(!gpReview.active && state.set && typeof state.set.id==='number' && typeof openFinish==='function') openFinish('exercise:'+state.set.id);
     $('done-sub').textContent = `${state.set.title} · Level ${ROMAN[state.diff]}`;
     $('st-q').textContent = state.answered;
     $('st-acc').textContent = state.answered? Math.round(100*state.correct/state.answered)+'%':'—';
@@ -7755,6 +7758,7 @@ if(typeof document!=='undefined'){
   function refreshCards(){
     refreshStudyTiles();
     updateActVisibility();
+    if(window.__arsOpenPaint) window.__arsOpenPaint();   /* the top block and the marks of the open course */
     SETS.forEach(s=>{
       const c = $('set-card-'+s.id), f = $('set-flag-'+s.id);
       if(!c || !f) return;
@@ -7801,7 +7805,7 @@ if(typeof document!=='undefined'){
     if(er) er.onclick = ()=>{
       if(confirm('Erase all stored progress? This cannot be undone.')){
         if(typeof window.__arsReciteReset==='function') window.__arsReciteReset();
-        gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); gpRemove('arsSyllogistica.deckPlace'); renderProgress(); refreshCards(); courseHomeButton();
+        gpProg = null; gpBase = null; gpRemove(GP.STORAGE_KEY); gpRemove('arsSyllogistica.deckPlace'); gpRemove(OPEN_KEY); renderProgress(); refreshCards(); courseHomeButton();
       }
     };
 
@@ -8152,22 +8156,25 @@ if(typeof document!=='undefined'){
     courseActive = true;
     renderProgress(); show('scr-progress');
   }
-  /* The way into the directed course (T, Dec 14), as in Ars Grammatica. A visitor not in the course sees Study This
-     Course or Explore the Full Contents at the end of the top part of the home page. Studying needs an account, so on the Studium
-     site the button goes to sign in and enroll there, and the portal then opens the course; elsewhere (a local or
-     preview copy) the course starts here. Exploring records nothing. A learner in the course sees only Resume the
-     Course, with Explore the Full Contents under it. Practice answers alone never count as being in the course. */
+  /* One Page for the Whole Course (T, 21 Dec 2026). The front page's top block replaces Study or Teach This Course and
+     Explore the Full Contents (T, Dec 14 and 15). A visitor not in the directed course sees one button that opens the
+     open course where it stands: Begin (the first item of the outline), Continue (the first unfinished item, in the
+     course's order), or nothing once every item is finished. Under it, the door Take It on a Schedule or in a Class
+     opens two ways into the Directed Course of Study kept with an account (the weekly plan, or a class with its
+     teacher's code), and Teach This Course goes to the portal's class setup. A learner in the directed course keeps
+     Resume the Course, with Teach This Course under it. The contents stand open under the buttons on every visit.
+     The open course keeps its own record (openRec below); the directed course and its records are as they were. */
   var STUDY_URL = 'https://studiuminstitute.org/dashboard?enroll=logica&open=1#studies';
   var STUDY_BAR_KEY = 'arsLogica.studyBar';
-  /* The full contents stay shut under the front page until Explore the Full Contents is pressed (T, 15 Dec 2026),
-     for every visitor, in the course or not. Nothing is saved (T, 15 Dec 2026): every visit, a reload included,
-     starts closed; once opened they stay open only while the reader moves about inside the course. */
+  function portalBase(){ return location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org'; }
+  function onStudium(){ return /(^|\.)studiuminstitute\.org$/.test(location.hostname); }
+  /* The contents stand open on every visit (T, 21 Dec 2026, replacing his 15 Dec rule that kept them shut until
+     Explore the Full Contents). setContentsOpen stays for the callers that still use it; it never shuts them. */
   try{ sessionStorage.removeItem('arsLogica.contentsOpen'); }catch(e){}
-  var contentsOpen = false;
-  function setContentsOpen(v){
-    contentsOpen = !!v;
-    document.body.classList.toggle('contents-closed', !contentsOpen);
-    document.querySelectorAll('.cch-explore, #btn-course-explore').forEach(b=>b.setAttribute('aria-expanded', contentsOpen ? 'true' : 'false'));
+  var contentsOpen = true;
+  function setContentsOpen(){
+    contentsOpen = true;
+    document.body.classList.remove('contents-closed');
   }
   var courseExploring = contentsOpen, studyBarMode = null, studyBarObs = null;
   var studyBarSeen = new Map();
@@ -8183,7 +8190,7 @@ if(typeof document!=='undefined'){
     resumeCourse();
   }
   function resumeCourse(){
-    courseExploring = false; setContentsOpen(false);
+    courseExploring = false;
     if(gpPath!=='guided') setPath('guided');
     openCourseHome();
     courseHomeButton();
@@ -8194,15 +8201,108 @@ if(typeof document!=='undefined'){
   }
   function exploreContents(){
     setContentsOpen(true);
-    if(gpPath==='guided'){
-      courseExploring = true;
-      courseHomeButton();
-      requestAnimationFrame(exploreDown);
-    } else requestAnimationFrame(exploreDown);
+    if(gpPath==='guided'){ courseExploring = true; courseHomeButton(); }
+    requestAnimationFrame(exploreDown);
   }
-  /* While a visitor explores, a slim bar under the header keeps Begin the Course (or, for a learner exploring the full
-     contents, Resume the Course) in sight. It shows once the home page's title and the buttons under it have scrolled
-     away, never on the course page, and can be closed for the visit. */
+
+  /* ---- the open course's record (T, 21 Dec 2026) ----
+     The items counted are the studies (Method included) and the exercises of the outline, in the course's order (the
+     order of the Directed Course of Study, without its recitations; the reviews are not counted). A study is finished
+     when its last card is finished; an exercise when it is brought to 100 points and Finish Exercise Set is pressed, at
+     the level chosen, outside a review and outside the directed course. A study finished before (the Recitation
+     Tablet's record of finished decks, which the directed course shares) counts as finished too.
+     localStorage arsSyllogistica.open.v1 = {"v":1,"done":{"study:<deck id>"|"exercise:<set id>": <time>}} (synced by
+     the Studium sign-in under the app's prefix). The directed course neither reads nor writes it. */
+  var OPEN_KEY = 'arsSyllogistica.open.v1';
+  var OPEN_NOUN = {one:'study and exercise', many:'studies and exercises'};
+  function openRec(){
+    try{
+      const o = JSON.parse(gpGet(OPEN_KEY) || 'null');
+      if(o && typeof o==='object' && o.done && typeof o.done==='object' && !Array.isArray(o.done)) return {v:1, done:o.done};
+    }catch(e){}
+    return {v:1, done:{}};
+  }
+  function openItems(){
+    const items = [{k:'d', d:METHOD_DECK}, {k:'d', d:STUDY_DECKS.find(d=>d.id==='logic')}];
+    GP.ACTS.forEach(a=>{
+      if(COURSE_ACT_DECK[a.key]) items.push({k:'d', d:STUDY_DECKS.find(d=>d.id===COURSE_ACT_DECK[a.key])});
+      ADVANCED_DECKS.filter(d=>d.group===a.key).forEach(d=>items.push({k:'d', d:d}));
+      a.ids.forEach(id=>{ const s = SETS.find(x=>x.id===id); if(s) items.push({k:'s', s:s}); });
+    });
+    return items.filter(it=>it.d || it.s).map(it=>({
+      key: it.k==='d' ? 'study:'+it.d.id : 'exercise:'+it.s.id,
+      deck: it.k==='d' ? it.d.id : null,
+      title: it.k==='d' ? it.d.title : it.s.title,
+      el: it.k==='d' ? $('study-card-'+it.d.id) : $('set-card-'+it.s.id)
+    }));
+  }
+  function openDeckDone(id){
+    if(!id || id==='method') return false;
+    try{
+      const d = (typeof courseStore==='function') ? courseStore().decks : null;
+      return !!(d && d[id] && d[id].done);
+    }catch(e){ return false; }
+  }
+  function openState(){
+    const rec = openRec(), items = openItems();
+    items.forEach(it=>{ it.done = !!rec.done[it.key] || openDeckDone(it.deck); });
+    const n = items.filter(it=>it.done).length;
+    return {items:items, n:n, total:items.length, next:items.find(it=>!it.done) || null};
+  }
+  function openTitle(html){ const t = document.createElement('span'); t.innerHTML = String(html||''); return t.textContent.replace(/\s+/g,' ').trim(); }
+  /* the primary button's words: Begin, Continue, or '' once every item is finished */
+  function openLabel(st){
+    if(!st.next) return '';
+    return (st.n ? 'Continue: ' : 'Begin: ') + openTitle(st.next.title);
+  }
+  function openLine(st){
+    if(!st.next) return 'Every ' + OPEN_NOUN.one + ' in the course is finished.';
+    if(!st.n) return 'Every ' + OPEN_NOUN.one + ' is open, in any order; each one finished is marked in the outline below.';
+    return st.n + ' of the ' + st.total + ' ' + OPEN_NOUN.many + (st.n===1 ? ' is' : ' are') + ' finished; every ' + OPEN_NOUN.one + ' is open, in any order.';
+  }
+  /* Begin or Continue opens the item exactly as a click on it in the contents does */
+  function openGo(){
+    const st = openState();
+    if(st.next && st.next.el) st.next.el.click();
+  }
+  function openKeepWork(count){
+    if(!onStudium()) return;
+    const portal = portalBase();
+    import(portal + '/portal/guest-course.js?v=20261221-door1').then(m => m.keepWorkNote('logica', portal, count)).catch(()=>{});
+  }
+  /* an item finished in the open course: recorded once; the portal's note offers to keep the work (after the first and
+     the fifth, never to someone signed in) */
+  function openFinish(key){
+    if(gpPath==='guided' || !key) return;
+    const rec = openRec();
+    if(rec.done[key]) return;
+    const before = openState().n;
+    rec.done[key] = Date.now();
+    gpSet(OPEN_KEY, JSON.stringify(rec));
+    const after = openState().n;
+    if(after > before) openKeepWork(after);
+  }
+  /* the marks in the contents: a check on each finished item, and Next on the first unfinished one (in the open course) */
+  function openMarks(st, showNext){
+    st.items.forEach(it=>{
+      const c = it.el; if(!c) return;
+      let m = c.querySelector(':scope > .om');
+      if(!m){ m = document.createElement('span'); m.className = 'om'; c.appendChild(m); }
+      const isNext = showNext && st.next===it;
+      c.classList.add('om-row');
+      c.classList.toggle('om-done', it.done);
+      c.classList.toggle('om-next', isNext);
+      const want = it.done ? 'done' : isNext ? 'next' : '';
+      if(m.dataset.state===want) return;
+      m.dataset.state = want;
+      m.innerHTML = it.done ? '<span class="om-check" aria-hidden="true">✓</span><span class="cx-word">Finished</span>'
+        : isNext ? '<span class="om-next-label">Next</span>' : '';
+    });
+  }
+
+  /* The bar under the header keeps the top block's button (Begin, Continue, or Resume the Course) in sight once the
+     buttons have scrolled away, never on the course page; it can be closed for the visit. No bar once everything in
+     the open course is finished. */
   function studyBarShow(){
     const bar = $('study-bar'); if(!bar) return;
     const onHome = $('scr-home').classList.contains('active');
@@ -8218,17 +8318,17 @@ if(typeof document!=='undefined'){
     if(on) bar.style.top = headBottom + 'px';
     bar.hidden = !on;
   }
-  function studyBar(mode){
+  function studyBar(mode, label){
     studyBarMode = mode || null;
     let bar = $('study-bar');
     if(studyBarMode && !bar){
       bar = document.createElement('div');
       bar.id = 'study-bar'; bar.className = 'study-bar'; bar.hidden = true;
-      bar.innerHTML = '<span class="sb-text">Ars Logica <span class="sb-sub">· Directed Course of Study</span></span>'
+      bar.innerHTML = '<span class="sb-text">Ars Logica <span class="sb-sub"></span></span>'
         + '<button type="button" class="sb-go"></button>'
         + '<button type="button" class="sb-x" aria-label="Close this bar">×</button>';
       document.body.appendChild(bar);
-      bar.querySelector('.sb-go').onclick = ()=>{ if(studyBarMode==='resume') resumeCourse(); else studyThisCourse(); };
+      bar.querySelector('.sb-go').onclick = ()=>{ if(studyBarMode==='resume') resumeCourse(); else openGo(); };
       bar.querySelector('.sb-x').onclick = ()=>{ try{ sessionStorage.setItem(STUDY_BAR_KEY, 'closed'); }catch(e){} bar.hidden = true; };
       if('IntersectionObserver' in window){
         studyBarObs = new IntersectionObserver(es=>{ es.forEach(e=>studyBarSeen.set(e.target, e.isIntersecting)); studyBarShow(); }, {rootMargin:'-96px 0px 0px 0px'});
@@ -8240,45 +8340,99 @@ if(typeof document!=='undefined'){
       let sbTick = 0;
       window.addEventListener('scroll', ()=>{ if(sbTick) return; sbTick = requestAnimationFrame(()=>{ sbTick = 0; studyBarShow(); }); }, {passive:true});
     }
-    if(bar && studyBarMode) bar.querySelector('.sb-go').innerHTML = (studyBarMode==='resume' ? 'Resume the Course' : 'Study or Teach This Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
+    if(bar && studyBarMode){
+      const go = bar.querySelector('.sb-go');
+      go.textContent = studyBarMode==='resume' ? 'Resume the Course' : (label || '');
+      go.insertAdjacentHTML('beforeend', '&nbsp;<span aria-hidden="true">⟶</span>');
+      bar.querySelector('.sb-sub').textContent = studyBarMode==='resume' ? '· Directed Course of Study' : '';
+    }
     studyBarShow();
   }
-  /* the two-button block in place of Start the course, for anyone not on the directed course; returns the bar's mode */
+  /* Take It on a Schedule or in a Class, and Teach This Course (T, 21 Dec 2026) */
+  function doorHTML(){
+    const p = portalBase();
+    return '<div class="studium-door">'
+      + '<button type="button" class="preset-btn door-toggle" id="studium-door-toggle" aria-expanded="false" aria-controls="studium-door-panel">Take It on a Schedule or in a Class <span class="door-arrow" aria-hidden="true">↓</span></button>'
+      + '<div class="door-panel" id="studium-door-panel" hidden>'
+      +   '<div class="door-choice">'
+      +     '<a class="preset-btn door-weekly" href="' + p + '/dashboard?enroll=logica&amp;open=1#studies">Follow the Weekly Plan</a>'
+      +     '<p>The Directed Course of Study, set out week by week or taken at any pace, with exercises judged and reviews brought back when they are due.</p>'
+      +   '</div>'
+      +   '<div class="door-choice">'
+      +     '<a class="preset-btn" href="' + p + '/dashboard?join=1#studies">Join a Class</a>'
+      +     '<p>A class follows its teacher’s schedule; joining takes the class code from the teacher.</p>'
+      +   '</div>'
+      +   '<p class="door-note">Both are kept with an account; signing in takes an email address and no password.</p>'
+      + '</div>'
+      + teachHTML()
+      + '</div>';
+  }
+  function teachHTML(){
+    return '<p class="door-teach"><a class="door-link" href="' + portalBase() + '/teach?setup=class&amp;create=logica">Teach This Course</a></p>';
+  }
+  function doorWire(host){
+    const t = host.querySelector('.door-toggle'), panel = host.querySelector('.door-panel');
+    if(t && panel) t.onclick = ()=>{
+      const open = t.getAttribute('aria-expanded')!=='true';
+      t.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      t.querySelector('.door-arrow').textContent = open ? '↑' : '↓';
+    };
+    /* a local copy has no portal: Follow the Weekly Plan starts the directed course here, as Study This Course did */
+    const w = host.querySelector('.door-weekly');
+    if(w) w.onclick = e=>{ if(onStudium()) return; e.preventDefault(); resumeCourse(); };
+  }
+  /* the top block for anyone not on the directed course of study; returns the bar's mode and label */
   function courseChoice(){
     const host = $('course-choice'); if(!host) return null;
-    if(gpPath==='guided' || choiceOff()){ host.hidden = true; host.innerHTML = ''; return null; }
-    const begun = courseBegun();
-    host.className = 'course-choice' + (begun ? ' cch-resume' : '');
-    host.innerHTML = begun
-      ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button>'
-        + '<button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button></div>'
-      : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Study or Teach This Course&nbsp;<span aria-hidden="true">⟶</span></button>'
-        + '<p>Sign in, and the lessons come in order, with exercises judged and reviews brought back when they are due.</p></div>'
-        + '<div class="cch-col"><button type="button" class="course-start-btn cch-explore" id="cch-explore">Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span></button>'
-        + '<p>Every study and exercise open, in any order. Nothing is recorded for the course.</p></div>';
+    if(gpPath==='guided' || choiceOff()){ host.hidden = true; host.innerHTML = ''; host.dataset.mode = ''; return null; }
+    const begun = courseBegun(), mode = begun ? 'resume' : 'open';
+    const st = openState();
+    openMarks(st, !begun);
+    if(host.dataset.mode!==mode){
+      host.dataset.mode = mode;
+      host.className = 'course-choice ' + (begun ? 'cch-resume' : 'cch-open');
+      host.innerHTML = begun
+        ? '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin">Resume the Course&nbsp;<span aria-hidden="true">⟶</span></button></div>'
+          + teachHTML()
+        : '<div class="cch-col"><button type="button" class="course-start-btn cch-begin" id="cch-begin"><span class="cch-label"></span>&nbsp;<span aria-hidden="true">⟶</span></button>'
+          + '<p class="cch-line"></p></div>' + doorHTML();
+      doorWire(host);
+      $('cch-begin').onclick = begun ? resumeCourse : openGo;
+    }
     host.hidden = false;
-    $('cch-begin').onclick = begun ? resumeCourse : studyThisCourse;
-    $('cch-explore').onclick = exploreContents;
-    return begun ? 'resume' : 'study';
+    if(begun) return {mode:'resume'};
+    const label = openLabel(st);
+    $('cch-begin').hidden = !label;
+    host.querySelector('.cch-label').textContent = label;
+    host.querySelector('.cch-line').textContent = openLine(st);
+    return label ? {mode:'open', label:label} : null;
   }
   function courseHomeButton(){
     const b = $('btn-progress'); if(!b) return;
     b.innerHTML = (courseStarted() ? 'Resume the Course' : 'Begin the Course') + '&nbsp;<span aria-hidden="true">⟶</span>';
-    if(!$('btn-course-explore')){
-      const ex = document.createElement('button');
-      ex.type = 'button'; ex.className = 'course-start-btn course-explore-btn'; ex.id = 'btn-course-explore';
-      ex.innerHTML = 'Explore the Full Contents&nbsp;<span aria-hidden="true">↓</span>';
-      ex.onclick = exploreContents;
-      $('guided-nav').appendChild(ex);
-    }
+    const old = $('btn-course-explore'); if(old) old.remove();
+    const nav = $('guided-nav');
+    if(nav && !nav.querySelector('.door-teach')) nav.insertAdjacentHTML('beforeend', teachHTML());
     const guided = gpPath==='guided';
-    if(!guided) courseExploring = false;
-    setContentsOpen(contentsOpen);
-    document.body.classList.toggle('course-home', guided && !courseExploring);
-    document.body.classList.toggle('course-exploring', guided && courseExploring);
-    const mode = courseChoice();
-    studyBar(guided ? (courseExploring ? 'resume' : null) : mode);
+    /* the contents stand open for the directed course too, with its own locks and standings on the rows */
+    courseExploring = guided;
+    setContentsOpen(true);
+    document.body.classList.remove('course-home');
+    document.body.classList.toggle('course-exploring', guided);
+    if(guided) openMarks(openState(), false);
+    const choice = courseChoice();
+    if(guided) studyBar('resume');
+    else studyBar(choice && choice.mode, choice && choice.label);
   }
+  window.__arsOpenPaint = function(){ try{ courseHomeButton(); }catch(e){} };
+  /* the studies finished before are read from the Recitation Tablet's record, whose script loads after this one */
+  window.addEventListener('load', ()=>{ if($('scr-home').classList.contains('active')) window.__arsOpenPaint(); });
+  /* another tab, or the Studium sign-in bringing work from another device, wrote the open course's record */
+  window.addEventListener('storage', e=>{
+    if(e.key!==OPEN_KEY && e.key!==null) return;
+    if($('scr-home').classList.contains('active')) window.__arsOpenPaint();
+  });
 
   /* ---------------- wiring & first paint ---------------- */
   $('path-free').onclick = ()=>setPath('practice');
@@ -8678,7 +8832,7 @@ document.addEventListener('click', function (e) {
 if (window.studiumCatalogueVisit || new URLSearchParams(location.search).get('welcome') === '1') {
   const portal = location.hostname.startsWith('preview-') ? 'https://portal-preview.studiuminstitute.org' : 'https://studiuminstitute.org';
   try{
-    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js?v=20261217-one1');
+    const {showGuestCourse} = await import((window.studiumFreePractice ? location.origin : portal) + '/portal/guest-course.js?v=20261221-door1');
     await showGuestCourse('logica', portal);
   }catch{
     // A quick Back can cancel a module request. Offer a retry if the visitor is still here.

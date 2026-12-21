@@ -910,14 +910,9 @@ html[data-app] #scr-home .course-choice.cch-resume{grid-template-columns:minmax(
 html[data-app] .course-choice .cch-col{display:flex; flex-direction:column; align-items:stretch; gap:.6rem}
 html[data-app] .course-choice p{font-size:.85rem; line-height:1.45; color:var(--cx-muted); margin:0; text-align:left; max-width:none}
 html[data-app] .course-choice .course-start-btn{width:100%; font-size:1.05rem; min-height:52px; padding:.35rem .6rem; white-space:nowrap; text-align:center}
-/* Room inside the two buttons (T, Dec 14: "Study This Course" ran to the button's edges). Each column is at least as
-   wide as its button with a full margin of padding; the notes under the buttons do not widen the columns. When the
-   two columns cannot both fit, they stack, and on the smallest screens the label may wrap. */
-html[data-app] #scr-home .course-choice:not(.cch-resume):not([hidden]){display:flex; flex-wrap:wrap; gap:1.2rem 1.4rem}
-html[data-app] .course-choice:not(.cch-resume) .cch-col{flex:1 1 0; min-width:max-content}
-html[data-app] .course-choice:not(.cch-resume) .cch-col p{width:0; min-width:100%}
-html[data-app] .course-choice:not(.cch-resume) .course-start-btn{padding:.35rem 1.1rem}
-@media (max-width:420px){ html[data-app] .course-choice:not(.cch-resume) .cch-col{min-width:100%} html[data-app] .course-choice .course-start-btn{white-space:normal; text-wrap:balance} }
+/* (The two side-by-side buttons of Dec 14, Study or Teach This Course and Explore the Full Contents, were taken away
+   on 21 Dec 2026; the top block is laid out in section 33 at the end of this file.) */
+@media (max-width:420px){ html[data-app] .course-choice .course-start-btn{white-space:normal; text-wrap:balance} }
 html[data-app] .course-choice.cch-resume .course-start-btn,
 html[data-app] #guided-nav .course-start-btn{display:flex; width:auto; min-width:16rem; align-self:flex-start; font-size:1.05rem; min-height:52px; padding:.35rem 1.1rem; white-space:nowrap}
 html[data-app] .course-choice.cch-resume .cch-explore{margin-top:.3rem}
@@ -1085,3 +1080,48 @@ html body.contents-closed #scr-home .si-home, html body.contents-closed #scr-hom
 html[data-app] #scr-home .set-card:not(.locked):not(.soon):is(:hover, :focus-visible){background:color-mix(in srgb, var(--cx-acc) 12%, var(--cx-bg)) !important}
 /* 32. "Preface" sits right above "Method", as "Introduction" and "Part One" sit above their titles (T, 15 Dec 2026). */
 html[data-app] #scr-home .cx-home-rest > .part + #method-title{margin-top:.2rem}
+
+/* 33. One Page for the Whole Course (T, 21 Dec 2026). The top block: Begin or Continue (the open course), its line, then
+   the door Take It on a Schedule or in a Class with its two ways in, and Teach This Course; for a learner in the directed
+   course, Resume the Course and Teach This Course. The contents stand open under it, each finished item marked with a
+   check and the first unfinished one with Next. Square thin-ruled buttons, type of 18px or more, controls 44px high. */
+html[data-app] #scr-home .course-choice.cch-open:not([hidden]),
+html[data-app] #scr-home .course-choice.cch-resume:not([hidden]){display:flex; flex-direction:column; align-items:stretch; gap:1rem; padding-bottom:1.4rem}
+html[data-app] #scr-home .course-choice .cch-begin[hidden]{display:none !important}
+html[data-app] #scr-home .course-choice.cch-open .cch-begin{display:flex; align-self:flex-start; width:auto; max-width:100%; min-width:16rem;
+  white-space:normal; text-align:left; text-wrap:balance; justify-content:flex-start}
+html body #scr-home .course-choice p.cch-line{font-size:max(18px, .85rem); line-height:1.45; color:var(--cx-muted); margin:0}
+html[data-app] .studium-door{display:flex; flex-direction:column; align-items:flex-start; gap:.9rem; margin:.2rem 0 0}
+html[data-app] .studium-door .door-toggle{min-height:48px; font-size:max(18px, .95rem); text-align:left; gap:.4em}
+html[data-app] .studium-door .door-toggle[aria-expanded="true"]{border-color:var(--cx-acc) !important}
+html[data-app] .studium-door .door-panel{display:flex; flex-direction:column; gap:1rem; width:100%; margin:0; padding:1rem 0 .2rem 1.1rem;
+  border-left:1px solid var(--cx-rule-strong); box-sizing:border-box}
+html[data-app] .studium-door .door-panel[hidden]{display:none}
+html[data-app] .studium-door .door-choice{display:flex; flex-direction:column; align-items:flex-start; gap:.45rem}
+html[data-app] .studium-door .door-choice .preset-btn{min-height:48px; font-size:max(18px, .95rem)}
+html body #scr-home .studium-door p{margin:0; font-size:max(18px, .85rem); line-height:1.45; color:var(--cx-muted); text-align:left; max-width:none}
+html body #scr-home .studium-door p.door-note{color:var(--cx-ink)}
+html body #scr-home :is(.studium-door, .course-choice, #guided-nav) p.door-teach{margin:0; font-size:max(18px, .95rem); line-height:1.3; color:var(--cx-ink)}
+html body #scr-home #guided-nav p.door-teach{margin-top:.9rem}
+html[data-app] a.door-link{display:inline-flex; align-items:center; min-height:44px; color:var(--cx-ink); text-decoration:underline;
+  text-underline-offset:.2em; text-decoration-thickness:1px; text-decoration-color:currentColor}
+html[data-app] a.door-link:is(:hover, :focus-visible){color:var(--cx-acc)}
+/* the marks in the contents: a third column at the right end of each counted row */
+html[data-app] #scr-home .set-card.om-row{grid-template-columns:3.6rem minmax(0,1fr) minmax(2.8rem, max-content)}
+html[data-app] #scr-home .set-card.om-row > .om{grid-column:3; grid-row:1; justify-self:end; align-self:baseline; white-space:nowrap; padding-right:.2rem}
+html[data-app] #scr-home .om .om-check{color:var(--cx-acc); font-size:1.1rem; line-height:1}
+html[data-app] #scr-home .om .om-next-label{font-style:italic; font-size:max(18px, .86rem); color:var(--cx-acc)}
+@media (max-width:760px){
+  html[data-app] #scr-home .course-choice.cch-open .cch-begin,
+  html[data-app] .studium-door .door-toggle,
+  html[data-app] .studium-door .door-choice .preset-btn{width:100%; min-width:0; align-self:stretch; justify-content:center; text-align:center}
+  html[data-app] .studium-door{align-items:stretch}
+  html[data-app] .studium-door .door-choice{align-items:stretch}
+  html[data-app] .studium-door .door-panel{padding-left:.8rem}
+}
+@media print{ html[data-app] .studium-door{display:none !important} }
+/* the bar under the header carries the same words as the top button, which can be long: the button shrinks with an
+   ellipsis before the course name does, and both controls are 44px high */
+html[data-app] .study-bar .sb-go{min-height:44px; flex:0 1 auto; min-width:0; max-width:72%; overflow:hidden; text-overflow:ellipsis}
+html[data-app] .study-bar .sb-text{flex:0 1 auto}
+html[data-app] .study-bar .sb-x{width:44px; height:44px}
