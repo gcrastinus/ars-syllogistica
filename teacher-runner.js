@@ -1159,11 +1159,10 @@
         let q;
         try { q = generateQuizQuestion(setId, lvl, mode); } catch (e) { continue; }
         if (!q) continue;
-        const f0 = formatQuizItem(q);
-        const fp = ((f0.instr || '') + '|' + (f0.stemHtml || '') + '|' + (f0.answerText || '')).replace(/\s+/g, ' ').trim();
+        const fp = quizFingerprint(q);
         if (seen.has(fp)) continue;
         seen.add(fp);
-        got = { q, lvl, f: f0 };
+        got = { q, lvl, f: formatQuizItem(q) };
         break;
       }
       if (!got) continue;

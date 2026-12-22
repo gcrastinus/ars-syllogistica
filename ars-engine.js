@@ -6168,15 +6168,15 @@ function generateQuizQuestion(setId, diff, mode){
   return genValidityQ(d, m);
 }
 
+/* Two questions are the same when they print the same: the same instruction, the same question, and the same
+   choices in any order. The printed form is compared, because the kinds of question keep their matter in
+   different fields (an immediate inference in pr, p1 and p2, a chain in html), and a list of fields that
+   misses one takes every question of that kind for a repeat (Dec 22, 2026). */
 function quizFingerprint(q){
   if(!q) return '';
-  const bits = [q.kind, q.sub||'', q.sent||'', q.sentence||'', q.prose||'', q.prompt||'', q.mcInstr||''];
-  if(q.lines) bits.push(q.lines.join('|'));
-  if(q.mlines) bits.push(q.mlines.join('|'));
-  if(q.t1) bits.push(q.t1); if(q.t2) bits.push(q.t2);
-  if(q.options) bits.push(q.options.join('|'));
-  if(q.item && q.item.sent) bits.push(q.item.sent);
-  return bits.join('::').slice(0, 400);
+  const f = formatQuizItem(q);
+  const plain = x => String(x||'').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  return [plain(f.instr), plain(f.stemHtml)].concat((f.choices||[]).map(c=>plain(c.text)).sort()).join('::');
 }
 
 function _shuffle(arr){
