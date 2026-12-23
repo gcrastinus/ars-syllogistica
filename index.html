@@ -556,30 +556,33 @@ h1{
 .lab-read .rline{margin:4px 0}
 .lab-read .rhead{font-family:var(--display); font-size:18px; letter-spacing:.12em; color:var(--gold); margin:10px 0 2px}
 .lab-read .dim{color:var(--ink-soft); font-style:italic}
-.sq-wrap{position:relative; max-width:620px; height:320px; margin:22px auto 8px}
+/* the corners and the relations between them are rows of a grid, so a sentence of two lines makes the square taller and covers no label */
+.sq-wrap{position:relative; max-width:620px; min-height:320px; margin:22px auto 8px; display:grid;
+  grid-template-columns:44% 44%; column-gap:12%; grid-template-rows:auto minmax(156px,1fr) auto}
 .sq-lines{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
-.sq-corner{position:absolute; z-index:2; width:44%; background:var(--card); border:1.5px solid var(--line);
+.sq-corner{position:relative; z-index:2; background:var(--card); border:1.5px solid var(--line);
   border-radius:10px; padding:10px 12px; cursor:pointer; text-align:center; font-size:18px;
   transition:all .15s; box-shadow:var(--shadow)}
 .sq-corner .tag{font-family:var(--display); color:var(--gold); font-size:18px; letter-spacing:.14em; display:block; margin-bottom:2px}
 .sq-corner:hover{border-color:var(--gold); transform:translateY(-2px)}
 .sq-corner.sel{border-color:var(--gold); background:var(--panel); box-shadow:0 0 0 2px var(--gold-soft)}
-.sq-A{top:0; left:0} .sq-E{top:0; right:0} .sq-I{bottom:0; left:0} .sq-O{bottom:0; right:0}
-.sq-rel{position:absolute; z-index:1; color:var(--ink-soft); font-style:italic; font-size:18px;
+.sq-A{grid-area:1/1} .sq-E{grid-area:1/2} .sq-I{grid-area:3/1} .sq-O{grid-area:3/2}
+.sq-rel{position:relative; z-index:1; grid-area:2/1/3/3; align-self:center; justify-self:center; color:var(--ink-soft); font-style:italic; font-size:18px;
   text-align:center; pointer-events:none; background:var(--card); padding:1px 8px; border-radius:8px}
-.sq-top{top:88px; left:50%; transform:translateX(-50%)}
-.sq-bot{bottom:88px; left:50%; transform:translateX(-50%)}
-.sq-left{left:10%; top:50%; transform:translateY(-50%)}
-.sq-right{right:10%; top:50%; transform:translateY(-50%)}
-.sq-mid{top:50%; left:50%; transform:translate(-50%,-50%); font-size:18px}
+.sq-top{align-self:start; margin-top:6px}
+.sq-bot{align-self:end; margin-bottom:6px}
+.sq-left{justify-self:start; margin-left:10%}
+.sq-right{justify-self:end; margin-right:10%}
+.sq-mid{font-size:18px}
 @media (max-width:679px){
   /* on a phone each relation has a line of its own between the corners, so no corner or other label covers it */
-  .sq-wrap{height:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(14px, 6%, 40px); row-gap:14px; align-items:stretch}
-  .sq-corner{position:relative; width:auto; padding:10px 5px; overflow-wrap:break-word}
-  .sq-A{grid-area:1/1} .sq-E{grid-area:1/2} .sq-I{grid-area:6/1} .sq-O{grid-area:6/2}
-  .sq-rel{position:relative; inset:auto; transform:none; justify-self:center; align-self:center; padding:1px 2px}
+  .sq-wrap{min-height:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:none; column-gap:clamp(14px, 6%, 40px); row-gap:14px}
+  .sq-corner{padding:10px 5px; overflow-wrap:break-word}
+  .sq-I{grid-area:6/1} .sq-O{grid-area:6/2}
+  .sq-rel{align-self:center; justify-self:center; margin:0; padding:1px 2px}
   .sq-top{grid-area:2/1/3/3} .sq-left{grid-area:3/1} .sq-right{grid-area:3/2} .sq-mid{grid-area:4/1/5/3} .sq-bot{grid-area:5/1/6/3}
 }
+@media (max-width:359px){ .sq-corner{-webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:14 5 5} }   /* only "mathematicians" is wider than its box here */
 .next-row{text-align:center; margin-top:18px}
 .next-btn{
   font-family:var(--display); font-size:18px; padding:12px 40px; border-radius:28px; border:none;
