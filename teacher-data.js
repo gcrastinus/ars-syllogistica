@@ -138,7 +138,7 @@ window.TEACHER_SETS = [
   {
     "id": 22,
     "title": "Supposition",
-    "desc": "What a term stands for in a proposition: the word itself, the nature as known, or the individuals, and among the individuals one, one or another, each, some without any in particular, or all together. This set of questions asks you to name the supposition of a marked term, to judge whether a proposition is true when its subject stands for nothing, and to find the argument that fails because a term stands for one thing in one premise and something else in another.",
+    "desc": "What a term stands for in a proposition: the word itself, the nature as known, or the individuals, and among the individuals one, one or another, each, some without any in particular, or all together. This set of questions asks you to name the supposition of a marked term, to judge whether a proposition is true when its subject stands for nothing, or to find the argument that fails because a term stands for one thing in one premise and something else in another.",
     "instr": "Supposition."
   },
   {
