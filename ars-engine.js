@@ -6339,10 +6339,10 @@ function formatQuizItem(q){
 
   if(q.kind==='venn'){
     out.instr = 'Diagram what the proposition asserts (shade empty regions; place an × in the region a particular proposition marks).';
-    out.stemHtml = `<div class="qprompt">${q.sentence}.</div>` + _blankVenn2();
+    const labels = {A:termLabel(q.left), B:termLabel(q.right)};
+    out.stemHtml = `<div class="qprompt">${q.sentence}.</div>` + _blankVenn2(labels);
     out.workClass = '';
     const cm = vennStateToMarks(q.correct);
-    const labels = {A:termLabel(q.left), B:termLabel(q.right)};
     out.diagramHtml = svgVenn(V2, labels, cm.shaded, cm.xs);
     const DESC = {A:'shade subject outside predicate', E:'shade the overlap', I:'× in the overlap', O:'× in subject outside predicate'};
     out.answerText = `Form ${q.type}: ${DESC[q.type]}.`;
@@ -6356,8 +6356,8 @@ function formatQuizItem(q){
     const lines = (q.lines||[]).map(l=>l+'.').join('<br>');
     const concl = q.concl ? `<br><span class="therefore">∴</span> ${q.concl}.` : '';
     const key = q.sub==='syll' ? `<div class="venn-key" style="font-size:12px; font-style:italic; color:#555">${VENN_KEY}</div>` : '';
-    out.stemHtml = `<div class="argblock">${lines}${concl}</div>` + _blankVenn3() + key;
     const labels = {S:termLabel(q.roles.S), P:termLabel(q.roles.P), M:termLabel(q.roles.M)};
+    out.stemHtml = `<div class="argblock">${lines}${concl}</div>` + _blankVenn3(labels) + key;
     out.diagramHtml = svgVenn(V3, labels, q.diag.shaded, q.diag.xs) + key;
     out.answerText = q.sub==='syll'
       ? `Valid ${q.name || (q.mood+'-'+q.fig)}.`
@@ -6373,22 +6373,23 @@ function formatQuizItem(q){
   return out;
 }
 
-function _blankVenn2(){
+/* the blank circles carry the question's own terms, each circle named as in the key (T, 23 Dec 2026) */
+function _blankVenn2(labels){
   return `<svg class="blank-venn" viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg">
     <circle cx="170" cy="150" r="90" fill="none" stroke="#333" stroke-width="1.5"/>
     <circle cx="270" cy="150" r="90" fill="none" stroke="#333" stroke-width="1.5"/>
-    <text x="110" y="40" font-size="14" font-style="italic" text-anchor="middle" fill="#555">S</text>
-    <text x="330" y="40" font-size="14" font-style="italic" text-anchor="middle" fill="#555">P</text>
+    <text x="110" y="40" font-size="14" font-style="italic" text-anchor="middle" fill="#555">${labels.A}</text>
+    <text x="330" y="40" font-size="14" font-style="italic" text-anchor="middle" fill="#555">${labels.B}</text>
   </svg>`;
 }
-function _blankVenn3(){
+function _blankVenn3(labels){
   return `<svg class="blank-venn" viewBox="0 0 420 358" xmlns="http://www.w3.org/2000/svg">
     <circle cx="155" cy="138" r="95" fill="none" stroke="#333" stroke-width="1.5"/>
     <circle cx="265" cy="138" r="95" fill="none" stroke="#333" stroke-width="1.5"/>
     <circle cx="210" cy="233" r="95" fill="none" stroke="#333" stroke-width="1.5"/>
-    <text x="92" y="28" font-size="14" font-style="italic" text-anchor="middle" fill="#555">S</text>
-    <text x="328" y="28" font-size="14" font-style="italic" text-anchor="middle" fill="#555">P</text>
-    <text x="210" y="348" font-size="14" font-style="italic" text-anchor="middle" fill="#555">M</text>
+    <text x="92" y="28" font-size="14" font-style="italic" text-anchor="middle" fill="#555">${labels.S}</text>
+    <text x="328" y="28" font-size="14" font-style="italic" text-anchor="middle" fill="#555">${labels.P}</text>
+    <text x="210" y="348" font-size="14" font-style="italic" text-anchor="middle" fill="#555">${labels.M}</text>
   </svg>`;
 }
 
