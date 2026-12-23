@@ -692,7 +692,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "Since a valid inference needs each term to stand for the same things throughout, an argument fails when a term’s kind of supposition changes from one premise to another.",
+      "html": "Since a valid inference needs each term to stand for the same things throughout, an argument fails when a term stands for the nature in one premise and for individuals in the other, or is distributive in the conclusion but not in its premise.",
       "card": 8,
       "from": [
         25
@@ -807,7 +807,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "A modal proposition has two qualities, that of the mode and that of the dictum, and it is affirmative when both are affirmative or both are negative, and negative when one is affirmative and the other negative.",
+      "html": "A modal proposition has two parts that can each be affirmed or denied, the mode and the dictum, but its quality is taken from the mode: it is affirmative when the mode is affirmed and negative when the mode is denied.",
       "card": 2,
       "from": [
         5

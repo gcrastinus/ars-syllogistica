@@ -64,7 +64,7 @@ window.__arsBriefRecitations = {
     "Formal supposition is <strong>simple</strong> when a common term stands for the nature it signifies (“Man is a species”), and <strong>personal</strong> when it stands for the individuals that have the nature (“Man is mortal”).",
     "Common supposition is <strong>determinate</strong> when we may descend to the individuals by “or,” and <strong>distributive</strong> when we may descend by “and.”",
     "In A the subject is distributive and the predicate merely confused, in E both terms are distributive, in I both terms are determinate, and in O the subject is determinate and the predicate distributive.",
-    "An argument fails when a term’s kind of supposition changes from one premise to another."
+    "An argument fails when a term stands for the nature in one premise and for individuals in the other, or is distributive in the conclusion but not in its premise."
   ],
   "adv-opp": [
     "<strong>Contradiction</strong> is the strongest opposition, because the one proposition simply denies what the other affirms.",
@@ -76,7 +76,7 @@ window.__arsBriefRecitations = {
   "adv-modp": [
     "A proposition is modal only when the mode affects the copula itself, that is, the way in which the predicate belongs to the subject (“Peter is necessarily a man”).",
     "The four modes are necessity, impossibility, possibility, and contingency.",
-    "A modal proposition has the quality of the mode and the quality of the dictum (what is said), and it is affirmative when both are affirmative or both are negative.",
+    "A modal proposition has a mode and a dictum (what is said), and its quality is taken from the mode: it is affirmative when the mode is affirmed.",
     "Read as said of what is said (<em>de dicto</em>), the mode governs the whole proposition, and read as said of the thing (<em>de re</em>), the mode is said of the thing the subject stands for.",
     "In the stricter sense the possible is what can be and can also not be, which is the <strong>contingent</strong>."
   ],

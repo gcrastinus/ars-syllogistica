@@ -22,5 +22,5 @@
     `When both premises are necessary, the conclusion is necessary, and the general rules apply without difficulty, but the other mixtures led to so many distinctions that the theory of the modal syllogism has been called “the logicians’ cross” (<em>crux logicorum</em>), as Maritain reports.`,
     `The <em>Summa totius logicae</em>, once attributed to St. Thomas, follows Aristotle and lists the cases figure by figure.`,
     `St. Albert the Great, St. Thomas’s teacher, also follows Aristotle, but he adds that the plain minor premise must be true “simply” (<em>simpliciter</em>), by the nature of its terms, and not only “as of now” (<em>ut nunc</em>), meaning that the predicate belongs to the subject substantially; and historians of logic report that Robert Kilwardby, the thirteenth-century English Dominican, gave the same qualification.`,
-    `Theophrastus, Aristotle’s successor at the Lyceum, held a simpler rule, that the conclusion always follows the weaker premise in mode, but the medieval commentators did not adopt it for the first figure, and this course follows Aristotle.`
+    `Theophrastus, Aristotle’s successor at the Lyceum, held a simpler rule, that the conclusion always follows the weaker premise in mode, but most of the medieval commentators did not adopt it for the first figure, and this course follows Aristotle.`
   ],

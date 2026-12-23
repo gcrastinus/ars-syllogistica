@@ -302,7 +302,7 @@
     } else if(q.kind==='imm'){
       if(q.sub==='op'){
         const shown = q.stem || immPropText(q.pr);
-        body.innerHTML = (q.note ? `<div class="gloss">${q.note}</div>` : '') + `<div class="q-instr" style="margin-bottom:6px">${q.op==='equipollent' ? 'Does this placing of the negative make an equipollent of an opposed proposition? If it does, give it in standard form; if not, write “none.”' : `Give the <strong>${q.op}</strong> of:`}</div>
+        body.innerHTML = (q.note ? `<div class="gloss">${q.note}</div>` : '') + `<div class="q-instr" style="margin-bottom:6px">${q.op==='equipollent' ? 'Does this placing of the negative make an equipollent of an opposed proposition? If it does, give it in standard form; if not, write “none.”' : `Give the <strong>${immOpName(q)}</strong> of:`}</div>
           <div class="syllogism" style="width:auto; text-align:center">${shown}.</div>`;
       } else {
         body.innerHTML = `<div class="syllogism" style="width:auto; text-align:center">
@@ -425,13 +425,13 @@
           : 'Subcontraries have no equipollent. A negative after the subject of a particular affirmative makes the particular negative, and <strong>there is no equipollent</strong> of the opposed proposition.')
         : 'An <strong>I proposition has no contrapositive</strong>, so this operation cannot be performed.';
     } else {
-      detail = `The ${q.op} of “${shown}” is: <strong>${eTxt}</strong>.`;
+      detail = `The ${immOpName(q)} of “${shown}” is: <strong>${eTxt}</strong>.`;
       if(q.perAcc) detail += q.pr.t==='A'
         ? ' (Conversion by limitation: the universal is reduced to a particular, and existential import supplies the witness.)'
         : ' (Contraposition by limitation: an E contraposes only to an O.)';
     }
     if(!res.correct && !q.emptyS) detail += `<div class="fb-why">${immMistakeOp(q, res.parsedAns)}</div>`;
-    const marks = immMarks(q.expected || q.pr);
+    const marks = immMarks(q.expected || q.pr, q.S);
     const labels = {A:termLabel(q.S), B:termLabel(q.P)};
     detail += `<div class="fb-venn">${svgVenn(V2, labels, marks.shaded, marks.xs, {bigLabels:true})}
       <div class="venn-cap">${q.expected
@@ -448,7 +448,7 @@
     const q = state.q, ok = (choice===q.answer);
     const pts = applyScore(ok);
     const ANS = {T:'true', F:'false', U:'undetermined'};
-    let detail = `“${immPropText(q.p1)}” and “${immPropText(q.p2)}” are ${REL_TEXT[q.rel]}.
+    let detail = `“${immPropText(q.p1)}” and “${immPropText(q.p2)}” are ${relText(q)}.
       Given the ${q.given==='T'?'truth':'falsity'} of the first, the second is <strong>${ANS[q.answer]}</strong>.`;
     if(!ok) detail += `<div class="fb-why">${immMistakeTruth(q, choice)}</div>`;
     const marks = immMarks(q.p1);
@@ -505,7 +505,7 @@
     const pts = applyScore(ok);
     let detail = q.sub==='syll'
       ? (q.diag.importTerm
-          ? `<em>${q.name}</em> (${q.mood}, figure ${q.fig}). ${importExplain(q.fig, q.mood[0], q.mood[1], q.diag.importTerm, q.roles)}${importPremise(q.fig, q.mood[0], q.mood[1], q.diag.importTerm)>=0 ? ' The conclusion requires that existence.' : ''}`
+          ? `<em>${q.name}</em> (${q.mood}, figure ${q.fig}). ${importExplain(q.fig, q.mood[0], q.mood[1], q.diag.importTerm, q.roles)}${importPremise(q.fig, q.mood[0], q.mood[1], q.diag.importTerm)>=0 ? (q.mood[2]==='O' ? ' The drawing requires that existence.' : ' The conclusion requires that existence.') : ''}`
           : `<em>${q.name}</em> (${q.mood}, figure ${q.fig}); once the premises are pictured, the conclusion is already contained in the diagram.`)
       : 'Universals shade a lens of two cells; a particular’s × goes where the shading leaves room.';
     if(!ok) detail += `<div class="fb-why">${vennMistake3(q, state.venn3)}</div>`;
@@ -774,8 +774,11 @@
       }
       if(q.dom){
         const tp = propTruth(best.t, best.S.s, best.P.s, q.dom);
+        const g = q.given, gp = g && propTruth(g.t, g.S.s, g.P.s, q.dom);
         detail += tp
-          ? ' <em>And the tacit premise is true by the classical definitions, so validity and soundness are both restored.</em>'
+          ? (!g ? ' <em>And the tacit premise is true by the classical definitions.</em>'   /* a question saved before the given premise was kept with it */
+            : gp ? ' <em>And both premises, the tacit one and the one given, are true by the classical definitions, so the argument is valid and sound.</em>'
+            : ` <em>And the tacit premise is true by the classical definitions, so the argument is valid. But the given premise is <strong>false</strong>: ${counterexample(g.t, g.S.s, g.P.s, q.dom)}, so the argument is not sound.</em>`)
           : ` <em>But the tacit premise is <strong>false</strong>: ${counterexample(best.t, best.S.s, best.P.s, q.dom)}. The argument hid its weakness in the unstated premise, as enthymemes usually do.</em>`;
       }
     }
@@ -874,7 +877,7 @@
       detail = `The form is valid: <em>${q.name}</em> (${q.mood}-${q.fig}). The premises stand in the ${MOD_NAME[q.mods[0]]} and the ${MOD_NAME[q.mods[1]]} mode, and ${modalRuleClause(q)}, so the conclusion follows in the <strong>${MOD_NAME[q.answer]}</strong> mode: ${conclSent}.`;
     }
     if(!ok) detail += `<div class="fb-why">${modalSyllMistake(q, choice)}</div>`;
-    detail += diagramBlock(q);
+    if(!q.modalNone) detail += diagramBlock(q);   /* where the modes prevent a conclusion, the diagram of the plain premises would show one */
     fbHTML(ok, pts, detail);
     finishOrNext();
   }

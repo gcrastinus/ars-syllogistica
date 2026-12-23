@@ -719,7 +719,7 @@ function vennMistake(q, user){
     return 'An I proposition shows its existence with an ×, because the proposition itself says that something is there. The ⊗ is kept for the existence that a universal affirmative asserts of its subject.';
   }
   if(regs.some(r=>user[r]!=='none') && regs.every(r=>user[r]===q.correct[mirror[r]]))
-    return 'This diagram shows the converse, in which subject and predicate have changed places. “All S are P” empties the part of S <em>outside</em> P (not the part of P outside S), and “Some S are not P” marks S outside P. A and O propositions do not convert, so the direction matters; this is the most common slip.';
+    return 'This diagram shows the converse, in which subject and predicate have changed places. “All S are P” empties the part of S <em>outside</em> P (not the part of P outside S), and “Some S are not P” marks S outside P. A and O propositions do not convert simply, so the direction matters; this is the most common slip.';
   const uMarks = regs.filter(r=>user[r]!=='none' && !(r===q.optImp && user[r]==='imp')).length;
   const cMarks = regs.filter(r=>q.correct[r]!=='none').length;
   if(uMarks>cMarks)
@@ -790,7 +790,7 @@ function vennMistake3(q, user){
       : `The cell is right, but the mark should be a ⊗, not an ×. No premise says that something is here. The diagram writes the conclusion with an ×, and so must suppose that something falls under “${impName}”; the ⊗ marks that supposition.`;
   if(imp && user[imp.regions[0]]!=='imp')
     return impSrc>=0
-      ? `The conclusion asserts an existence that the premises, as drawn, do not yet show. The affirmative premise “${q.lines[impSrc]}” asserts that something falls under “${impName},” so a ⊗ goes in the only unshaded region of “${impName}.” Missing this is the commonest slip here. On the modern reading, which gives no universal proposition existential import, these moods (the five weakened ones and Darapti, Felapton, Bramantip, and Fesapo) fail for exactly this reason.`
+      ? `${(q.mood || '')[2]==='O' ? 'The drawing requires an existence that the premises, as drawn, do not yet show, because the conclusion is drawn as an ×.' : 'The conclusion asserts an existence that the premises, as drawn, do not yet show.'} The affirmative premise “${q.lines[impSrc]}” asserts that something falls under “${impName},” so a ⊗ goes in the only unshaded region of “${impName}.” Missing this is the commonest slip here. On the modern reading, which gives no universal proposition existential import, these moods (the five weakened ones and Darapti, Felapton, Bramantip, and Fesapo) fail for exactly this reason.`
       : `The conclusion is drawn as an ×, so the diagram must suppose that something falls under “${impName},” and a ⊗ goes in the only unshaded region of “${impName}.” No premise asserts this, since “${impName}” appears only in a negative premise. On the traditional reading the mood is valid anyway, because a particular negative asserts no existence and is true even if nothing falls under “${impName}”; the ⊗ only lets the diagram show the conclusion.`;
   if(strayImp.length)
     return `The ⊗ is in the wrong cell. It belongs in the only region of “${impName}” that the shading leaves open, and nowhere else.`;
@@ -950,7 +950,7 @@ const NAT_ATOMS = (function(){
     v('n_pine','the pine',          ['living','plant','tree']),
     v('n_fern','the fern',          ['living','plant']),
     v('n_daisy','the daisy',        ['living','plant','flower']),
-    v('n_rose','the rose',          ['living','plant','flower']),
+    v('n_tulip','the tulip',        ['living','plant','flower']),
     v('n_grass','the grass',        ['living','plant']),
     v('n_sparrow','the sparrow',    ['living','animal','bird','flier']),
     v('n_swan','the swan',          ['living','animal','bird','flier']),
@@ -966,7 +966,8 @@ const NAT_ATOMS = (function(){
     v('n_ladder','the ladder',      ['made','tool']),
     v('n_plough','the plow',      ['made','tool']),
     v('n_key','the key',            ['made','tool']),
-    v('n_cloak','the cloak',        ['made'])
+    v('n_cloak','the cloak',        ['made']),
+    v('n_airplane','the airplane',  ['made','flier'])
   ];
 })();
 const NAT_TERMS = {
@@ -1016,7 +1017,7 @@ function propTruth(type, xName, yName, dom){
   if(type==='A') return ex.length>0 && ex.every(a=>ey.has(a.id));
   if(type==='E') return !ex.some(a=>ey.has(a.id));
   if(type==='I') return ex.some(a=>ey.has(a.id));
-  return ex.some(a=>!ey.has(a.id));
+  return !(ex.length>0 && ex.every(a=>ey.has(a.id)));   /* O is true whenever A is false, also when nothing falls under the subject */
 }
 function counterexample(type, xName, yName, dom){
   const E = DOM_EXT[dom||'math'];
@@ -1033,7 +1034,7 @@ const KB_GLOSS = {
   'composite number':'a non-prime number, measured by a smaller number besides the unit',
   'square number':'a number multiplied by itself: 4, 9, 16, 25…',
   'figure':'a bounded plane surface, such as a triangle, a quadrilateral, or a circle',
-  'habit':'a stable quality disposing one to act well or ill, formed by repeated acts',
+  'habit':'a stable quality disposing one to act well or ill',
   'virtue':'a good habit, disposing its possessor and his work to the good',
   'vice':'a bad habit, the corruption of good action',
   'passion':'a movement of the sensitive appetite (fear, anger, joy), neither good nor evil of itself',
@@ -1071,7 +1072,7 @@ const KB_GLOSS = {
   'straight line':'a line lying evenly between its ends',
   'point':'that which has no part; position without size',
   'tree':'a plant with a woody trunk, such as the oak or the pine',
-  'flower':'a plant grown for its blossom, such as the rose or the daisy',
+  'flower':'a small plant, neither tree nor shrub, grown for its blossom, such as the daisy or the tulip',
   'bird':'a feathered animal; not every one of them flies',
   'fish':'an animal that lives in water and breathes through gills',
   'insect':'a small animal with six legs, such as the bee or the ant',
@@ -1083,6 +1084,8 @@ const KB_GLOSS = {
 function glossFor(names){
   return names.filter(n=>KB_GLOSS[n]).map(n=>({term: plural(n), def: KB_GLOSS[n]}));
 }
+/* an airplane flies and is made by man, and whether it is a tool may be disputed, so no argument sets the two terms together */
+const disputedTerms = names => names.includes('tool') && names.includes('thing that can fly');
 function genSoundnessQ(d){
   const target = rand(['sound','unsound','invalid']);
   const dom = rand(DOM_KEYS);
@@ -1092,7 +1095,7 @@ function genSoundnessQ(d){
   for(let i=0;i<900;i++){
     const wantValid = target!=='invalid';
     const vm = wantValid ? pickValid(d) : pickInvalid(d);
-    const names = sample(keys,3);
+    const names = sample(keys,3); if(disputedTerms(names)) continue;
     const roles = {S:{kind:'g',s:names[0]}, M:{kind:'g',s:names[1]}, P:{kind:'g',s:names[2]}};
     const tv = [0,1].map(j=>{
       const pos = FIG_POS[vm.fig][j];
@@ -1228,7 +1231,7 @@ function sqAnswer(rel, given){
   return given==='F' ? 'F' : 'U';   // subalternUp
 }
 const EMPTY_KINDS = ['unicorn','centaur','griffin','dragon','mermaid'];
-const BURIDAN_NOTE = 'Nothing falls under the subject, and the operation would end in an affirmative about it (“All S are non-P,” “Some S are non-P,” or, for contraposition, “Some non-P are S”). An affirmative whose subject stands for nothing is false, so nothing follows. John Buridan observed that obversion from the negative side to the affirmative, and contraposition, hold only when the terms stand for things that exist.';
+const BURIDAN_NOTE = 'Nothing falls under the subject, and the operation would need an affirmative along the way (“All S are non-P,” “Some S are non-P,” or, for contraposition, “Some non-P are S”). An affirmative whose subject stands for nothing is false, so nothing follows. John Buridan observed that obversion from the negative side to the affirmative, and contraposition, hold only when the terms stand for things that exist.';
 function plTxt(term){
   if(term.kind==='L'||term.kind==='l') return term.l;
   if(term.kind==='n') return term.name;
@@ -1322,8 +1325,13 @@ function genImmediateQ(d, mode){
 }
 function parseImmAnswer(input){
   const raw = input.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
-  if(/^(none|nothing|no (converse|obverse|contrapositive|contradictory|equipollent)|it has (none|no \w+)|cannot be (converted|contraposed|obverted)|not possible|impossible|there is none)$/.test(raw))
+  if(/^(none|nothing|nothing follows|it has none|not possible|impossible|there is none)$/.test(raw))
     return {none:true};
+  /* “no converse,” “it has no obverse,” “cannot be converted”: the answer names an operation, and it
+     counts only for the operation that the question asks (checkImm) */
+  const nm = raw.match(/^(?:it has |there is )?no (?:simple )?(converse|obverse|contrapositive|contradictory|equipollent)$/)
+          || raw.match(/^(?:it )?cannot be (converted|obverted|contraposed)$/);
+  if(nm) return {none:true, op:{converted:'converse', obverted:'obverse', contraposed:'contrapositive'}[nm[1]] || nm[1]};
   const p = parseAnswer(input);
   if(!p) return null;
   if(p.none) return {none:true};
@@ -1334,9 +1342,11 @@ function parseImmAnswer(input){
   };
   return {c:p.c, s:strip(p.s), p:strip(p.p)};
 }
+/* the name of the operation asked: an E converts by limitation too, so there the question asks for the simple converse */
+const immOpName = q => q.op==='converse' && q.pr.t==='E' ? 'simple converse' : q.op;
 function checkImm(q, input){
   const parsed = parseImmAnswer(input);
-  if(!parsed) return {parsed:false};
+  if(!parsed || (parsed.op && parsed.op!==q.op)) return {parsed:false};
   if(!q.expected) return {parsed:true, correct: !!parsed.none, parsedAns:parsed};
   if(parsed.none) return {parsed:true, correct:false, parsedAns:parsed};
   const e = q.expected;
@@ -1345,10 +1355,14 @@ function checkImm(q, input){
     && parsed.p.neg===e.p.neg && parsed.p.key===termKey(e.p.term);
   return {parsed:true, correct:ok, parsedAns:parsed};
 }
-/* picture an immediate-inference proposition on the two original circles */
-function immMarks(pr){
+/* picture an immediate-inference proposition on the two original circles. The circle A is the
+   original subject and B the original predicate; where the result has exchanged them (a converse
+   or a contrapositive), each term is found on its own circle, given by the original subject. */
+function immMarks(pr, orig){
+  const swap = !!orig && pr.s.term!==orig;
   const zone = inY=>{
-    const a = pr.s.neg, b = inY ? pr.p.neg : !pr.p.neg;
+    const s = pr.s.neg, p = inY ? pr.p.neg : !pr.p.neg;
+    const a = swap ? p : s, b = swap ? s : p;
     if(!a && !b) return 'AB';
     if(!a && b) return 'A';
     if(a && !b) return 'B';
@@ -1382,25 +1396,29 @@ function immMistakeOp(q, parsed){
     return `This proposition does have a ${q.op}. Only O lacks a converse, and only I lacks a contrapositive.`;
   const e = q.expected;
   if(parsed){
-    const plainSwap = parsed.s.key===termKey(q.pr.p.term) && parsed.p.key===termKey(q.pr.s.term)
-                      && !parsed.s.neg && !parsed.p.neg;
+    const sk = termKey(q.pr.s.term), pk = termKey(q.pr.p.term);
+    const plainSwap = parsed.s.key===pk && parsed.p.key===sk && !parsed.s.neg && !parsed.p.neg;
+    const sameOrder = parsed.s.key===sk && parsed.p.key===pk;            /* the terms have not changed places */
+    const conv = applyImmOp('converse', q.pr).res;
+    if(q.op==='converse' && q.pr.t==='E' && parsed.c==='O' && plainSwap)
+      return 'That is the converse by limitation, which also follows but says less. An E converts simply, and the simple converse keeps the quantity: “No S are P” gives “No P are S.”';
     if(q.op==='converse' && q.pr.t==='A' && parsed.c==='A' && plainSwap)
       return 'This is illicit conversion, the classic slip. “All S are P” distributes its subject only, so it converts only by limitation, to “Some P are S.”';
     if(q.op==='obverse'){
-      if(parsed.c===e.t && !parsed.p.neg)
+      if(parsed.c===e.t && sameOrder && !parsed.s.neg && !parsed.p.neg)
         return 'Obversion has two steps: changing the quality <em>and</em> replacing the predicate with its complement. This answer changes the quality only.';
-      if(parsed.c===q.pr.t && parsed.p.neg)
+      if(parsed.c===q.pr.t && sameOrder && !parsed.s.neg && parsed.p.neg)
         return 'Obversion has two steps: changing the quality <em>and</em> replacing the predicate with its complement. This answer negates the predicate only.';
     }
     if(q.op==='contrapositive'){
       if(plainSwap)
-        return 'That is the converse. Contraposition is not one move but three (<em>obvert, then convert, then obvert</em>): “All S are P” → “No S are non-P” → “No non-P are S” → “All non-P are non-S.”';
-      if(parsed.s.key===termKey(q.pr.s.term) && parsed.s.neg)
+        return (conv && conv.t===parsed.c ? 'That is the converse.' : 'This answer only makes the terms change places.')+' Contraposition is not one move but three (<em>obvert, then convert, then obvert</em>): “All S are P” → “No S are non-P” → “No non-P are S” → “All non-P are non-S.”';
+      if(sameOrder && parsed.s.neg && parsed.p.neg && parsed.c===e.t)
         return 'The complements are right, but the terms must also change places: the contrapositive of “All S are P” is “All non-P are non-S.”';
     }
-    if(q.op==='contradictory' && ((q.pr.t==='A'&&parsed.c==='E')||(q.pr.t==='E'&&parsed.c==='A')))
+    if(q.op==='contradictory' && sameOrder && !parsed.s.neg && !parsed.p.neg && ((q.pr.t==='A'&&parsed.c==='E')||(q.pr.t==='E'&&parsed.c==='A')))
       return 'That is the contrary, not the contradictory. Contradictories differ in both quantity and quality, so that A pairs with O, and E with I. Contraries can both be false; contradictories never have the same truth-value.';
-    if(q.op==='contradictory' && ((q.pr.t==='I'&&parsed.c==='O')||(q.pr.t==='O'&&parsed.c==='I')))
+    if(q.op==='contradictory' && sameOrder && !parsed.s.neg && !parsed.p.neg && ((q.pr.t==='I'&&parsed.c==='O')||(q.pr.t==='O'&&parsed.c==='I')))
       return 'That is the subcontrary. The contradictory of a particular is the universal of opposite quality: I pairs with E, O with A.';
   }
   return 'The four operations are these: conversion exchanges the terms; obversion changes the quality and negates the predicate; contraposition obverts, converts, and obverts again; and the contradictory reverses quantity and quality together.';
@@ -1409,9 +1427,11 @@ const REL_TEXT = {
   contradictory:'contradictories, which always take opposite truth-values',
   contrary:'contraries, which are never both true, though both may be false',
   subcontrary:'subcontraries, which are never both false, though both may be true',
-  subalternDown:'superaltern and subaltern, so that truth descends from universal to particular, existential import supplying the witness',
+  subalternDown:'superaltern and subaltern, so that truth descends from universal to particular',
   subalternUp:'subaltern and superaltern, so that falsity ascends from particular to universal, but truth does not'
 };
+/* only the affirmative has existential import, so the witness is spoken of from A to I and not from E to O */
+const relText = q => REL_TEXT[q.rel] + (q.rel==='subalternDown' && q.p1.t==='A' ? ', existential import supplying the witness' : '');
 function immMistakeTruth(q, choice){
   if(q.rel==='contrary' && q.given==='F')
     return 'Contraries may both be false, so the falsity of one settles nothing about the other. Treating contraries like contradictories is the classic slip on the square.';
@@ -1620,7 +1640,9 @@ function checkHypAnswer(q, input){
     const ans = {parsed:true, none:false};
     if(!q.expectedProp){ ans.correct = false; return ans; }
     const want = negPrefix ? contraProp(q.expectedProp) : q.expectedProp;
-    ans.correct = p.c===want.t && normTerm(p.s)===termKey(want.S) && normTerm(p.p)===termKey(want.P);
+    const su = normTerm(p.s), pu = normTerm(p.p), sk = termKey(want.S), pk = termKey(want.P);
+    /* E and I convert simply, so either order of the terms says the same thing */
+    ans.correct = p.c===want.t && ((su===sk && pu===pk) || ((want.t==='E' || want.t==='I') && su===pk && pu===sk));
     return ans;
   }
   const m = s.match(/^(.+?)\s+is\s+(not\s+)?(?:(?:a|an)\s+)?(.+)$/);
@@ -1670,8 +1692,9 @@ function hypcMistake(q, ans){
    ================================================================ */
 function readout2(marks, la, lb){
   const props = [], warns = [];
-  if(marks.A==='shade')  props.push(`All ${la} are ${lb}`);
-  if(marks.B==='shade')  props.push(`All ${lb} are ${la}`);
+  /* a term whose whole circle is shaded has nothing under it, so no affirmative about it is listed */
+  if(marks.A==='shade' && marks.AB!=='shade')  props.push(`All ${la} are ${lb}`);
+  if(marks.B==='shade' && marks.AB!=='shade')  props.push(`All ${lb} are ${la}`);
   if(marks.AB==='shade') props.push(`No ${la} are ${lb}`);
   if(marks.AB==='x')     props.push(`Some ${la} are ${lb}`);
   if(marks.A==='x')      props.push(`Some ${la} are not ${lb}`);
@@ -1691,13 +1714,14 @@ function readout3(marks, labs){
   const shaded = new Set(REGIONS3.filter(r=>marks[r]==='shade'));
   const used = new Set();
   const props = [], warns = [];
+  const emptied = X => REGIONS3.filter(r=>inRg(r,X)).every(r=>shaded.has(r));   /* nothing falls under X */
   const pairs = [['S','M'],['S','P'],['M','P']];
   for(const pr of pairs){
     const X = pr[0], Y = pr[1];
     for(const d of [[X,Y],[Y,X]]){
       const diff = zone3(d[0], d[1], 'diff');
       if(diff.every(r=>shaded.has(r))){
-        props.push(`All ${labs[d[0]]} are ${labs[d[1]]}`);
+        if(!emptied(d[0])) props.push(`All ${labs[d[0]]} are ${labs[d[1]]}`);
         diff.forEach(c=>used.add(c));
       }
     }
@@ -1755,8 +1779,9 @@ function spConsequences(marks, labs){
       satF[c] = conclSatisfiedFor(fullDiag, c, s, p);
       satP[c] = conclSatisfiedFor(premDiag, c, s, p);
     }
-    if(satP.A) derived.push(T.A);
-    else if(satF.A) direct.push(T.A);
+    const none = REGIONS3.filter(r=>inRg(r,s)).every(r=>shadedAll.has(r));   /* nothing falls under the subject, so no affirmative */
+    if(satP.A && !none) derived.push(T.A);
+    else if(satF.A && !none) direct.push(T.A);
     if(!eDone){
       if(satP.E){ derived.push(T.E); eDone = true; }
       else if(satF.E){ direct.push(T.E); eDone = true; }
@@ -1873,7 +1898,9 @@ function modalSquareMistake(q){
   if(q.rel==='subcontrary' && q.given==='T')
     return '“Possible” and “possible not” may both be true, namely of everything contingent. Only their joint falsehood is excluded.';
   if(q.rel==='subalternDown' && q.given==='F')
-    return 'Falsity does not descend: that a thing is not necessary leaves it possibly so and possibly not.';
+    return q.ca==='Nn'
+      ? 'Falsity does not descend. What is not impossible is possible; whether it is possibly not is left undetermined.'
+      : 'Falsity does not descend. What is not necessary is possibly not; whether it is possible is left undetermined.';
   if(q.rel==='subalternUp' && q.given==='T')
     return 'Truth does not ascend, since the inference from the possible to the necessary does not hold. Only falsity passes from the weaker mode to the stronger.';
   return 'Contradictories on the modal square always disagree; for the rest, the question is what the square forbids, and what it does not forbid remains undetermined.';
@@ -1917,9 +1944,7 @@ const SENSE_POOL = [
   {sent:'Fire can be cold', comp:false, div:false,
    why:'On the classical account heat belongs to fire’s nature, so the compound is impossible, and fire has no power to become cold.'},
   {sent:'The literate man is necessarily literate', comp:true, div:false,
-   why:'In the composite sense (“necessarily: the literate is literate”) it cannot be false. In the divided sense it fails, because literacy is acquired and belongs to no one by necessity.'},
-  {sent:'Two and three are necessarily five', comp:true, div:false,
-   why:'It is true only in the composite sense (“necessarily: two and three are five”), where two and three are taken together as one sum and the dictum cannot fail. In the divided sense the parts are split, so that two is five and three is five, which is false. This is Aristotle’s own case of composition and division (Soph. El. 166a).'}
+   why:'In the composite sense (“necessarily: the literate is literate”) it cannot be false. In the divided sense it fails, because literacy is acquired and belongs to no one by necessity.'}
 ];
 function genModalSenseQ(){
   const item = recentPick(SENSE_POOL, x=>x.sent);
@@ -1988,7 +2013,11 @@ function genModalSyllQ(d, mode){
      form Aristotle and St. Albert would complete some moods by converting a
      contingent premise to the opposite quality, whereas John of St. Thomas takes
      the contingent as the possible, which has no such conversion */
-  const pairs = modalPairs(base.fig, d).filter(p => base.valid || p.indexOf('cont')<0);
+  /* in the third figure a plain negative major with a contingent minor (Felapton, Ferison, Bocardo) is not
+     asked: reduced to the first figure, it shows only that the predicate need not belong (I.15, 21) */
+  const negMajor = base.fig===3 && 'EO'.indexOf(base.mood[0])>=0;
+  const pairs = modalPairs(base.fig, d).filter(p => (base.valid || p.indexOf('cont')<0)
+    && !(negMajor && p[0]==='assert' && p[1]==='cont'));
   /* in the second figure, half the valid items set two contingent premises */
   const mods = (base.valid && base.fig===2 && d>=3 && Math.random()<0.5) ? ['cont','cont'] : rand(pairs).slice();
   const weaker = MOD_RANK[mods[0]] <= MOD_RANK[mods[1]] ? mods[0] : mods[1];
@@ -2009,6 +2038,8 @@ function modalSyllMistake(q, choice){
     return q.fig===1 && q.mods[0]==='assert' && q.mods[1]==='nec'
       ? 'In the first figure the major premise settles how the predicate belongs. Here the major premise is plain, so the conclusion is plain, even though the minor premise is necessary (Aristotle, <em>Prior Analytics</em> I.9).'
       : 'The conclusion here can be no stronger in mode than the weaker premise, since '+modalRuleClause(q)+'.';
+  if(choice==='cont')
+    return 'This answer says that the opposite can also hold, and the premises do not show that. The conclusion follows in the '+MOD_NAME[q.answer]+' mode, since '+modalRuleClause(q)+'.';
   return 'This answer weakens further than the premises require: the conclusion follows in the '+MOD_NAME[q.answer]+' mode, since '+modalRuleClause(q)+'.';
 }
 /* small SVG of the modal square for feedback */
@@ -2101,10 +2132,10 @@ const DIV_RULES = 'The rules of division: the members together must cover the wh
 /* Tiers: 1 = homely (retired at the highest levels), 2 = classical but plain,
    3 = subtle, drawn from Aristotle and St. Thomas. */
 const DEF_ITEMS = [
-  {tier:1, name:'a triangle', sound:'A triangle is a three-sided figure',
+  {tier:1, name:'a triangle', sound:'A triangle is a plane figure with three straight sides',
    broad:'A triangle is a figure', narrow:'A triangle is a figure with three equal sides',
    circ:'A triangle is a triangular figure', neg:'A triangle is a figure that is not four-sided',
-   met:'A triangle is geometry’s arrowhead', extra:'A triangle is a three-sided figure drawn with a ruler'},
+   met:'A triangle is geometry’s arrowhead', extra:'A triangle is a plane figure with three straight sides, drawn with a ruler'},
   {tier:1, name:'a square', sound:'A square is a quadrilateral with equal sides and right angles',
    broad:'A square is a quadrilateral', narrow:'A square is a small quadrilateral with equal sides and right angles',
    circ:'A square is a square-shaped quadrilateral', neg:'A square is a quadrilateral that is not oblong',
@@ -2117,10 +2148,6 @@ const DEF_ITEMS = [
    broad:'An island is a piece of land', narrow:'An island is land surrounded by warm seas',
    circ:'An island is an insular stretch of land', neg:'An island is land that is not joined to the mainland',
    met:'An island is a jewel set in the sea'},
-  {tier:1, name:'a knife', sound:'A knife is a tool with a blade for cutting',
-   broad:'A knife is a tool', narrow:'A knife is a tool with a blade for cutting bread',
-   circ:'A knife is a tool used knife-fashion',
-   met:'A knife is the kitchen’s tooth', extra:'A knife is a tool with a sharp blade made for cutting things that need cutting'},
   {tier:1, name:'a window', sound:'A window is an opening in a wall made to admit light',
    broad:'A window is an opening', narrow:'A window is an opening in a wall made to admit the morning sun',
    circ:'A window is an opening fitted with window-glass', neg:'A window is an opening that is not a door',
@@ -2133,10 +2160,10 @@ const DEF_ITEMS = [
    broad:'A widow is a woman', narrow:'A widow is an aged woman whose husband has died',
    circ:'A widow is a woman in widowhood',
    met:'A widow is winter after summer'},
-  {tier:1, name:'a key', sound:'A key is a shaped piece of metal made to open a lock',
-   broad:'A key is a piece of metal', narrow:'A key is a shaped piece of iron made to open a door',
-   circ:'A key is the keying-piece that unlocks a lock', neg:'A key is a piece of metal that is not a nail',
-   met:'A key is the tongue that speaks to the lock', extra:'A key is a shaped piece of metal, carried in the pocket, made to open a lock'},
+  {tier:1, name:'a key', sound:'A key is a shaped instrument made to open a lock',
+   broad:'A key is an instrument', narrow:'A key is a shaped iron instrument made to open the lock of a door',
+   circ:'A key is the keying-piece that unlocks a lock', neg:'A key is an instrument that is not a hammer',
+   met:'A key is the tongue that speaks to the lock', extra:'A key is a shaped instrument, carried in the pocket, made to open a lock'},
   {tier:1, name:'a ladder', sound:'A ladder is a set of rungs joined by rails, made for climbing',
    broad:'A ladder is a thing made for climbing', narrow:'A ladder is a set of wooden rungs joined by rails, made for climbing',
    circ:'A ladder is a laddered frame for climbing', neg:'A ladder is a way up that is not a stair',
@@ -2177,8 +2204,8 @@ const DEF_ITEMS = [
    broad:'A nest is a shelter a bird builds', narrow:'A nest is a shelter a bird builds of twigs to hold its eggs and its young',
    circ:'A nest is the nesting-place of a bird', neg:'A nest is a bird’s home that is not a burrow',
    met:'A nest is the cradle of the branches', extra:'A nest is a shelter a bird builds to hold its eggs and its young, made of twigs and set high up'},
-  {tier:3, name:'a seed', sound:'A seed is the part of a plant from which a new plant grows',
-   broad:'A seed is a part of a plant', narrow:'A seed is the part of a tree from which a new tree grows',
+  {tier:3, name:'a seed', sound:'A seed is the part of a plant that holds the beginning of a new plant',
+   broad:'A seed is a part of a plant', narrow:'A seed is the part of a tree that holds the beginning of a new tree',
    circ:'A seed is the seeding part of a plant', neg:'A seed is a part of a plant that is not a leaf',
    met:'A seed is a sleeping forest'},
   {tier:3, name:'a well', sound:'A well is a shaft dug in the ground to reach water',
@@ -2199,7 +2226,7 @@ const DEF_ITEMS = [
    circ:'A line is a linear extension', neg:'A line is that which is not a point',
    met:'A line is a thread drawn out of a point', extra:'A line is length without any breadth or thickness of any kind'},
   {tier:5, name:'a point', sound:'A point is that which has no part', negSound:true,
-   broad:'A point is a position', narrow:'A point is the smallest dot a pen can make',
+   broad:'A point is a position', narrow:'A point is the place where two lines meet',
    circ:'A point is a pointlike position', neg:'A point is that which is not a line',
    met:'A point is the seed of every figure'},
   {tier:5, name:'a father', sound:'A father is a male parent',
@@ -2222,10 +2249,10 @@ const DEF_ITEMS = [
    broad:'A bridge is a structure', narrow:'A bridge is a stone structure built across a river',
    circ:'A bridge is a structure that bridges a gap', neg:'A bridge is a crossing that is not a tunnel',
    met:'A bridge is the handclasp of two shores'},
-  {tier:5, name:'a lamp', sound:'A lamp is a vessel made to give light',
-   broad:'A lamp is a device', narrow:'A lamp is a vessel that gives light by burning oil',
+  {tier:5, name:'a lamp', sound:'A lamp is a device made to give light',
+   broad:'A lamp is a device', narrow:'A lamp is a device that gives light by burning oil',
    circ:'A lamp is a lamp for lighting', neg:'A lamp is a light-giver that is not the sun',
-   met:'A lamp is a little sun for the room', extra:'A lamp is a vessel made and fashioned for the giving of light'}
+   met:'A lamp is a little sun for the room', extra:'A lamp is a device made and fashioned for the giving of light'}
 ];
 /* tier 5 items are exclusive to Level V — first seen at the mastery level, with no rule shown */
 const defTiers = d => d<=1 ? [1] : d===2 ? [1,2] : d===3 ? [1,2,3] : d===4 ? [2,3] : [2,3,5];
@@ -2308,7 +2335,7 @@ const DEF_KIND_STOCK = {
     {tier:1, t:'A square is a quadrilateral with equal sides and right angles', w:'It gives the nearest kind, with the differences that fit it exactly.'},
     {tier:1, t:'Man is a rational animal', w:'It gives the nearest kind (animal) with the specific difference (rational), and so says what man is.'},
     {tier:2, t:'A number is a multitude composed of units', w:'It is Euclid’s account, giving the nearest kind (a multitude) with the difference (composed of units).'},
-    {tier:2, t:'A square number is a number contained by two equal numbers', w:'It is Euclid’s account (Elements VII, def. 18), giving the nearest kind (number) with the difference (contained by two equal numbers).'},
+    {tier:2, t:'A square number is a number contained by two equal numbers', w:'It is Euclid’s account (Elements VII, def. 18), giving its kind (number) with the difference (contained by two equal numbers).'},
     {tier:5, t:'A father is a male parent', w:'It gives the proximate genus (parent), narrowed by the difference (male).'},
     {tier:5, t:'A line is length without breadth', w:'It gives the genus (length) and the difference (without breadth), and so the nature itself.'}
   ],
@@ -2514,7 +2541,7 @@ const DIV_STOCK = {
     {tier:1, g:'triangle', t:'Triangles into equilateral, isosceles, and scalene'},
     {tier:1, g:'day', t:'The days of the week into the weekdays and the weekend'},
     {tier:1, g:'card', t:'Playing cards into the red and the black'},
-    {tier:1, g:'book', t:'Books into those written in prose and those written in verse'},
+    {tier:1, g:'book', t:'Books into those with pictures and those without'},
     {tier:1, g:'shoe', t:'Shoes into the left and the right'},
     {tier:1, g:'water', t:'Water into the fresh and the salt'},
     {tier:1, g:'men', t:'Men into the married and the unmarried'},
@@ -2648,7 +2675,7 @@ const DIVKIND_EG = {
   ess:['a musical instrument into strings, winds, and percussion','a vertebrate into fish, amphibians, reptiles, birds, and mammals'],
   int:['a book into its chapters','a clock into its face, its hands, and its gears'],
   pot:['the soul into its power to know and its power to desire','the appetite into the sensitive appetite and the will'],
-  acc:['apples into the red and the green','cloaks into the new and the old']
+  acc:['apples into the ripe and the unripe','cloaks into the new and the old']
 };
 function divKindEgHtml(k){ return `<div class="rule-eg">e.g. ${DIVKIND_EG[k][0]}; &ensp; ${DIVKIND_EG[k][1]}.</div>`; }
 /* short adjectival form for the “X is …” gloss, and full label for the prompt */
@@ -2684,18 +2711,18 @@ const DIVKIND_STOCK = {
     {tier:1, g:'mind', t:'The mind into its power to remember, to understand, and to choose', w:'It divides one mind into what it is able to do.'},
     {tier:1, g:'knowing', t:'The power to know into sense and understanding', w:'It divides one power of the soul by the different ways it is able to know.'},
     {tier:2, g:'prudence', t:'Prudence into taking counsel, judging, and commanding', w:'It divides one power, prudence, into its parts, each of which has some of its power (John of St. Thomas’s example).'},
-    {tier:2, g:'sense', t:'The senses of an animal into sight, hearing, touch, taste, and smell', w:'The whole divided here is the sensitive power, and it is divided into the five powers under it.'},
+    {tier:2, g:'sense', t:'The external senses of an animal into sight, hearing, touch, taste, and smell', w:'The whole divided here is the power of outward sense, and it is divided into the five powers under it.'},
     {tier:3, g:'plant soul', t:'The soul of a plant into its power to take nourishment, to grow, and to reproduce', w:'It divides one soul by what it is able to do, not into parts of a body.'}
   ],
   acc: [
     {tier:1, g:'musical', t:'People into the musical and the unmusical', w:'It sorts a subject by a feature it can gain or lose, which is no part of what a person is.'},
-    {tier:1, g:'shoe', t:'Shoes into the new and the worn', w:'It sorts by a state they pass into with use, which is no part of what a shoe is.'},
+    {tier:1, g:'shoe', t:'Shoes into the worn and the unworn', w:'It sorts by a state they pass into with use, which is no part of what a shoe is.'},
     {tier:1, g:'book', t:'Books into the read and the unread', w:'It sorts by a feature of the reader, not of what the book is.'},
-    {tier:1, g:'cup', t:'Cups into the full and the empty', w:'It sorts by a passing state, which is no part of what a cup is.'},
+    {tier:1, g:'cup', t:'Cups into those that are full and those that are not', w:'It sorts by a passing state, which is no part of what a cup is.'},
     {tier:1, g:'horse', t:'Horses into the saddled and the unsaddled', w:'It sorts by a feature a horse can gain or lose, which is no part of what a horse is.'},
     {tier:2, g:'sleeper', t:'Men into the sleeping and the waking', w:'It divides a subject by a passing state, which is no part of what a man is.'},
-    {tier:2, g:'coin', t:'Coins into the newly struck and the worn', w:'It sorts by what handling has done to them, which is no part of what a coin is.'},
-    {tier:3, g:'road', t:'Roads into the dry and the muddy', w:'It sorts a subject by what the weather has done to it, which is no part of what a road is.'},
+    {tier:2, g:'coin', t:'Coins into the worn and the unworn', w:'It sorts by what handling has done to them, which is no part of what a coin is.'},
+    {tier:3, g:'road', t:'Roads into the dry and the wet', w:'It sorts a subject by what the weather has done to it, which is no part of what a road is.'},
     {tier:5, g:'traveller', t:'Travelers into those on foot and those on horseback', w:'It divides a subject by a passing feature, the manner of travel.'},
     {tier:5, g:'field', t:'Fields into the sown and the fallow', w:'It sorts a subject by a passing state, which is no part of what a field is.'}
   ]
@@ -3148,7 +3175,7 @@ const CAT_WORDS = {
   qnt: [{tier:1,t:'two feet long'},{tier:1,t:'the number ten'},{tier:2,t:'six feet long'},{tier:2,t:'a line'},{tier:3,t:'a surface'},{tier:5,t:'four feet wide'}],
   qual:[{tier:1,t:'white'},{tier:1,t:'strong'},{tier:2,t:'hot'},{tier:2,t:'triangular'},{tier:3,t:'just'},{tier:3,t:'sweet'},{tier:5,t:'straight'}],
   rel: [{tier:1,t:'double'},{tier:1,t:'half'},{tier:2,t:'greater'},{tier:2,t:'a master'},{tier:3,t:'a neighbor'},{tier:5,t:'twice as large'}],
-  act: [{tier:1,t:'cutting'},{tier:1,t:'burning'},{tier:2,t:'heating'},{tier:2,t:'building'},{tier:3,t:'healing'},{tier:5,t:'teaching'}],
+  act: [{tier:1,t:'cutting'},{tier:1,t:'burning'},{tier:2,t:'heating'},{tier:2,t:'he is building a house'},{tier:3,t:'healing a patient'},{tier:5,t:'teaching'}],
   pas: [{tier:1,t:'being cut'},{tier:1,t:'being burnt'},{tier:2,t:'being heated'},{tier:2,t:'being healed'},{tier:3,t:'being built'},{tier:5,t:'being taught'}],
   whn: [{tier:1,t:'yesterday'},{tier:1,t:'last year'},{tier:2,t:'now'},{tier:2,t:'an hour ago'},{tier:3,t:'tomorrow'},{tier:5,t:'at dawn'}],
   whr: [{tier:1,t:'in the school'},{tier:1,t:'in the marketplace'},{tier:2,t:'at home'},{tier:2,t:'in the city'},{tier:3,t:'in the garden'},{tier:5,t:'upon the road'}],
@@ -3207,7 +3234,7 @@ const CAT_PRINCIPLES = [
   {tier:1, q:'“He is shod” and “he is armed” fall under which category, that of what a man has on him, attached but not measuring him?',
    correct:'Having',
    ds:['Posture (situs)','Where (place)','Passion (undergoing)'],
-   why:'Having (echein / habitus) is Aristotle’s tenth category, the having of shoes or arms on the body (Categories 4).'},
+   why:'Having (echein / habitus) is one of Aristotle’s ten categories, the having of shoes or arms on the body (Categories 4).'},
   {tier:2, q:'St. Thomas derives quantity and quality thus: quantity belongs to a substance by reason of its ___, quality by reason of its ___.',
    correct:'matter; form',
    ds:['form; matter','end; agent','place; time'],
@@ -3235,7 +3262,7 @@ const CAT_PRINCIPLES = [
   {tier:3, q:'The category of “posture” (situs), as in “he lies” or “he sits,” signifies…',
    correct:'How a thing’s parts are arranged in the place it occupies',
    ds:['The place in which a thing is found','What a thing has on it, such as shoes or armor','The time at which a thing acts or is acted on'],
-   why:'Posture differs from where (the place itself) and from having, since it is the arrangement of the parts, as in lying, sitting, or standing (Metaphysics V, lect. 9).'},
+   why:'Posture differs from where (which tells the place a thing is in) and from having, since it is the arrangement of the parts, as in lying, sitting, or standing (Metaphysics V, lect. 9).'},
   {tier:3, q:'How do the ten categories differ from the five predicables?',
    correct:'The categories sort what things are, as we first know them (first intentions); the predicables are relations those things have only because they are known (second intentions)',
    ds:['The categories are in the mind alone, the predicables in things apart from knowledge','They are two names for the same ten kinds, sorted the same way','The predicables concern bodies, the categories spirits, so the two never meet'],
@@ -3301,7 +3328,7 @@ function genEnthQ(d, mode){
     const fams = KB_DOMAINS[dom].families || [Object.keys(KB_DOMAINS[dom].terms)];
     const keys = fams.length===1 ? fams[0]
       : (Math.random() < fams[0].length/(fams[0].length+fams[1].length) ? fams[0] : fams[1]);
-    const names = sample(keys, 3);
+    let names; do names = sample(keys, 3); while(disputedTerms(names));
     roles = {S:{kind:'g',s:names[0]}, M:{kind:'g',s:names[1]}, P:{kind:'g',s:names[2]}};
   } else roles = makeTerms(mode, null);
   let slot, gType, gMFirst, cType;
@@ -3331,6 +3358,7 @@ function genEnthQ(d, mode){
             text: propText(c.t, tms[0], tms[1])};
   });
   return {kind:'enth', none: accepted.length===0, accepted, dom, roles,
+    given:{t:gType, S:gTerms[0], P:gTerms[1]},
     order: slot===0 ? 'second' : 'first',              // missing minor = 2nd order; missing major = 1st
     missingRole: slot===0 ? 'minor' : 'major',
     givenText, conclText,
@@ -3445,10 +3473,10 @@ const ENTH_POOL = [
    correct:'Whatever everyone reads is good',
    traps:['Whatever is good, everyone reads','People read what pleases them','Some books that everyone reads are good'],
    why:'This is the argumentum ad populum concealed in an enthymeme. When the major is spoken aloud, its weakness is plain: what the crowd reads is a fact about the crowd, not about the book.'},
-  {tier:2, txt:'There was a frost overnight; the birdbath is iced over.',
+  {tier:2, txt:'There has been a frost; the birdbath is iced over.',
    correct:'Whenever the birdbath is iced over, there has been a frost',
    traps:['Whenever there is a frost, the birdbath ices over','Ice is nothing but frozen water','Some frosts leave the birdbath iced over'],
-   why:'This is a necessary sign, like Aristotle’s example of milk. Standing water out of doors does not freeze over unless the night is cold enough for frost, so the tacit premise holds of necessity, and the enthymeme concludes as firmly as any syllogism. The converse, true as it is, would conclude nothing, since validity depends on the direction of the premise, not merely on its truth.'},
+   why:'This is a necessary sign, like Aristotle’s example of milk. Standing water out of doors does not freeze over unless the night is cold enough for frost, so the tacit premise holds of necessity, and the enthymeme concludes as firmly as any syllogism. The converse would conclude nothing, since validity depends on the direction of the premise.'},
   {tier:2, txt:'The harvest will fail; the bees are vanishing from the orchard.',
    correct:'Where the bees fail, the harvest fails',
    traps:['Where the harvest fails, the bees have failed','The bees serve the blossom, and the blossom the fruit','Some harvests fail when the bees vanish'],
@@ -3602,7 +3630,7 @@ const FAL_KINDS = {
     app:'The passing feature and the thing really do go together here.',
     def:'The passing feature and the thing are nevertheless not the same.',
     ans:'By asking whether the thing is taken as what it is, or under some feature it happens to have.',
-    doc:'ACCIDENT treats what is only incidentally true of a thing as if it belonged to the thing itself. The case given in De fallaciis, the treatise attributed to St. Thomas, is this: I know the man who is coming; Coriscus is the man coming; so I know Coriscus.'},
+    doc:'ACCIDENT treats what is only incidentally true of a thing as if it belonged to the thing itself. The case of Coriscus is this: I know the man who is coming; Coriscus is the man who is coming; so I know Coriscus. John of St. Thomas gives the case in this order; De fallaciis, the treatise attributed to St. Thomas, gives it in the other.'},
   secquid:{side:'extra', mod:'hasty generalization, ignoring the qualification, or converse accident; in its other direction, where a rule that holds for the most part is applied to a case it does not fit, they call it the fallacy of accident, or <em>a dicto simpliciter ad dictum secundum quid</em>', name:'In a certain respect, taken flatly',
     app:'What is true in some respect looks like what is true without qualification.',
     def:'The qualification mattered, and it has been dropped without notice.',
@@ -3622,7 +3650,7 @@ const FAL_KINDS = {
     app:'The idle premise stands among premises that share its terms, so it seems to have helped produce the conclusion.',
     def:'The impossible conclusion follows from the other premises; the premise blamed for it did nothing toward it.',
     ans:'By showing that the impossible conclusion follows without that premise, so that the argument proves nothing against it.',
-    doc:'NOT THE CAUSE AS CAUSE, as <em>De fallaciis</em> explains it (ch. 17), counts among the premises one that does nothing toward the conclusion, chiefly in an argument to the impossible, so that a true premise is rejected for an absurdity it did not produce.'},
+    doc:'NOT THE CAUSE AS CAUSE, as <em>De fallaciis</em> explains it (ch. 17), counts among the premises one that does nothing toward the conclusion, in an argument to the impossible, so that a true premise is rejected for an absurdity it did not produce.'},
   conseq:{side:'extra', mod:'affirming the consequent when it takes the form of an “if,” and the undistributed middle in the categorical form. Modern books count these as two faults, but Aristotle and the schools counted them as one, the fallacy of the consequent', name:'The consequent — arguing backwards along a one-way link',
     app:'The link really does hold one way, so it looks as though it must hold the other way too.',
     def:'The link runs one way only, since the mark belongs to more things than the one named, so finding the mark does not find the thing.',
@@ -3630,9 +3658,9 @@ const FAL_KINDS = {
     doc:'THE CONSEQUENT supposes that a one-way link works both ways. Aristotle’s own cases are these: a man is called an adulterer because he dresses finely and walks abroad at night, but many men do that who are not adulterers; and a man in a fever is hot, yet a man who is hot need not have a fever. In “if” form it is the same fault: the ground is wet, so it must have rained.'},
   plures:{side:'extra', mod:'the loaded question, or the complex question', name:'Many questions asked as one',
     app:'One question is asked, so one answer seems to be called for.',
-    def:'A second question is hidden inside it, and either answer concedes it.',
-    ans:'By taking the question apart and answering the hidden one first.',
-    doc:'MANY QUESTIONS AS ONE hides a second question inside the first, so that yes and no both grant it.'}
+    def:'A second question is hidden inside it, and any answer concedes it.',
+    ans:'By taking the question apart and answering each part by itself.',
+    doc:'MANY QUESTIONS AS ONE hides a second question inside the first, so that any answer grants it.'}
 };
 const FAL_KEYS = Object.keys(FAL_KINDS);
 const FAL_ITEMS = [
@@ -3642,12 +3670,12 @@ const FAL_ITEMS = [
   {tier:5, k:'equiv',   t:'A good pen writes well. He has a good pen. So he writes well.'},
   {tier:1, k:'amphi',   t:'The notice says dogs must be carried on the escalator. I have no dog. So I may not use the escalator.'},
   {tier:2, k:'amphi',   t:'The oracle said that if he crossed the river he would destroy a great kingdom. He crossed. So the enemy kingdom was doomed.'},
-  {tier:3, k:'amphi',   t:'He left the book of Aristotle to his son. Aristotle owned that book. So the son inherited nothing Aristotle wrote.'},
+  {tier:3, k:'amphi',   t:'He left the book of Aristotle to his son. Aristotle owned that book. So the son inherited a book that Aristotle wrote.'},
   {tier:5, k:'amphi',   t:'She saw the man with the telescope. So she was holding a telescope.'},
-  {tier:1, k:'accent',  t:'I never said he stole the money, so I have shown he did not steal it.'},
+  {tier:1, k:'accent',  t:'He wrote, ‘I never said he stole the money.’ So he means that someone else stole it.'},
   {tier:2, k:'accent',  t:'The paper is invalid. An invalid is a sick person. So the paper is unwell.'},
   {tier:3, k:'accent',  t:'A desert is a dry waste. He got his just deserts. So he was given dry wastes.'},
-  {tier:5, k:'accent',  t:'They will present the present at present. Three of the same word, so three of the same thing.'},
+  {tier:5, k:'accent',  t:'They will present the present. The same word twice, so the same thing twice.'},
   {tier:1, k:'comp',    t:'The man who is silent can speak. So the man can speak and be silent at the same time.'},
   {tier:2, k:'comp',    t:'He who can carry one stone can carry this one, and that one, and the next. So he who can carry one stone can carry many.',
    w:'Taken one at a time, the stones can each be carried by him, and the premise is true; taken together, as many carried at once, they cannot, and the conclusion is false.'},
@@ -3678,7 +3706,7 @@ const FAL_ITEMS = [
   {tier:3, k:'petitio', t:'He must be innocent, for a man like that would never do such a thing.'},
   {tier:5, k:'petitio', t:'Free trade is best for the country, since the country does best when trade is free.'},
   {tier:1, k:'noncausa',t:'Grant that Socrates is wise. Every man is a stone, and Socrates is a man, so Socrates is a stone. That is absurd, so Socrates is not wise.'},
-  {tier:2, k:'noncausa',t:'Grant that the earth moves. Whatever is heavy rises, and a stone is heavy, so a stone rises; but stones fall. So the earth does not move.'},
+  {tier:2, k:'noncausa',t:'Grant that this stone came from Rome. Whatever is heavy rises, and this stone is heavy, so this stone rises; but stones fall. So this stone did not come from Rome.'},
   {tier:3, k:'noncausa',t:'You grant that soul and life are the same. Death and life are contraries, and so are corruption and generation; death is corruption; so life is generation, and to live is to be generated, which is absurd. So soul and life are not the same.'},
   {tier:5, k:'noncausa',t:'Grant that this triangle is drawn in red. The angles of every triangle make three right angles, and this is a triangle, so its angles make three right angles, which is false. So the triangle is not drawn in red.'},
   {tier:1, k:'conseq',  t:'Every thief wants money. This man wants money. So he is a thief.'},
@@ -3688,7 +3716,7 @@ const FAL_ITEMS = [
   {tier:1, k:'plures',  t:'Have you stopped cheating at cards? Answer yes or no.'},
   {tier:2, k:'plures',  t:'Why is this plan so badly thought out?'},
   {tier:3, k:'plures',  t:'Do you still keep the money you took? Yes or no.'},
-  {tier:5, k:'plures',  t:'Are these two things, a man and a horse, one thing or two? Answer for both at once.'}
+  {tier:5, k:'plures',  t:'Are a man and a horse rational animals? Answer yes or no for both at once.'}
 ];
 
 /* Distractors are drawn from the same side of the division at the higher
@@ -3777,7 +3805,7 @@ const FAL_PRINCIPLES = [
    ds:['Whatever is true of the thing is true of its passing features',
        'Whatever the wider kind is said of, the narrower kind is said of too',
        'Whatever is said of many things is said of each'],
-   why:'This is the worked case in De fallaciis, the treatise attributed to St. Thomas. The rule is false, because a thing and a feature it happens to have are not the same. It looks true because here they do go together.'},
+   why:'John of St. Thomas gives the case in this order; De fallaciis, the treatise attributed to St. Thomas, gives it in the other. The rule is false, because a thing and a feature it happens to have are not the same. It looks true because here they do go together.'},
   {tier:2, t:'The wall is white. So every part of the wall is white.',
    correct:'Whatever is true of the whole is true of each part',
    ds:['Whatever is true of each part is true of the whole',
@@ -3924,7 +3952,7 @@ const TOPICS = {
        max:'Where the property is, the thing is; where it is absent, the thing is absent.',
        use:'when one must show that this is, or is not, the very thing'},
   opp:{name:'From opposites', gloss:'what holds of one of two opposites is used to settle the other.',
-       max:'What holds of one opposite, the contrary holds of the other.',
+       max:'What holds of one opposite, the contrary usually holds of the other.',
        use:'when one must praise or blame something and its contrary is easier to judge'},
   more:{name:'From the more and the less', gloss:'if it holds where it is less likely, it holds where it is more likely, or the reverse.',
        max:'If it holds where it is less to be expected, it holds all the more where it is more to be expected.',
@@ -3949,6 +3977,9 @@ const TOPICS = {
         use:'when the matter is beyond one’s own competence and the learned agree'}
 };
 const TOPIC_KEYS = Object.keys(TOPICS);
+/* what a name means is its nominal definition, so an argument from the name never has
+   “from the definition” among its wrong choices */
+const topicOthers = it => TOPIC_KEYS.filter(k=>k!==it.k && !(it.k==='nom' && k==='def'));
 /* the rule shown with the topic questions: all twelve places, each with its maxim */
 const TOPIC_RULE = 'A topic (locus) is a standing place from which an argument can be drawn, and each topic carries a maxim, the proposition on which an argument drawn from it depends. The exercise uses these twelve:'
   + TOPIC_KEYS.map(k=>`<br>${TOPICS[k].name}: ${TOPICS[k].max.charAt(0).toLowerCase()+TOPICS[k].max.slice(1)}`).join('')
@@ -3972,13 +4003,13 @@ const DIAL_TOPICS = [
   {tier:3, k:'opp',  t:'If health is to be sought, sickness is to be avoided, since they are contraries.'},
   {tier:3, k:'like', t:'A ship needs one pilot, not a committee of them. So too, they argued, does a state.'},
   {tier:3, k:'whole',t:'The whole wall is white because it is plastered white. So this patch of it is white.'},
-  {tier:5, k:'prop',t:'Whatever laughs is a man, and only man laughs. He laughs. So he is a man.'},
+  {tier:5, k:'prop',t:'Whatever is able to laugh is a man, and only man is able to laugh. He is able to laugh. So he is a man.'},
   {tier:5, k:'gen', t:'No plant has sensation, and moss is a plant. So moss has no sensation.'},
   {tier:5, k:'auth',t:'Aristotle says it, and on such a question there is no better judge. So it is to be held, until better reason appears.'},
   {tier:1, k:'cause',t:'A knife is for cutting. This one will not cut. So it is a poor knife.'},
   {tier:1, k:'conj', t:'Justice is good. So acting justly is good, and the just man is good.'},
   {tier:2, k:'nom',  t:'A “manuscript” means something written by hand. This was printed. So it is no manuscript.'},
-  {tier:2, k:'cause',t:'Damp air rusts iron. This gate has stood in damp air for years. So we should expect it to be rusted.'},
+  {tier:2, k:'cause',t:'Damp air rusts iron. This iron gate has stood in damp air for years. So we should expect it to be rusted.'},
   {tier:2, k:'conj', t:'Courage is worth having. So a courageous act is worth doing.'},
   {tier:3, k:'cause',t:'A law is made for the common good. This one serves only the lawmaker. So it falls short of what a law should be.'},
   {tier:3, k:'nom',  t:'“Philosopher” means a lover of wisdom. He hates to be corrected. So he is a philosopher in name only.'},
@@ -4010,7 +4041,7 @@ function genDialInventQ(d){
   let pool = INVENT_ITEMS.filter(x=>tiers.indexOf(x.tier)>=0);
   if(!pool.length) pool = INVENT_ITEMS;
   const it = recentPick(pool, x=>x.t);
-  const others = sample(TOPIC_KEYS.filter(k=>k!==it.k), 3).map(k=>TOPICS[k].name);
+  const others = sample(topicOthers(it), 3).map(k=>TOPICS[k].name);
   return mc4Make({prompt:it.t, options:[TOPICS[it.k].name].concat(others),
     correct:TOPICS[it.k].name,
     ruleShow: d>=5 ? '' : 'The Topics is a book about FINDING, not about judging. Given something to be shown, a topic indicates where to look for an argument. The question is what we already know, and from which place it can be made into a reason.',
@@ -4024,7 +4055,7 @@ function genDialMaximQ(d){
   let pool = DIAL_TOPICS.filter(x=>tiers.indexOf(x.tier)>=0);
   if(!pool.length) pool = DIAL_TOPICS;
   const it = recentPick(pool, x=>x.t);
-  const others = sample(TOPIC_KEYS.filter(k=>k!==it.k), 3).map(k=>TOPICS[k].max);
+  const others = sample(topicOthers(it), 3).map(k=>TOPICS[k].max);
   return mc4Make({prompt:it.t, options:[TOPICS[it.k].max].concat(others),
     correct:TOPICS[it.k].max,
     ruleShow: d>=5 ? '' : 'Every topic carries a MAXIM, the governing proposition on which an argument drawn from that place depends. The schools called it the maxima propositio. When the maxim is true the argument holds; when it is false but looks true, the result is a fallacy instead.',
@@ -4036,7 +4067,7 @@ function genDialTopicQ(d){
   let pool = DIAL_TOPICS.filter(x=>tiers.indexOf(x.tier)>=0);
   if(!pool.length) pool = DIAL_TOPICS;
   const it = recentPick(pool, x=>x.t);
-  const others = sample(TOPIC_KEYS.filter(k=>k!==it.k), 3).map(k=>TOPICS[k].name);
+  const others = sample(topicOthers(it), 3).map(k=>TOPICS[k].name);
   return mc4Make({prompt:it.t, options:[TOPICS[it.k].name].concat(others),
     correct:TOPICS[it.k].name,
     ruleShow: d>=5 ? '' : TOPIC_RULE,
@@ -4061,9 +4092,9 @@ const ENDOX_ITEMS = [
   {tier:1, k:'one',t:'Autumn is the finest of the four seasons.'},
   {tier:1, k:'all',t:'Parents should look after their children.'},
   {tier:1, k:'dem',t:'The sum of two odd numbers is always even.'},
-  {tier:1, k:'wise',t:'The study of geometry is the best training for the mind.'},
+  {tier:1, k:'wise',t:'The study of geometry is the best training for the mind. Most of the learned hold this, and most other people have never considered it.'},
   {tier:1, k:'one',t:'Blue is the most beautiful of all the colors.'},
-  {tier:2, k:'wise',t:'The fever should be let run its course rather than broken early.'},
+  {tier:2, k:'wise',t:'The fever should be let run its course rather than broken early. Most physicians hold this, and most other people have never considered it.'},
   {tier:2, k:'one', t:'This poem is the best in the language.'},
   {tier:2, k:'all', t:'It is worse to suffer a great harm than a small one.'},
   {tier:2, k:'all', t:'Every whole is greater than any one of its parts.', w:'It is known through itself, as soon as the terms are understood; it is certain, but it is not proved.'},
@@ -4104,17 +4135,15 @@ const RESP_KEYS = Object.keys(RESP);
 const RESP_ITEMS = [
   {tier:1, th:'A good knife cuts well.', ob:'But a good knife in the hands of a murderer does harm, so a good knife is not good.',
    k:'dist', w:'“Good” is said in two ways: good as a knife, and good in what it is used for. When the first is granted and the second denied, the objection is answered.'},
-  {tier:1, th:'Promises ought to be kept.', ob:'But a promise made to a madman to give back his sword ought not to be kept. So promises need not be kept.',
-   k:'dist', w:'“Ought to be kept” holds without qualification of promises whose keeping does no grave harm. Once the senses are distinguished, the rule stands in the sense in which it was meant.'},
-  {tier:1, th:'Every bird has feathers.', ob:'But the bat flies and has no feathers, so not every flying thing has feathers.',
-   k:'conc', w:'Everything in the objection is true, and none of it bears on the thesis, which was about birds, not about flying things. So everything is granted, but the conclusion does not follow.'},
+  {tier:1, th:'Every bird has feathers.', ob:'But the bat flies and has no feathers, so not every bird has feathers.',
+   k:'conc', w:'It is true that the bat flies and has no feathers, but the bat is not a bird, and the thesis was about birds, not about flying things. So the premise is granted, but the conclusion does not follow.'},
   {tier:1, th:'This road is the shortest way to the town.', ob:'But the bridge on it is down, so nobody can get through.',
    k:'full', w:'The objection is simply right, and it defeats the thesis as stated. The honest move is to concede and say instead that it is the shortest way when passable.'},
   {tier:1, th:'The sun is larger than the moon.', ob:'But the moon looks as large as the sun, and things are as large as they look.',
    k:'deny', w:'Things are not always as large as they look, since what is far away looks small. The premise is false, so it is denied.'},
   {tier:1, th:'Every square is a rectangle.', ob:'But some rectangles are not squares, so some square is not a rectangle.',
-   k:'conc', w:'It is true that some rectangles are not squares, but nothing follows about squares, since a universal affirmative does not convert simply. The premise is granted and the consequence denied.'},
-  {tier:1, th:'Every animal moves its lower jaw.', ob:'But the crocodile moves its upper jaw.',
+   k:'conc', w:'It is true that some rectangles are not squares, but nothing follows about squares, since a particular negative does not convert. The premise is granted and the consequence denied.'},
+  {tier:1, th:'Every animal moves its lower jaw.', ob:'But the crocodile moves only its upper jaw.',
    k:'full', w:'The objection is simply true, as Aristotle reports, so the respondent concedes it and narrows the thesis, saying instead that every animal but the crocodile moves its lower jaw.'},
   {tier:1, th:'The dolphin has a lung.', ob:'But the dolphin breathes through gills, as fish do, and nothing that breathes through gills has a lung.',
    k:'deny', w:'The dolphin breathes air through a lung, and it rises to the surface to do it, as Aristotle observed. The premise is simply false, so it is denied, and nothing needs to be distinguished.'},
@@ -4551,7 +4580,7 @@ function genSuppGenQ(d){
 /* empty subjects: the key follows from quality and from whether the predicate belongs by essence */
 const SG_EMPTY = [
   ['There are no unicorns.', 'unicorn', 'unicorns'], ['There are no dragons.', 'dragon', 'dragons'], ['There are no phoenixes.', 'phoenix', 'phoenixes'],
-  ['There are no centaurs.', 'centaur', 'centaurs'], ['There are no griffins.', 'griffin', 'griffins'], ['Nobody lives in the old mill now.', 'person in the old mill', 'people in the old mill'],
+  ['There are no centaurs.', 'centaur', 'centaurs'], ['There are no griffins.', 'griffin', 'griffins'], ['Nobody is in the old mill now.', 'person in the old mill', 'people in the old mill'],
   ['The orchard has no trees left.', 'tree in the orchard', 'trees in the orchard'], ['The stable is empty.', 'horse in the stable', 'horses in the stable']
 ];
 const SG_EMPTY_PRED = ['white','asleep','dangerous','hungry','old','swift'];
@@ -4613,7 +4642,7 @@ function genSuppositionQ(d){
 }
 
 /* ---------------- XXIII. COMPOUND AND EXPONIBLE PROPOSITIONS (Maritain, pp. 99–110, 135) ---------------- */
-const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb; an “or” that joins two terms in one predicate, as in “Every animal is either rational or irrational,” leaves the proposition simple. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true, and the strict disjunctive (“but not both”) when exactly one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
+const COMP_RULES = 'A compound proposition joins propositions by a word other than the verb; an “or” that joins two terms in one predicate, as in “Every animal is either rational or irrational,” leaves the proposition simple. The copulative (“and”) is true only when every part is true; the disjunctive (“or”) when at least one part is true, and the strict disjunctive (“but not both”) when exactly one part is true; the conjunctive (“not both”) when the parts are not both true; the conditional (“if”) when the second part follows from the first; the causal (“because”) when both parts are true and the one causes the other. The contradictory of a copulative is a disjunctive of the contradictories of its parts, and the contradictory of a disjunctive in the broad sense is a copulative of them; the contradictory of a conditional denies the sequence. Exponibles look simple: the exclusive (“only”) resolves into two propositions, the exceptive (“except”) into three, and the reduplicative (“as”) names the reason for the predicate.';
 const COMP_KIND = {cop:'Copulative', disj:'Disjunctive', conj:'Conjunctive', cond:'Conditional', caus:'Causal',
   excl:'Exclusive', exc:'Exceptive', redup:'Reduplicative', simp:'Simple (categorical)'};
 const COMP_TRUE = {
@@ -4644,7 +4673,7 @@ const COMP_ITEMS = [
   {tier:1, k:'disj', strict:true, s:'Either the number is odd or it is even', why:'The parts cannot be true together or false together, so this is a strict disjunctive.'},
   {tier:1, k:'disj', s:'Either the letter was lost or it was never sent', p:'the letter was lost', q:'it was never sent', np:'the letter was not lost', nq:'it was sent'},
   {tier:2, k:'disj', s:'Either we leave at dawn or we miss the tide', p:'we leave at dawn', q:'we miss the tide', np:'we do not leave at dawn', nq:'we do not miss the tide'},
-  {tier:2, k:'disj', strict:true, s:'The prisoner is either guilty or innocent', why:'The parts exclude each other and exhaust the case, so the disjunction is strict.'},
+  {tier:2, k:'disj', strict:true, s:'Either the prisoner is guilty or the prisoner is innocent', why:'The parts exclude each other and exhaust the case, so the disjunction is strict.'},
   {tier:2, k:'disj', s:'Either the key is in the drawer or it is in the car', p:'the key is in the drawer', q:'it is in the car', np:'the key is not in the drawer', nq:'it is not in the car'},
   {tier:3, k:'simp', s:'Every animal is either rational or irrational', why:'The “or” joins two terms in one predicate, not two propositions, so the proposition is categorical with a disjunct predicate. “Either every animal is rational or every animal is irrational” would be disjunctive, and false.'},
   {tier:1, k:'conj', s:'No one can be both the judge and the accused in one case', why:'It denies that two propositions are true together, without denying that both may be false.'},
@@ -4927,7 +4956,7 @@ const RED_TABLE = {
 };
 const RED_OP = {
   smaj:'Convert the major premise simply', smin:'Convert the minor premise simply', pmin:'Convert the minor premise by limitation',
-  mscs:'Transpose the premises, then convert the minor and the conclusion simply', smajmsc:'Convert the major simply, transpose, and convert the conclusion simply',
+  mscs:'Convert the minor premise simply, transpose the premises, then convert the conclusion simply', smajmsc:'Convert the major simply, transpose, and convert the conclusion simply',
   cmin:'Reduce it to the impossible, replacing the minor premise', cmaj:'Reduce it to the impossible, replacing the major premise',
   mpc:'Transpose the premises and convert the conclusion by limitation', msc:'Transpose the premises and convert the conclusion simply',
   smajpmin:'Convert the major simply and the minor by limitation', smajsmin:'Convert both premises simply'
@@ -5499,8 +5528,6 @@ const DEMO_TWINS = [
    eff:'Whatever draws iron to itself is magnetized; this bar draws iron to itself; so this bar is magnetized.', cause:'being magnetized', effect:'drawing iron'},
   {lvl:2, pq:'When the sun is at its highest, a post casts its shortest shadow; the sun is now at its highest; so the post now casts its shortest shadow.',
    eff:'When a post casts its shortest shadow, the sun is at its highest; the post now casts its shortest shadow; so the sun is now at its highest.', cause:'the height of the sun', effect:'the shortness of the shadow'},
-  {lvl:2, pq:'Water heated to boiling bubbles throughout; this water is heated to boiling; so it bubbles throughout.',
-   eff:'Water that bubbles throughout is heated to boiling; this water bubbles throughout; so it is heated to boiling.', cause:'being heated to boiling', effect:'bubbling throughout'},
   {lvl:2, pq:'A string stretched tighter, its length and thickness being the same, sounds a higher note; this string has been stretched tighter; so it sounds a higher note.',
    eff:'A string that sounds a higher note, its length and thickness being the same, has been stretched tighter; this string sounds a higher note; so it has been stretched tighter.', cause:'being stretched tighter', effect:'sounding a higher note'},
   {lvl:3, pq:'Every triangle with three equal sides has three equal angles; this triangle has three equal sides; so it has three equal angles.',
@@ -6301,7 +6328,7 @@ function formatQuizItem(q){
       /* every equipollence item gets the same instruction, so the wording does not tell which have none */
       out.instr = q.op==='equipollent'
         ? 'Does this placing of the negative make an equipollent of an opposed proposition? If it does, give it in standard form; if not, write “none.”'
-        : `Give the ${q.op} in standard form (or “none”).`;
+        : `Give the ${immOpName(q)} in standard form (or “none”).`;
       out.stemHtml = `<div class="qprompt">${q.note ? q.note+' ' : ''}${q.stem || immPropText(q.pr)}.</div>`;
       out.workClass = 's1';
       out.answerText = q.expected ? immPropText(q.expected) : 'none';
@@ -6455,7 +6482,7 @@ if(typeof module!=='undefined' && module.exports){
     genDialInventQ, genDialMaximQ, INVENT_ITEMS,
     TOPICS, DIAL_TOPICS, ENDOX_ITEMS, RESP_ITEMS, DIAL_DOCTRINE,
     immProp, immPropText, applyImmOp, SQ_PAIR, sqAnswer, genImmediateQ,
-    parseImmAnswer, checkImm, immMarks, immMistakeOp, immMistakeTruth,
+    parseImmAnswer, checkImm, immOpName, relText, immMarks, immMistakeOp, immMistakeTruth,
     readout2, readout3, cellDesc3, spConsequences,
     hcCells, hcExcluded, hcOpen, hcConcl, hcMinorConcl, hcBuild, genHypQ, genHypConclQ,
     checkHypAnswer, hypMistake, hypcMistake, HYP_MOODS, HYP_INFO, hypMoodKey, hcCompText,

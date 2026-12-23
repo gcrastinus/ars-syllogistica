@@ -15,7 +15,7 @@
     return txt(blk.querySelector('.act-label') || blk.querySelector('.section-label'));
   }
   function questionsOf(card) {
-    return [card.q, card.q2, card.q3, card.q4, card.q5].filter(q => q && q.prompt).map(q => ({
+    return [card.q, card.q2, card.q3, card.q4, card.q5, card.q6].filter(q => q && q.prompt).map(q => ({
       prompt: q.prompt, options: q.options, correct: q.correct, explain: q.explain
     }));
   }
