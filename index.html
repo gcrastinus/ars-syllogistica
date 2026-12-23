@@ -572,7 +572,14 @@ h1{
 .sq-left{left:10%; top:50%; transform:translateY(-50%)}
 .sq-right{right:10%; top:50%; transform:translateY(-50%)}
 .sq-mid{top:50%; left:50%; transform:translate(-50%,-50%); font-size:18px}
-@media (max-width:560px){ .sq-wrap{height:400px} .sq-corner{font-size:18px} }
+@media (max-width:679px){
+  /* on a phone each relation has a line of its own between the corners, so no corner or other label covers it */
+  .sq-wrap{height:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(14px, 6%, 40px); row-gap:14px; align-items:stretch}
+  .sq-corner{position:relative; width:auto; padding:10px 5px; overflow-wrap:break-word}
+  .sq-A{grid-area:1/1} .sq-E{grid-area:1/2} .sq-I{grid-area:6/1} .sq-O{grid-area:6/2}
+  .sq-rel{position:relative; inset:auto; transform:none; justify-self:center; align-self:center; padding:1px 2px}
+  .sq-top{grid-area:2/1/3/3} .sq-left{grid-area:3/1} .sq-right{grid-area:3/2} .sq-mid{grid-area:4/1/5/3} .sq-bot{grid-area:5/1/6/3}
+}
 .next-row{text-align:center; margin-top:18px}
 .next-btn{
   font-family:var(--display); font-size:18px; padding:12px 40px; border-radius:28px; border:none;
