@@ -8943,7 +8943,7 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!imp
   document.addEventListener('click', add, true);
 })();
 </script>
-<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261222"></script>
+<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261223-dock"></script>
 <script>
 /* The shared Studium + menu and this app's Options menu (T, Dec 22-23, 2026): the + is the same in every app as on the
    Studium main page; Print, Make a Quiz, the font and Report an error are in Options (on phones, Read aloud and the Labs too).
@@ -8962,12 +8962,14 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!imp
   var dark = { get: function(){ return document.body.classList.contains('dark'); }, toggle: function(){ dk.click(); } };
   var font = {label:'Font', items: FONTS.map(function(f){ return {label:f[1], onClick:function(){ var b = document.querySelector('#set-menu .set-fonts [data-font="'+f[0]+'"]'); if(b) b.click(); }, checked:function(){ return cur() === f[0]; }}; })};
   function faces(sp){ sp.options && sp.options.panel && [].forEach.call(sp.options.panel.querySelectorAll('.sp-subitems'), function(sub){ if(sub.children.length === FONTS.length) [].forEach.call(sub.children, function(b, i){ b.style.fontFamily = FACES[FONTS[i][0]]; }); }); }
-  var desk = StudiumPlus.mount({ before:setWrap, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:[{label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font, 'report'] });
+  var ad = StudiumPlus.audioDock ? StudiumPlus.audioDock({unit: $('speak-unit'), bar: document.querySelector('header')}) : null;
+  var desk = StudiumPlus.mount({ before:setWrap, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:[ad && ad.option, {label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font, 'report'] });
   desk.wrap.classList.add('lg-sp-desk'); faces(desk);
+  if(ad) ad.attach(desk);
   setWrap.style.display = 'none';
   if(pmBtn){
     var labs = [].map.call(document.querySelectorAll('#pm-menu .pm-lab'), function(b){ return {label:(b.querySelector('.pm-label')||b).textContent, onClick:function(){ b.click(); }}; });
-    var po = [{label:'Read aloud', onClick:function(){ var p = $('pm-play'); if(p) p.click(); }}, {label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font];
+    var po = [ad && ad.option, {label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font];
     if(labs.length) po.push({label:'Labs', items:labs});
     po.push('report');
     var phone = StudiumPlus.mount({ before:pmBtn, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:po });
