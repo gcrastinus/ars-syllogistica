@@ -5685,12 +5685,12 @@ function catPropPairFor(type, key){
   return catPropPick(key + (aff ? '-aff' : '-neg'), aff ? CATPROP_AFF_PAIRS : CATPROP_NEG_PAIRS, p => p[0] + '|' + p[1]);
 }
 /* One fitting pair for each of the four forms, for questions whose options are propositions. */
-function catPropOptionTexts(schema){
+function catPropOptionPairs(schema){
   const sch = schema ? rand(CATPROP_SCHEMAS) : null;
-  return TYPES.map(t => {
-    const pr = schema ? sch : catPropPairFor(t, 'cp-opt');
-    return catPropStdText(t, pr[0], pr[1]);
-  });
+  return TYPES.map(t => schema ? sch : catPropPairFor(t, 'cp-opt'));
+}
+function catPropOptionTexts(schema){
+  return catPropOptionPairs(schema).map((pr, k) => catPropStdText(TYPES[k], pr[0], pr[1]));
 }
 
 const CATPROP_SCHEMAS = [
@@ -5983,7 +5983,9 @@ function genCatPropL3(){
     });
   }
   if(r < 0.82){
-    const opts = catPropOptionTexts(useSchema);
+    const pairs = catPropOptionPairs(useSchema);
+    const opts = pairs.map((pr, k) => catPropStdText(TYPES[k], pr[0], pr[1]));
+    const right = pairs[TYPES.indexOf(type)];
     const correct = opts[TYPES.indexOf(type)];
     const ask = type==='A' ? 'its subject only'
               : type==='E' ? 'both its subject and its predicate'
@@ -5993,7 +5995,7 @@ function genCatPropL3(){
       promptRaw: '',
       options: opts,
       correct: correct,
-      why: catPropDistWhy(type, correct, pair[0], pair[1]),
+      why: catPropDistWhy(type, correct, right[0], right[1]),   /* the terms of the right answer itself */
       rules: CATPROP_RULES,
       mcInstr: 'Which proposition distributes ' + ask + '?'
     });
