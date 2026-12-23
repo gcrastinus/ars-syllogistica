@@ -761,7 +761,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "John Buridan noticed that contraposition and obversion need a further condition when the affirmatives carry existential import, so contraposition of A and of O holds only when the terms stand for things that actually exist.",
+      "html": "John Buridan noticed that contraposition and obversion need a further condition when the affirmatives carry existential import, so contraposition of A holds only when something that exists falls under the complement of its predicate, and contraposition of O only when something that exists falls under its subject.",
       "card": 6,
       "from": [
         19,
@@ -1103,7 +1103,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "The indirect moods of the first figure are reduced by restoring to the first premise its proper role as the major.",
+      "html": "Baralipton, Celantes, and Dabitis are reduced by restoring to the first premise its proper role as the major.",
       "card": 6,
       "from": [
         16
@@ -1248,7 +1248,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "To retort an argument is to draw the opposite conclusion from its own premises, and a dilemma that can be retorted fails the third rule, whereas a sound dilemma cannot be retorted.",
+      "html": "To retort an argument is to draw the opposite conclusion from one of its own premises, and a dilemma that can be retorted fails the third rule, whereas a sound dilemma cannot be retorted.",
       "card": 6,
       "from": [
         18,
@@ -1322,7 +1322,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "Maritain gives two rules for the form of induction: first, the enumeration must be <strong>sufficient</strong>; second, we may not make a particular term universal by an inductive ascent.",
+      "html": "Maritain gives two rules for the form of induction: first, the enumeration must be <strong>sufficient</strong>; second, when the subject is particular, we may not make a term joined to it universal by an inductive ascent.",
       "card": 5,
       "from": [
         14,
@@ -1428,7 +1428,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "Sometimes one science knows the fact and another the reason, and in such cases the lower science is <strong>subalternated</strong> to the higher, taking its principles from it.",
+      "html": "Sometimes one science knows the fact and another the reason, and when the lower science takes its principles from the higher, it is <strong>subalternated</strong> to it.",
       "card": 8,
       "from": [
         22
@@ -1492,7 +1492,7 @@ window.__arsQuickRecitations = /*DATA*/{
       ]
     },
     {
-      "html": "When an argument proceeds from a categorical proposition, the fallacy is accident, and when it proceeds from a conditional, it is the consequent.",
+      "html": "According to <em>De fallaciis</em>, when an argument proceeds from a categorical proposition, the fallacy is accident, and when it proceeds from a conditional, it is the consequent.",
       "card": 6,
       "from": [
         21

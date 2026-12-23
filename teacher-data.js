@@ -156,7 +156,7 @@ window.TEACHER_SETS = [
   {
     "id": 25,
     "title": "Compound Arguments",
-    "desc": "The epicheirema, the polysyllogism, the Aristotelian and the Goclenian sorites, the dilemma, and the disjunctive syllogism. We name the kind of argument, judge whether a dilemma holds and how it may be answered, and test whether a sorites keeps its rules.",
+    "desc": "The epicheirema, the polysyllogism, the Aristotelian and the Goclenian sorites, the dilemma, and the disjunctive syllogism. A dilemma is simple when its conclusion is one proposition and complex when its conclusion is itself a disjunction; it is constructive when it posits the antecedents and destructive when it removes the consequents. We name the kind of argument, judge whether a dilemma holds and how it may be answered, and test whether a sorites keeps its rules.",
     "instr": "Compound arguments."
   },
   {

@@ -127,7 +127,7 @@ window.__arsBriefRecitations = {
     "Aristotle requires that the premises of a demonstration be true, first and immediate, better known than the conclusion, prior to it, and its causes.",
     "The premises of a demonstration are necessary because their predicates belong to their subjects <em>per se</em>, that is, through the subject itself.",
     "A demonstration <em>quia</em> shows only <strong>that</strong> a thing is so, whereas a demonstration <em>propter quid</em> shows <strong>why</strong>, because its middle term is the proximate cause.",
-    "When one science knows the fact and another the reason, the lower science is <strong>subalternated</strong> to the higher and takes its principles from it."
+    "When a science takes its principles from a higher science, it is <strong>subalternated</strong> to it: the lower science knows the fact, and the higher knows the reason."
   ],
   "adv-fal": [
     "A fallacy in the words deceives because one expression seems to signify one thing while it signifies several.",

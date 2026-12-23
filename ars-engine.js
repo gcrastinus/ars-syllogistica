@@ -3651,7 +3651,7 @@ const FAL_KINDS = {
     def:'The impossible conclusion follows from the other premises; the premise blamed for it did nothing toward it.',
     ans:'By showing that the impossible conclusion follows without that premise, so that the argument proves nothing against it.',
     doc:'NOT THE CAUSE AS CAUSE, as <em>De fallaciis</em> explains it (ch. 17), counts among the premises one that does nothing toward the conclusion, in an argument to the impossible, so that a true premise is rejected for an absurdity it did not produce.'},
-  conseq:{side:'extra', mod:'affirming the consequent when it takes the form of an “if,” and the undistributed middle in the categorical form. Modern books count these as two faults, but Aristotle and the schools counted them as one, the fallacy of the consequent', name:'The consequent — arguing backwards along a one-way link',
+  conseq:{side:'extra', mod:'affirming the consequent when it takes the form of an “if,” and the undistributed middle in the categorical form. Modern books count these as two faults, but Aristotle counted them as one, the fallacy of the consequent', name:'The consequent — arguing backwards along a one-way link',
     app:'The link really does hold one way, so it looks as though it must hold the other way too.',
     def:'The link runs one way only, since the mark belongs to more things than the one named, so finding the mark does not find the thing.',
     ans:'By asking what else carries the same mark; if anything else does, the argument proves nothing.',
@@ -3859,7 +3859,7 @@ const FAL_DOCTRINE = [
   {tier:2, q:'What does the tradition mean by calling a premise “probable”?',
    correct:'It seems so to everyone, or to most people, or to the wise',
    ds:['It is more likely than not to be true','It has been proved, but only roughly','It is what one particular expert happens to think'],
-   why:'De fallaciis, the treatise attributed to St. Thomas, gives the definition exactly: probabilia are what seem so to all, or to most, or to the wise, and among the wise, to all of them or to the most eminent. The probable is what a reasonable person may be asked to grant, not a guess about odds.'},
+   why:'De fallaciis, the treatise attributed to St. Thomas, gives the definition exactly: probabilia are what seem so to all, or to most, or to the wise, and among the wise, to all of them, to most, or to the most eminent. The probable is what a reasonable person may be asked to grant, not a guess about odds.'},
   {tier:2, q:'Why are there exactly six fallacies in the words?',
    correct:'Because ambiguity is threefold, and two of the three divide again into word and phrase',
    ds:['Because Aristotle happened to find six of them','Because there are six parts of speech','Because six is the number of the true loci'],
@@ -3954,7 +3954,7 @@ const TOPICS = {
   opp:{name:'From opposites', gloss:'what holds of one of two opposites is used to settle the other.',
        max:'What holds of one opposite, the contrary usually holds of the other.',
        use:'when one must praise or blame something and its contrary is easier to judge'},
-  more:{name:'From the more and the less', gloss:'if it holds where it is less likely, it holds where it is more likely, or the reverse.',
+  more:{name:'From the more and the less', gloss:'if it holds where it is less likely, it holds where it is more likely, and if it fails where it is more likely, it fails where it is less likely.',
        max:'If it holds where it is less to be expected, it holds all the more where it is more to be expected.',
        use:'when one has an easier case in hand than the one in dispute'},
   like:{name:'From likeness', gloss:'what holds in one case is carried to a case that resembles it in the relevant way.',
@@ -4646,7 +4646,7 @@ const COMP_RULES = 'A compound proposition joins propositions by a word other th
 const COMP_KIND = {cop:'Copulative', disj:'Disjunctive', conj:'Conjunctive', cond:'Conditional', caus:'Causal',
   excl:'Exclusive', exc:'Exceptive', redup:'Reduplicative', simp:'Simple (categorical)'};
 const COMP_TRUE = {
-  cop:  'Only when each of its parts is true',
+  cop:  'When each of its parts is true',
   disj: 'When at least one of its parts is true',
   conj: 'When its two parts are not both true',
   cond: 'When the second part follows from the first',
@@ -4656,7 +4656,7 @@ const COMP_TRUE = {
 };
 const COMP_RESOLVE = {
   excl:  'That the subject has it, and that nothing else does',
-  exc:   'That the rest have it, that the one excepted is one of them, and that it lacks it',
+  exc:   'That the rest have it, that the one excepted belongs to the same group, and that it lacks it',
   redup: 'That the subject has the feature, and that the feature is the reason',
   simp:  'Into nothing further: it is a simple categorical proposition'
 };
@@ -4746,7 +4746,7 @@ function genCompTruthQ(d){
   const near = {cop:['disj','caus'], disj:['cop','conj'], conj:['disj','cop'], cond:['caus','cop'], caus:['cond','cop'], excl:['exc','cop'], exc:['excl','cop']}[it.k];
   const opts = [it.k].concat(advDistract(it.k, near, keys));
   return mc4Make({prompt:it.s, options:opts.map(k=>COMP_TRUE[k]), correct:COMP_TRUE[it.k],
-    why:`It is ${COMP_KIND[it.k].toLowerCase()}. ${COMP_KIND_WHY[it.k]}`, rules:COMP_RULES, mcInstr:'When is this proposition true?'});
+    why:`It is ${COMP_KIND[it.k].toLowerCase()}. ${COMP_KIND_WHY[it.k]}`, rules:COMP_RULES, mcInstr:'On exactly what condition is this proposition true?'});
 }
 function genCompContraQ(){
   const pool = COMP_ITEMS.filter(x=>x.p && ['cop','disj','cond'].indexOf(x.k)>=0);
@@ -4782,7 +4782,7 @@ const CG_FACTS = [
   ['Rome is in Italy','Rome is not in Italy',true], ['Paris is in France','Paris is not in France',true],
   ['the sun rises in the east','the sun does not rise in the east',true], ['a triangle has three sides','a triangle does not have three sides',true],
   ['seven is a prime number','seven is not a prime number',true], ['whales breathe air','whales do not breathe air',true],
-  ['bees make honey','bees do not make honey',true], ['Euclid wrote the Elements','Euclid did not write the Elements',true],
+  ['some bees make honey','no bee makes honey',true], ['Euclid wrote the Elements','Euclid did not write the Elements',true],
   ['Virgil wrote the Aeneid','Virgil did not write the Aeneid',true], ['ten is an even number','ten is not an even number',true],
   ['the moon shines by reflected light','the moon does not shine by reflected light',true], ['oaks grow from acorns','oaks do not grow from acorns',true],
   ['ice floats on water','ice does not float on water',true], ['a square has four sides','a square does not have four sides',true],
@@ -4879,10 +4879,10 @@ function genCompContraGenQ(){
 /* exponibles judged against a yard of animals whose features everyone knows */
 const CG_YARD = {
   dog:['barks','has fur','has four legs'], cat:['purrs','has fur','has four legs'], horse:['neighs','has a mane','has four legs'],
-  cow:['chews the cud','has horns','has four legs'], goose:['has feathers','swims','lays eggs','has two legs'],
-  duck:['has feathers','swims','lays eggs','has two legs'], hen:['has feathers','lays eggs','has two legs']
+  cow:['chews the cud','has horns','has four legs'], goose:['has feathers','has webbed feet','lays eggs','has two legs'],
+  duck:['has feathers','has webbed feet','lays eggs','has two legs'], hen:['has feathers','lays eggs','has two legs']
 };
-const CG_YARD_PRED = ['barks','has fur','has four legs','purrs','neighs','has a mane','chews the cud','has horns','has feathers','swims','lays eggs','has two legs'];
+const CG_YARD_PRED = ['barks','has fur','has four legs','purrs','neighs','has a mane','chews the cud','has horns','has feathers','has webbed feet','lays eggs','has two legs'];
 const CG_EXCL = {ok:'True, since it has the feature and nothing else in the yard does', other:'False, since something else in the yard has it too',
   lacks:'False, since it does not have the feature', loose:'True, since it has the feature, whatever the others have'};
 const CG_EXC = {ok:'True, since the others have it, and the one excepted is in the yard and lacks it', other:'False, since one of the others lacks it',
@@ -5060,16 +5060,16 @@ const DIL_LABEL = {
   supposition:'It holds only on a supposition he can remove'
 };
 const DIL_ITEMS = [
-  {k:'incomplete', t:'Either you agree with me or you are a fool. If you agree, you must vote my way; if you are a fool, your vote should not count. So your vote must go my way or not count.', why:'One may disagree without being a fool, so the disjunction is incomplete.'},
-  {k:'incomplete', t:'Every student either loves the subject or is forced to study it. If he loves it, rules are unnecessary; if he is forced, rules are useless. So rules are useless or unnecessary.', why:'Some students are indifferent and may be moved by rules, so the disjunction leaves out a third case.'},
-  {k:'incomplete', t:'Every philosopher holds either that ideas are innate or that all knowledge is sensation. Either way he falls into error. So every philosopher errs.', why:'The Aristotelian tradition holds neither view, so the disjunction is incomplete.'},
-  {k:'nofollow', t:'The books either agree with the Koran or they do not. If they agree, they are superfluous; if not, they are harmful. So they should be burned.', why:'A book that agrees with another is not thereby superfluous, so the first consequence does not follow.'},
-  {k:'nofollow', t:'Either the medicine is given at full strength or it is not. If it is given at full strength, it will kill the patient; if it is not, it will do nothing. So the medicine is useless.', why:'A medicine at full strength need not kill the patient when the dose is right, and a weaker dose may still help, so the consequences do not follow.'},
-  {k:'retort', t:'Either you will govern honestly or dishonestly. If honestly, you will please God; if dishonestly, you will please men. Either way it is to your advantage.', why:'It is retorted: honestly, you will displease men; dishonestly, God. The members support the opposite conclusion as well.'},
-  {k:'retort', t:'If you marry a beautiful woman, you will be jealous; if a plain one, you will be bored. You must marry one or the other, or not at all. So do not marry.', why:'It is retorted: a beautiful wife will delight you, and a plain one will give you no cause for jealousy.'},
+  {k:'incomplete', reply:'Someone replies, “One may disagree with you without being a fool.”', t:'Either you agree with me or you are a fool. If you agree, you must vote my way; if you are a fool, your vote should not count. So your vote must go my way or not count.', why:'One may disagree without being a fool, so the disjunction is incomplete.'},
+  {k:'incomplete', reply:'Someone replies, “Some students neither love the subject nor are forced to study it.”', t:'Every student either loves the subject or is forced to study it. If he loves it, rules are unnecessary; if he is forced, rules are useless. So rules are useless or unnecessary.', why:'Some students are indifferent and may be moved by rules, so the disjunction leaves out a third case.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “The Aristotelian holds neither of the two.”', t:'Every philosopher holds either that ideas are innate or that all knowledge is sensation. Either way he falls into error. So every philosopher errs.', why:'The Aristotelian tradition holds neither view, so the disjunction is incomplete.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “A book that agrees with another is not superfluous for that reason.”', t:'The books either agree with the Koran or they do not. If they agree, they are superfluous; if not, they are harmful. So they should be burned.', why:'A book that agrees with another is not thereby superfluous, so the first consequence does not follow.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “The full strength need not kill the patient when the dose is right.”', t:'Either the medicine is given at full strength or it is not. If it is given at full strength, it will kill the patient; if it is not, it will do nothing. So the medicine is useless.', why:'A medicine at full strength need not kill the patient when the dose is right, and a weaker dose may still help, so the consequences do not follow.'},
+  {k:'retort', reply:'Someone replies, “If you govern honestly, you will displease men; if dishonestly, you will displease God. So either way it is not to your advantage.”', t:'Either you will govern honestly or dishonestly. If honestly, you will please God; if dishonestly, you will please men. Either way it is to your advantage.', why:'It is retorted: honestly, you will displease men; dishonestly, God. The members support the opposite conclusion as well.'},
+  {k:'retort', reply:'Someone replies, “If I marry a beautiful woman, she will delight me; if a plain one, I will have no cause for jealousy. So I should marry.”', t:'If you marry a beautiful woman, you will be jealous; if a plain one, you will be bored. You must marry one or the other, or not at all. So do not marry.', why:'It is retorted: a beautiful wife will delight you, and a plain one will give you no cause for jealousy.'},
   {k:'sound', t:'Either the man was guilty or innocent. If guilty, the decree forbidding a search for him is unjust; if innocent, his punishment is unjust. Either way the decree is unjust.', why:'This is Tertullian’s dilemma: the disjunction is complete and each consequence follows.'},
-  {k:'supposition', t:'Either this man will obey his badly formed conscience or he will not. If he obeys it, he acts against the eternal law; if not, against his conscience. Either way he does wrong.', why:'Obeying and not obeying are contradictories, so the disjunction is complete, and each consequence follows. But he is caught only on the supposition that he keeps his error, which he can and should lay aside (ST I-II q.19 a.6 ad 3).'},
-  {k:'sound', t:'Either we must philosophize or we must not. If we must, then we must philosophize; if we must not, we must still philosophize in order to show that we must not. So in either case we must philosophize.', why:'This is the dilemma of Aristotle’s Protrepticus: the disjunction is complete, since it is between a thing and its contradictory, and each consequence follows.'}
+  {k:'supposition', t:'Through his own fault this man has formed his conscience badly. Either he will obey it or he will not. If he obeys it, he acts against the eternal law; if not, against his conscience. Either way he does wrong.', why:'Obeying and not obeying are contradictories, so the disjunction is complete, and each consequence follows. But he is caught only on the supposition that he keeps his error, which he can and should lay aside (ST I-II q.19 a.6 ad 3).'},
+  {k:'sound', t:'Either we must philosophize or we need not. If we must, then we must philosophize; if we need not, we must still philosophize in order to show that we need not. So in either case we must philosophize.', why:'This is the dilemma of Aristotle’s Protrepticus: the disjunction is complete, since it is between a thing and its contradictory, and each consequence follows.'}
 ];
 const SOR_LABEL = {
   valid:'Valid, since every link keeps the rules',
@@ -5102,7 +5102,7 @@ const CA_CHAINS = [
   {t:['square','rectangle','parallelogram','quadrilateral','plane figure'], not:'solid'},
   {t:['equilateral triangle','triangle','polygon','plane figure'], not:'solid'},
   {ind:'Socrates', t:['man','animal','living thing','body','substance'], not:'quality'},
-  {t:['rose','flowering plant','plant','living thing'], not:'animal'},
+  {t:['rose','flowering plant','plant','living thing'], not:'stone'},
   {t:['violin','stringed instrument','musical instrument','instrument','artifact'], not:'living thing'},
   {t:['bee','insect','animal','living thing'], not:'mineral'},
   {t:['eagle','bird of prey','bird','animal','living thing'], not:'stone'},
@@ -5292,7 +5292,8 @@ function genSoritesEnQ(d){
     else wrong = [caProp(subj, top, ind, true), `Every ${top} is ${caA(ch.terms[ch.ind?0:1])}`, ind ? `${ch.ind} is not ${caA(ch.terms[1])}` : `Every ${top} is ${caA(ch.terms[0])}`];
     return mc4Make({promptRaw:`<div class="disp-block">${pr.map((p,i)=>i?caLow(p):p).join('; ')}.</div>`,
       options:[correct].concat(wrong).map(s=>s+'.'), correct:correct+'.',
-      why:`The conclusion joins the first subject, ${subj}, to the last predicate, ${ch.neg||top}${ch.neg?', and it is negative because the last link is negative':''}.`,
+      why: gocl ? `The conclusion joins the last subject, ${subj}, to the first predicate, ${ch.neg||top}${ch.neg?', and it is negative because the first premise is negative':''}.`
+                : `The conclusion joins the first subject, ${subj}, to the last predicate, ${ch.neg||top}${ch.neg?', and it is negative because the last link is negative':''}.`,
       rules:CARG_RULES, mcInstr:'What does this sorites conclude?'});
   }
   if(r<0.65){
@@ -5363,39 +5364,39 @@ function genDilFormQ(d){
 
 /* ---- Real dilemmas written for the exercises ---- */
 const DIL_NEW = [
-  {k:'incomplete', t:'Either the meeting will be on Monday or on Friday. If it is on Monday, I cannot come, since I teach all day; if it is on Friday, I cannot come, since I am traveling. So I cannot come to the meeting.', why:'The meeting may be held on another day, so the disjunction leaves something out.'},
-  {k:'incomplete', t:'Every stranger at the gate is either a friend or an enemy. If he is a friend, he will gladly wait while we learn his name; if he is an enemy, he must be kept waiting until we learn it. So every stranger must wait at the gate.', why:'A stranger may be neither friend nor enemy, such as a merchant passing through, so the disjunction is incomplete.'},
-  {k:'incomplete', t:'Every guest either loves music or hates it. If he loves it, he will stay to the end of the concert; if he hates it, he will leave before it begins. So no guest will leave in the middle of the concert.', why:'Many guests neither love nor hate music, and they may leave when they tire of it, so the disjunction leaves out a third case.'},
-  {k:'incomplete', t:'The harvest will be either the best in ten years or the worst. If it is the best, grain will be cheap and not worth storing; if it is the worst, there will be no grain to store. So we need not build a granary.', why:'Most harvests are neither the best nor the worst, so the disjunction is incomplete.'},
-  {k:'incomplete', t:'This grammar is written for beginners in Greek. Every reader of it either is a master of Greek or knows no Greek at all. If he is a master, he does not need it; if he knows none, he cannot read its Greek examples. So the grammar helps no one.', why:'The beginners for whom it was written are neither masters nor wholly ignorant, so the disjunction leaves them out.'},
-  {k:'incomplete', t:'Every act is either commanded by the law or forbidden by it. If it is commanded, we must do it; if it is forbidden, we must not do it. So the law alone settles everything we do.', why:'Many acts are neither commanded nor forbidden by the law but are left free, so the disjunction is incomplete.'},
-  {k:'incomplete', t:'Every number is either positive or negative. If it is positive, its square is positive; if it is negative, its square is positive. So the square of every number is positive.', why:'Zero is neither positive nor negative, and its square is not positive, so the disjunction leaves out a case.'},
-  {k:'incomplete', t:'Every triangle is either right-angled or obtuse-angled. If it is right-angled, its greatest angle is a right angle; if it is obtuse-angled, its greatest angle is greater than a right angle. So the greatest angle of every triangle is at least a right angle.', why:'An acute-angled triangle is neither, so the disjunction is incomplete.'},
-  {k:'incomplete', t:'Either we cross the river at the ford or we turn back. If we cross at the ford, the current will carry away the cart; if we turn back, we lose a day. So we must lose either the cart or a day.', why:'There may be another way across, such as a bridge or a ferry, so the disjunction is not shown to be complete.'},
-  {k:'nofollow', t:'Either a man knows what he is looking for or he does not. If he knows it, he need not look for it; if he does not know it, he will not recognize it when he finds it. So no one can look for knowledge.', why:'A man may know a thing in part or in general and look for what he does not yet know of it, so neither consequence follows. This is Meno’s puzzle in Plato.'},
-  {k:'nofollow', t:'Either a law is obeyed or it is not. If it is obeyed, it is unnecessary, since men already do what it commands; if it is not obeyed, it is useless. So every law is unnecessary or useless.', why:'Men often do what the law commands because the law commands it, so the first consequence does not follow.'},
-  {k:'nofollow', t:'Either you are fated to recover from this illness or you are not. If you are, you will recover whether you call the doctor or not; if you are not, you will not recover even if you call him. So it is useless to call the doctor.', why:'The disjunction is complete, but the consequences do not follow: if recovery comes, it may come through the doctor’s care. Cicero calls this the idle argument.'},
-  {k:'nofollow', t:'Either this essay is longer than ten pages or it is not. If it is longer, no one will read it; if it is not, it can say nothing of value. So the essay is worthless.', why:'Long essays are read and short ones say much, so neither consequence follows.'},
-  {k:'nofollow', t:'Either the gift cost a great deal or it did not. If it cost a great deal, the giver wants something from me; if it did not, he thinks little of me. So I should refuse the gift.', why:'A costly gift may be given freely, and a modest one may be given with great regard, so the consequences do not follow.'},
-  {k:'nofollow', t:'Either the examination will be easy or it will not. If it is easy, there is no need to study; if it is not easy, study will not help. So there is no need to study.', why:'Study helps with a hard examination, so the second consequence does not follow.'},
-  {k:'nofollow', t:'Either the pupil already understands the proof or he does not. If he understands it, explaining it again is useless; if he does not, explaining it again will only confuse him. So a master should never explain a proof twice.', why:'A second explanation often brings understanding, so the second consequence does not follow.'},
-  {k:'nofollow', t:'Either the sick man recovers or he does not. If he recovers, he did not need the doctor; if he does not, the doctor did not help him. So no sick man profits from a doctor.', why:'A man who recovers may have recovered because of the doctor, so the first consequence does not follow.'},
-  {k:'retort', t:'Protagoras agreed to teach Euathlus law for a fee to be paid when Euathlus won his first case. When no fee came, Protagoras sued him and argued: “Either you win this case or you lose it. If you win it, you must pay me by our agreement; if you lose it, you must pay me by the court’s judgment. So you must pay me.”', why:'Euathlus retorted: “If I win, I need not pay by the court’s judgment; if I lose, I need not pay by our agreement. So I need not pay.” Lorenzo Valla objects, however, that Euathlus in each case denied only the ground that Protagoras had not named.'},
-  {k:'retort', t:'If I study tonight, I will know the material for the examination; if I rest tonight, I will be fresh for it. I must either study or rest. So either way I will do well.', why:'It is retorted: if I study, I will be tired; if I rest, I will not know the material. So either way I will do badly.'},
-  {k:'retort', t:'Either it will rain this summer or it will not. If it rains, the grass will grow well; if it does not, the hay will dry well. So either way the farmer gains.', why:'It is retorted: if it rains, the hay will rot; if it does not, the grass will wither. So either way the farmer loses.'},
-  {k:'retort', t:'Either the city raises the tax or it does not. If it raises it, the treasury will fill; if it does not, the merchants will prosper. So either way the city gains.', why:'It is retorted: if it raises the tax, the merchants will suffer; if it does not, the treasury will stay empty. So either way the city loses.'},
-  {k:'retort', t:'Either I lend my brother the money or I do not. If I lend it, he will be grateful; if I do not, he will learn to manage on his own. So either way it is good for him.', why:'It is retorted: if I lend it, he will learn nothing; if I do not, he will resent it. So either way it is bad for him.'},
-  {k:'retort', t:'Either we sell the house this year or we keep it. If we sell it, we escape a year of repairs; if we keep it, we keep a home we love. So either way we are better off.', why:'It is retorted: if we sell it, we lose a home we love; if we keep it, we face a year of repairs. So either way we are worse off.'},
-  {k:'retort', t:'Either the king punishes the rebels or he pardons them. If he punishes them, he shows his strength; if he pardons them, he shows his mercy. So either way he wins honor.', why:'It is retorted: if he punishes them, he will be called cruel; if he pardons them, he will be called weak. So either way he loses honor.'},
-  {k:'retort', t:'Either the boy goes to school in the city or he stays on the farm. If he goes, he will learn his letters; if he stays, he will learn the farmer’s work. So either way he will be better off.', why:'It is retorted: if he goes, he will not learn the farmer’s work; if he stays, he will not learn his letters. So either way he will be worse off.'},
-  {k:'sound', t:'The accused swore that he was in Capua on the night of the crime, and a witness swore that he saw him in Rome that night. Either the accused was in Rome that night or he was not. If he was, the accused swore falsely; if he was not, the witness swore falsely. So someone in this court has sworn falsely.', why:'The disjunction is between contradictories, so it is complete, and each consequence follows from what was sworn.'},
-  {k:'sound', t:'The grain was sold as a full bushel but weighed less on the miller’s scale. Either the miller’s scale is true or it is not. If it is true, the merchant gave short measure; if it is not, the miller keeps a false scale. So either the merchant or the miller deals falsely.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “The meeting may be held on another day.”', t:'Either the meeting will be on Monday or on Friday. If it is on Monday, I cannot come, since I teach all day; if it is on Friday, I cannot come, since I am traveling. So I cannot come to the meeting.', why:'The meeting may be held on another day, so the disjunction leaves something out.'},
+  {k:'incomplete', reply:'Someone replies, “A merchant passing through is neither a friend nor an enemy.”', t:'Every stranger at the gate is either a friend or an enemy. If he is a friend, he will gladly wait while we learn his name; if he is an enemy, he must be kept waiting until we learn it. So every stranger must wait at the gate.', why:'A stranger may be neither friend nor enemy, such as a merchant passing through, so the disjunction is incomplete.'},
+  {k:'incomplete', reply:'Someone replies, “Many guests neither love music nor hate it.”', t:'Every guest either loves music or hates it. If he loves it, he will stay to the end of the concert; if he hates it, he will leave before it begins. So no guest will leave in the middle of the concert.', why:'Many guests neither love nor hate music, and they may leave when they tire of it, so the disjunction leaves out a third case.'},
+  {k:'incomplete', reply:'Someone replies, “Most harvests are neither the best in ten years nor the worst.”', t:'The harvest will be either the best in ten years or the worst. If it is the best, grain will be cheap and not worth storing; if it is the worst, there will be no grain to store. So we need not build a granary.', why:'Most harvests are neither the best nor the worst, so the disjunction is incomplete.'},
+  {k:'incomplete', reply:'Someone replies, “A beginner is neither a master of Greek nor wholly ignorant of it.”', t:'This grammar is written for beginners in Greek. Every reader of it either is a master of Greek or knows no Greek at all. If he is a master, he does not need it; if he knows none, he cannot read its Greek examples. So the grammar helps no one.', why:'The beginners for whom it was written are neither masters nor wholly ignorant, so the disjunction leaves them out.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “Many acts are neither commanded by the law nor forbidden by it.”', t:'Every act is either commanded by the law or forbidden by it. If it is commanded, we must do it; if it is forbidden, we must not do it. So the law alone settles everything we do.', why:'Many acts are neither commanded nor forbidden by the law but are left free, so the disjunction is incomplete.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “Zero is neither positive nor negative.”', t:'Every number is either positive or negative. If it is positive, its square is positive; if it is negative, its square is positive. So the square of every number is positive.', why:'Zero is neither positive nor negative, and its square is not positive, so the disjunction leaves out a case.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “An acute-angled triangle is neither.”', t:'Every triangle is either right-angled or obtuse-angled. If it is right-angled, its greatest angle is a right angle; if it is obtuse-angled, its greatest angle is greater than a right angle. So the greatest angle of every triangle is at least a right angle.', why:'An acute-angled triangle is neither, so the disjunction is incomplete.'},
+  {k:'incomplete', holds:true, reply:'Someone replies, “There may be a bridge or a ferry.”', t:'Either we cross the river at the ford or we turn back. If we cross at the ford, the current will carry away the cart; if we turn back, we lose a day. So we must lose either the cart or a day.', why:'There may be another way across, such as a bridge or a ferry, so the disjunction is not shown to be complete.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “A man may know a thing in part and look for the rest, so he can recognize it when he finds it.”', t:'Either a man knows what he is looking for or he does not. If he knows it, he need not look for it; if he does not know it, he will not recognize it when he finds it. So no one can look for knowledge.', why:'A man may know a thing in part or in general and look for what he does not yet know of it, so neither consequence follows. This is Meno’s puzzle in Plato.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “Men often do what the law commands because the law commands it, so a law that is obeyed may still be necessary.”', t:'Either a law is obeyed or it is not. If it is obeyed, it is unnecessary, since men already do what it commands; if it is not obeyed, it is useless. So every law is unnecessary or useless.', why:'Men often do what the law commands because the law commands it, so the first consequence does not follow.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “If I recover, I may recover through the doctor’s care.”', t:'Either you are fated to recover from this illness or you are not. If you are, you will recover whether you call the doctor or not; if you are not, you will not recover even if you call him. So it is useless to call the doctor.', why:'The disjunction is complete, but the consequences do not follow: if recovery comes, it may come through the doctor’s care. Cicero calls this the idle argument.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “A short essay can say much.”', t:'Either this essay is longer than ten pages or it is not. If it is longer, no one will read it; if it is not, it can say nothing of value. So the essay is worthless.', why:'Long essays are read and short ones say much, so neither consequence follows.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “A costly gift may be given freely.”', t:'Either the gift cost a great deal or it did not. If it cost a great deal, the giver wants something from me; if it did not, he thinks little of me. So I should refuse the gift.', why:'A costly gift may be given freely, and a modest one may be given with great regard, so the consequences do not follow.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “Study helps with a hard examination.”', t:'Either the examination will be easy or it will not. If it is easy, there is no need to study; if it is not easy, study will not help. So there is no need to study.', why:'Study helps with a hard examination, so the second consequence does not follow.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “A second explanation often brings understanding.”', t:'Either the pupil already understands the proof or he does not. If he understands it, explaining it again is useless; if he does not, explaining it again will only confuse him. So a master should never explain a proof twice.', why:'A second explanation often brings understanding, so the second consequence does not follow.'},
+  {k:'nofollow', holds:true, reply:'Someone replies, “The man who recovers may have recovered because of the doctor.”', t:'Either the sick man recovers or he does not. If he recovers, he did not need the doctor; if he does not, the doctor did not help him. So no sick man profits from a doctor.', why:'A man who recovers may have recovered because of the doctor, so the first consequence does not follow.'},
+  {k:'retort', reply:'Euathlus replies, “If I win, I need not pay by the court’s judgment; if I lose, I need not pay by our agreement. So I need not pay.”', t:'Protagoras agreed to teach Euathlus law for a fee to be paid when Euathlus won his first case. When no fee came, Protagoras sued him and argued: “Either you win this case or you lose it. If you win it, you must pay me by our agreement; if you lose it, you must pay me by the court’s judgment. So you must pay me.”', why:'Euathlus retorted: “If I win, I need not pay by the court’s judgment; if I lose, I need not pay by our agreement. So I need not pay.” Lorenzo Valla objects, however, that Euathlus in each case denied only the ground that Protagoras had not named.'},
+  {k:'retort', reply:'Someone replies, “If you study, you will be tired; if you rest, you will not know the material. So either way you will do badly.”', t:'If I study tonight, I will know the material for the examination; if I rest tonight, I will be fresh for it. I must either study or rest. So either way I will do well.', why:'It is retorted: if I study, I will be tired; if I rest, I will not know the material. So either way I will do badly.'},
+  {k:'retort', reply:'Someone replies, “If it rains, the hay will rot; if it does not, the grass will wither. So either way the farmer loses.”', t:'Either it will rain this summer or it will not. If it rains, the grass will grow well; if it does not, the hay will dry well. So either way the farmer gains.', why:'It is retorted: if it rains, the hay will rot; if it does not, the grass will wither. So either way the farmer loses.'},
+  {k:'retort', reply:'Someone replies, “If it raises the tax, the merchants will suffer; if it does not, the treasury will stay empty. So either way the city loses.”', t:'Either the city raises the tax or it does not. If it raises it, the treasury will fill; if it does not, the merchants will prosper. So either way the city gains.', why:'It is retorted: if it raises the tax, the merchants will suffer; if it does not, the treasury will stay empty. So either way the city loses.'},
+  {k:'retort', reply:'Someone replies, “If you lend it, he will learn nothing; if you do not, he will resent it. So either way it is bad for him.”', t:'Either I lend my brother the money or I do not. If I lend it, he will be grateful; if I do not, he will learn to manage on his own. So either way it is good for him.', why:'It is retorted: if I lend it, he will learn nothing; if I do not, he will resent it. So either way it is bad for him.'},
+  {k:'retort', reply:'Someone replies, “If we sell it, we lose a home we love; if we keep it, we face a year of repairs. So either way we are worse off.”', t:'Either we sell the house this year or we keep it. If we sell it, we escape a year of repairs; if we keep it, we keep a home we love. So either way we are better off.', why:'It is retorted: if we sell it, we lose a home we love; if we keep it, we face a year of repairs. So either way we are worse off.'},
+  {k:'retort', reply:'Someone replies, “If he punishes them, he will be called cruel; if he pardons them, he will be called weak. So either way he loses honor.”', t:'Either the king punishes the rebels or he pardons them. If he punishes them, he shows his strength; if he pardons them, he shows his mercy. So either way he wins honor.', why:'It is retorted: if he punishes them, he will be called cruel; if he pardons them, he will be called weak. So either way he loses honor.'},
+  {k:'retort', reply:'Someone replies, “If he goes, he will not learn the farmer’s work; if he stays, he will not learn his letters. So either way he will be worse off.”', t:'Either the boy goes to school in the city or he stays on the farm. If he goes, he will learn his letters; if he stays, he will learn the farmer’s work. So either way he will be better off.', why:'It is retorted: if he goes, he will not learn the farmer’s work; if he stays, he will not learn his letters. So either way he will be worse off.'},
+  {k:'sound', t:'The accused swore that he was in Capua all through the night of the crime, and a witness swore that he saw him in Rome that night. Either the accused was in Rome that night or he was not. If he was, the accused swore falsely; if he was not, the witness swore falsely. So someone in this court has sworn falsely.', why:'The disjunction is between contradictories, so it is complete, and each consequence follows from what was sworn.'},
+  {k:'sound', t:'The merchant sold the grain as sixty pounds, but it weighed less on the miller’s scale, and nothing was lost on the way. Either the miller’s scale is true or it is not. If it is true, the merchant gave short measure; if it is not, the miller keeps a false scale. So either the merchant or the miller deals falsely.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
   {k:'sound', t:'Every whole number is either even or odd. If it is even, its square is even; if it is odd, its square is odd. So every whole number has a square that is even or odd as the number itself is.', why:'Every whole number is even or odd, and each consequence follows, so the dilemma holds.'},
   {k:'sound', t:'Every number greater than one is either prime or composite. If it is prime, it is measured by a prime, namely itself; if it is composite, it is measured by some prime that measures one of its parts. So every number greater than one is measured by some prime.', why:'The disjunction is complete for numbers greater than one, and each consequence follows (Euclid, Elements VII, 31 and 32).'},
   {k:'sound', t:'Either the patient takes the medicine or he does not. If he takes it, he must keep to his bed for a week while it works; if he does not, he must keep to his bed for a week with the fever. So he must keep to his bed for a week.', why:'The disjunction is between contradictories, each consequence is granted, and no opposite conclusion can be drawn from them.'},
-  {k:'sound', t:'The orders were to hold the outpost, and the captain withdrew from it. Either the orders reached the outpost or they did not. If they reached it, the captain disobeyed them; if they did not, the messenger failed in his duty. So either the captain or the messenger failed in his duty.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
+  {k:'sound', t:'The captain was ordered to hold the outpost, and he withdrew from it at dawn. The messenger was bound to bring him the orders before dawn. Either the orders reached him before dawn or they did not. If they did, the captain disobeyed them; if they did not, the messenger failed in his duty. So either the captain or the messenger failed in his duty.', why:'The disjunction is between contradictories, and each consequence follows from the facts given, so the dilemma holds.'},
   {k:'sound', t:'Every man who hears the law either keeps it or breaks it. If he keeps it, he owes his obedience to the lawgiver; if he breaks it, he owes the penalty. So every man who hears the law owes the lawgiver something.', why:'Keeping and breaking the law are contradictories for one who hears it, and each consequence follows, so the dilemma holds.'},
-  {k:'sound', t:'Either the ship sails tonight or it does not. If it sails, it will be at sea when the storm comes, since the crossing takes three days and the storm is two days away; if it does not sail, the cargo will miss the market. So the merchant must accept either danger or loss.', why:'The disjunction is complete, each consequence follows from the facts given, and the conclusion is the only one they allow.'}
+  {k:'sound', t:'Either the ship sails tonight or it does not. If it sails, it will be at sea when the storm comes, since the crossing takes three days and the storm is two days away; if it does not sail, the cargo will miss the market, which is held in three days. So the merchant must accept either danger or loss.', why:'The disjunction is complete, each consequence follows from the facts given, and the conclusion is the only one they allow.'}
 ];
 const DIL_ALL = DIL_ITEMS.map(x=>Object.assign({lvl:4, old:true}, x)).concat(DIL_NEW.map(x=>Object.assign({lvl:3}, x)));
 const DIL_ANS = {
@@ -5408,9 +5409,10 @@ function genDilemmaQ(d){
   const pool = DIL_ALL.filter(x=>x.lvl<=d);
   const it = advPick('carg-d', pool, x=>x.t);
   const keys = it.k==='supposition' ? ['supposition','incomplete','nofollow','sound'] : ['incomplete','nofollow','retort','sound'];
-  if(d>=5 && it.k!=='supposition' && Math.random()<0.5)
-    return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_ANS[k]), correct:DIL_ANS[it.k],
-      why:it.why, rules:CARG_RULES, mcInstr:'How should this dilemma be answered?'});
+  /* with the reply stated, only one of the answers is right; a dilemma that more than one answer would meet is asked only with its reply */
+  if(it.reply && (!it.holds || (d>=5 && Math.random()<0.5)))
+    return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div><div class="disp-block">${it.reply}</div>`, options:keys.map(k=>DIL_ANS[k]), correct:DIL_ANS[it.k],
+      why:it.why, rules:CARG_RULES, mcInstr:'Which answer to the dilemma is this?'});
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DIL_LABEL[k]), correct:DIL_LABEL[it.k],
     why:it.why, rules:CARG_RULES, mcInstr:'Does this dilemma hold?'});
 }
@@ -5432,9 +5434,9 @@ const DEMO_ITEMS = [
   {tier:1, k:'eff', t:'Wherever there is smoke there is fire; there is smoke in the valley; so there is fire in the valley.', why:'Smoke is an effect of fire, so the argument shows the fact, not the reason.'},
   {tier:2, k:'pq', t:'Every body screened from its source of light loses its light; the moon is screened by the earth from the sun; so the moon loses its light.', why:'The screening is the cause of the eclipse, so this gives the reason.'},
   {tier:2, k:'eff', t:'Whatever casts a round shadow in every eclipse of the moon is a sphere; the earth casts a round shadow on the moon in every eclipse; so the earth is a sphere.', why:'The round shadow follows from the earth’s shape, so it shows that, not why.'},
-  {tier:2, k:'rem', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.', why:'Not being an animal is too wide to be the reason: many animals do not breathe in this way. Aristotle notes that the middle term is placed outside, as the predicate of both premises.'},
+  {tier:2, k:'rem', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.', why:'“Animal” is wider than “breathing thing,” since many animals do not breathe in this way; so not being an animal is not the proper reason. Aristotle notes that the middle term is placed outside, as the predicate of both premises.'},
   {tier:3, k:'pq', t:'Whatever figure has angles equal to the angles about one point on one side of a straight line has angles equal to two right angles; every triangle has angles equal to the angles about its vertex on one side of the line drawn through it parallel to its base; so every triangle has angles equal to two right angles.', why:'The middle term, the angles about one point on one side of a straight line, is the proper cause of the property, as Aristotle shows (Metaphysics IX.9), so this shows why every triangle has it.'},
-  {tier:3, k:'rem', t:'Whatever is not an animal does not fly; a stone is not an animal; so a stone does not fly.', why:'Not being an animal is not the reason a stone does not fly, since most animals do not fly either; the middle is too wide.'},
+  {tier:3, k:'rem', t:'Whatever is not an animal does not fly; a stone is not an animal; so a stone does not fly.', why:'“Animal” is wider than “flying thing,” since most animals do not fly; so not being an animal is not the proper reason a stone does not fly.'},
   {tier:3, k:'rem', t:'Whoever has no vines has no flute players; the Scythians have no vines; so the Scythians have no flute players.', why:'This is Anacharsis’ explanation, which Aristotle cites: lacking vines takes away wine and the feasts where flutes are played, so it is a cause only at a distance, not the proper and proximate cause.'},
   {tier:3, k:'eff', t:'Every woman who has milk has given birth; this woman has milk; so she has given birth.', why:'Having milk is a sign and effect of having given birth, so this shows the fact.'},
   {tier:3, k:'none', t:'Every mother loves her children; Anna is a mother; so Anna loves her children.', why:'The major holds only for the most part, since some mothers fail in love, so the argument is probable, not a demonstration.'},
@@ -5443,7 +5445,7 @@ const DEMO_ITEMS = [
   {tier:4, k:'none', t:'Whatever has a fever has an infection; this patient has a fever; so he has an infection.', why:'Fever has many causes, so the major holds only for the most part.'},
   {tier:5, k:'none', t:'Every politician seeks power; this man is a politician; so he seeks power.', why:'The major is a common opinion, true for the most part at best, so the argument is probable.'}
 ];
-const PERSE_LABEL = {p1:'Per se in the first way: part of the definition', p2:'Per se in the second way: the subject defines it', p4:'Per se in the fourth way: the subject causes it', pa:'Per accidens: neither defines the other'};
+const PERSE_LABEL = {p1:'Per se in the first way: part of the definition', p2:'Per se in the second way: the subject defines it', p4:'Per se in the fourth way: the subject names the event that caused it', pa:'Per accidens: neither defines the other'};
 const PERSE_ITEMS = [
   {tier:1, k:'p1', t:'A triangle is a figure'}, {tier:1, k:'p1', t:'Man is an animal'}, {tier:2, k:'p1', t:'A line is bounded by points'},
   {tier:2, k:'p1', t:'A circle is a plane figure'}, {tier:3, k:'p1', t:'Man is rational'},
@@ -5459,12 +5461,13 @@ const DEMO_FAULT_LABEL = {false:'A premise is false', probable:'A premise is onl
 const DEMO_FAULTS = [
   {k:'false', t:'Every metal is liquid; iron is a metal; so iron is liquid.'},
   {k:'false', t:'Every planet shines by its own light; Mars is a planet; so Mars shines by its own light.'},
-  {k:'probable', t:'Whoever studies logic reasons well; Paul studies logic; so Paul reasons well.'},
-  {k:'probable', t:'The old are wise; this man is old; so he is wise.'},
+  {k:'probable', t:'As a rule, whoever studies logic reasons well; Paul studies logic; so Paul reasons well.'},
+  {k:'probable', t:'As a rule, whoever has long experience of a harbor judges it well; this pilot has long experience of the harbor; so he judges it well.'},
   {k:'notcause', t:'Whatever does not twinkle is near; the planets do not twinkle; so the planets are near.'},
   {k:'notcause', t:'Every breathing thing is an animal; no wall is an animal; so no wall breathes.'},
   {k:'alien', t:'In any kind where there is something greater and something less, there is something equal; there are squares greater and less than a circle; so there is a square equal to it.'},
-  {k:'alien', t:'Every line can be divided without end; the number seven can be drawn as a line seven inches long; so the number seven can be divided without end.'}
+  {k:'alien', t:'Every line can be divided without end; the number seven can be drawn as a line seven inches long; so the number seven can be divided without end.',
+   why:'A demonstration must proceed from principles proper to its own science, and this one uses a principle of geometry about a number. Also, the line stands for the number and is not the number, so the middle term is not the same in both premises.'}
 ];
 const DEMO_FAULT_WHY = {false:'A demonstration must proceed from true premises.', probable:'The premises of a demonstration must be necessary, not true only for the most part.',
   notcause:'The middle term is true but is not the proper cause of the conclusion, so this shows only the fact.',
@@ -5474,7 +5477,7 @@ function genDemoKindQ(d){
   const it = advPick('demo-k', DEMO_ITEMS.filter(x=>tiers.indexOf(x.tier)>=0 && (d>=3 || x.k!=='none')), x=>x.t);
   const keys = ['pq','eff','rem','none'];
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:keys.map(k=>DEMO_KIND[k]), correct:DEMO_KIND[it.k],
-    why:it.why, rules:DEMO_RULES, mcInstr:'What kind of demonstration is this?'});
+    why:it.why, rules:DEMO_RULES, mcInstr:'What kind of argument is this?'});
 }
 function genPerseQ(d){
   const tiers = d<=2?[1,2]:d===3?[1,2,3]:[2,3,4];
@@ -5520,7 +5523,7 @@ function genPerseGenQ(d){
 /* Twins: the same pair of terms argued through the cause (propter quid) and through the effect (quia). */
 const DEMO_TWINS = [
   {lvl:1, pq:'Whatever is a sphere lit from one side waxes in a curved line; the moon is a sphere lit from one side by the sun; so the moon waxes in a curved line.',
-   eff:'Whatever waxes in a curved line is a sphere lit from one side; the moon waxes in a curved line; so the moon is a sphere lit from one side by the sun.',
+   eff:'Whatever waxes in a curved line is a sphere lit from one side; the moon waxes in a curved line; so the moon is a sphere lit from one side.',
    cause:'being a sphere lit from one side', effect:'waxing in a curved line'},
   {lvl:1, pq:'Whatever vibrates sounds; the bell vibrates; so the bell sounds.',
    eff:'Whatever sounds vibrates; the bell sounds; so the bell vibrates.', cause:'vibrating', effect:'sounding'},
@@ -5534,10 +5537,10 @@ const DEMO_TWINS = [
    eff:'Every triangle with three equal angles has three equal sides; this triangle has three equal angles; so it has three equal sides.', cause:'the equality of the sides', effect:'the equality of the angles'}
 ];
 const DEMO_MORE = [
-  {lvl:2, k:'rem', t:'Whatever is not an animal does not see; a tree is not an animal; so a tree does not see.', why:'Not being an animal is too wide to be the reason, since some animals do not see either; the proper reason is that a tree has no power of sight.'},
-  {lvl:2, k:'rem', t:'Whatever is not a plant does not bear fruit; a lion is not a plant; so a lion does not bear fruit.', why:'Not being a plant is too wide to be the reason, since many plants bear no fruit; the middle term is a remote cause.'},
+  {lvl:2, k:'rem', t:'Whatever is not an animal does not see; a tree is not an animal; so a tree does not see.', why:'“Animal” is wider than “seeing thing,” since some animals do not see; so not being an animal is not the proper reason; the proper reason is that a tree has no power of sight.'},
+  {lvl:2, k:'rem', t:'Whatever is not a plant does not bear fruit; a lion is not a plant; so a lion does not bear fruit.', why:'“Plant” is wider than “thing that bears fruit,” since many plants bear none; so not being a plant is only a remote cause.'},
   {lvl:3, k:'rem', t:'Whatever is not alive feels no pain; a stone is not alive; so a stone feels no pain.', why:'Not being alive is a remote reason, since plants are alive and feel no pain; the proper reason is that a stone has no senses.'},
-  {lvl:3, k:'rem', t:'Whatever is not a body does not move from place to place; a number is not a body; so a number does not move from place to place.', why:'Not being a body is a reason given at a distance, since many bodies do not move from place to place of themselves; the middle term is wider than the effect.'},
+  {lvl:3, k:'rem', t:'Whatever is not a body does not move itself from place to place; a number is not a body; so a number does not move itself from place to place.', why:'“Body” is wider than “thing that moves itself,” since many bodies do not move themselves; so not being a body is only a remote cause.'},
   {lvl:3, k:'none', t:'Whoever is rich is happy; this merchant is rich; so this merchant is happy.', why:'The major is at best a common opinion, so the argument is probable, not a demonstration.'},
   {lvl:3, k:'none', t:'Whatever costs much is well made; this cloak cost much; so this cloak is well made.', why:'The major holds only for the most part, so the argument is probable.'},
   {lvl:4, k:'none', t:'A red sky at evening brings a fair day after it; the sky is red this evening; so tomorrow will be fair.', why:'The major is a sign that holds for the most part, so the argument is probable, not necessary.'},
@@ -5547,8 +5550,8 @@ const DEMO_MORE = [
 const DEMO_FAULTS_MORE = [
   {k:'false', t:'Every bird can fly; the ostrich is a bird; so the ostrich can fly.'},
   {k:'false', t:'Every whale is a fish; the blue whale is a whale; so the blue whale is a fish.'},
-  {k:'probable', t:'Whatever costs much is well made; this cloak cost much; so this cloak is well made.'},
-  {k:'probable', t:'Whoever is silent consents; the bishop was silent; so the bishop consents.'},
+  {k:'probable', t:'As a rule, seed sown in good soil comes up; this seed was sown in good soil; so it will come up.'},
+  {k:'probable', t:'As a rule, whoever practices a craft every day does it well; this smith practices his craft every day; so he does it well.'},
   {k:'notcause', t:'Whatever sounds vibrates; the bell sounds; so the bell vibrates.'},
   {k:'notcause', t:'Whatever is not alive feels no pain; a stone is not alive; so a stone feels no pain.'}
 ];
@@ -5565,12 +5568,12 @@ function genDemoKindGenQ(d){
   if(d<=1 || r<0.55) it = demoTwinItem(d);
   else it = advPick('demo-km', DEMO_MORE.filter(x=>x.lvl<=d), x=>x.t);
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:['pq','eff','rem','none'].map(k=>DEMO_KIND[k]), correct:DEMO_KIND[it.k],
-    why:it.why, rules:DEMO_RULES, mcInstr:'What kind of demonstration is this?'});
+    why:it.why, rules:DEMO_RULES, mcInstr:'What kind of argument is this?'});
 }
 function genDemoFaultQ(){
   const it = advPick('demo-f', DEMO_ALL_FAULTS, x=>x.t);
   return mc4Make({promptRaw:`<div class="disp-block">${it.t}</div>`, options:['false','probable','notcause','alien'].map(k=>DEMO_FAULT_LABEL[k]),
-    correct:DEMO_FAULT_LABEL[it.k], why:DEMO_FAULT_WHY[it.k], rules:DEMO_RULES, mcInstr:'Why is this not a demonstration of the reasoned fact?'});
+    correct:DEMO_FAULT_LABEL[it.k], why:it.why||DEMO_FAULT_WHY[it.k], rules:DEMO_RULES, mcInstr:'Why is this not a demonstration of the reasoned fact?'});
 }
 /* Level V: pick the one demonstration of the reasoned fact among four arguments. */
 function genDemoPickQ(){
@@ -5579,7 +5582,7 @@ function genDemoPickQ(){
   const pq = tw.pq;
   return mc4Make({promptRaw:'', options:[pq, tw.eff, rem.t, prob.t], correct:pq,
     why:`It proceeds through ${tw.cause}, the proper cause. Its twin argues from the effect, and the others proceed from a remote cause or a probable premise.`,
-    rules:DEMO_RULES, mcInstr:'Which of these is a demonstration of the reasoned fact (propter quid)?'});
+    rules:DEMO_RULES, mcInstr:'Which of these argues through the proper cause (propter quid)?'});
 }
 function genDemonstrationQ(d){
   const r = Math.random();
