@@ -8943,6 +8943,45 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!imp
   document.addEventListener('click', add, true);
 })();
 </script>
+<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261222"></script>
+<script>
+/* The shared Studium + menu and this app's Options menu (T, Dec 22-23, 2026): the + is the same in every app as on the
+   Studium main page; Print, Make a Quiz, the font and Report an error are in Options (on phones, Read aloud and the Labs too).
+   Each item uses the app's own buttons, now hidden, so their behaviour is unchanged. */
+(function(){
+  if(!window.StudiumPlus) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var setWrap = $('set-wrap'), pmBtn = $('pm-btn'), dk = $('dark-toggle');
+  if(!setWrap || !dk) return;
+  var FONTS = [['standard','Classic Modern'],['plain','Plain Modern'],['garamond','Renaissance Printed'],['italic','Renaissance Italic'],['fraktur','Medieval Gothic'],['copperplate','Cursive']];
+  var FACES = {standard:"'Libre Caslon Text', serif", plain:"'Atkinson Hyperlegible Next', sans-serif", garamond:"'EB Garamond', serif", italic:"'Felipa', serif", fraktur:"'UnifrakturMaguntia', serif", copperplate:"'Pinyon Script', cursive"};
+  var cur = function(){ return document.documentElement.getAttribute('data-font') || 'standard'; };
+  var tool = function(kind){ return function(){ window.open('https://studiuminstitute.org/dashboard?' + kind + '=1&from=app&course=logica', '_blank', 'noopener'); }; };
+  var cs = function(v){ return getComputedStyle(document.body).getPropertyValue(v).trim() || getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  var colors = function(){ return { bg: cs('--cx-verso'), fg: cs('--cx-ink'), acc: cs('--cx-acc'), rule: cs('--cx-rule-strong'), muted: cs('--cx-muted') }; };
+  var dark = { get: function(){ return document.body.classList.contains('dark'); }, toggle: function(){ dk.click(); } };
+  var font = {label:'Font', items: FONTS.map(function(f){ return {label:f[1], onClick:function(){ var b = document.querySelector('#set-menu .set-fonts [data-font="'+f[0]+'"]'); if(b) b.click(); }, checked:function(){ return cur() === f[0]; }}; })};
+  function faces(sp){ sp.options && sp.options.panel && [].forEach.call(sp.options.panel.querySelectorAll('.sp-subitems'), function(sub){ if(sub.children.length === FONTS.length) [].forEach.call(sub.children, function(b, i){ b.style.fontFamily = FACES[FONTS[i][0]]; }); }); }
+  var desk = StudiumPlus.mount({ before:setWrap, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:[{label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font, 'report'] });
+  desk.wrap.classList.add('lg-sp-desk'); faces(desk);
+  setWrap.style.display = 'none';
+  if(pmBtn){
+    var labs = [].map.call(document.querySelectorAll('#pm-menu .pm-lab'), function(b){ return {label:(b.querySelector('.pm-label')||b).textContent, onClick:function(){ b.click(); }}; });
+    var po = [{label:'Read aloud', onClick:function(){ var p = $('pm-play'); if(p) p.click(); }}, {label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font];
+    if(labs.length) po.push({label:'Labs', items:labs});
+    po.push('report');
+    var phone = StudiumPlus.mount({ before:pmBtn, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:po });
+    phone.wrap.classList.add('lg-sp-phone'); faces(phone);
+    var st = document.createElement('style');
+    st.textContent = '.lg-sp-phone{display:none!important}'
+      + '@media (max-width:640px){.lg-sp-desk{display:none!important}.lg-sp-phone{display:inline-flex!important;margin-left:.4rem}'
+      + '#pm-btn,#pm-menu{display:none!important}.lg-sp-phone .sp-panel{position:fixed;left:8px;right:8px;top:64px;max-height:calc(100dvh - 76px);overflow-y:auto}}'
+      + 'body.dark .sp-wrap .sp-plus-panel a:not(.sp-link):not(:hover){text-decoration:none!important}'
+      + 'body.recite-lock .lg-sp-phone{display:none!important}@media print{.sp-wrap{display:none!important}}';
+    document.head.appendChild(st);
+  }
+})();
+</script>
 <script type="module">if(/(^|\.)studiuminstitute\.org$/.test(location.hostname))import("https://studiuminstitute.org/portal/report-error.js?v=20261215-err4").catch(()=>{});</script>
 <p class="si-print-credit">By Timothy Kearns</p>
 <style id="si-author-style">
