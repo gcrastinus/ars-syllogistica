@@ -2863,7 +2863,7 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <div id="recite-sheet" class="recite-print" aria-hidden="true"></div>
 
 <script src="nav.js?v=recite-sections-1"></script>
-<script src="ars-engine.js?v=20261223-circ1"></script>
+<script src="ars-engine.js?v=20261223-key1"></script>
 <script src="ars-advanced.js?v=20261222-valla1"></script>
 <script src="ars-reviews.js?v=20261215-rev1"></script>
 <script src="course-text.js?v=20261202cs"></script>
@@ -2883,7 +2883,7 @@ if(typeof document!=='undefined'){
   const $ = id => document.getElementById(id);
   const STAR = '<svg class="orn" viewBox="0 0 16 16" aria-hidden="true"><use href="#star"/></svg>';
   const ROMAN = {1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',15:'XV',16:'XVI',17:'XVII',18:'XVIII',19:'XIX',20:'XX',21:'XXI',22:'XXII',23:'XXIII',24:'XXIV',25:'XXV',26:'XXVI',27:'XXVII'};
-  const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XX',20:'XXI',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
+  const SET_ROMAN = {1:'I',2:'II',3:'III',4:'IV',27:'V',5:'VI',6:'VII',7:'VIII',8:'IX',9:'X',10:'XI',11:'XII',12:'XIII',13:'XIV',14:'XV',15:'XVI',16:'XVII',17:'XVIII',18:'XIX',19:'XXI',20:'XX',21:'XXII',22:'XXIII',23:'XXIV',24:'XXV',25:'XXVI',26:'XXVII'};
   const SETS = [
     {id:1, title:'The Predicables',
      desc:'The five ways a general term can be said of a subject, after Porphyry: genus and species, the difference that makes a species, the property that follows from a thing’s nature, and the accident that merely happens to be true of it. We name the predicable in each statement, and we learn why “genus” and “species” are relative terms, and how a property differs from an accident.',
@@ -2910,7 +2910,7 @@ if(typeof document!=='undefined'){
      desc:'John of St. Thomas counts four modes: necessary, impossible, possible, and contingent. In this course the contingent is what can be, and can also not be. We judge equipollences (whether two expressions have the same force and the same corner of the square, as when we ask whether “not possible that not” comes to “necessary”), the modal square, and the composite and divided senses (whether the seated man may walk).',
      instr:'The modes of propositions.'},
     {id:8, title:'Diagramming Syllogisms',
-     desc:'We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises IX through XII, XVII, and XIX, and in the categorical arguments of XVI and XX, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.',
+     desc:'We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises IX through XII, XVII, and XIX, and in the categorical arguments of XVI and XXI, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.',
      instr:'Diagram the full syllogism, then submit.'},
     {id:9, title:'Syllogistic Form in the Abstract',
      desc:'We judge whether a syllogism in schematic letters is valid, considering its form alone. Capital letters are general terms; lower-case letters are singular terms.',
@@ -3647,7 +3647,7 @@ if(typeof document!=='undefined'){
     { h:`<p><strong>Induction and demonstration.</strong> John of St. Thomas, following St. Thomas, names two ways of acquiring science: demonstration, which is a syllogism and proceeds from universals, and induction, which proceeds from singulars (<em>Summulae</em>, bk. III, ch. 2). There are only two ways of making a truth manifest: from principles known by the intellect, or from the singular things given in experience.</p>`
       + `<p><strong>Induction</strong> is the movement from sufficiently enumerated singulars to a universal: this fire warms, and this one, and this one; therefore every fire warms. The <em>example</em>, which argues from one case to another like it, is an incomplete induction. A proof by induction shows <em>that</em> something is so (knowledge of the fact), not <em>why</em> it is so; a syllogism whose middle term gives the cause can show why.</p>` },
     { h:`<p><strong>What follows in the Third Act.</strong> The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise IX), judging its validity in letters and in English (X and XI), and drawing the conclusion from two premises (XII). They then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XIII, the conditional (“if … then”) in XIV, and all of them together in XV. Exercise XVI finds the syllogism in ordinary speech, XVII treats the modal syllogism, and XVIII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.</p>`
-      + `<p>The later sections apply the third act to its uses. <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XXI) treats reasoning from what is probable; <em>Rhetorica</em> (XX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.</p>` }
+      + `<p>The later sections apply the third act to its uses. <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XX) treats reasoning from what is probable; <em>Rhetorica</em> (XXI) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.</p>` }
   ];
 
   const THIRD_ACT_EXTRA = {
@@ -4658,7 +4658,7 @@ if(typeof document!=='undefined'){
     `A proof by induction shows <em>that</em> something is so (knowledge of the fact), not <em>why</em> it is so, but a syllogism whose middle term gives the cause can show why.`,
     `The exercises of the Third Act begin with the categorical syllogism: drawing it on three circles (Exercise IX), judging its validity in letters and in English (X and XI), and drawing the conclusion from two premises (XII); they then take up syllogisms built on compound propositions: the conjunctive (“not both”) and the disjunctive (“either … or”) in XIII, the conditional (“if … then”) in XIV, and all of them together in XV.`,
     `Exercise XVI finds the syllogism in ordinary speech, XVII treats the modal syllogism, and XVIII the chain of syllogisms, in which the conclusion of one syllogism becomes a premise of the next.`,
-    `The later sections apply the third act to its uses: <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XXI) treats reasoning from what is probable; <em>Rhetorica</em> (XX) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.`
+    `The later sections apply the third act to its uses: <em>Ad Demonstrationem</em> (XIX) weighs an argument in its form and its matter together; <em>Dialectica</em> (XX) treats reasoning from what is probable; <em>Rhetorica</em> (XXI) treats the enthymeme, an argument with one premise left unsaid; and <em>Sophistica</em> (XXII) treats the fallacies, arguments that seem sound and are not.`
   ];
   const STUDY_DECKS = [
     {id:'logic', num:'INTRODUCTION', title:'What is Logic?', deck:INTRO_LOGIC, review:true,
@@ -8804,7 +8804,7 @@ if(typeof document!=='undefined'){
 })();
 }
 </script>
-<script src="recitation-sections.js?v=20261220-live1"></script>
+<script src="recitation-sections.js?v=20261223-num1"></script>
 <script src="recitation-parts.js?v=recite-audit-2"></script>
 <script src="recite-notes.js?v=20261127ds"></script>
 <script src="recitation-quick.js?v=20261220-live1"></script>

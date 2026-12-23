@@ -3481,7 +3481,7 @@ function genEnthCuratedQ(d){
 }
 
 /* ================================================================
-   SET XXI — THE FALLACIES (St. Thomas, De fallaciis; Aristotle, Soph. El.)
+   SET XXII — THE FALLACIES (St. Thomas, De fallaciis; Aristotle, Soph. El.)
    The treatise's own order: what a disputation is, the four kinds of it,
    the five awkward places a sophist drives you to, and then the thirteen
    fallacies — each with the two causes De fallaciis insists on: what makes
@@ -6343,7 +6343,7 @@ function formatQuizItem(q){
     out.stemHtml = `<div class="qprompt">${q.sentence}.</div>` + _blankVenn2(labels);
     out.workClass = '';
     const cm = vennStateToMarks(q.correct);
-    out.diagramHtml = svgVenn(V2, labels, cm.shaded, cm.xs);
+    out.diagramHtml = _keyVenn(V2, labels, cm.shaded, cm.xs);
     const DESC = {A:'shade subject outside predicate', E:'shade the overlap', I:'× in the overlap', O:'× in subject outside predicate'};
     out.answerText = `Form ${q.type}: ${DESC[q.type]}.`;
     return out;
@@ -6358,7 +6358,7 @@ function formatQuizItem(q){
     const key = q.sub==='syll' ? `<div class="venn-key" style="font-size:12px; font-style:italic; color:#555">${VENN_KEY}</div>` : '';
     const labels = {S:termLabel(q.roles.S), P:termLabel(q.roles.P), M:termLabel(q.roles.M)};
     out.stemHtml = `<div class="argblock">${lines}${concl}</div>` + _blankVenn3(labels) + key;
-    out.diagramHtml = svgVenn(V3, labels, q.diag.shaded, q.diag.xs) + key;
+    out.diagramHtml = _keyVenn(V3, labels, q.diag.shaded, q.diag.xs) + key;
     out.answerText = q.sub==='syll'
       ? `Valid ${q.name || (q.mood+'-'+q.fig)}.`
       : 'See diagram.';
@@ -6371,6 +6371,41 @@ function formatQuizItem(q){
   out.workClass = 's1';
   out.answerText = '(See instructor.)';
   return out;
+}
+
+/* The marked diagram in a printed answer key (T, 23 Dec 2026). A printed page has none of the course's colours, and the
+   dashboard's print page keeps only plain shapes (no masks, patterns or variables), so svgVenn came out there without
+   its circles or solid black. This draws the same diagram, in the same places, from plain lines with their own colours:
+   the hatching is worked out line by line, keeping only the stretches that lie in a shaded region. */
+function _keyVenn(layout, labels, shaded, xs){
+  const cs = layout.circles, keys = Object.keys(cs), off = Array.from(shaded).map(r=>keys.filter(k=>r.includes(k)).join());
+  const cell = (x,y)=>keys.filter(k=>(x-cs[k].x)**2+(y-cs[k].y)**2 < cs[k].r**2).join();
+  const n = v=>Math.round(v*10)/10;
+  let d = '';
+  for(let c=10; off.length && c<layout.W+layout.H; c+=10){        // the lines x + y = c
+    let from = null;
+    for(let x=Math.max(0,c-layout.H); ; x+=0.5){
+      const on = x<=Math.min(layout.W,c) && off.includes(cell(x,c-x));
+      if(on && from===null) from = x;
+      if(!on && from!==null){ if(x-from>1) d += `M${n(from)} ${n(c-from)}L${n(x-0.5)} ${n(c-x+0.5)}`; from = null; }
+      if(x>Math.min(layout.W,c)) break;
+    }
+  }
+  const text = (x,y,size,s,more)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" ${more}>${s}</text>`;
+  const labs = keys.map(k=>{
+    const s = String(labels[k]), p = layout.lab[k];
+    return text(p[0], p[1], s.length>18 ? 14 : s.length>13 ? 17 : 22, s, 'font-style="italic" fill="#333"');
+  }).join('');
+  const marks = (xs||[]).map(x=>{
+    const regs = (x.regions||[]).filter(r=>layout.cent[r]);
+    const open = regs.length>1 || x.kind==='ambig' || x.kind==='border', imp = x.kind==='import';
+    return regs.map(r=>text(layout.cent[r][0], layout.cent[r][1]+(open?6:9), open ? 20 : imp ? 24 : 28,
+      (imp?'⊗':'×')+(open?'?':''), 'font-weight="bold" fill="#111"')).join('');
+  }).join('');
+  return `<svg class="venn" viewBox="0 0 ${layout.W} ${layout.H}" xmlns="http://www.w3.org/2000/svg">`
+    + (d ? `<path d="${d}" fill="none" stroke="#777" stroke-width="1.6"/>` : '')
+    + keys.map(k=>`<circle cx="${cs[k].x}" cy="${cs[k].y}" r="${cs[k].r}" fill="none" stroke="#222" stroke-width="2"/>`).join('')
+    + labs + marks + '</svg>';
 }
 
 /* the blank circles carry the question's own terms, each circle named as in the key (T, 23 Dec 2026) */

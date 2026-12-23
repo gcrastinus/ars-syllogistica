@@ -52,7 +52,7 @@ window.TEACHER_SETS = [
   {
     "id": 8,
     "title": "Diagramming Syllogisms",
-    "desc": "We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises IX through XII, XVII, and XIX, and in the categorical arguments of XVI and XX, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.",
+    "desc": "We diagram a whole valid syllogism on three circles: we shade the universal premises, place the ×s, and, where the drawing of the conclusion needs the existence of a term, place the import mark ⊗. We use Venn diagrams because they let us see what the premises assert and whether the conclusion is already contained in them, and in Exercises IX through XII, XVII, and XIX, and in the categorical arguments of XVI and XXI, the answer is illustrated with a diagram of the correct analysis. Shading declares a region empty; an × marks a region (for I, that something is there); a ⊗ declares that something is there because an affirmative universal premise asserts that its subject exists, not because of a particular premise.",
     "instr": "Diagram the full syllogism, then submit."
   },
   {
