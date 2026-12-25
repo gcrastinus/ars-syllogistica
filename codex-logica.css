@@ -1008,13 +1008,13 @@ body.contents-closed #scr-home .course-choice{border-bottom:0; padding-bottom:0}
 body.contents-closed #scr-home .cx-home-rest > .teacher-note{margin-top:2.4rem}
 html[data-app] #scr-home .lic-note{padding-left:0; padding-right:0}
 
-/* The Recitation Tablet button is larger than the other buttons in the bar, with the tablet drawn nearly full size inside it
-   (Timothy, 15 Dec 2026: "the recitation tablet, even its button, would be larger than the others ... full size image ... inside the button") */
-html body :is(#recite-open,.recite-open){box-sizing:border-box!important;width:62px!important;min-width:62px!important;height:56px!important;min-height:56px!important;padding:2px!important;flex:none}
-html body :is(#recite-open,.recite-open) .recite-icon{width:50px!important;height:50px!important;font-size:inherit;display:block}
+/* The Recitation Tablet button has the standard edit mark, a page and a pencil, and stands level with the buttons beside it
+   (T, 25 Dec 2026: "Yes, Edit"). It takes the place of the larger button of 15 Dec with the drawing of a tablet. */
+html body :is(#recite-open,.recite-open){box-sizing:border-box!important;width:52px!important;min-width:52px!important;height:44px!important;min-height:44px!important;padding:0!important;flex:none}
+html body :is(#recite-open,.recite-open) .recite-icon{width:32px!important;height:32px!important;font-size:inherit;display:block}
+html body [data-open-tablet] .recite-open{color:inherit}
 @media (max-width:600px){
-  html body :is(#recite-open,.recite-open){width:54px!important;min-width:54px!important;height:50px!important;min-height:50px!important}
-  html body :is(#recite-open,.recite-open) .recite-icon{width:44px!important;height:44px!important}
+  html body :is(#recite-open,.recite-open){width:44px!important;min-width:44px!important}
 }
 
 /* Logica leftovers (T, 15 Dec 2026: "Yes to all four"):
