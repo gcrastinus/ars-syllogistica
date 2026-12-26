@@ -763,11 +763,12 @@ html[data-app] #scr-home .tp-hero h1 {
   }
 }
 </style>
-<link rel="icon" href="https://studiuminstitute.org/portal/favicon.ico?v=20261224c" sizes="any"><link rel="icon" type="image/svg+xml" href="https://studiuminstitute.org/portal/favicon.svg?v=20261224c"><link rel="apple-touch-icon" href="https://studiuminstitute.org/portal/apple-touch-icon.png?v=20261224c"></head>
+<link rel="icon" href="https://studiuminstitute.org/portal/favicon.ico?v=20261224c" sizes="any"><link rel="icon" type="image/svg+xml" href="https://studiuminstitute.org/portal/favicon.svg?v=20261224c"><link rel="apple-touch-icon" href="https://studiuminstitute.org/portal/apple-touch-icon.png?v=20261224c"><link rel="stylesheet" href="https://studiuminstitute.org/portal/course-bar.css?v=20261226-home3">
+</head>
 <body class="teacher-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
 <!-- The Codex (Dec 2026): one header bar, with the page's own controls at the right -->
-<header class="cx-top"><a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><a class="cx-app" href="index.html">Ars Logica</a>
+<header class="cx-top" data-sb-wait><a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><a class="cx-app" href="index.html">Ars Logica</a>
 <div class="cx-ctl">
 <!-- codex: new wording, for T to check (a Light / dark button for this page; its title and label are those of the Progress Report's button) -->
 <button id="dark-toggle" title="Light / dark" aria-label="Toggle light and dark"><svg class="ctl-ico ctl-contrast" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
@@ -980,7 +981,6 @@ html[data-app] #scr-home .tp-hero h1 {
   </div>
 
 <script src="studium-account.js?v=20261119tu"></script>
-<script defer src="studium-bar.js?v=20261214-fontfast"></script>
 <script>
 /* The Codex (Dec 2026): the Light / dark button keeps <html data-mode> and the course's saved choice (arsDark) in step. */
 (function(){
@@ -989,7 +989,8 @@ html[data-app] #scr-home .tp-hero h1 {
   dt.onclick = ()=>{ const d = document.body.classList.toggle('dark'); document.documentElement.setAttribute('data-mode', d ? 'dark' : 'light'); try{ localStorage.setItem('arsDark', d ? '1' : '0'); }catch(e){} };
 })();
 </script>
-<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261224-noopts"></script>
+<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261226-home1"></script>
+<script src="https://studiuminstitute.org/portal/course-bar.js?v=20261226-home3"></script>
 <script>
 /* The shared Studium + menu (T, Dec 23, 2026): the same + as on the Studium main page, in this app's colors,
    with Dashboard (Sign in when signed out) at the top. The page's own Light / dark button stays beside it. */
@@ -997,7 +998,8 @@ html[data-app] #scr-home .tp-hero h1 {
   if(!window.StudiumPlus) return;
   var host = document.querySelector('header.cx-top .cx-ctl'); if(!host) return;
   var cs = function(v){ return getComputedStyle(document.body).getPropertyValue(v).trim() || getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
-  StudiumPlus.mount({ host:host, dark:null, colors:function(){ return { bg: cs('--cx-verso'), fg: cs('--cx-ink'), acc: cs('--cx-acc'), rule: cs('--cx-rule-strong'), muted: cs('--cx-muted') }; } });
+  if(window.StudiumBar) StudiumBar.mount({ bar:'header.cx-top', name:'.cx-app', dark:null, tools:[{el:'#dark-toggle', icon:true}],colors:function(){ return { bg: cs('--cx-verso'), fg: cs('--cx-ink'), acc: cs('--cx-acc'), rule: cs('--cx-rule-strong'), muted: cs('--cx-muted') }; } });
+  else StudiumPlus.mount({ host:host, dark:null, colors:function(){ return { bg: cs('--cx-verso'), fg: cs('--cx-ink'), acc: cs('--cx-acc'), rule: cs('--cx-rule-strong'), muted: cs('--cx-muted') }; } });
   var st = document.createElement('style'); st.textContent = '.sp-wrap .sp-plus-panel a:not(.sp-link):not(:hover){text-decoration:none!important}@media print{.sp-wrap{display:none!important}}'; document.head.appendChild(st);
 })();
 </script>

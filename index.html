@@ -2195,12 +2195,12 @@ body, #scr-home .intro-note { font-size: clamp(1.1875rem, 1.1rem + .35vw, 1.3125
 <link rel="stylesheet" href="recite-tablet.css?v=20261212c">
 <link rel="stylesheet" href="codex-logica.css?v=20261225-edit1">
 <link rel="stylesheet" href="studium-bar.css?v=20261214-fontfast">
-<script defer src="studium-bar.js?v=20261214-fontfast"></script>
-<link rel="icon" href="https://studiuminstitute.org/portal/favicon.ico?v=20261224c" sizes="any"><link rel="icon" type="image/svg+xml" href="https://studiuminstitute.org/portal/favicon.svg?v=20261224c"><link rel="apple-touch-icon" href="https://studiuminstitute.org/portal/apple-touch-icon.png?v=20261224c"></head>
+<link rel="icon" href="https://studiuminstitute.org/portal/favicon.ico?v=20261224c" sizes="any"><link rel="icon" type="image/svg+xml" href="https://studiuminstitute.org/portal/favicon.svg?v=20261224c"><link rel="apple-touch-icon" href="https://studiuminstitute.org/portal/apple-touch-icon.png?v=20261224c"><link rel="stylesheet" href="https://studiuminstitute.org/portal/course-bar.css?v=20261226-home3">
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 16 16"><path d="M8 0 C8.6 5 11 7.4 16 8 C11 8.6 8.6 11 8 16 C7.4 11 5 8.6 0 8 C5 7.4 7.4 5 8 0Z" fill="currentColor"/></symbol></defs></svg>
 <!-- The Codex (Dec 2026): one header bar, the Studium Institute link and the course name at left, the existing controls at right. -->
-<header class="cx-top" id="cx-top">
+<header class="cx-top" id="cx-top" data-sb-wait>
 <a class="cx-site" href="https://studiuminstitute.org">Studium Institute</a><a class="cx-app" href="/">Ars Logica</a>
 <div class="cx-ctl">
 <!-- Round 6b (Timothy, 13 Dec 2026): left to right, the Recitation Tablet (always first, the leftmost), the two workshops, read aloud and its speed, then the + menu (always at the far right). On phones the + is the phone menu's button (#pm-btn). -->
@@ -8942,7 +8942,8 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!imp
   document.addEventListener('click', add, true);
 })();
 </script>
-<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261224-noopts"></script>
+<script src="https://studiuminstitute.org/portal/studium-plus.js?v=20261226-home1"></script>
+<script src="https://studiuminstitute.org/portal/course-bar.js?v=20261226-home3"></script>
 <script>
 /* The shared Studium + menu and this app's Options menu (T, Dec 22-23, 2026): the + is the same in every app as on the
    Studium main page; Print, Make a Quiz, the font and Report an error are in Options (on phones, Read aloud and the Labs too).
@@ -8961,6 +8962,17 @@ html body .recite-overlay .recite-panel .recite-top .recite-desc-body{left:0!imp
   var dark = { get: function(){ return document.body.classList.contains('dark'); }, toggle: function(){ dk.click(); } };
   var font = {label:'Font', items: FONTS.map(function(f){ return {label:f[1], onClick:function(){ var b = document.querySelector('#set-menu .set-fonts [data-font="'+f[0]+'"]'); if(b) b.click(); }, checked:function(){ return cur() === f[0]; }}; })};
   function faces(sp){ sp.options && sp.options.panel && [].forEach.call(sp.options.panel.querySelectorAll('.sp-subitems'), function(sub){ if(sub.children.length === FONTS.length) [].forEach.call(sub.children, function(b, i){ b.style.fontFamily = FACES[FONTS[i][0]]; }); }); }
+  /* The home page's top bar (T, Dec 26, 2026), portal/course-bar.js; the older bar stands when that file doesn't come. */
+  if(window.StudiumBar){
+    var sb = StudiumBar.mount({ bar:'#cx-top', name:'.cx-app', dark:dark, colors:colors,
+      tools:[{el:'#recite-open', icon:true, wide:true}, {el:'#lab1-open', icon:true}, {el:'#lab2-open', icon:true}], audio:{unit:'#speak-unit'},
+      options:[{label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font, 'report'] });
+    faces(sb.sp);
+    var sty = document.createElement('style');
+    sty.textContent = 'body.dark .sp-wrap .sp-plus-panel a:not(.sp-link):not(:hover){text-decoration:none!important}@media print{.sp-wrap{display:none!important}}';
+    document.head.appendChild(sty);
+    return;
+  }
   var ad = StudiumPlus.audioDock ? StudiumPlus.audioDock({unit: $('speak-unit'), bar: document.querySelector('header')}) : null;
   var desk = StudiumPlus.mount({ before:setWrap, buttonClass:'lg-sp-btn', dark:dark, colors:colors, options:[ad && ad.option, {label:'Print', onClick:tool('print')}, {label:'Make a Quiz', onClick:tool('quiz')}, font, 'report'] });
   desk.wrap.classList.add('lg-sp-desk'); faces(desk);
